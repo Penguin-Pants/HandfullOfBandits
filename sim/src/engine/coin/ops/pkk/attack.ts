@@ -62,11 +62,14 @@ export const attack: ActionHandler = {
       if (!options.free) pay(ctx, FACTION.pkk, param(ctx.ruleset, "attack.costPerSpace", "number"), ruleRef, loc);
       // Ambush guarantees one removal before the normal Attack.
       if (options.sa === AMBUSH && options.saLocations.includes(loc)) {
-        ctx.apply({ type: "setPieceState", piece: PIECE.guerrilla, space: loc, from: FACE.underground, to: FACE.active, count: 1, ruleRef: "06 s5.1", assumptionRef: "PA-06" });
-        removeInAttackOrder(ctx, loc, param(ctx.ruleset, "ambush.removal", "number"), part.perLocation[loc]?.["prefer"] === PIECE.police, "06 s5.1", "PA-06");
+        ctx.review(AMBUSH, () => {
+          ctx.apply({ type: "setPieceState", piece: PIECE.guerrilla, space: loc, from: FACE.underground, to: FACE.active, count: 1, ruleRef: "06 s5.1", assumptionRef: "PA-06" });
+          removeInAttackOrder(ctx, loc, param(ctx.ruleset, "ambush.removal", "number"), part.perLocation[loc]?.["prefer"] === PIECE.police, "06 s5.1", "PA-06");
+        }, { locations: [loc] });
       }
       const troopsBefore = count(ctx.state, loc, PIECE.troops);
       ctx.apply({ type: "setPieceState", piece: PIECE.guerrilla, space: loc, from: FACE.underground, to: FACE.active, count: "all", ruleRef, assumptionRef: null });
+      ctx.participate(loc, PIECE.guerrilla, guerrillas(ctx.state, loc), FACE.active);
       const roll = ctx.roll(`Attack in ${loc}`, ruleRef);
       const hit = roll <= guerrillas(ctx.state, loc);
       ctx.log("DieRolled", { purpose: "attackResult", space: loc, roll, guerrillas: guerrillas(ctx.state, loc), hit }, ruleRef);

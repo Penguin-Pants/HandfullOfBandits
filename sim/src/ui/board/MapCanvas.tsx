@@ -10,7 +10,7 @@ const MAX_ZOOM = 4;
 export type MapMode = "full" | "forces" | "political" | "terrain";
 export const MAP_MODES: readonly MapMode[] = ["full", "forces", "political", "terrain"];
 /** Camera commands for the Map menu. */
-export interface MapControls { readonly zoomIn: () => void; readonly zoomOut: () => void; readonly fit: () => void }
+export interface MapControls { readonly zoomIn: () => void; readonly zoomOut: () => void; readonly fit: () => void; readonly frame: (locations: readonly string[]) => void }
 
 /** Local camera and layer controls never alter game state or operation plans. The display mode
  * comes from the Map menu; the zoom group on the map and `controls` move the camera. */
@@ -38,7 +38,17 @@ export function MapCanvas({mode = "full", controls, ...props}: BoardProps & {rea
     return next === c.zoom ? c : keep({zoom:next,x:c.x+at.x*k,y:c.y+at.y*k});
   });};
   const fit = (): void => {setCamera({zoom:1,x:0,y:0});};
-  useImperativeHandle(controls, () => ({zoomIn: () => {zoom(.25);}, zoomOut: () => {zoom(-.25);}, fit}));
+  const frame = (locations: readonly string[]): void => {
+    const points = props.view.spaces.filter(s => locations.includes(s.id)).map(anchor);
+    if (points.length === 0) return;
+    const left = Math.min(...points.map(p => p.x));
+    const right = Math.max(...points.map(p => p.x + p.width));
+    const top = Math.min(...points.map(p => p.y));
+    const bottom = Math.max(...points.map(p => p.y + p.height));
+    const zoom = Math.max(1, Math.min(MAX_ZOOM, 2 * centreX / (right - left + 230), 2 * centreY / (bottom - top + 170)));
+    setCamera(keep({ zoom, x: (left + right) / 2 - centreX, y: (top + bottom) / 2 - centreY }));
+  };
+  useImperativeHandle(controls, () => ({zoomIn: () => {zoom(.25);}, zoomOut: () => {zoom(-.25);}, fit, frame}));
   return <>
     <div className="map-window">
       <Board {...props} onReveal={id => {const space=props.view.spaces.find(s => s.id === id); if (space !== undefined) setCamera(c => c.zoom <= 1 ? c : keep({...c,x:anchor(space).x+anchor(space).width/2-centreX,y:anchor(space).y+anchor(space).height/2-centreY}));}} mode={mode} camera={camera} onZoom={(dir,at) => {zoom(dir*.25,at);}} onPan={(dx,dy) => {setCamera(c => keep({...c,x:c.x+dx,y:c.y+dy}));}} />

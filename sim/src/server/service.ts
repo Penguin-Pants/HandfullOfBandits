@@ -13,6 +13,7 @@ import { coinHandlers } from "../engine/coin/handlers.ts";
 import { activeFaction, legalBoxes, responderBoxes } from "../engine/coin/sequence/ct.ts";
 import { legalOps } from "../engine/coin/stop-rules.ts";
 import { canonicalJson } from "../engine/core/canonical.ts";
+import type { ResolutionStep } from "../engine/core/exec.ts";
 import type { AnyCommand, GameState, JsonObject, JsonValue, Ruleset, ValidationResult } from "../engine/core/types.ts";
 import { createEngine, type Engine } from "../engine/index.ts";
 import { botDecisionsOf, saveBotDecisions } from "../store/repos/bot-decisions.ts";
@@ -34,7 +35,8 @@ import { createBranch, createSession, getSession, type SessionRow } from "../sto
 import { loadState } from "../store/repos/states.ts";
 import { actionHandlers } from "../engine/coin/ops/registry.ts";
 import { codeFingerprint } from "../package/fingerprint.ts";
-import { cardTitle, causeOf, type Cause } from "./cause.ts";
+import type { Cause } from "./cause.ts";
+import { enrichEntry, reviewSteps, type BotReview } from "./bot-review.ts";
 import { operationState } from "../engine/coin/ops/choose-operation.ts";
 import { formsFor } from "./forms.ts";
 import { filterRows, reviewRow, type ReviewFilter, type ReviewRow } from "./review.ts";
@@ -82,6 +84,13 @@ export interface Head {
   readonly derived: ReturnType<typeof derive>;
   /** Board and status view model (08 s3). */
   readonly view: BoardView;
+}
+
+interface CommandResult {
+  readonly actionId: string;
+  readonly head: Head;
+  readonly entries: readonly LogEntryRow[];
+  readonly review?: BotReview;
 }
 
 const KIND: Readonly<Record<string, ActionKind>> = { ChooseEvent: "cardChoice", ChooseOperation: "cardChoice", Pass: "cardChoice", DeclareCeasefire: "cardChoice", PlayPivotal: "pivotal", PropagandaChoice: "propagandaChoice", Advance: "advance" };
@@ -185,8 +194,8 @@ export class SessionService {
   private readonly engine = createEngine(coinHandlers);
   private readonly bots: SeatBots | null;
   private readonly runs: ExperimentRuns | null;
-  /** Records of a bot State part shown to a human PKK, by session and head, until that head moves. */
-  private readonly partials = new Map<string, { readonly phase: string; readonly statePart: JsonObject; readonly records: readonly unknown[] }>();
+  /** Bot State choice already visible to the human PKK at this branch and board. */
+  private readonly partials = new Map<string, { readonly at: string; readonly phase: string; readonly statePart: JsonObject; readonly records: readonly unknown[] }>();
   private readonly rulesets = new Map<string, { ruleset: Ruleset; data: PackageData }>();
   private readonly checked = new Set<string>();
   readonly db: Db;
@@ -424,13 +433,14 @@ export class SessionService {
    * Apply a command and commit it as one action. `headActionId` must be the current head:
    * a stale writer (a second tab) is rejected (11 P2-11 risk).
    */
-  submit(sessionId: string, command: AnyCommand, headActionId: string, headStateHash?: string): { actionId: string; head: Head; entries: readonly LogEntryRow[] } {
+  submit(sessionId: string, command: AnyCommand, headActionId: string, headStateHash?: string, reviewBranchId?: string): CommandResult {
     // A seated bot owns its decisions; a human may only add the PKK part to a bot State part it was shown.
     const { session, head, ruleset } = this.session(sessionId);
+    this.checkReviewBranch(session, reviewBranchId);
     const seats = seatsOf(session);
     if (this.bots === null || Object.keys(seats).length === 0) return this.commitCommand(sessionId, command, headActionId, headStateHash);
-    const shown = this.partials.get(`${sessionId}:${head.actionId}`);
-    if (shown === undefined) {
+    const shown = this.partials.get(sessionId);
+    if (shown?.at !== `${session.current_branch_id}:${head.actionId}:${head.stateHash}`) {
       const bot = this.bots.toAct(this.engine, ruleset, head.state, seats);
       if (bot !== null) throw new ServiceError(409, `The ${bot} bot acts now.`);
       if (this.bots.extendsState(this.engine, ruleset, head.state, seats)) throw new ServiceError(409, "The PKK bot adds its part: send the State part as a bot step.");
@@ -444,18 +454,19 @@ export class SessionService {
       if (e instanceof RangeError) throw new ServiceError(409, e.message);
       throw e;
     }
-    const result = this.commitCommand(sessionId, joined, headActionId, headStateHash);
+    const result = this.commitCommand(sessionId, joined, headActionId, headStateHash, reviewBranchId !== undefined && Object.keys(seats).length === 1 ? "state" : null);
     saveBotDecisions(this.db, result.actionId, shown.records.map((r) => ({ ...(r as object), humanJoined: true })));
-    this.partials.delete(`${sessionId}:${head.actionId}`);
+    this.partials.delete(sessionId);
     return result;
   }
 
   /** Apply a command and commit it as one action (no seat check). */
-  private commitCommand(sessionId: string, command: AnyCommand, headActionId: string, headStateHash?: string): { actionId: string; head: Head; entries: readonly LogEntryRow[] } {
-    const { session, head, ruleset } = this.session(sessionId);
+  private commitCommand(sessionId: string, command: AnyCommand, headActionId: string, headStateHash?: string, reviewFaction: string | null = null): CommandResult {
+    const { session, head, ruleset, data } = this.session(sessionId);
     if (session.status === "readOnly") throw new ServiceError(409, "The session is read-only: rules code changed since it was played.");
     this.checkHead(head, headActionId, headStateHash);
-    const result = this.engine.apply(ruleset, head.state, command);
+    const captured: ResolutionStep[] = [];
+    const result = this.engine.apply(ruleset, head.state, command, reviewFaction === null ? undefined : step => { captured.push(step); });
     if (!result.ok) throw new ServiceError(422, "The command is not legal.", result.validation);
     const t = result.transition;
     const turn = head.state.turn;
@@ -472,7 +483,21 @@ export class SessionService {
       saveMetrics(this.db, { sessionId, branchId: session.current_branch_id, round: Number(e.data["round"]), actionId: commit.actionId, data: e.data });
     }
     if (t.state.ended !== null) this.db.prepare("UPDATE sessions SET status = 'ended', result = ? WHERE session_id = ?").run(JSON.stringify(t.state.ended), sessionId);
-    return { actionId: commit.actionId, head: this.head(sessionId), entries: listEntries(this.db, commit.actionId) };
+    const entries = listEntries(this.db, commit.actionId);
+    const committed = { actionId: commit.actionId, head: this.head(sessionId), entries };
+    if (reviewFaction === null) return committed;
+    const confirmation = { branchId: session.current_branch_id, stateHash: t.stateHash };
+    try {
+      const byId = new Map(entries.map(row => [row.entry_id, row]));
+      const rows = new Map(t.logEntries.flatMap((e, i) => {
+        const row = byId.get(commit.entryIds[i] ?? "");
+        return row === undefined ? [] : [[e, row] as const];
+      }));
+      return { ...committed, review: { ...confirmation, steps: reviewSteps(ruleset, data, command, reviewFaction, captured, rows) } };
+    } catch (error) {
+      console.error("Could not prepare the committed bot review", error);
+      return { ...committed, review: confirmation };
+    }
   }
 
   /** True when the human State's part of the open joint phase goes to the PKK bot (`botStep` with `partial`). */
@@ -496,9 +521,10 @@ export class SessionService {
    * records. `partial`: a human State part of Redeploy or Legal Politics for the PKK bot to extend.
    * When the bot State part needs a human PKK answer, nothing is committed and `partial` returns.
    */
-  botStep(sessionId: string, headActionId: string, headStateHash: string | undefined, partial: JsonObject | null): { actionId: string | null; partial: JsonObject | null; options: readonly JsonObject[] | null; records: readonly unknown[] } {
+  botStep(sessionId: string, headActionId: string, headStateHash: string | undefined, partial: JsonObject | null, reviewBranchId?: string): { actionId: string | null; partial: JsonObject | null; options: readonly JsonObject[] | null; records: readonly unknown[]; review?: BotReview } {
     const { session, head, ruleset } = this.session(sessionId);
     if (session.status === "readOnly") throw new ServiceError(409, "The session is read-only.");
+    this.checkReviewBranch(session, reviewBranchId);
     this.checkHead(head, headActionId, headStateHash);
     const seats = seatsOf(session);
     if (this.bots === null || Object.keys(seats).length === 0) throw new ServiceError(409, "The session has no bot seat.");
@@ -511,12 +537,13 @@ export class SessionService {
     }
     if (step.command === null) {
       const phase = ruleset.sequence.propagandaPhases[head.state.turn.step] ?? "";
-      this.partials.set(`${sessionId}:${head.actionId}`, { phase, statePart: step.partial ?? {}, records: step.records });
+      this.partials.set(sessionId, { at: `${session.current_branch_id}:${head.actionId}:${head.stateHash}`, phase, statePart: step.partial ?? {}, records: step.records });
       return { actionId: null, partial: step.partial, options: step.options, records: step.records };
     }
-    const committed = this.commitCommand(sessionId, step.command, head.actionId, head.stateHash);
+    const reviewFaction = reviewBranchId !== undefined && Object.keys(seats).length === 1 ? Object.keys(seats)[0] ?? null : null;
+    const committed = this.commitCommand(sessionId, step.command, head.actionId, head.stateHash, reviewFaction);
     saveBotDecisions(this.db, committed.actionId, step.records);
-    return { actionId: committed.actionId, partial: null, options: null, records: step.records };
+    return { actionId: committed.actionId, partial: null, options: null, records: step.records, ...(committed.review === undefined ? {} : { review: committed.review }) };
   }
 
   /**
@@ -560,8 +587,7 @@ export class SessionService {
   history(sessionId: string): { action: ActionRow; entries: HistoryEntry[]; notes: number; bot: unknown[] }[] {
     const { session, ruleset } = this.session(sessionId);
     const notes = listAnnotations(this.db, sessionId);
-    const enrich = (e: LogEntryRow): HistoryEntry => ({ ...e, cause: causeOf(ruleset, e.rule_ref), cardTitle: cardTitle(ruleset, (JSON.parse(e.data) as Record<string, unknown>)["card"]) });
-    return branchHistory(this.db, session.current_branch_id).map((action) => ({ action, entries: listEntries(this.db, action.action_id).map(enrich), notes: notes.filter((n) => n.action_id === action.action_id).length, bot: botDecisionsOf(this.db, action.action_id) }));
+    return branchHistory(this.db, session.current_branch_id).map((action) => ({ action, entries: listEntries(this.db, action.action_id).map(e => enrichEntry(ruleset, e)), notes: notes.filter((n) => n.action_id === action.action_id).length, bot: botDecisionsOf(this.db, action.action_id) }));
   }
 
   /** A state's board view in a session's rules (08 s2 state viewer). */
@@ -691,6 +717,10 @@ export class SessionService {
   private checkHead(head: Head, actionId: string, stateHash: string | undefined): void {
     const versionRequired = head.state.pending?.resume?.kind === "operation" || listCommands(this.db, head.actionId).length > 1;
     if (actionId !== head.actionId || (stateHash !== undefined && stateHash !== head.stateHash) || (versionRequired && stateHash === undefined)) throw new ServiceError(409, "The session moved on. Reload before acting.", {head: head.actionId, stateHash: head.stateHash});
+  }
+
+  private checkReviewBranch(session: SessionRow, branchId: string | undefined): void {
+    if (branchId !== undefined && branchId !== session.current_branch_id) throw new ServiceError(409, "The session branch changed. Reload before acting.");
   }
 
   private rules(hash: string): { ruleset: Ruleset; data: PackageData } {

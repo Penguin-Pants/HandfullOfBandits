@@ -24,7 +24,7 @@ export function spriteOf(piece: PieceView): string | null {
 }
 
 /** `bare`: one shape with no count and no label (legend, single atlas pieces). `size`: sprite canvas edge; the atlas passes SPRITE. */
-export function PieceIcon({ piece, color, x, y, bare = false, size: asked }: { readonly piece: PieceView; readonly color: string; readonly x: number; readonly y: number; readonly bare?: boolean; readonly size?: number }) {
+export function PieceIcon({ piece, color, x, y, bare = false, size: asked, highlighted = false }: { readonly piece: PieceView; readonly color: string; readonly x: number; readonly y: number; readonly bare?: boolean; readonly size?: number; readonly highlighted?: boolean }) {
   const code: Readonly<Record<string,string>> = {troops:"T",police:"P",guards:"G"};
   const letter=code[piece.piece];
   const factionColor = piece.faction === "state" ? "#bd1f2c" : piece.faction === "pkk" ? "#26734e" : color;
@@ -32,6 +32,7 @@ export function PieceIcon({ piece, color, x, y, bare = false, size: asked }: { r
   const stroke = piece.isBase ? "black" : "var(--token-line)";
   const h = SIZE / 2;
   const sprite = spriteOf(piece);
+  const ring = (radius: number) => highlighted ? <circle cx={x} cy={y - 2} r={radius} className="review-piece-ring" /> : null;
   if (sprite !== null) {
     const canvas = asked ?? COMPACT;
     // The legend asks for no size and gets a small sprite. The atlas draws single pieces at its own size.
@@ -41,6 +42,7 @@ export function PieceIcon({ piece, color, x, y, bare = false, size: asked }: { r
     const k = size / SPRITE;
     return (
       <g aria-label={bare ? undefined : `${piece.piece} ${piece.face} ${String(piece.count)}`} data-sprite={sprite}>
+        {ring(canvas * .36)}
         {Array.from({ length: pile }, (_, i) => pile - 1 - i).map(back => <image key={back} href={`/pieces/${sprite}.png`} x={x - size / 2 - back * 5} y={y - size / 2 - back * 5} width={size} height={size} />)}
         {letter !== undefined && <text x={x} y={y + size * TOP_FACE} textAnchor="middle" dominantBaseline="central" className="piece-code" style={size < SPRITE ? { fontSize: 10 * k } : undefined} fill={piece.colorVariant === "light" ? "#3a1218" : "#fff"}>{letter}</text>}
         {!bare && <text x={x + (piece.shape === "disc" ? 18 : 14) * k} y={y + 5} className="map-count">{piece.count}</text>}
@@ -66,6 +68,7 @@ export function PieceIcon({ piece, color, x, y, bare = false, size: asked }: { r
   }
   return (
     <g aria-label={bare ? undefined : `${piece.piece} ${piece.face} ${String(piece.count)}`}>
+      {ring(SIZE * .8)}
       {shape}
       {letter !== undefined && <text x={x} y={y+3} textAnchor="middle" className="piece-code" fill={piece.colorVariant === "light" ? "#332c20" : "#fff"}>{letter}</text>}
       {piece.emblem === "starCircle" && <>

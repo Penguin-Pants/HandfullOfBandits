@@ -191,22 +191,27 @@ export const chooseOperationHandler: CommandHandler = {
       ctx.write(s => ({...s, pending: null, turn: {...s.turn, phase: "card"}}));
       ctx.log("DecisionAnswered", {decisionId: id, op: plan.op.id, locations: [...plan.part.locations]}, decisionRef);
       applyRestraint(ctx, plan.options.faction, uses(plan));
-      plan.op.execute(ctx, plan.part, plan.options);
+      ctx.review(plan.op.id, () => { plan.op.execute(ctx, plan.part, plan.options); }, { locations: plan.part.locations });
       return;
     }
     const placed = placeCylinder(ctx.state, plan.options.faction, String(command["box"]));
     ctx.write(() => placed.state);
     ctx.log(placed.entry.kind, { ...placed.entry.data, op: plan.op.id, sa: plan.sa?.handler.id ?? null }, placed.entry.ruleRef);
     const runSa = (timing: "before" | "after"): void => {
-      if (plan.sa?.timing !== timing || plan.saOptions === null) return;
-      const found = plan.sa.handler.check(ctx.ruleset, ctx.state, plan.sa.part, plan.saOptions);
+      const { sa, saOptions } = plan;
+      if (sa?.timing !== timing || saOptions === null) return;
+      const found = sa.handler.check(ctx.ruleset, ctx.state, sa.part, saOptions);
       if (found.length > 0) {
-        ctx.log("EffectSkipped", { effect: "specialActivity", action: plan.sa.handler.id, reason: found.map((v) => v.code).join(",") }, plan.sa.handler.ruleRef);
+        ctx.review(sa.handler.id, () => {
+          ctx.log("EffectSkipped", { effect: "specialActivity", action: sa.handler.id, reason: found.map((v) => v.code).join(",") }, sa.handler.ruleRef);
+        }, { notice: found.map(v => v.message).join(" ") });
         return;
       }
-      const before = ctx.state;
-      plan.sa.handler.execute(ctx, plan.sa.part, plan.saOptions);
-      if (HARMFUL_ACTIONS.includes(plan.sa.handler.id)) flagHarmful(ctx, plan.sa.handler.id, plan.options.faction, before);
+      ctx.review(sa.handler.id, () => {
+        const before = ctx.state;
+        sa.handler.execute(ctx, sa.part, saOptions);
+        if (HARMFUL_ACTIONS.includes(sa.handler.id)) flagHarmful(ctx, sa.handler.id, plan.options.faction, before);
+      }, { locations: sa.part.locations });
     };
     notePassOnly(ctx, plan.options.faction, false);
     applyRestraint(ctx, plan.options.faction, uses(plan));
@@ -216,7 +221,7 @@ export const chooseOperationHandler: CommandHandler = {
       const decisionRef = march ? "DEC-56" : "DEC-54";
       // No legal, affordable replacement: the Operation ends; the roll, posture change and costs stand.
       if (!hasReplacement(ctx.ruleset, ctx.state, plan)) {
-        ctx.log("EffectSkipped", { effect: "operation", action: plan.op.id, reason: "noLegalReplacement" }, decisionRef);
+        ctx.review(plan.op.id, () => { ctx.log("EffectSkipped", { effect: "operation", action: plan.op.id, reason: "noLegalReplacement" }, decisionRef); });
         return;
       }
       const pending = {id: `operation-${String(ctx.state.meta.stateSeq)}`, faction: plan.options.faction, prompt: `Host Pressure changed access. Choose new legal ${march ? "March destinations" : "Rally locations"}. The roll and cost remain (${decisionRef}).`, answers: [], ruleRef: decisionRef, resume: {kind: "operation" as const, op: plan.op.id, box: String(command["box"])}};
@@ -224,7 +229,7 @@ export const chooseOperationHandler: CommandHandler = {
       ctx.log("DecisionOpened", {decisionId: pending.id, prompt: pending.prompt}, decisionRef);
       return;
     }
-    plan.op.execute(ctx, plan.part, plan.options);
+    ctx.review(plan.op.id, () => { plan.op.execute(ctx, plan.part, plan.options); }, { locations: plan.part.locations });
     runSa("after");
   },
 };

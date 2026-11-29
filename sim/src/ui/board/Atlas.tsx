@@ -14,7 +14,7 @@ export function atlasLayout(space: SpaceView): AtlasSpace | undefined {
 /** Name line pitch in SVG units: above the 22 px Georgia line box (about 25.3), so two-line names do not touch. */
 const LABEL_LINE = 30;
 
-export function AtlasInfo({ space, view, layout }: {readonly space: SpaceView; readonly view: BoardView; readonly layout: AtlasSpace}) {
+export function AtlasInfo({ space, view, layout, highlights = [] }: {readonly space: SpaceView; readonly view: BoardView; readonly layout: AtlasSpace; readonly highlights?: readonly string[]}) {
   const p = presentation(space);
   const faction = view.factions.find(f => f.id === space.control);
   const level = levelLabel(space);
@@ -41,7 +41,7 @@ export function AtlasInfo({ space, view, layout }: {readonly space: SpaceView; r
       </g>
     </>}
     {space.id === "iran" && <text x={p.x+p.width/2} y={p.y+44} textAnchor="middle" className="atlas-special">EVENTS ONLY</text>}
-    <Stack space={space} view={view} layout={layout} />
+    <Stack space={space} view={view} layout={layout} highlights={highlights} />
   </g>;
 }
 
@@ -68,7 +68,7 @@ const CELL_W = 46;
 const CELL_H = 33;
 
 /** Fixed-size counted pieces. Dense contents keep an explicit inspection affordance. */
-function Stack({space, view, layout}: {readonly space:SpaceView; readonly view:BoardView; readonly layout:AtlasSpace}) {
+function Stack({space, view, layout, highlights}: {readonly space:SpaceView; readonly view:BoardView; readonly layout:AtlasSpace; readonly highlights: readonly string[]}) {
   const total = space.pieces.length+space.markers.length;
   if (total === 0) return null;
   const spread = spreadPlan(space, layout);
@@ -76,7 +76,7 @@ function Stack({space, view, layout}: {readonly space:SpaceView; readonly view:B
     {space.pieces.map((piece,i) => {
       const group = spread.groups[i];
       return group === undefined ? null : <g key={`${piece.piece}-${piece.face}`} aria-label={`${piece.piece} ${piece.face} ${String(piece.count)}`}>
-        {group.at.map((at,n) => <PieceIcon key={n} piece={piece} color={view.factions.find(f=>f.id === piece.faction)?.color ?? "#444"} x={at.x} y={at.y} size={SPRITE} bare />)}
+        {group.at.map((at,n) => <PieceIcon key={n} piece={piece} color={view.factions.find(f=>f.id === piece.faction)?.color ?? "#444"} x={at.x} y={at.y} size={SPRITE} bare highlighted={highlights.includes(`${piece.piece}:${piece.face}`)} />)}
         {group.count !== null && <text x={group.count.x} y={group.count.y} className="map-count">{group.count.text}</text>}
       </g>;
     })}
@@ -96,7 +96,7 @@ function Stack({space, view, layout}: {readonly space:SpaceView; readonly view:B
   const pieces = space.pieces.slice(0,shown);
   const markers = space.markers.slice(0,shown-pieces.length);
   return <g className="atlas-stack">
-    {pieces.map((piece,i) => <PieceIcon key={`${piece.piece}-${piece.face}`} piece={piece} color={view.factions.find(f=>f.id === piece.faction)?.color ?? "#444"} x={positions[i]?.x ?? x} y={positions[i]?.y ?? y} size={SPRITE} />)}
+    {pieces.map((piece,i) => <PieceIcon key={`${piece.piece}-${piece.face}`} piece={piece} color={view.factions.find(f=>f.id === piece.faction)?.color ?? "#444"} x={positions[i]?.x ?? x} y={positions[i]?.y ?? y} size={SPRITE} highlighted={highlights.includes(`${piece.piece}:${piece.face}`)} />)}
     {markers.map((m,i) => {
       const at = positions[pieces.length+i] ?? {x,y};
       return <MarkerChip key={`${m.marker}-${m.side}`} marker={m} x={at.x} y={at.y} countX={16} />;

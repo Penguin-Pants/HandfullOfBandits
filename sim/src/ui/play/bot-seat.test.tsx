@@ -10,7 +10,7 @@ import { mockApi } from "../../../test/ui/mock-api.ts";
 import { menu, menuChecked } from "../../../test/ui/menu.ts";
 import { boardView } from "../../server/view.ts";
 import type { GameState } from "../../engine/core/types.ts";
-import type { BotRecord, Head, HistoryItem, LegalChoices, SessionRow } from "../api.ts";
+import type { BotRecord, BotReviewStep, Head, HistoryItem, LegalChoices, SessionRow } from "../api.ts";
 import { Home } from "../home/Home.tsx";
 import { BotWhy, commandText } from "../history/BotWhy.tsx";
 import { BOT_SPEED_LABELS, BOT_SPEED_SETTING, botMoves, savedBotSpeed, type BotSpeedChoice } from "./bot-speed.ts";
@@ -44,7 +44,7 @@ const redeployHead = (id: string) => {
   const step = kurdish.ruleset.sequence.propagandaPhases.indexOf("redeploy");
   return headOf(id, { ...s, turn: { ...s.turn, phase: "propaganda", step } });
 };
-const row = (seats: Record<string, string>): SessionRow => ({ name: "t", status: "active", seats: JSON.stringify(seats) }) as SessionRow;
+const row = (seats: Record<string, string>): SessionRow => ({ name: "t", status: "active", current_branch_id: "branch-1", seats: JSON.stringify(seats) }) as SessionRow;
 const legalAdvance: LegalChoices = { faction: null, phase: "propaganda", advance: true, violations: [] };
 const record: BotRecord = {
   id: "d1.0", kind: "card", faction: "state", player: "S-ADAPT@5", candidates: 12, selected: "a", value: 3.25, notes: ["2-move line on 3 leaders"], ms: 10,
@@ -500,5 +500,188 @@ describe("Home bot seat", () => {
     fireEvent.click(start);
     await waitFor(() => { expect(createSession).toHaveBeenCalledTimes(2); });
     expect(createSession).toHaveBeenLastCalledWith(expect.not.objectContaining({ seats: expect.anything() as unknown }));
+  });
+});
+
+describe("Step by step bot review", () => {
+  const start = cardHead("A1");
+  const prior = withCard(turnOf("state"), "DK-012");
+  const after = headOf("A2", withCard(turnOf("pkk"), "DK-015"));
+  const step = (name: string, state: GameState): BotReviewStep => ({
+    name, faction: "state", locations: ["diyarbakir-city"], entries: [], participants: [],
+    view: boardView(kurdish.ruleset, kurdish.data, state),
+  });
+  const cards = [step("state.air-mobility", prior), step("state.assault", setPieces(prior, "diyarbakir-city", "troops", 2))];
+  const reply = {
+    actionId: after.actionId, partial: null, options: null, records: [record],
+    review: { branchId: "branch-1", stateHash: after.stateHash, steps: cards },
+  };
+
+  it("holds the next bot command and shows each board until Next, then restores the live board", async () => {
+    localStorage.setItem(BOT_SPEED_SETTING, "step");
+    const current = { head: start };
+    const boardSession = () => Promise.resolve({ session: row({ state: "S-ADAPT@5" }), head: current.head, botToAct: "state" });
+    const botStep = vi.fn().mockImplementationOnce(() => { current.head = after; return Promise.resolve(reply); }).mockImplementation(() => new Promise(() => undefined));
+    const submit = vi.fn();
+    const { container } = render(<Play api={mockApi({ session: boardSession, legal: () => Promise.resolve(legalAdvance), botStep, submit })} sessionId="S" />);
+    expect(await screen.findByRole("heading", { name: /State · Air Mobility/ })).toBeTruthy();
+    expect(botStep).toHaveBeenCalledWith("S", "A1", "h-A1", null, "branch-1");
+    const troops = () => container.querySelector('[data-info="diyarbakir-city"] [aria-label^="troops "]')?.getAttribute("aria-label");
+    const first = troops();
+    expect(container.querySelector('[data-space="diyarbakir-city"] .changed-outline')).toBeTruthy();
+    expect(screen.queryByLabelText("Propaganda")).toBeNull();
+    fireEvent.keyDown(document.body, { key: " " });
+    await tick(5000);
+    expect(submit).not.toHaveBeenCalled();
+    expect(botStep).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(await screen.findByRole("heading", { name: /State · Assault/ })).toBeTruthy();
+    expect(troops()).toBe("troops default 2");
+    expect(troops()).not.toBe(first);
+    fireEvent.click(screen.getByRole("button", { name: "Next" }), { detail: 2 });
+    expect(screen.getByRole("heading", { name: /State · Assault/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    await waitFor(() => { expect(screen.queryByLabelText("Bot review")).toBeNull(); });
+    await tick(1);
+    expect(botStep).toHaveBeenCalledTimes(2);
+    expect(botStep).toHaveBeenLastCalledWith("S", "A2", "h-A2", null, "branch-1");
+  });
+
+  it("hands a pending human decision back after the last acknowledgement", async () => {
+    localStorage.setItem(BOT_SPEED_SETTING, "step");
+    const phase = kurdish.ruleset.sequence.propagandaPhases.indexOf("redeploy");
+    const decision = headOf("A2", { ...prior, turn: { ...prior.turn, phase: "propaganda", step: phase } });
+    let current = start;
+    const session = () => Promise.resolve({ session: row({ state: "S-ADAPT@5" }), head: current, botToAct: current === start ? "state" : null });
+    const botStep = vi.fn(() => { current = decision; return Promise.resolve(reply); });
+    const submit = vi.fn();
+    render(<Play api={mockApi({ session, legal: () => Promise.resolve(legalAdvance), botStep, submit })} sessionId="S" />);
+    await screen.findByLabelText("Bot review");
+    expect(screen.queryByRole("button", { name: /Advance \(Space\)/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(await screen.findByRole("button", { name: /Advance \(Space\)/ })).toBeTruthy();
+    expect(botStep).toHaveBeenCalledTimes(1);
+    expect(submit).not.toHaveBeenCalled();
+  });
+
+  it.each(["pause", "fast"] as const)("ends an open review when switching to %s", async speed => {
+    localStorage.setItem(BOT_SPEED_SETTING, "step");
+    let current = start;
+    const session = () => Promise.resolve({ session: row({ state: "S-ADAPT@5" }), head: current, botToAct: "state" });
+    const botStep = vi.fn().mockImplementationOnce(() => { current = after; return Promise.resolve(reply); }).mockImplementation(() => new Promise(() => undefined));
+    render(<Play api={mockApi({ session, legal: () => Promise.resolve(legalAdvance), botStep })} sessionId="S" />);
+    await screen.findByLabelText("Bot review");
+    pick(speed);
+    expect(screen.queryByLabelText("Bot review")).toBeNull();
+    expect(localStorage.getItem(BOT_SPEED_SETTING)).toBe(speed);
+    await tick(500);
+    expect(botStep).toHaveBeenCalledTimes(speed === "pause" ? 1 : 2);
+  });
+
+  it.each(["Undo", "Branch"] as const)("clears review when %s replaces the board", async action => {
+    localStorage.setItem(BOT_SPEED_SETTING, "step");
+    const initial = cardHead("A0");
+    let current = start;
+    let branchId = "branch-1";
+    const session = () => Promise.resolve({ session: { ...row({ state: "S-ADAPT@5" }), current_branch_id: branchId }, head: current, botToAct: current === start ? "state" : null });
+    const botStep = vi.fn(() => { current = after; return Promise.resolve(reply); });
+    const history = () => Promise.resolve([item("A0", []), item("A1", []), ...(current === after ? [item("A2", [record])] : [])]);
+    const undo = vi.fn(() => {
+      current = current === after ? start : initial;
+      return Promise.resolve({ undone: "last", head: current.actionId, undoneAfterRandom: false, state: current });
+    });
+    const branch = vi.fn(() => {
+      current = initial;
+      branchId = "branch-2";
+      return Promise.resolve({ branchId, head: current });
+    });
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    render(<Play api={mockApi({ session, history, legal: () => Promise.resolve(legalAdvance), botStep, undo, branch })} sessionId="S" />);
+    await screen.findByLabelText("Bot review");
+    if (action === "Undo") menu("Game", "Undo");
+    else {
+      menu("Game", "History");
+      fireEvent.click((await screen.findAllByRole("button", { name: "Branch from here" }))[0] as HTMLElement);
+    }
+    await waitFor(() => { expect(current).toBe(initial); });
+    expect(screen.queryByLabelText("Bot review")).toBeNull();
+    expect(botStep).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets a command finish after a mid-flight change to Pause and opens the live board", async () => {
+    localStorage.setItem(BOT_SPEED_SETTING, "step");
+    let current = start;
+    let finish: (result: typeof reply) => void = () => undefined;
+    const botStep = vi.fn(() => new Promise<typeof reply>(resolve => { finish = resolve; }));
+    const session = vi.fn(() => Promise.resolve({ session: row({ state: "S-ADAPT@5" }), head: current, botToAct: "state" }));
+    render(<Play api={mockApi({ session, legal: () => Promise.resolve(legalAdvance), botStep })} sessionId="S" />);
+    await waitFor(() => { expect(botStep).toHaveBeenCalledTimes(1); });
+    pick("pause");
+    current = after;
+    await act(async () => { finish(reply); await Promise.resolve(); });
+    await waitFor(() => { expect(session).toHaveBeenCalledTimes(2); });
+    await tick(5000);
+    expect(screen.queryByLabelText("Bot review")).toBeNull();
+    expect(botStep).toHaveBeenCalledTimes(1);
+  });
+
+  it("reviews the exact committed board after a note refresh reaches it first", async () => {
+    localStorage.setItem(BOT_SPEED_SETTING, "step");
+    let current = start;
+    let finish: (result: typeof reply) => void = () => undefined;
+    const botStep = vi.fn(() => new Promise<typeof reply>(resolve => { finish = resolve; }));
+    const session = vi.fn(() => Promise.resolve({ session: row({ state: "S-ADAPT@5" }), head: current, botToAct: "state" }));
+    render(<Play api={mockApi({ session, legal: () => Promise.resolve(legalAdvance), botStep, annotate: () => Promise.resolve({ annotationId: "N1" }) })} sessionId="S" />);
+    await waitFor(() => { expect(botStep).toHaveBeenCalledTimes(1); });
+    current = after;
+    menu("Game", "Note");
+    const note = screen.getByLabelText("Note text");
+    fireEvent.change(note, { target: { value: "Inspect this turn" } });
+    fireEvent.keyDown(note, { key: "Enter" });
+    await waitFor(() => { expect(session).toHaveBeenCalledTimes(2); });
+    await tick(10);
+    expect(botStep).toHaveBeenCalledTimes(1);
+    await act(async () => { finish(reply); await Promise.resolve(); });
+    expect(await screen.findByRole("heading", { name: /State · Air Mobility/ })).toBeTruthy();
+    expect(botStep).toHaveBeenCalledTimes(1);
+  });
+
+  it("discards review results that return after the session changes", async () => {
+    localStorage.setItem(BOT_SPEED_SETTING, "step");
+    let finish: (result: typeof reply) => void = () => undefined;
+    const botStep = vi.fn(() => new Promise<typeof reply>(resolve => { finish = resolve; }));
+    const session = (id: string) => Promise.resolve({ session: row({ state: "S-ADAPT@5" }), head: id === "S" ? start : after, botToAct: id === "S" ? "state" : null });
+    const api = mockApi({ session, legal: () => Promise.resolve(legalAdvance), botStep });
+    const { rerender } = render(<Play api={api} sessionId="S" />);
+    await waitFor(() => { expect(botStep).toHaveBeenCalledTimes(1); });
+    rerender(<Play api={api} sessionId="other" />);
+    await screen.findByRole("menuitem", { name: "Bot" });
+    await act(async () => { finish(reply); await Promise.resolve(); });
+    expect(screen.queryByLabelText("Bot review")).toBeNull();
+  });
+
+  it.each(["reply without details", "lost commit reply"] as const)("acknowledges a confirmed action after a %s without repeating it", async failure => {
+    localStorage.setItem(BOT_SPEED_SETTING, "step");
+    let current = start;
+    const session = vi.fn(() => Promise.resolve({ session: row({ state: "S-ADAPT@5" }), head: current, botToAct: current === start ? "state" : null }));
+    const botStep = vi.fn(() => {
+      current = after;
+      return failure === "lost commit reply"
+        ? Promise.reject(new Error("Connection lost"))
+        : Promise.resolve({ actionId: after.actionId, partial: null, records: [record], options: null });
+    });
+    const recordItem = item(after.actionId, [record]);
+    const history = () => Promise.resolve(current === start ? [] : [{ ...recordItem, action: { ...recordItem.action, state_hash_before: start.stateHash, state_hash_after: after.stateHash } }]);
+    render(<Play api={mockApi({ session, history, legal: () => Promise.resolve(legalAdvance), botStep })} sessionId="S" />);
+    if (failure === "lost commit reply") {
+      await screen.findByText("Connection lost");
+      fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    }
+    await screen.findByText(/Command committed\. Showing the live board/);
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.queryByLabelText("Bot review")).toBeNull();
+    expect(session).toHaveBeenCalledTimes(2);
+    expect(botStep).toHaveBeenCalledTimes(1);
   });
 });

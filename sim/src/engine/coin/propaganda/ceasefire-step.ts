@@ -29,10 +29,16 @@ export function ceasefireStep(ctx: Exec, choice: JsonObject | null): void {
   const options = ceasefireOptions(ctx.ruleset, ctx.state);
   // Step 1: Declared.
   if (ctx.state.tracks[CEASEFIRE] === "declared") {
-    if (options.accept && yes(c, "accept")) ctx.apply({ type: "setTrack", track: CEASEFIRE, value: "reciprocalRestraint", ifEquals: null, ruleRef: `${ruleRef} step 1`, assumptionRef: null });
+    if (options.accept && yes(c, "accept")) {
+      ctx.review("legalPolitics", () => {
+        ctx.apply({ type: "setTrack", track: CEASEFIRE, value: "reciprocalRestraint", ifEquals: null, ruleRef: `${ruleRef} step 1`, assumptionRef: null });
+      }, { faction: FACTION.state });
+    }
     else if (yes(c, "pkkEnd")) {
-      if (ctx.state.flags["ceasefireDeclaredByPkk"] === true) adjustEurope(ctx, -param(ctx.ruleset, "ceasefire.endEurope", "number"), `${ruleRef} step 1`);
-      endCeasefire(ctx, `${ruleRef} step 1`);
+      ctx.review("legalPolitics", () => {
+        if (ctx.state.flags["ceasefireDeclaredByPkk"] === true) adjustEurope(ctx, -param(ctx.ruleset, "ceasefire.endEurope", "number"), `${ruleRef} step 1`);
+        endCeasefire(ctx, `${ruleRef} step 1`);
+      }, { faction: FACTION.pkk });
     }
   }
   // Step 2: leaving Reciprocal Restraint, State first (DEC-66 point 5). Only the PKK pays.
@@ -40,6 +46,8 @@ export function ceasefireStep(ctx: Exec, choice: JsonObject | null): void {
   const leave = asObject(c?.["leave"]);
   const leaver = [FACTION.state, FACTION.pkk].find((f) => yes(leave, f));
   if (leaver === undefined) return;
-  if (leaver === FACTION.pkk) adjustEurope(ctx, -param(ctx.ruleset, "ceasefire.endEurope", "number"), `${ruleRef} step 2`);
-  endCeasefire(ctx, `${ruleRef} step 2`);
+  ctx.review("legalPolitics", () => {
+    if (leaver === FACTION.pkk) adjustEurope(ctx, -param(ctx.ruleset, "ceasefire.endEurope", "number"), `${ruleRef} step 2`);
+    endCeasefire(ctx, `${ruleRef} step 2`);
+  }, { faction: leaver });
 }

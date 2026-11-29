@@ -576,3 +576,21 @@ body:has(.play-screen) .tip {font-size:16px;}
   .status-strip .forces-bar {margin-left:0;}
 }
 
+
+/* Bot review stays in the page flow so the map can still be inspected. */
+.play-screen .bot-review {flex:none; padding:8px 12px;}
+.bot-review-header {display:flex; align-items:center; justify-content:space-between; gap:12px;}
+.bot-review-header h2 {margin:0; font-size:var(--play-heading); overflow-wrap:anywhere;}
+.bot-review-header small {white-space:nowrap; font:400 var(--play-text) system-ui,sans-serif;}
+.play-screen .bot-review-header button {min-width:75px; min-height:44px;}
+.bot-review-details {max-height:min(19dvh, 170px); overflow:auto; padding:4px 2px;}
+.bot-review-details .row {align-items:center; flex-wrap:wrap;}
+.bot-review-details p, .bot-review-details ul {margin:4px 0;}
+.bot-review-details ul {padding-inline-start:20px;}
+.review-map .changed-outline {animation:none; stroke:#126477;}
+.review-map .review-removal .changed-outline {stroke:#8d2539; stroke-dasharray:3 4;}
+.review-highlight [aria-current="true"] circle {stroke:#19a9b6; stroke-width:4; vector-effect:non-scaling-stroke;}
+.review-piece-ring {fill:none; stroke:#06778b; stroke-width:3; vector-effect:non-scaling-stroke;}
+@media (max-width:600px) {
+  .play-screen.reviewing .map-window .map {min-width:0; min-height:320px;}
+}

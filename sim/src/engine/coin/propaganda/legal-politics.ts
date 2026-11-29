@@ -130,8 +130,10 @@ function procedure(ctx: Exec, choice: JsonObject | null): void {
   const { ruleset } = ctx;
   const pending = ctx.state.flags[CASE] === true;
   if (choice?.["closureFiling"] === true) {
-    fileCase(ctx, "07 s6.3");
-    ctx.apply({ type: "setTrack", track: LEGAL, value: "prosecuted", ifEquals: null, ruleRef: "07 s6.3", assumptionRef: null });
+    ctx.review("legalPolitics", () => {
+      fileCase(ctx, "07 s6.3");
+      ctx.apply({ type: "setTrack", track: LEGAL, value: "prosecuted", ifEquals: null, ruleRef: "07 s6.3", assumptionRef: null });
+    }, { faction: FACTION.state });
   }
   if (pending) {
     ban(ctx);

@@ -6,7 +6,7 @@ import { AnswerNeeded } from "./coin/events.ts";
 import { startState } from "./coin/setup.ts";
 import { afterCommand } from "./coin/turn.ts";
 import { canonicalHash } from "./core/canonical.ts";
-import { createExec, PreviewStop } from "./core/exec.ts";
+import { createExec, PreviewStop, type ResolutionStep } from "./core/exec.ts";
 import { logEntry } from "./core/log.ts";
 import { own } from "./core/state.ts";
 import type {
@@ -25,7 +25,7 @@ import type {
 export interface Engine {
   start(ruleset: Ruleset, scenarioId: string, seed: number): Transition;
   validate(ruleset: Ruleset, state: GameState, command: AnyCommand): ValidationResult;
-  apply(ruleset: Ruleset, state: GameState, command: AnyCommand): ApplyResult;
+  apply(ruleset: Ruleset, state: GameState, command: AnyCommand, capture?: (step: ResolutionStep) => void): ApplyResult;
   /**
    * The board at the open question of `command`: the state after the effects of its answers so
    * far. Null when the command asks no question, or when the question opens after a random result
@@ -116,14 +116,16 @@ export function createEngine(handlers: Readonly<Record<string, CommandHandler>>)
     },
     validate,
     /** Validate first; an invalid command changes nothing (05 s1 rule 3). The new state gets the next stateSeq. */
-    apply(ruleset, state, command) {
+    apply(ruleset, state, command, capture) {
       const validation = validate(ruleset, state, command);
       const handler = handlerFor(command.type);
       if (!validation.ok || handler === undefined) return { ok: false, validation };
-      const ctx = createExec(ruleset, { ...state, meta: { ...state.meta, stateSeq: state.meta.stateSeq + 1 } });
+      const ctx = createExec(ruleset, { ...state, meta: { ...state.meta, stateSeq: state.meta.stateSeq + 1 } }, false, capture);
       ctx.log("ValidationPassed", { command: command.type }, handler.ruleRef);
-      if (handler.execute === undefined) ctx.apply(...(handler.resolve?.(ruleset, state, command) ?? []));
-      else handler.execute(ctx, command);
+      ctx.review(command.type, () => {
+        if (handler.execute === undefined) ctx.apply(...(handler.resolve?.(ruleset, state, command) ?? []));
+        else handler.execute(ctx, command);
+      });
       afterCommand(ctx);
       const logEntries = [...ctx.entries, ...controlChanges(ruleset, state, ctx.state)];
       return { ok: true, validation, transition: transition(ctx.state, logEntries) };

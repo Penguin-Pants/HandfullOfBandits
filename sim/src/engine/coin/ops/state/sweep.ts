@@ -57,7 +57,11 @@ export const sweep: ActionHandler = {
     }
     for (const loc of part.locations) {
       // PA-07: count pieces after the moves.
-      const detectors = count(ctx.state, loc, PIECE.troops) + count(ctx.state, loc, PIECE.police) + count(ctx.state, loc, PIECE.guards);
+      const detectors = [PIECE.troops, PIECE.police, PIECE.guards].reduce((total, piece) => {
+        const n = count(ctx.state, loc, piece);
+        ctx.participate(loc, piece, n);
+        return total + n;
+      }, 0);
       // Card constraint `ignoreMountain` (DK-047): one Activation per cube.
       activate(ctx, loc, options.constraints["ignoreMountain"] === true ? detectors : terrainRate(ctx.ruleset, loc, detectors), ruleRef, "PA-07");
     }
