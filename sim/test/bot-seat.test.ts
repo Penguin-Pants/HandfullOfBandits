@@ -10,6 +10,7 @@ import type { AnyCommand, FactionId, GameState, JsonObject, Ruleset } from "../s
 import { seatBots } from "../src/main.ts";
 import { joinStatePart, seatStep } from "../src/cli/seat.ts";
 import { buildApp } from "../src/server/app.ts";
+import type { BotReview } from "../src/server/bot-review.ts";
 import { ServiceError, SessionService } from "../src/server/service.ts";
 import { openStore } from "../src/store/migrate.ts";
 import { engine } from "./board.ts";
@@ -168,6 +169,24 @@ describe("bot seat: full campaigns", () => {
 });
 
 describe("bot seat: HTTP", () => {
+  it("returns review steps for the committed head and refuses a stale branch before a bot acts", async () => {
+    const { sessionId, head } = start({ pkk: "P-RANDOM@1" });
+    const card = service.submit(sessionId, { type: "Advance" }, head.actionId, head.stateHash).head;
+    const branchId = service.session(sessionId).session.current_branch_id;
+    const url = `/api/sessions/${sessionId}/bot-step`;
+    const payload = { headActionId: card.actionId, headStateHash: card.stateHash, reviewBranchId: branchId };
+    const stale = await app.inject({ method: "POST", url, payload: { ...payload, reviewBranchId: "old-branch" } });
+    expect(stale.statusCode).toBe(409);
+    expect(service.session(sessionId).head.stateHash).toBe(card.stateHash);
+    const response = await app.inject({ method: "POST", url, payload });
+    expect(response.statusCode).toBe(200);
+    const committed = service.session(sessionId).head;
+    const body = response.json<{ actionId: string; review: BotReview }>();
+    expect(body).toMatchObject({ actionId: committed.actionId, review: { branchId, stateHash: committed.stateHash } });
+    expect(body.review.steps?.[0]?.faction).toBe("pkk");
+    expect(committed.stateHash).not.toBe(card.stateHash);
+  });
+
   it("creates a seated session, reports the bot to act and steps it", async () => {
     const created = await app.inject({ method: "POST", url: "/api/sessions", payload: { dir: kurdishDir, scenarioId: "full-campaign", seed: 3, name: "http", seats: { state: "S-RANDOM@1" } } });
     expect(created.statusCode).toBe(201);
@@ -237,7 +256,9 @@ describe("bot seat: joint phases (PR 128 review)", () => {
   it("keeps the bot State part of Redeploy when the human PKK sends Advance, and refuses another command", () => {
     const { sessionId, head, partial } = toPartial("redeploy", 21);
     expect(() => service.submit(sessionId, { type: "Pass", faction: "pkk" }, head.actionId, head.stateHash)).toThrow("Add the PKK part of redeploy");
-    const done = service.submit(sessionId, { type: "Advance" }, head.actionId, head.stateHash);
+    const branchId = service.session(sessionId).session.current_branch_id;
+    const done = service.submit(sessionId, { type: "Advance" }, head.actionId, head.stateHash, branchId);
+    expect(done.review).toMatchObject({ branchId, stateHash: done.head.stateHash, steps: [{ name: "redeploy", faction: "state" }] });
     const committed = JSON.parse((db.prepare("SELECT payload FROM commands WHERE action_id = ?").get(done.actionId) as { payload: string }).payload) as { type: string; choice: JsonObject };
     expect(committed.type).toBe("PropagandaChoice");
     expect(committed.choice["troops"]).toEqual(partial["troops"] ?? []);

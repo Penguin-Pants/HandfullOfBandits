@@ -80,6 +80,7 @@ export interface BoardProps {
   readonly onSelect: (spaceId: string, add: boolean) => void;
   /** Spaces the last action changed. */
   readonly changed?: readonly string[];
+  readonly review?: { readonly removed: readonly string[]; readonly pieces: readonly { readonly space: string; readonly piece: string; readonly face?: string }[] };
   /** A drag from one space to another (UC-5). */
   readonly onDrag?: (from: string, to: string) => void;
   /** Planned moves, drawn as arrows with their piece count. */
@@ -94,7 +95,7 @@ export function levelColor(level: number | null): string {
   return `color-mix(in srgb, ${tint} ${String(Math.abs(level) * 13)}%, var(--cell))`;
 }
 
-function Tokens({ space, view, x, y }: { space: SpaceView; view: BoardView; x: number; y: number }) {
+function Tokens({ space, view, x, y, highlights }: { space: SpaceView; view: BoardView; x: number; y: number; highlights: readonly string[] }) {
   const color = (faction: string | null): string => view.factions.find((f) => f.id === faction)?.color ?? "var(--line)";
   const control = view.factions.find((f) => f.id === space.control);
   const perRow = 3;
@@ -109,7 +110,7 @@ function Tokens({ space, view, x, y }: { space: SpaceView; view: BoardView; x: n
       <g className="force-layer">{space.pieces.map((p, i) => {
         const inRow = Math.min(perRow, space.pieces.length - Math.floor(i / perRow) * perRow);
         const left = x - (inRow * TOKEN) / 2 + 8;
-        return <PieceIcon key={`${p.piece}-${p.face}`} piece={p} color={color(p.faction)} x={left + (i % perRow) * TOKEN} y={top + 8 + Math.floor(i / perRow) * 20} />;
+        return <PieceIcon key={`${p.piece}-${p.face}`} piece={p} color={color(p.faction)} x={left + (i % perRow) * TOKEN} y={top + 8 + Math.floor(i / perRow) * 20} highlighted={highlights.includes(`${p.piece}:${p.face}`)} />;
       })}</g>
       <g className="political-layer"><LevelMarker space={space} x={x} y={top - 36} /></g>
       <g className="force-layer">{space.markers.length > 0 && <MarkerChips markers={space.markers} x={x} y={top + rows * 20 + 12} />}</g>
@@ -117,7 +118,7 @@ function Tokens({ space, view, x, y }: { space: SpaceView; view: BoardView; x: n
   );
 }
 
-function Space({ space, cell, atlas, selected, neighbor, changed, eligible, described, onSelect, onGrab }: { space: SpaceView; cell: Point[] | null; atlas: AtlasSpace | undefined; selected: boolean; neighbor: boolean; changed: boolean; eligible: boolean | null; described: boolean; onSelect: BoardProps["onSelect"]; onGrab: (id: string) => void }) {
+function Space({ space, cell, atlas, selected, neighbor, changed, removed, eligible, described, onSelect, onGrab }: { space: SpaceView; cell: Point[] | null; atlas: AtlasSpace | undefined; selected: boolean; neighbor: boolean; changed: boolean; removed: boolean; eligible: boolean | null; described: boolean; onSelect: BoardProps["onSelect"]; onGrab: (id: string) => void }) {
   const outline = selected ? "var(--accent)" : changed ? "var(--changed)" : null;
   const changedClass = changed && !selected ? "changed-outline" : undefined;
   const box = cell === null ? { x: space.x - INSET_W / 2, y: space.y - INSET_H / 2 } : null;
@@ -128,7 +129,7 @@ function Space({ space, cell, atlas, selected, neighbor, changed, eligible, desc
       aria-pressed={selected}
       aria-describedby={described ? TIP_ID : undefined}
       tabIndex={0}
-      className={`map-space${neighbor ? " neighbor" : ""}${selected ? " selected" : ""}${eligible === true ? " eligible" : eligible === false ? " ineligible" : ""}`}
+      className={`map-space${neighbor ? " neighbor" : ""}${selected ? " selected" : ""}${removed ? " review-removal" : ""}${eligible === true ? " eligible" : eligible === false ? " ineligible" : ""}`}
       data-space={space.id}
       onPointerDown={(e) => { if (e.button === 0) onGrab(space.id); }}
       onClick={(e) => { onSelect(space.id, e.shiftKey); }}
@@ -214,12 +215,12 @@ function BoxTrack({ track, space, geographic }: {readonly geographic: boolean; r
 }
 
 /** A read-only scale in the left margin. It has no space hit area or move handlers. */
-function EuropeTrack({ track, onReveal }: { readonly track: BoardView["status"]["tracks"][number]; readonly onReveal: BoardProps["onReveal"] }) {
+function EuropeTrack({ track, onReveal, highlighted }: { readonly track: BoardView["status"]["tracks"][number]; readonly onReveal: BoardProps["onReveal"]; readonly highlighted: boolean }) {
   const { min, max, value } = track;
   if (min === undefined || max === undefined || typeof value !== "number") return null;
   const x = 44;
   const at = (n: number): number => 390 + (max - n) * 36;
-  return <g className="europe-track" role="meter" tabIndex={0} aria-label={`${track.display} track`} aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={`${String(value)} of ${String(max)}`} onFocus={() => onReveal?.(track.id)}>
+  return <g className={`europe-track${highlighted ? " review-highlight" : ""}`} role="meter" tabIndex={0} aria-label={`${track.display} track`} aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={`${String(value)} of ${String(max)}`} onFocus={() => onReveal?.(track.id)}>
     <title>{`${track.display}: ${String(value)}. Range ${String(min)} to ${String(max)}.`}</title>
     <g aria-hidden="true">
       <text x={64} y={330} textAnchor="middle" className="map-label atlas-label">{track.display}</text>
@@ -234,7 +235,7 @@ function EuropeTrack({ track, onReveal }: { readonly track: BoardView["status"][
   </g>;
 }
 
-export function Board({ view, selected, onSelect, changed = [], onDrag, arrows = [], lastMoves = [], mode = "full", eligible = null, camera = {zoom:1,x:0,y:0}, onPan, onZoom, onReveal }: BoardProps) {
+export function Board({ view, selected, onSelect, changed = [], review, onDrag, arrows = [], lastMoves = [], mode = "full", eligible = null, camera = {zoom:1,x:0,y:0}, onPan, onZoom, onReveal }: BoardProps) {
   const cells = regionCells(view.spaces);
   const spaces = view.spaces.filter(s => !isEuropeTrack(s));
   const europe = view.spaces.find(isEuropeTrack);
@@ -355,9 +356,13 @@ export function Board({ view, selected, onSelect, changed = [], onDrag, arrows =
       }}
       role="img"
       aria-label="Board"
-      className={`map mode-${mode}${grab === null ? "" : " dragging"}`}
+      className={`map mode-${mode}${grab === null ? "" : " dragging"}${review === undefined ? "" : " review-map"}`}
       onPointerMove={(e) => { if (Math.hypot(e.clientX - longPressAt.current.clientX, e.clientY - longPressAt.current.clientY) > LONG_PRESS_SLOP) endLongPress(); if (panning) { const last = lastPointer.current; lastPointer.current = { x: e.clientX, y: e.clientY }; if (last !== null) { const scale = pixelsPerUnit(e.currentTarget); onPan?.((last.x - e.clientX) / scale, (last.y - e.clientY) / scale); } return; } if (grab !== null) setGrab({ ...grab, at: toMap(e.currentTarget, e) }); }}
-      onClickCapture={(e) => {if (skipClick.current) {e.preventDefault(); e.stopPropagation(); skipClick.current = false;}}}
+      onClickCapture={(e) => {
+        if (skipClick.current) { e.preventDefault(); e.stopPropagation(); skipClick.current = false; return; }
+        const id = spaceOf(e.target)?.getAttribute("data-space");
+        if (review !== undefined && id != null && e.detail > 0) openTip(id, e);
+      }}
       onPointerCancel={() => {endLongPress(); skipClick.current = false; pointerActive.current = false; setPanning(false); setGrab(null);}}
       onPointerUp={(e) => {
         endLongPress();
@@ -388,6 +393,7 @@ export function Board({ view, selected, onSelect, changed = [], onDrag, arrows =
           selected={selected.includes(s.id)}
           neighbor={view.links.some(l => l.a === s.id && selected.includes(l.b) || l.b === s.id && selected.includes(l.a))}
           changed={changed.includes(s.id)}
+          removed={review?.removed.includes(s.id) ?? false}
           onSelect={onSelect}
           onGrab={(id) => { if (onDrag !== undefined) setGrab({ from: id, at: null }); }}
         />
@@ -403,9 +409,10 @@ export function Board({ view, selected, onSelect, changed = [], onDrag, arrows =
       })}
       {spaces.map((s) => {
         const layout = cells.geographic ? atlasLayout(s) : undefined;
-        return layout === undefined ? <Tokens key={s.id} space={s} view={view} x={s.x} y={s.y + 6} /> : <AtlasInfo key={s.id} space={s} view={view} layout={layout} />;
+        const highlights = s.pieces.filter(p => review?.pieces.some(cue => cue.space === s.id && cue.piece === p.piece && (cue.face === undefined || cue.face === p.face))).map(p => `${p.piece}:${p.face}`);
+        return layout === undefined ? <Tokens key={s.id} space={s} view={view} x={s.x} y={s.y + 6} highlights={highlights} /> : <AtlasInfo key={s.id} space={s} view={view} layout={layout} highlights={highlights} />;
       })}
-      {europe !== undefined && view.status.tracks.filter(t => t.id === europe.id).map(t => <EuropeTrack key={t.id} track={t} onReveal={onReveal} />)}
+      {europe !== undefined && view.status.tracks.filter(t => t.id === europe.id).map(t => <EuropeTrack key={t.id} track={t} onReveal={onReveal} highlighted={review !== undefined && changed.includes(t.id)} />)}
       {mode !== "terrain" && view.status.tracks.map((t) => {
         const at = spaceOfTrack(t.id, view.spaces);
         return at === undefined || isEuropeTrack(at) ? null : <BoxTrack geographic={cells.geographic} key={t.id} track={t} space={at} />;

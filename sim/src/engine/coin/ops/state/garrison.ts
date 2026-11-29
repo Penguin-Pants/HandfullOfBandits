@@ -60,7 +60,11 @@ export const garrison: ActionHandler = {
       ctx.apply({ type: "movePieces", piece: PIECE.police, state: null, toState: null, count: m.count, from: m.from, to: m.to ?? target, ruleRef, assumptionRef: null });
     }
     // PA-07: count pieces after the moves.
-    const most = terrainRate(ctx.ruleset, target, count(ctx.state, target, PIECE.police) + count(ctx.state, target, PIECE.guards));
+    const police = count(ctx.state, target, PIECE.police);
+    const guards = count(ctx.state, target, PIECE.guards);
+    ctx.participate(target, PIECE.police, police);
+    ctx.participate(target, PIECE.guards, guards);
+    const most = terrainRate(ctx.ruleset, target, police + guards);
     activate(ctx, target, Math.min(most, asCount(part.perLocation[target]?.["activate"], most) ?? most), ruleRef, "PA-07");
   },
 };

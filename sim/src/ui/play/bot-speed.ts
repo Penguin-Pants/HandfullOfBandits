@@ -4,10 +4,10 @@
 import type { HistoryItem } from "../api.ts";
 
 export const BOT_SPEED_SETTING = "hob.botSpeed";
-export const BOT_SPEEDS = ["slow", "normal", "fast", "pause"] as const;
+export const BOT_SPEEDS = ["slow", "normal", "fast", "step", "pause"] as const;
 export type BotSpeedChoice = (typeof BOT_SPEEDS)[number];
 /** Milliseconds before a bot action. Normal is the confirmed requirement; Slow and Fast are defaults. */
-export const BOT_DELAYS: Readonly<Record<Exclude<BotSpeedChoice, "pause">, number>> = { slow: 3000, normal: 1500, fast: 500 };
+export const BOT_DELAYS: Readonly<Record<Exclude<BotSpeedChoice, "pause">, number>> = { slow: 3000, normal: 1500, fast: 500, step: 0 };
 
 export const savedBotSpeed = (): BotSpeedChoice => {
   const value = localStorage.getItem(BOT_SPEED_SETTING);
@@ -31,7 +31,7 @@ export function botMoves(item: HistoryItem | undefined): Move[] {
   return [...moves.values()];
 }
 
-export const BOT_SPEED_LABELS: Readonly<Record<BotSpeedChoice, string>> = { slow: "Slow", normal: "Normal", fast: "Fast", pause: "Pause" };
+export const BOT_SPEED_LABELS: Readonly<Record<BotSpeedChoice, string>> = { slow: "Slow", normal: "Normal", fast: "Fast", step: "Step by step", pause: "Pause" };
 
 /** Save the Bot menu choice in the browser. */
 export const saveBotSpeed = (speed: BotSpeedChoice): void => { localStorage.setItem(BOT_SPEED_SETTING, speed); };

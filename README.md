@@ -39,7 +39,7 @@ On the Home screen:
 2. On each card, the First Eligible faction acts, then the Second Eligible faction. Choose a box (**Event**, **Limited Op**, **Op Only**, **Op + SA** or **Pass**), build the plan on the map and click **Commit (Enter)**.
 3. On a Propaganda card, follow the steps in the right panel.
 4. The status bar shows each score as X/Y: the score now and the score that wins ("Victory track · State 21/49 · PKK 6/32"). Open **Victory track** for the full track.
-5. When a bot acts, the map shows its moves as arrows and outlines the spaces it changed. The **Bot** select in the map tools sets the wait between bot actions: Slow, Normal, Fast or Paused.
+5. Use the **Bot** menu to set the pace. In **Step by step**, inspect the map and results for each bot action. Select **Next** to continue. **Slow**, **Normal** and **Fast** set the wait. **Pause** stops automatic bot turns.
 6. **Undo (Ctrl+Z)** takes back an action. **Help (?)** lists how to win, the actions and the keys. Press **N** to write a playtest note.
 
 The step-by-step guide is [docs/tester/HOW-TO-PLAY.md](docs/tester/HOW-TO-PLAY.md). Print the [rulebook (A4 PDF)](docs/rules/handful-of-bandits-rules-a4.pdf) and the [card sheets (A4 PDF)](docs/card-catalogue/cards-a4.pdf) at 100% / Actual size.

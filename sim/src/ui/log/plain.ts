@@ -114,6 +114,8 @@ function sentence(e: HistoryEntry, d: Data, view: BoardView, actor: string | nul
       return skipped(d, n, why);
     case "EffectApplied":
       return applied(d, n, by, who, lead);
+    case "CardNote":
+      return str(d["text"]) || by("Card note");
     default:
       return by(words(e.kind));
   }
@@ -121,6 +123,9 @@ function sentence(e: HistoryEntry, d: Data, view: BoardView, actor: string | nul
 
 function skipped(d: Data, n: ReturnType<typeof namer>, why: string | null): string {
   const tail = why === null ? "" : ` (${why})`;
+  if (d["effect"] === "operation" && d["reason"] === "noLegalReplacement") {
+    return `The ${words(str(d["action"]).split(".").at(-1) ?? "")} could not continue because no legal, affordable replacement was available.`;
+  }
   switch (d["effect"]) {
     case "freeAction":
       return `The free ${words(str(d["action"]).split(".").pop() ?? "")} was declined${tail}.`;
@@ -150,6 +155,8 @@ function skipped(d: Data, n: ReturnType<typeof namer>, why: string | null): stri
 function applied(d: Data, n: ReturnType<typeof namer>, by: (t: string) => string, who: (p: unknown) => string, lead: (s: string, r: string) => string): string {
   const count = num(d["count"]);
   switch (d["effect"]) {
+    case "diplomacyRoll":
+      return `Diplomacy in ${n.space(d["target"])}: rolled ${str(d["raw"])}, modified result ${str(d["result"])}.`;
     case "adjustTrack":
     case "overflow": {
       const delta = num(d["after"]) - num(d["before"]);

@@ -60,7 +60,11 @@ export const redeployPhase: PropagandaPhase = {
   check: (ruleset, state, choice) => plan(ruleset, state, choice).violations,
   run(ctx, choice) {
     const resolved = plan(ctx.ruleset, ctx.state, choice);
-    pay(ctx, "pkk", resolved.cost, ruleRef);
-    ctx.apply(...resolved.effects);
+    ctx.review("redeploy", () => { pay(ctx, "pkk", resolved.cost, ruleRef); }, { faction: "pkk" });
+    // 05 s6.7: the plan is fixed from the same starting board, then State routes resolve first.
+    const firstPkk = resolved.effects.findIndex(e => e.type === "movePieces" && e.piece === "guerrilla");
+    const boundary = firstPkk < 0 ? resolved.effects.length : firstPkk;
+    ctx.review("redeploy", () => { ctx.apply(...resolved.effects.slice(0, boundary)); }, { faction: "state" });
+    ctx.review("redeploy", () => { ctx.apply(...resolved.effects.slice(boundary)); }, { faction: "pkk" });
   },
 };

@@ -114,16 +114,18 @@ export function buildApp(service: SessionService, uiDir: string | null = null): 
   });
   app.post<{ Params: Id }>("/api/sessions/:id/validate", (request) => service.validateCommand(request.params.id, command(body<{ command: unknown }>(request.body).command)));
   app.post<{ Params: Id }>("/api/sessions/:id/commands", (request) => {
-    const b = body<{ command: unknown; headActionId: string; headStateHash?: string }>(request.body);
+    const b = body<{ command: unknown; headActionId: string; headStateHash?: string; reviewBranchId?: string }>(request.body);
     if (typeof b.headActionId !== "string") throw new ServiceError(400, "headActionId is required.");
-    return service.submit(request.params.id, command(b.command), b.headActionId, b.headStateHash);
+    if (b.reviewBranchId !== undefined && typeof b.reviewBranchId !== "string") throw new ServiceError(400, "reviewBranchId must be a string.");
+    return service.submit(request.params.id, command(b.command), b.headActionId, b.headStateHash, b.reviewBranchId);
   });
   app.post<{ Params: Id }>("/api/sessions/:id/bot-step", (request) => {
-    const b = body<{ headActionId: string; headStateHash?: string; partial?: unknown }>(request.body);
+    const b = body<{ headActionId: string; headStateHash?: string; partial?: unknown; reviewBranchId?: string }>(request.body);
     if (typeof b.headActionId !== "string") throw new ServiceError(400, "headActionId is required.");
     const partial = b.partial ?? null;
     if (partial !== null && (typeof partial !== "object" || Array.isArray(partial))) throw new ServiceError(400, "partial must be an object.");
-    return service.botStep(request.params.id, b.headActionId, b.headStateHash, partial as JsonObject | null);
+    if (b.reviewBranchId !== undefined && typeof b.reviewBranchId !== "string") throw new ServiceError(400, "reviewBranchId must be a string.");
+    return service.botStep(request.params.id, b.headActionId, b.headStateHash, partial as JsonObject | null, b.reviewBranchId);
   });
   app.get<{ Params: Id; Querystring: { ref?: string } }>("/api/sessions/:id/rules", (request) => {
     const ref = request.query.ref;

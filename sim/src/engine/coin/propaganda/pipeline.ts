@@ -78,7 +78,7 @@ function runPhase(ctx: Exec, choice: JsonObject | null): void {
   const phase = propagandaPhases[id];
   if (phase === undefined) return;
   ctx.log("PhaseStarted", { phase: id, round: ctx.state.turn.propagandaRound }, phase.ruleRef);
-  phase.run(ctx, choice);
+  ctx.review(id, () => { phase.run(ctx, choice); });
   ctx.log("PhaseEnded", { phase: id }, phase.ruleRef);
   if (ctx.state.ended !== null) {
     ctx.log("RoundMetrics",roundMetrics(ctx.ruleset,ctx.state),"12 s4");

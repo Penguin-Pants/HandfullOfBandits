@@ -91,9 +91,10 @@ export const legitimacyPhase: PropagandaPhase = {
     legit(ctx, (legalOpen ? 1 : 0) + (restraint ? 1 : 0) + (flipped === 0 ? 1 : 0), "step 7");
     // 8. Emergency Rule step (State choice). Normalizing to OHAL costs Legitimacy (07 s8.2 item 3).
     const to = asString(choice?.["emergencyStep"]);
-    if (to !== null) {
+    ctx.review("legitimacy", () => {
+      if (to === null) return;
       if (ctx.state.tracks[TRACK.emergencyRule] === EMERGENCY.normalizing) legit(ctx, -param(ruleset, "emergencyRule.returnCost", "number"), "step 8");
       ctx.apply({ type: "setTrack", track: TRACK.emergencyRule, value: to, ifEquals: null, ruleRef: "07 s8.2", assumptionRef: null });
-    }
+    }, { faction: FACTION.state });
   },
 };

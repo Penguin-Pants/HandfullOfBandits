@@ -6,6 +6,7 @@ import type { ExperimentDetail, ExperimentGameRow, ExperimentSummary, Head, Hist
 import type { SetupBase, VariantCheck, VariantSummary } from "../server/variants.ts";
 import type { SetupChange } from "../package/diff.ts";
 import type { BoardView, ForceView, PieceView, SpaceView } from "../server/view.ts";
+import type { BotReview, BotReviewStep } from "../server/bot-review.ts";
 import type { ReviewRow } from "../server/review.ts";
 import type { Cell as MetricsCell, MetricsTable } from "../export/metrics.ts";
 import type { ActionRow } from "../store/repos/actions.ts";
@@ -20,6 +21,7 @@ export type { ExperimentDetail, ExperimentGameRow, ExperimentSummary, SeatPlayer
 export type { SetupBase, SetupChange, VariantCheck, VariantSummary };
 export type { HistoryEntry, MetricsCell, MetricsTable, ReviewRow, RuleLookup };
 export type { AnnotationRow, BoardView, CategoryRow, ForceView, Head, PackageSummary, PieceView, SessionRow, SpaceView };
+export type { BotReview, BotReviewStep };
 
 /** One reviewed candidate of a bot decision (cli/seat.ts `ReviewedCandidate`). */
 export interface BotCandidate {
@@ -162,10 +164,10 @@ export const api = {
   session: (id: string) => call<{ session: SessionRow; head: Head; botToAct?: string | null; botExtends?: boolean }>("GET", `/sessions/${id}`),
   seatPlayers: () => call<SeatPlayer[]>("GET", "/seat-players"),
   /** Let the seated bot act. `partial`: a human State part of Redeploy or Legal Politics for a PKK bot. */
-  botStep: (id: string, headActionId: string, headStateHash: string, partial: Record<string, unknown> | null = null) =>
-    call<{ actionId: string | null; partial: Record<string, unknown> | null; options: Record<string, unknown>[] | null; records: BotRecord[] }>("POST", `/sessions/${id}/bot-step`, { headActionId, headStateHash, partial }),
+  botStep: (id: string, headActionId: string, headStateHash: string, partial: Record<string, unknown> | null = null, reviewBranchId?: string) =>
+    call<{ actionId: string | null; partial: Record<string, unknown> | null; options: Record<string, unknown>[] | null; records: BotRecord[]; review?: BotReview }>("POST", `/sessions/${id}/bot-step`, { headActionId, headStateHash, partial, reviewBranchId }),
   validate: (id: string, command: AnyCommand) => call<ValidationResult>("POST", `/sessions/${id}/validate`, { command }),
-  submit: (id: string, command: AnyCommand, headActionId: string, headStateHash?: string) => call<{ actionId: string; head: Head; entries: LogEntryRow[] }>("POST", `/sessions/${id}/commands`, { command, headActionId, headStateHash }),
+  submit: (id: string, command: AnyCommand, headActionId: string, headStateHash?: string, reviewBranchId?: string) => call<{ actionId: string; head: Head; entries: LogEntryRow[]; review?: BotReview }>("POST", `/sessions/${id}/commands`, { command, headActionId, headStateHash, reviewBranchId }),
   legal: (id: string) => call<LegalChoices>("GET", `/sessions/${id}/legal`),
   history: (id: string) => call<HistoryItem[]>("GET", `/sessions/${id}/history`),
   state: (hash: string) => call<{ state: GameState; derived: unknown }>("GET", `/states/${hash}`),
