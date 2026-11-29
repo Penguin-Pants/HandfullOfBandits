@@ -51,6 +51,18 @@ function option(part: ActionPart, loc: string): Option | null {
   return OPTIONS.find((x) => x === o) ?? null;
 }
 
+/** Agitation eligibility uses the board after Rally placement (06 s4.1). */
+export function canAgitateAfterRally(ruleset: Ruleset, state: GameState, location: string): boolean {
+  return canAgitate(ruleset, state, location)
+    || (hasModifier(state, MOD.ernk) && isTerrain(ruleset, location, TERRAIN.city) && count(state, location, PIECE.guerrilla) > 0);
+}
+
+export function rallyPlacement(ruleset: Ruleset, state: GameState, part: ActionPart, options: ActionOptions): GameState {
+  const placed = createExec(ruleset, state, true);
+  placeAll(placed, part, { ...options, free: true });
+  return placed.state;
+}
+
 export const rally: ActionHandler = {
   id: "pkk.rally",
   faction: FACTION.pkk,
@@ -110,13 +122,12 @@ export const rally: ActionHandler = {
     const agits = agitations(options);
     if (agits.length > modifierLimit(state, MOD.extraAgitate, "maxSpaces", 1) || new Set(agits.map(a => a.space)).size !== agits.length || options.subActions.length > agits.length) out.push(at(null, "rallySubAction", "Choose different Agitate spaces within the current limit.", ruleRef));
     // Agitate runs after the placements, so check it on that board (only when the spaces pass).
-    const placed = createExec(ruleset, state, true);
-    if (out.length === 0) placeAll(placed, part, { ...options, free: true });
+    const placed = agits.length > 0 && out.length === 0 ? rallyPlacement(ruleset, state, part, options) : state;
     for (const a of agits) {
       if (!part.locations.includes(a.space)) out.push(at(a.space, "agitateNotSelected", "Agitate must be in a Rally space.", ruleRef));
-      if (!canAgitate(ruleset, placed.state, a.space) && !(hasModifier(state, MOD.ernk) && isTerrain(ruleset, a.space, TERRAIN.city) && count(placed.state, a.space, PIECE.guerrilla) > 0)) out.push(at(a.space, "agitateWhere", "Agitate needs a PKK Base or PKK Control.", ruleRef));
+      if (!canAgitateAfterRally(ruleset, placed, a.space)) out.push(at(a.space, "agitateWhere", "Agitate needs a PKK Base or PKK Control.", ruleRef));
       if (a.spend === null) out.push(at(a.space, "agitateBadSpend", "Agitate spend is not well formed.", "07 s1.3"));
-      else out.push(...agitationViolations(ruleset, placed.state, a.space, a.spend));
+      else out.push(...agitationViolations(ruleset, placed, a.space, a.spend));
     }
     return out;
   },

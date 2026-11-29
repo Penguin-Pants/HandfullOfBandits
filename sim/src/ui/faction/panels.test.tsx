@@ -32,7 +32,7 @@ const legal: LegalChoices = {
     { box: "pass", allowed: true, reason: null },
   ],
   actions: [
-    { id: "pkk.rally", label: "Rally", cost: "1 per location", summary: "", fields: [{ key: "option", label: "Option", kind: "select", options: ["place", "flip"] }], subAction: { id: "agitate", fields: [{ key: "shifts", label: "Shifts", kind: "number" }] }, kind: "op", ok: true, reason: null, locations: ["sirnak"] },
+    { id: "pkk.rally", label: "Rally", cost: "1 per location", summary: "", fields: [{ key: "option", label: "Option", kind: "select", options: ["place", "flip"] }], subAction: actionForms.find(form => form.id === "pkk.rally")?.subAction ?? null, kind: "op", ok: true, reason: null, locations: ["sirnak"] },
     { id: "pkk.coerce", label: "Coerce", cost: "1 per space", summary: "", fields: [], subAction: null, kind: "op", ok: false, reason: "Coerce needs a Neutral or Support space.", locations: [] },
     { id: "pkk.extort", label: "Extort", cost: "0", summary: "", fields: [], subAction: null, kind: "sa", ok: true, reason: null, locations: [] },
     { id: "pkk.strike-collaborators", label: "Strike Collaborators", cost: "1 per space", summary: "", fields: actionForms.find((f) => f.id === "pkk.strike-collaborators")?.fields ?? [], subAction: null, timing: "before", kind: "sa", ok: true, reason: null, locations: [] },
@@ -164,12 +164,23 @@ describe("FactionPanel", () => {
 
   it("builds sub-action spend and the SA's spaces and counts by clicks only (UC-5)", async () => {
     const onDraft = vi.fn();
-    render(<Faction api={mockApi({ validate: vi.fn(() => Promise.resolve(ok)) })} onDraft={onDraft} />);
+    const rallyAgitation = { sirnak: {
+      eligible: true,
+      limits: { shifts: 1, coercion: 0, pkkHarm: 1 },
+      costs: { shifts: 1, coercion: 1, pkkHarm: 2 },
+    } };
+    render(<Faction api={mockApi({ validate: vi.fn(() => Promise.resolve({ ...ok, rallyAgitation })) })} onDraft={onDraft} />);
     click("Op + SA");
     click("Rally");
     click("map sirnak");
     click("Şırnak");
-    click("More Şırnak Shifts");
+    const columns = await screen.findByRole("table", { name: "Agitation actions by space" });
+    expect(columns.textContent).toContain("Coercion");
+    expect(screen.queryByRole("button", { name: "More Coercion removals in Şırnak" })).toBeNull();
+    const shift = screen.getByRole<HTMLButtonElement>("button", { name: "More Opposition shifts in Şırnak" });
+    expect(shift.disabled).toBe(true);
+    click("More PKK Harm removals in Şırnak");
+    fireEvent.click(shift);
     click("Strike Collaborators");
     click("Strike Collaborators spaces");
     click("map bingol-tunceli");
@@ -180,7 +191,7 @@ describe("FactionPanel", () => {
       const plan = lastPlan(onDraft);
       expect(plan?.["locations"]).toEqual(["sirnak"]);
       expect(plan?.["sa"]).toEqual({ action: "pkk.strike-collaborators", locations: ["bingol-tunceli"], perLocation: { "bingol-tunceli": { guards: 2 } }, timing: "before" });
-      expect(plan?.["subActions"]).toEqual([{ action: "agitate", space: "sirnak", params: { shifts: 1 } }]);
+      expect(plan?.["subActions"]).toEqual([{ action: "agitate", space: "sirnak", params: { shifts: 1, pkkHarm: 1 } }]);
     });
     expect(document.querySelectorAll("input, textarea, select")).toHaveLength(0);
     click("Strike Collaborators");

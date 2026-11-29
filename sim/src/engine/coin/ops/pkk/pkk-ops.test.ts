@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { rallyAgitationPosition } from "../choose-operation.ts";
+import { canAgitateAfterRally } from "./rally.ts";
 import { rollDie } from "../../../core/rng.ts";
 import { codes, engine, op, pieces, play, ruleset, setLevel, setMarkers, setPieces, setTrack, turnOf, withCard, withRoll } from "../../../../../test/board.ts";
 
@@ -10,6 +12,20 @@ const rally = (box: string, perLocation: Record<string, unknown>, extra: Record<
   op("pkk", box, { op: "pkk.rally", locations: Object.keys(perLocation), perLocation, ...extra });
 
 describe("Rally (06 s4.1)", () => {
+  it("projects a new Base and Harm from a preceding SA without spending Agitation", () => {
+    const board = setPieces({ ...start, flags: { ...start.flags, law3175: true } }, "hakkari", "guards", 1);
+    const command = rally("opSa", { hakkari: { option: "base" } }, {
+      sa: { action: "pkk.strike-collaborators", locations: ["hakkari"], perLocation: {}, timing: "before" },
+      subActions: [{ action: "agitate", space: "hakkari", params: { shifts: 1 } }],
+    });
+    expect(codes(board, command)).toContain("agitateBlocked");
+    const position = rallyAgitationPosition(ruleset, board, command);
+    expect(position?.locations).toEqual(["hakkari"]);
+    expect(position?.state.spaces["hakkari"]?.markers["pkkHarm"]?.["default"]).toBe(1);
+    expect(canAgitateAfterRally(ruleset, position?.state ?? board, "hakkari")).toBe(true);
+    expect(position?.state.spaces["hakkari"]?.level).toBe(board.spaces["hakkari"]?.level);
+  });
+
   it("places 1 Underground Guerrilla for 1 Resource", () => {
     const { state } = play(start, rally("limitedOp", { "bingol-tunceli": { option: "place" } }));
     expect(pieces(state, "bingol-tunceli", "guerrilla")).toEqual({ underground: 1, active: 0 });

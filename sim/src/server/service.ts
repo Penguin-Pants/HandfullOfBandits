@@ -9,6 +9,9 @@ import { buildContext } from "../annotate/context.ts";
 import { lookupRule, ruleIndexOf, ruleSource, type RuleLookup } from "../annotate/rule-index.ts";
 import type { UiFocus } from "../annotate/types.ts";
 import { derive } from "../engine/coin/derive.ts";
+import { rallyAgitationPosition } from "../engine/coin/ops/choose-operation.ts";
+import { canAgitateAfterRally } from "../engine/coin/ops/pkk/rally.ts";
+import type { CommandValidation } from "./api-types.ts";
 import { coinHandlers } from "../engine/coin/handlers.ts";
 import { activeFaction, legalBoxes, responderBoxes } from "../engine/coin/sequence/ct.ts";
 import { legalOps } from "../engine/coin/stop-rules.ts";
@@ -42,7 +45,7 @@ import { formsFor } from "./forms.ts";
 import { filterRows, reviewRow, type ReviewFilter, type ReviewRow } from "./review.ts";
 import { undoLast, type UndoResult } from "./undo.ts";
 import { entryText } from "./text.ts";
-import { boardView, type BoardView } from "./view.ts";
+import { agitationControls, boardView, type BoardView } from "./view.ts";
 import { lacksSwitches } from "../engine/coin/switches.ts";
 
 export const APP_VERSION = "0.1.0";
@@ -424,9 +427,15 @@ export class SessionService {
     return replaySteps(this.engine, ruleset, row.scenario_id, row.seed, startHash, steps)?.id ?? null;
   }
 
-  validateCommand(sessionId: string, command: AnyCommand): ReturnType<typeof this.engine.validate> {
+  validateCommand(sessionId: string, command: AnyCommand): CommandValidation {
     const { head, ruleset } = this.session(sessionId);
-    return this.engine.validate(ruleset, head.state, command);
+    const result = this.engine.validate(ruleset, head.state, command);
+    const position = rallyAgitationPosition(ruleset, head.state, command);
+    if (position === null) return result;
+    const { state, locations } = position;
+    return { ...result, rallyAgitation: Object.fromEntries(locations.map(id => [
+      id, agitationControls(ruleset, state, id, canAgitateAfterRally(ruleset, state, id)),
+    ])) };
   }
 
   /**

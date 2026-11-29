@@ -54,11 +54,7 @@ export interface SpaceView {
   readonly hostEntry: Entry;
   readonly hostEntryCost: number;
   /** Propaganda Agitation controls, present during that step only. */
-  readonly agitation?: {
-    readonly eligible: boolean;
-    readonly limits: AgitationSpend;
-    readonly costs: AgitationSpend;
-  };
+  readonly agitation?: AgitationControls;
 }
 
 /** One piece type's totals: on the map, Available and out of play (04 s2). */
@@ -125,6 +121,28 @@ function cardView(ruleset: Ruleset, id: string): CardView {
   return { id, title: c?.title ?? id, type: c?.type ?? "unknown", encoded: c?.encoded ?? false, unshaded: side(c?.unshaded), shaded: side(c?.shaded) };
 }
 
+export interface AgitationControls {
+  readonly eligible: boolean;
+  readonly limits: AgitationSpend;
+  readonly costs: AgitationSpend;
+}
+
+export function agitationControls(ruleset: Ruleset, state: GameState, id: string, eligible: boolean): AgitationControls {
+  return {
+    eligible,
+    limits: {
+      shifts: Math.min(agitationShiftRoom(ruleset, state, id), param(ruleset, "agitation.maxShifts", "number")),
+      coercion: markers(state, id, MARKER.coercion),
+      pkkHarm: markers(state, id, MARKER.pkkHarm),
+    },
+    costs: {
+      shifts: agitationCost(ruleset, state, id, { shifts: 1, coercion: 0, pkkHarm: 0 }),
+      coercion: agitationCost(ruleset, state, id, { shifts: 0, coercion: 1, pkkHarm: 0 }),
+      pkkHarm: agitationCost(ruleset, state, id, { shifts: 0, coercion: 0, pkkHarm: 1 }),
+    },
+  };
+}
+
 export function boardView(ruleset: Ruleset, data: PackageData, state: GameState): BoardView {
   const view = derive(ruleset, state);
   const factions = new Map(data.factions.map((f) => [f.id, f]));
@@ -160,19 +178,7 @@ export function boardView(ruleset: Ruleset, data: PackageData, state: GameState)
       confidence: s.confidence ?? null,
       hostEntry: entry,
       hostEntryCost: entry === "restricted" ? param(ruleset, "march.restrictedExtraCost", "number") : 0,
-      ...(agitationOpen ? { agitation: {
-        eligible: canAgitate(ruleset, state, s.id),
-        limits: {
-          shifts: Math.min(agitationShiftRoom(ruleset, state, s.id), param(ruleset, "agitation.maxShifts", "number")),
-          coercion: markers(state, s.id, MARKER.coercion),
-          pkkHarm: markers(state, s.id, MARKER.pkkHarm),
-        },
-        costs: {
-          shifts: agitationCost(ruleset, state, s.id, {shifts: 1, coercion: 0, pkkHarm: 0}),
-          coercion: agitationCost(ruleset, state, s.id, {shifts: 0, coercion: 1, pkkHarm: 0}),
-          pkkHarm: agitationCost(ruleset, state, s.id, {shifts: 0, coercion: 0, pkkHarm: 1}),
-        },
-      } } : {}),
+      ...(agitationOpen ? { agitation: agitationControls(ruleset, state, s.id, canAgitate(ruleset, state, s.id)) } : {}),
     };
   });
   const card = state.deck.currentCard;
