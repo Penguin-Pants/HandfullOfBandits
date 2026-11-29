@@ -34,6 +34,15 @@ export function agitationCost(ruleset: Ruleset, state: GameState, spaceId: strin
   );
 }
 
+/** Room for Opposition shifts before the per-action limit (07 s1.3). */
+export function agitationShiftRoom(ruleset: Ruleset, state: GameState, spaceId: string): number {
+  const level = state.spaces[spaceId]?.level ?? null;
+  if (level === null) return 0;
+  const office = ruleset.markers.find((m) => m.id === MARKER.office)?.capsLevel ?? ruleset.levelRange;
+  const cap = markers(state, spaceId, MARKER.office) > 0 ? Math.min(office, ruleset.levelRange) : ruleset.levelRange;
+  return Math.max(0, level + cap);
+}
+
 /** Marker and shift limits. The caller checks where Agitation may happen. */
 export function agitationViolations(ruleset: Ruleset, state: GameState, spaceId: string, spend: AgitationSpend): Violation[] {
   const v = (code: string, message: string): Violation => at(spaceId, code, message, ruleRef);
@@ -42,13 +51,10 @@ export function agitationViolations(ruleset: Ruleset, state: GameState, spaceId:
   if (spend.pkkHarm > markers(state, spaceId, MARKER.pkkHarm)) out.push(v("agitateNoMarker", "Not that many PKK Harm markers here."));
   if (spend.shifts > 0) {
     const max = param(ruleset, "agitation.maxShifts", "number");
-    const level = state.spaces[spaceId]?.level ?? null;
-    const office = ruleset.markers.find((m) => m.id === MARKER.office)?.capsLevel ?? ruleset.levelRange;
-    const cap = markers(state, spaceId, MARKER.office) > 0 ? Math.min(office, ruleset.levelRange) : ruleset.levelRange;
     if (spend.shifts > max) out.push(v("agitateTooManyShifts", `At most ${String(max)} shifts per space.`));
     if (markers(state, spaceId, MARKER.coercion) > spend.coercion) out.push(v("agitateBlocked", "A Coercion marker blocks the shift. Remove it first."));
     if (markers(state, spaceId, MARKER.pkkHarm) > spend.pkkHarm) out.push(v("agitateBlocked", "A PKK Harm marker blocks shifts toward Opposition. Redress it first."));
-    if (level === null || level - spend.shifts < -cap) out.push(v("agitateNoRoom", "The space cannot shift that far toward Opposition."));
+    if (spend.shifts > agitationShiftRoom(ruleset, state, spaceId)) out.push(v("agitateNoRoom", "The space cannot shift that far toward Opposition."));
   }
   return out;
 }

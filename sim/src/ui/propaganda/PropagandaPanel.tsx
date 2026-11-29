@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { AnyCommand, BoardView, LegalChoices } from "../api.ts";
 import { words } from "../common/names.ts";
 import { Stepper } from "../common/Stepper.tsx";
+import { AgitationSpend } from "./AgitationSpend.tsx";
 import { LegalPoliticsForm } from "./LegalPoliticsForm.tsx";
 import { RedeployForm } from "./RedeployForm.tsx";
 import { pkkOptionText, statePartText } from "./bot-part.ts";
@@ -24,7 +25,6 @@ export interface PropagandaPanelProps {
 
 const SPEND_KEYS: Readonly<Record<string, readonly string[]>> = {
   civicAction: ["shifts", "coercion", "reception", "stateHarm", "displacement"],
-  agitation: ["shifts", "coercion", "pkkHarm"],
 };
 
 export function PropagandaPanel({ view, legal, selected, onCommit, human = null, statePart = null, pkkOptions = null }: PropagandaPanelProps) {
@@ -98,6 +98,7 @@ export function PropagandaPanel({ view, legal, selected, onCommit, human = null,
           </button>
         </div>
       )}
+      {phase === "agitation" && <AgitationSpend view={view} selected={selected} onSpend={spaces => { choose({ spaces }); }} />}
       {keys !== undefined && (
         <div aria-label="Spend">
           {selected.map((s) => (

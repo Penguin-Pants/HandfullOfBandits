@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useReducer } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { engine, setPieces, setTrack, turnOf, withCard } from "../../../test/board.ts";
+import { engine, setMarkers, setPieces, setTrack, turnOf, withCard } from "../../../test/board.ts";
 import { kurdish } from "../../../test/kurdish-package.ts";
 import { mockApi } from "../../../test/ui/mock-api.ts";
 import { boardView } from "../../server/view.ts";
@@ -402,6 +402,43 @@ describe("PropagandaPanel", () => {
     click(/^More .+ Shifts$/);
     fireEvent.click(screen.getByRole("button", { name: "Spend in selected spaces" }));
     expect(onCommit).toHaveBeenLastCalledWith({ type: "PropagandaChoice", phase: "civicAction", choice: { spaces: { elazig: { shifts: 1 } } } });
+  });
+
+  it("shows Agitation by action and clears blocking markers before it allows a shift", () => {
+    const { ruleset, data } = kurdish;
+    const base = setMarkers(setMarkers(turnOf("pkk"), "sirnak", "coercion", 1), "sirnak", "pkkHarm", 1);
+    const state = {
+      ...base,
+      deck: { ...base.deck, currentCard: "DK-016" },
+      turn: { ...base.turn, phase: "propaganda", step: ruleset.sequence.propagandaPhases.indexOf("agitation"), propagandaRound: 1 },
+    };
+    const onCommit = vi.fn<(command: AnyCommand) => void>();
+    render(<PropagandaPanel view={boardView(ruleset, data, state)} legal={{ faction: null, phase: "propaganda", advance: true }}
+      selected={["sirnak", "batman-rural", "siirt"]} onCommit={onCommit} />);
+    expect(screen.getAllByRole("columnheader").map(cell => cell.textContent)).toEqual(["Space", "Shift", "Coercion", "PKK Harm"]);
+    const shift = screen.getByRole<HTMLButtonElement>("button", { name: "More Opposition shifts in Şırnak" });
+    expect(shift.disabled).toBe(true);
+    expect(screen.queryByRole("button", { name: /^More PKK Harm removals in Batman/ })).toBeNull();
+    expect(screen.getByText("Needs a PKK Base or PKK Control.")).toBeTruthy();
+    click("More Coercion removals in Şırnak");
+    expect(shift.disabled).toBe(true);
+    click("More PKK Harm removals in Şırnak");
+    expect(shift.disabled).toBe(false);
+    fireEvent.click(shift);
+    click("Less PKK Harm removals in Şırnak");
+    expect(shift.disabled).toBe(true);
+    click("More PKK Harm removals in Şırnak");
+    expect(screen.getByText("3 Resources selected")).toBeTruthy();
+    fireEvent.click(shift);
+    expect(screen.getByText("4 Resources selected")).toBeTruthy();
+    click("Preview spend");
+    expect(onCommit).not.toHaveBeenCalled();
+    click("Confirm spend");
+    expect(onCommit).toHaveBeenCalledWith({
+      type: "PropagandaChoice", phase: "agitation", choice: { spaces: { sirnak: { shifts: 1, coercion: 1, pkkHarm: 1 } } },
+    });
+    const submitted = onCommit.mock.calls[0]?.[0];
+    expect(submitted && engine.validate(ruleset, state, submitted).violations).toEqual([]);
   });
 
   it("asks before Advance skips a step with a choice (playtest S1)", () => {
