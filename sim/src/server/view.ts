@@ -7,6 +7,9 @@ import { ceasefireOptions } from "../engine/coin/propaganda/ceasefire-step.ts";
 import { derive } from "../engine/coin/derive.ts";
 import { entryToBox, type Entry } from "../engine/coin/ops/common-pkk.ts";
 import { activeFaction } from "../engine/coin/sequence/ct.ts";
+import { agitationCost, agitationShiftRoom, canAgitate, type AgitationSpend } from "../engine/coin/ops/pkk/agitation.ts";
+import { markers } from "../engine/coin/ops/common.ts";
+import { MARKER } from "../engine/coin/ops/ids.ts";
 import { param } from "../engine/core/params.ts";
 import type { GameState, Ruleset } from "../engine/core/types.ts";
 import type { PackageData } from "../package/validate.ts";
@@ -50,6 +53,8 @@ export interface SpaceView {
   /** PKK entry into this space by March or Redeploy (07 s5.1): open, Restricted (arrive Active, pay `hostEntryCost`) or closed. */
   readonly hostEntry: Entry;
   readonly hostEntryCost: number;
+  /** Propaganda Agitation controls, present during that step only. */
+  readonly agitation?: AgitationControls;
 }
 
 /** One piece type's totals: on the map, Available and out of play (04 s2). */
@@ -116,12 +121,35 @@ function cardView(ruleset: Ruleset, id: string): CardView {
   return { id, title: c?.title ?? id, type: c?.type ?? "unknown", encoded: c?.encoded ?? false, unshaded: side(c?.unshaded), shaded: side(c?.shaded) };
 }
 
+export interface AgitationControls {
+  readonly eligible: boolean;
+  readonly limits: AgitationSpend;
+  readonly costs: AgitationSpend;
+}
+
+export function agitationControls(ruleset: Ruleset, state: GameState, id: string, eligible: boolean): AgitationControls {
+  return {
+    eligible,
+    limits: {
+      shifts: Math.min(agitationShiftRoom(ruleset, state, id), param(ruleset, "agitation.maxShifts", "number")),
+      coercion: markers(state, id, MARKER.coercion),
+      pkkHarm: markers(state, id, MARKER.pkkHarm),
+    },
+    costs: {
+      shifts: agitationCost(ruleset, state, id, { shifts: 1, coercion: 0, pkkHarm: 0 }),
+      coercion: agitationCost(ruleset, state, id, { shifts: 0, coercion: 1, pkkHarm: 0 }),
+      pkkHarm: agitationCost(ruleset, state, id, { shifts: 0, coercion: 0, pkkHarm: 1 }),
+    },
+  };
+}
+
 export function boardView(ruleset: Ruleset, data: PackageData, state: GameState): BoardView {
   const view = derive(ruleset, state);
   const factions = new Map(data.factions.map((f) => [f.id, f]));
   const levels = data.map.supportLevels ?? [];
   const middle = (levels.length - 1) / 2;
   const hidden = new Set(data.markers.filter((m) => m.hidden === true).map((m) => m.id));
+  const agitationOpen = state.turn.phase === "propaganda" && ruleset.sequence.propagandaPhases[state.turn.step] === "agitation";
   const spaces = data.map.spaces.map((s): SpaceView => {
     const here = state.spaces[s.id];
     const level = here?.level ?? null;
@@ -150,6 +178,7 @@ export function boardView(ruleset: Ruleset, data: PackageData, state: GameState)
       confidence: s.confidence ?? null,
       hostEntry: entry,
       hostEntryCost: entry === "restricted" ? param(ruleset, "march.restrictedExtraCost", "number") : 0,
+      ...(agitationOpen ? { agitation: agitationControls(ruleset, state, s.id, canAgitate(ruleset, state, s.id)) } : {}),
     };
   });
   const card = state.deck.currentCard;

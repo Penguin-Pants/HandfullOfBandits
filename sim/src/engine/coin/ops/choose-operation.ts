@@ -10,6 +10,7 @@ import { applyRestraint, restraintWarnings, type ActionUse } from "../ceasefire.
 import { asList, asObject, asString } from "./plan.ts";
 import { flagHarmful, notePassOnly } from "../stop-rules.ts";
 import { actionHandlers } from "./registry.ts";
+import { rallyPlacement } from "./pkk/rally.ts";
 
 /** Validation view for the unexecuted Op. The real cylinder stays placed. */
 export function operationState(state: GameState): GameState {
@@ -62,7 +63,7 @@ function simulate(ruleset: Ruleset, state: GameState, run: (ctx: Exec) => void):
 }
 
 /** Parse and check a ChooseOperation command. Returns violations, or the plan when it is legal. */
-function parse(ruleset: Ruleset, state: GameState, command: AnyCommand): { violations: Violation[]; plan: ParsedPlan | null } {
+function parse(ruleset: Ruleset, state: GameState, command: AnyCommand, onCheckedOp?: (state: GameState, part: ActionPart, options: ActionOptions) => void): { violations: Violation[]; plan: ParsedPlan | null } {
   const fail = (code: string, message: string): { violations: Violation[]; plan: null } => ({ violations: [at(null, code, message, ruleRef)], plan: null });
   const faction = String(command["faction"]);
   const box = String(command["box"]);
@@ -115,6 +116,7 @@ function parse(ruleset: Ruleset, state: GameState, command: AnyCommand): { viola
     const found = handler.check(ruleset, on, p, o);
     violations.push(...found);
     if (found.length > 0) return false;
+    if (handler === op && violations.length === 0) onCheckedOp?.(on, p, o);
     const cost = handler.cost(ruleset, on, p, o);
     const have = resources(ruleset, on, faction);
     if (cost > have) violations.push(at(null, "cannotPay", `${handler.id} costs ${String(cost)} Resources; ${faction} has ${String(have)} then (06 s1 item 4).`, "06 s1"));
@@ -129,6 +131,17 @@ function parse(ruleset: Ruleset, state: GameState, command: AnyCommand): { viola
     checkPart(sa.handler, sa.part, saOptions, simulate(ruleset, board, (ctx) => { op.execute(ctx, opPart, options); }));
   }
   return violations.length > 0 ? { violations, plan: null } : { violations: [], plan: { op, part: opPart, sa, options, saOptions } };
+}
+
+/** Project Rally placement without the draft Agitation, including a valid preceding SA. */
+export function rallyAgitationPosition(ruleset: Ruleset, state: GameState, command: AnyCommand): { state: GameState; locations: readonly string[] } | null {
+  const raw = asObject(command["plan"]);
+  if (command.type !== "ChooseOperation" || raw?.["op"] !== "pkk.rally") return null;
+  let position: { state: GameState; locations: readonly string[] } | null = null;
+  parse(ruleset, state, { ...command, plan: { ...raw, subActions: [] } }, (before, part, options) => {
+    position = { state: rallyPlacement(ruleset, before, part, options), locations: part.locations };
+  });
+  return position;
 }
 
 /**

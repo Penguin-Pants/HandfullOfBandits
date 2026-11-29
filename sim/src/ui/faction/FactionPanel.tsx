@@ -4,11 +4,12 @@
 import { Tip } from "../common/Tip.tsx";
 import { useEffect, useRef, useState, type ReactElement } from "react";
 import { confirmWarnings } from "../common/confirm.ts";
-import type { Api, AnyCommand, BoardView, LegalChoices, ValidationResult } from "../api.ts";
+import type { Api, AnyCommand, BoardView, CommandValidation, LegalChoices } from "../api.ts";
 import { words } from "../common/names.ts";
 import { FactionMark } from "../common/FactionMark.tsx";
 import { previewLine } from "../log/plain.ts";
 import { EligibilityTrack } from "./EligibilityTrack.tsx";
+import { agitationRows, AgitationColumns, type Spend } from "../propaganda/AgitationSpend.tsx";
 import { Fields, PlanForm } from "./PlanForm.tsx";
 import { dragMode, perLocation, toCommand, type Draft, type PlanEvent, type PlanState, type Values } from "./plan.ts";
 
@@ -52,7 +53,7 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
   const [saTiming, setSaTiming] = useState<"before" | "after">("after");
   const [subSpaces, setSubSpaces] = useState<readonly string[]>([]);
   const [subValues, setSubValues] = useState<Readonly<Record<string, Values>>>({});
-  const [result, setResult] = useState<ValidationResult | null>(null);
+  const [validation, setValidation] = useState<{ key: string; rallyKey: string; result: CommandValidation } | null>(null);
   useEffect(() => {
     if (resume !== undefined) {setBox(resume.box); setOp(resume.op); setSa(null);}
   }, [view.status.pending?.id]);
@@ -62,25 +63,40 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
   const targetIds = plan.target === "sa" ? saForm?.locations : form?.locations;
   useEffect(() => { onTargets?.(targetIds ?? null); return () => {onTargets?.(null);}; }, [targetIds, onTargets]);
   const locations = plan.op.locations;
+  const activeSubSpaces = subSpaces.filter(s => locations.includes(s));
+  const subActions = sub === null ? [] : activeSubSpaces.flatMap(space => {
+    const params = perLocation(sub.fields, subValues[space] ?? {}) as Record<string, number>;
+    return sub.id === "agitate" && !Object.values(params).some(n => n > 0) ? [] : [{ action: sub.id, space, params }];
+  });
   const draft: Draft | null =
     box === null || op === null
       ? null
       : {
           box, op, plan,
           sa: sa === null ? null : { action: sa, timing: saForm?.timing ?? saTiming },
-          subActions: sub === null ? [] : subSpaces.filter(s => locations.includes(s)).map(space => ({action: sub.id, space, params: perLocation(sub.fields, subValues[space] ?? {}) as Record<string, number>})),
+          subActions,
         };
   const command = draft === null ? null : toCommand(faction, draft, actions);
   const key = JSON.stringify(command);
+  const rallyKey = JSON.stringify([box, op, plan.op, sa, saTiming, plan.sa]);
+  const result = validation?.key === key ? validation.result : null;
+  const rallyControls = validation?.rallyKey === rallyKey ? validation.result.rallyAgitation : undefined;
+  const rallyDraft = Object.fromEntries(subActions.map(({ space, params }) => [space, {
+    shifts: params["shifts"] ?? 0, coercion: params["coercion"] ?? 0, pkkHarm: params["pkkHarm"] ?? 0,
+  }]));
+  const setRallySpend = (id: string, spend: Spend): void => {
+    const values = Object.fromEntries(Object.entries(spend).filter(([, n]) => n > 0).map(([action, n]) => [action, String(n)]));
+    setSubValues(previous => ({ ...previous, [id]: values }));
+  };
 
   useEffect(() => {
     onDraft(command);
     if (command === null) {
-      setResult(null);
+      setValidation(null);
       return;
     }
     let live = true;
-    void api.validate(sessionId, command).then((r) => { if (live) setResult(r); });
+    void api.validate(sessionId, command).then((r) => { if (live) setValidation({ key, rallyKey, result: r }); });
     return () => { live = false; };
     // The command is rebuilt each render; `key` is its stable identity, so it is the only dependency.
   }, [key]);
@@ -208,7 +224,16 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
                   {view.spaces.find((s) => s.id === loc)?.name ?? words(loc)}
                 </button>
               ))}
-              {subSpaces.filter(s => locations.includes(s)).map(space => <Fields key={space} at={view.spaces.find(s => s.id === space)?.name ?? words(space)} fields={sub?.fields ?? []} values={subValues[space] ?? {}} onChange={(k, v) => { setSubValues({...subValues, [space]: {...subValues[space], [k]: v}}); }} />)}
+              {sub?.id !== "agitate" && activeSubSpaces.map(space => <Fields key={space} at={view.spaces.find(s => s.id === space)?.name ?? words(space)} fields={sub?.fields ?? []} values={subValues[space] ?? {}} onChange={(k, v) => { setSubValues({...subValues, [space]: {...subValues[space], [k]: v}}); }} />)}
+            </div>
+          )}
+          {sub?.id === "agitate" && activeSubSpaces.length > 0 && (
+            <div className="agitation-spend">
+              {rallyControls === undefined ? (
+                <p className="hint">Agitation options appear after Rally placement is valid.</p>
+              ) : (
+                <AgitationColumns rally rows={agitationRows(view, activeSubSpaces, rallyDraft, rallyControls)} onChange={setRallySpend} />
+              )}
             </div>
           )}
         </>
