@@ -57,7 +57,7 @@ export function locationDomain(r: Ruleset, s: GameState, id: string, crossBorder
     const adjacent = !hasTag(r, loc, TAG.noLandLinks);
     const host = Object.hasOwn(HOST_OF, loc);
     switch (id) {
-      case "state.train":
+      case "state.train": return trainOptions(r, s, loc).length > 0;
       case "state.air-mobility": return domestic;
       case "state.garrison": return domestic || count(s, loc, PIECE.police) > 0;
       case "state.sweep": return adjacent && (domestic || crossBorder.includes(loc));
@@ -86,12 +86,27 @@ export function locationDomain(r: Ruleset, s: GameState, id: string, crossBorder
   return r.spaces.map(item => item.id).filter(available);
 }
 
+export function trainOptions(r: Ruleset, s: GameState, loc: string): readonly string[] {
+  if (space(r, loc)?.kind !== "domestic") return [];
+  const kinds: string[] = [];
+  const inRural = isTerrain(r, loc, TERRAIN.mountain, TERRAIN.plain);
+  const police = count(s, loc, PIECE.police);
+  const available = (piece: string): boolean => (s.pools[piece]?.available ?? 0) > 0;
+  if ((isTerrain(r, loc, TERRAIN.city) || count(s, loc, PIECE.stateBase) > 0) && (available(PIECE.troops) || available(PIECE.police))) kinds.push("place");
+  if (!inRural) return kinds;
+  if (s.flags[FLAG.law3175] === true && (police > 0 || hasModifier(s, MOD.tribalAllies)) && available(PIECE.guards)) kinds.push("guards");
+  if (police >= param(r, "train.baseFromPolice", "number") && available(PIECE.stateBase)
+    && count(s, loc, PIECE.stateBase) < param(r, "train.baseLimit", "number")) kinds.push("base");
+  return kinds;
+}
+
 export function fieldDomains(r: Ruleset, s: GameState, id: string, loc: string): FieldDomains {
   const number = (name: string): number => param(r, name, "number");
   switch (id) {
     case "state.train": {
       const n = number("train.maxPlace");
-      return { option: ["place", "guards", "base"], troops: [null, ...range(n)], police: [null, ...range(n)], count: range(number("train.maxGuards"), 1) };
+      const options = trainOptions(r, s, loc);
+      return { option: options, troops: [null, ...range(n)], police: [null, ...range(n)], count: range(number("train.maxGuards"), 1) };
     }
     case "state.garrison": {
       const land = (id: string): boolean => space(r, id)?.kind === "domestic" && !hasTag(r, id, TAG.noLandLinks);

@@ -6,13 +6,13 @@ Show every choice that can lead to a legal State or PKK Operation or Special Act
 
 Use the existing rules and `ChooseOperation` command format. Add a read-only query for choices during draft entry. The query uses the same validation as submission. Keep draft guidance in memory. Use the existing map controls, board geometry and selection border.
 
-**Implementation status.** Phases 1 and 2 complete. Phases 3 and 4 remain open. There are no open product decisions or confirmed out-of-scope defects.
+**Implementation status.** Phases 1 to 3 complete. Phase 4 remains open. There are no open product decisions or confirmed out-of-scope defects.
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
 | 1 | Complete | Draft API and handler coverage. Type check, lint and 1,969 tests passed. |
 | 2 | Complete | March, Extort, command guards and stale-response recovery. Full suite and focused retest passed. |
-| 3 | Open | All action and field controls. |
+| 3 | Complete | All action and field controls. 1,977 tests and Chromium smoke passed. |
 | 4 | Open | Map cues, browser checks and player instructions. |
 
 **Out of scope.** Event card entry and free-action guidance, Propaganda, new game rules, bot candidate generation, general interface redesign and changes to the print set.
@@ -93,6 +93,10 @@ Use the existing rules and `ChooseOperation` command format. Add a read-only que
 **Acceptance criteria.** AC-01 for all 17 rows, with all supported choice types. AC-05 across ownership, part changes, head changes and error recovery.
 
 **Dependencies.** Phases 1 and 2.
+
+**Execution and review.** Pass 1 (F1) found slow searches for impossible Train placements and paired actions. The query now checks fixed counts, supply, budgets and location limits before expanding a plan. This also rejects a Train placement with both counts fixed at zero before trying Air Mobility. Pass 2 (F2) found a loss of the click-only controls and of the existing Strike Collaborators default. The guided form uses buttons and steppers, keeps the before timing when legal and offers either timing when the draft permits it. The Event form keeps its original controls. The review rejected changes to game rules and stored commands (F4).
+
+**Verification.** `make check`, `make test` (1,977 tests) and `make e2e` passed. Tests cover all 17 registry IDs, both factions, partial plans and stale-head recovery. The Chromium smoke uses the server's choices for PKK March and for State Train, including an unavailable territory, a legal placement and a quantity edit.
 
 ## Phase 4. Verify map cues on the game board
 

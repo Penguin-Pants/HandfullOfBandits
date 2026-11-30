@@ -72,11 +72,17 @@ describe("operation draft guidance", () => {
   it("reports explicit counts and defaults without accepting inapplicable fields", () => {
     const state = setPieces(stateTurn, "diyarbakir-city", "police", 0);
     const draft = {
-      faction: "state", operation: "state.train", box: "limitedOp",
+      faction: "state", operation: "state.train", box: "opSa",
       op: { ...locations("diyarbakir-city"), fields: { "diyarbakir-city": { option: "place", troops: 0 } } },
     } as const;
     expect(choices(state, draft, { kind: "field", location: "diyarbakir-city", field: "police", side: "op" }).values).toEqual([1, 2, 3]);
     expect(choices(state, draft, { kind: "field", location: "diyarbakir-city", field: "count", side: "op" }).values).toEqual([]);
+    const partial = {
+      ...draft,
+      op: { ...draft.op, fields: { "diyarbakir-city": { option: "place", troops: 1 } } },
+    };
+    expect(choices(state, partial, { kind: "field", location: "diyarbakir-city", field: "police", side: "op" }).values)
+      .toEqual([null, 0, 1, 2]);
   });
 
   it("offers both Strike Collaborators timings when the companion can precede or follow it", () => {
@@ -85,6 +91,8 @@ describe("operation draft guidance", () => {
       box: "opSa", operation: "pkk.rally", activity: "pkk.strike-collaborators", op: locations("sirnak"), sa: locations("hakkari"),
     } as const;
     expect(choices(state, draft, { kind: "timing" }).values).toEqual(["before", "after"]);
+    const track = { ...draft, timing: "after" as const };
+    expect(choices(state, track, { kind: "location", side: "op" }).values).not.toContain("europe");
   });
 
   it("offers Attack, Coerce and Assault targets through their current conditions", () => {

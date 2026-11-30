@@ -8,13 +8,13 @@ import { SWITCH } from "../switches.ts";
 import { BOX, sequenceViolations } from "../sequence/ct.ts";
 import type { ActionHandler, ActionOptions, ActionPart } from "./action.ts";
 import { operationState } from "./choose-operation.ts";
-import { count, hasTag, isTerrain, markers, resources, space } from "./common.ts";
+import { adjustEurope, count, hasTag, isTerrain, markers, resources, space } from "./common.ts";
 import type { DraftMove, DraftPart, DraftSubAction, DraftValue, OperationDraft, Timing } from "./draft.ts";
 import {
   extortLocation, fieldDomains, locationDomain, locationLimit, moveDomain, moveLimit, movingPiece, range, subActionDomains,
-  subActionId, subActionLimit, type FieldDomains, type MoveDomain,
+  subActionId, subActionLimit, trainOptions, type FieldDomains, type MoveDomain,
 } from "./draft-domains.ts";
-import { EMERGENCY, FACE, FLAG, MARKER, PIECE, TAG, TERRAIN, TRACK } from "./ids.ts";
+import { EMERGENCY, EUROPE_SPACE, FACE, FACTION, FLAG, MARKER, PIECE, TAG, TERRAIN, TRACK } from "./ids.ts";
 import { actionHandlers } from "./registry.ts";
 
 const EMPTY: ActionPart = { locations: [], perLocation: {} };
@@ -290,14 +290,44 @@ function activityOpen(rules: Ruleset, state: GameState, id: string): boolean {
   return true;
 }
 
+function minimumStateCost(rules: Ruleset, state: GameState, op: ActionHandler, draft: OperationDraft): number {
+  const fixed = requiredLocations(draft.op, op.id, draft.subActions.map(sub => sub.space));
+  const options = partOptions(draft, null, null, [], []);
+  return op.cost(rules, state, { locations: fixed.length === 0 ? [""] : fixed, perLocation: {} }, options);
+}
+
 /** None of these companion activities creates an Assault target or changes a Sweep area's terrain. */
 function operationFootprint(ctx: Context, op: ActionHandler, sa: ActionHandler | null): boolean {
   const { rules, state, draft } = ctx;
+  // State Special Activities never earn Resources for the Operation (06 ss2–3).
+  if (op.faction === FACTION.state && minimumStateCost(rules, state, op, draft) > resources(rules, state, FACTION.state)) return false;
   if (op.id === "pkk.march") {
     // A preceding SA can change faces, but cannot add Guerrillas or change posture before a roll (06 s5).
     if (draft.op.moves.some(m => count(state, m.from, PIECE.guerrilla) < (m.count ?? 1))) return false;
     const legal = locationDomain(rules, state, op.id);
     return legal.length > 0 && requiredLocations(draft.op, op.id, []).every(loc => legal.includes(loc));
+  }
+  if (op.id === "state.train") {
+    const legal = locationDomain(rules, state, op.id);
+    return legal.length > 0 && requiredLocations(draft.op, op.id, []).every(loc => {
+      if (!legal.includes(loc)) return false;
+      const fields = draft.op.fields[loc] ?? {};
+      const troops = Number(fields["troops"] ?? 0);
+      const police = Number(fields["police"] ?? 0);
+      const guards = Number(fields["count"] ?? 0);
+      const placeCount = troops + police;
+      const bothCountsSet = Object.hasOwn(fields, "troops") && Object.hasOwn(fields, "police");
+      if ((bothCountsSet && placeCount === 0) || placeCount > param(rules, "train.maxPlace", "number")
+        || troops > (state.pools[PIECE.troops]?.available ?? 0)
+        || police > (state.pools[PIECE.police]?.available ?? 0)
+        || guards > Math.min(param(rules, "train.maxGuards", "number"), state.pools[PIECE.guards]?.available ?? 0)) return false;
+      const options = trainOptions(rules, state, loc);
+      const option = fields["option"];
+      if (option !== undefined) return typeof option === "string" && options.includes(option);
+      if (Object.hasOwn(fields, "count")) return options.includes("guards");
+      if (Object.hasOwn(fields, "troops") || Object.hasOwn(fields, "police")) return options.includes("place");
+      return true;
+    });
   }
   if (op.id === "state.garrison") {
     // None of Garrison's companion activities moves or adds Police (06 s3).
@@ -337,6 +367,7 @@ function airSourcesCanSupply(ctx: Context, op: ActionHandler, timing: Timing): b
 function activityFootprint(ctx: Context, op: ActionHandler, sa: ActionHandler): boolean {
   const { rules, state, draft } = ctx;
   const fixed = requiredLocations(draft.sa, sa.id, []);
+  if (fixed.length > locationLimit(rules, state, sa.id)) return false;
   const known = rules.spaces.map(loc => loc.id);
   let domain = known;
   switch (sa.id) {
@@ -393,6 +424,21 @@ function witness(ctx: Context, op: ActionHandler, activity: ActionHandler | null
   const linked = activity !== null && linkedToOp(activity.id);
   const subSpaces = draft.subActions.map(sub => sub.space);
   const sawActivity = activity !== null;
+  // Rules 3.1, 3.3.1 and 4.3.3: no extra Rally location or spend can rescue an
+  // unchanged Europe track when the only two effects cancel out.
+  if (op.id === "pkk.rally" && activity?.id === "pkk.strike-collaborators" && draft.op.locations.includes(EUROPE_SPACE)) {
+    const projected = preview(r, s, exec => {
+      const rally = (): void => { adjustEurope(exec, param(r, "rally.europeGain", "number"), op.ruleRef); };
+      const strike = (): void => {
+        exec.apply({ type: "adjustTrack", track: TRACK.europe, delta: -param(r, "strike.europeLoss", "number"),
+          ruleRef: activity.ruleRef, assumptionRef: null });
+      };
+      if (timing === "before") strike();
+      rally();
+      if (timing === "after") strike();
+    });
+    if (projected.tracks[TRACK.europe] === s.tracks[TRACK.europe]) return false;
+  }
   const finish = (opPart: ActionPart, options: ActionOptions, on: GameState, saPart: ActionPart | null): boolean => {
     for (const subs of subActions({ ...ctx, state: on }, op.id, opPart.locations, draft.subActions)) {
       if (subs.length > 0 && !fits(r, on, op, opPart, { ...options, subActions: subs })) continue;
@@ -470,6 +516,8 @@ export function canComplete(rules: Ruleset, head: GameState, draft: OperationDra
   for (const extend of [false, true]) {
     for (const op of ops) {
       for (const sa of choices) {
+        const maxOp = draft.box === BOX.limitedOp ? 1 : locationLimit(rules, state, op.id);
+        if (requiredLocations(draft.op, op.id, draft.subActions.map(sub => sub.space)).length > maxOp) continue;
         if (sa !== null && sa.accompanies !== "any" && !sa.accompanies.includes(op.id)) continue;
         if (sa !== null && (!activityOpen(rules, state, sa.id) || !activityFootprint(ctx, op, sa))) continue;
         if (!operationFootprint(ctx, op, sa)) continue;

@@ -145,7 +145,6 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
   const toEvent = useCallback((e: PlanEvent): void => { dispatch({ ...e, owner: "event" }); }, []);
   /** The space last clicked, shown in the space detail. */
   const [factionGuide, setFactionGuide] = useState<MapDraftGuide | null>(null);
-  const [factionTargets, setFactionTargets] = useState<readonly string[] | null>(null);
   const [eventTargets, setEventTargets] = useState<readonly string[] | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -426,7 +425,10 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
     focusStore.set({ panel: "board", selectedSpace: id });
   };
   const selected = reviewStep === undefined
-    ? [...new Set([...plan[plan.target].locations, ...(mapGuide?.origin == null ? [] : [mapGuide.origin])])] : [];
+    ? [...new Set([
+      ...(mapGuide === null ? plan[plan.target].locations : [...plans.faction.op.locations, ...plans.faction.sa.locations]),
+      ...(mapGuide?.origin == null ? [] : [mapGuide.origin]),
+    ])] : [];
   const anchor = (): ReturnType<typeof defaultAnchor> =>
     defaultAnchor({ lastActionId: last.current.id, lastActionAt: last.current.at, now: Date.now(), draft: draft.current, selectedSpace: focusStore.get().selectedSpace });
   const invalidateReview = (): void => {
@@ -573,7 +575,7 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
           {review !== null && reviewStep !== undefined && cues !== undefined && <BotReviewPanel step={reviewStep} cues={cues} index={review.index} total={review.steps.length} onNext={advanceReview} onLocate={id => { mapControls.current?.frame([id]); }} />}
           <div className="panel map-panel">
             <div className="map-body">
-            <MapCanvas controls={mapControls} mode={mode} eligible={reviewStep !== undefined ? null : plans.active === "event" ? eventTargets : guided ? mapGuide?.available ?? [] : factionTargets} view={board} selected={selected} onSelect={select} changed={cues?.locations ?? changed} {...(cues === undefined ? { onDrag: (from: string, to: string) => {
+            <MapCanvas controls={mapControls} mode={mode} eligible={reviewStep !== undefined ? null : plans.active === "event" ? eventTargets : guided ? mapGuide?.available ?? [] : null} view={board} selected={selected} onSelect={select} changed={cues?.locations ?? changed} {...(cues === undefined ? { onDrag: (from: string, to: string) => {
               if (mapGuide !== null) mapGuide.drop(from, to);
               else if (!guided) dispatch({ type: "drag", from, to });
             }, ...(guided ? { legalRoutes: mapGuide?.routes ?? {}, onDragStart: (id: string) => { mapGuide?.start(id); } } : {}) } : { review: cues })} arrows={planArrows} lastMoves={lastMoves} />
@@ -602,7 +604,7 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
             </section>
           )}
           {botError !== null && <section className="panel" aria-label="Bot error"><p role="alert" className="bad">{botError}</p>{loadError === null && <button type="button" onClick={() => void retryBot()}>Retry</button>}</section>}
-          {!botTurn && legal.faction !== null && <FactionPanel key={sessionId + legal.faction} head={position} onMapGuide={setFactionGuide} mapActive={plans.active === "faction"} refreshHead={() => { void load(); }} onTargets={setFactionTargets} api={api} sessionId={sessionId} view={view} legal={legal} plan={plans.faction} dispatch={toFaction} onCommit={commit} onDraft={(c) => { draft.current = c; }} />}
+          {!botTurn && legal.faction !== null && <FactionPanel key={sessionId + legal.faction} head={position} onMapGuide={setFactionGuide} mapActive={plans.active === "faction"} refreshHead={() => { void load(); }} api={api} sessionId={sessionId} view={view} legal={legal} plan={plans.faction} dispatch={toFaction} onCommit={commit} onDraft={(c) => { draft.current = c; }} />}
           {(botTurn || view.status.phase === "pivotal" || view.status.phase === "propaganda") && <CardFace view={view} />}
           {botTurn ? null : view.status.phase === "pivotal" ? <PivotalPanel key={view.status.pending?.id} view={view} onCommit={c => void commit(c)} api={api} sessionId={sessionId} forms={legal.forms ?? []} plan={plans.event} dispatch={toEvent} onTargets={setEventTargets} onFreeAction={(open) => { dispatch({ type: "activate", owner: open ? "event" : "faction" }); }} /> : view.status.phase === "propaganda" ? (
             <>
