@@ -4,7 +4,8 @@
 import { Tip } from "../common/Tip.tsx";
 import { useEffect, useRef, useState, type ReactElement } from "react";
 import { confirmWarnings } from "../common/confirm.ts";
-import type { Api, AnyCommand, BoardView, CommandValidation, LegalChoices } from "../api.ts";
+import { ApiError, type Api, type AnyCommand, type BoardView, type CommandValidation, type DraftChoiceRequest, type DraftHead, type LegalChoices } from "../api.ts";
+import { draftFields, draftPart, useDraftChoice, type MapDraftGuide } from "./guidance.ts";
 import { words } from "../common/names.ts";
 import { FactionMark } from "../common/FactionMark.tsx";
 import { previewLine } from "../log/plain.ts";
@@ -14,6 +15,10 @@ import { Fields, PlanForm } from "./PlanForm.tsx";
 import { dragMode, perLocation, toCommand, type Draft, type PlanEvent, type PlanState, type Values } from "./plan.ts";
 
 export interface FactionPanelProps {
+  readonly head?: DraftHead;
+  readonly mapActive?: boolean;
+  readonly onMapGuide?: (guide: MapDraftGuide | null) => void;
+  readonly refreshHead?: () => void;
   readonly onTargets?: (ids: readonly string[] | null) => void;
   readonly api: Api;
   readonly sessionId: string;
@@ -22,7 +27,8 @@ export interface FactionPanelProps {
   /** The map-built part of the plan (spaces, values, moves), shared with the board. */
   readonly plan: PlanState;
   readonly dispatch: (event: PlanEvent) => void;
-  readonly onCommit: (command: AnyCommand) => void;
+  readonly onCommit: ((command: AnyCommand, head?: DraftHead) => boolean | Promise<boolean>)
+    | ((command: AnyCommand, head?: DraftHead) => void);
   readonly onDraft: (command: AnyCommand | null) => void;
 }
 
@@ -43,7 +49,7 @@ function OpTip({ action, disabled, text, children }: { readonly action: { readon
   );
 }
 
-export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dispatch, onCommit, onDraft }: FactionPanelProps) {
+export function FactionPanel({ head, mapActive = true, onMapGuide, refreshHead, onTargets, api, sessionId, view, legal, plan, dispatch, onCommit, onDraft }: FactionPanelProps) {
   const resume = view.status.pending?.resume;
   const faction = legal.faction ?? "";
   const actions = legal.actions ?? [];
@@ -51,6 +57,13 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
   const [op, setOp] = useState<string | null>(resume?.op ?? null);
   const [sa, setSa] = useState<string | null>(null);
   const [saTiming, setSaTiming] = useState<"before" | "after">("after");
+  const [activityOmitted, setActivityOmitted] = useState(false);
+  const [origin, setOrigin] = useState<string | null>(null);
+  const [pendingRoute, setPendingRoute] = useState<{ from: string; to: string; draftKey: string } | null>(null);
+  const [saving, setSaving] = useState(false);
+  const committing = useRef(false);
+  const [previewVersion, setPreviewVersion] = useState(0);
+  const [previewError, setPreviewError] = useState<string | null>(null);
   const [subSpaces, setSubSpaces] = useState<readonly string[]>([]);
   const [subValues, setSubValues] = useState<Readonly<Record<string, Values>>>({});
   const [validation, setValidation] = useState<{ key: string; rallyKey: string; result: CommandValidation } | null>(null);
@@ -60,7 +73,10 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
   const form = actions.find((a) => a.id === op);
   const sub = form?.subAction ?? null;
   const saForm = actions.find((a) => a.id === sa);
-  const targetIds = plan.target === "sa" ? saForm?.locations : form?.locations;
+  const guidesMarch = head !== undefined && form?.id === "pkk.march" && plan.target === "op";
+  const guidesExtort = head !== undefined && saForm?.id === "pkk.extort" && plan.target === "sa";
+  const mapGuided = mapActive && (guidesMarch || guidesExtort);
+  const targetIds = mapGuided ? undefined : plan.target === "sa" ? saForm?.locations : form?.locations;
   useEffect(() => { onTargets?.(targetIds ?? null); return () => {onTargets?.(null);}; }, [targetIds, onTargets]);
   const locations = plan.op.locations;
   const activeSubSpaces = subSpaces.filter(s => locations.includes(s));
@@ -68,16 +84,104 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
     const params = perLocation(sub.fields, subValues[space] ?? {}) as Record<string, number>;
     return sub.id === "agitate" && !Object.values(params).some(n => n > 0) ? [] : [{ action: sub.id, space, params }];
   });
+  const operationBox = box === "limitedOp" || box === "opOnly" || box === "opSa" ? box : null;
+  const guideDraft: DraftChoiceRequest["draft"] | null = operationBox === null ? null : {
+    faction,
+    box: operationBox,
+    ...(op === null ? {} : { operation: op }),
+    ...(sa === null ? (activityOmitted ? { activity: null } : {}) : {
+      activity: sa, timing: saForm?.timing ?? saTiming,
+    }),
+    op: draftPart(form?.fields ?? [], plan.op),
+    sa: draftPart(saForm?.fields ?? [], plan.sa),
+    subActions: sub === null ? [] : activeSubSpaces.map(space => ({ space, fields: draftFields(sub.fields, subValues[space] ?? {}) })),
+  };
+  const request = (step: DraftChoiceRequest["step"], draft = guideDraft): DraftChoiceRequest | null =>
+    head === undefined || draft === null || !mapActive || saving ? null : { head, draft, step };
+  const picker = useDraftChoice(api, sessionId, faction === "pkk" ? request({ kind: "operation" }) : null, refreshHead).reply;
+  const activities = useDraftChoice(api, sessionId, faction === "pkk" && box === "opSa" && op !== null
+    ? request({ kind: "activity" }) : null, refreshHead).reply;
+  const timing = useDraftChoice(api, sessionId, sa === "pkk.extort" ? request({ kind: "timing" }) : null, refreshHead).reply;
+  const effectiveTiming = sa === "pkk.extort" && timing !== null && !timing.values.includes(saTiming)
+    ? (timing.values[0] === "before" ? "before" : saTiming) : saTiming;
+  useEffect(() => { if (effectiveTiming !== saTiming) setSaTiming(effectiveTiming); }, [effectiveTiming, saTiming]);
+
+  const choices = useDraftChoice(api, sessionId, !mapGuided ? null : request(guidesMarch
+    ? { kind: "route", side: "op" } : { kind: "location", side: "sa" }), refreshHead);
+  const routes = guidesMarch ? choices.reply?.routes ?? {} : null;
+  const available = guidesMarch && origin !== null ? routes?.[origin] ?? [] : choices.reply?.values.filter((id): id is string => typeof id === "string") ?? [];
+  const routeKey = JSON.stringify([head, guideDraft]);
+  const pending = pendingRoute?.draftKey === routeKey ? pendingRoute : null;
+  const pendingDraft = guideDraft !== null && pending !== null ? {
+    ...guideDraft, op: { ...guideDraft.op, moves: [...guideDraft.op.moves, { from: pending.from, to: pending.to }] },
+  } : null;
+  const index = (pendingDraft?.op.moves.length ?? 0) - 1;
+  const counts = useDraftChoice(api, sessionId, pendingDraft === null ? null
+    : request({ kind: "moveField", side: "op", index, field: "count" }, pendingDraft), refreshHead);
+  const count = counts.reply?.values.find(n => typeof n === "number");
+  const faceDraft = pendingDraft === null || typeof count !== "number" ? null : {
+    ...pendingDraft, op: { ...pendingDraft.op, moves: pendingDraft.op.moves.map((move, i) => i === index ? { ...move, count } : move) },
+  };
+  const faces = useDraftChoice(api, sessionId, faceDraft === null ? null
+    : request({ kind: "moveField", side: "op", index, field: "face" }, faceDraft), refreshHead);
+  const face = faces.reply?.values[0];
+  useEffect(() => {
+    if (typeof count === "number" && (face === null || typeof face === "string") && pending !== null) {
+      dispatch({ type: "route", side: "op", origin: pending.from, destination: pending.to, count, face });
+      setPendingRoute(null);
+      setOrigin(null);
+    }
+  }, [pending, count, face]);
+
+  const drop = (from: string, to: string): void => {
+    if (!mapGuided || pending !== null || (origin !== null && origin !== from) || !routes?.[from]?.includes(to)) return;
+    setOrigin(from);
+    setPendingRoute({ from, to, draftKey: routeKey });
+  };
+  const mapHandlers = useRef<MapDraftGuide | null>(null);
+  mapHandlers.current = head === undefined || !mapGuided ? null : {
+    head,
+    available,
+    origin: guidesMarch ? origin : null,
+    routes: origin === null || routes === null ? routes : { [origin]: routes[origin] ?? [] },
+    start: from => {
+      if (guidesMarch && pending === null && (origin === null || origin === from) && routes?.[from] !== undefined) setOrigin(from);
+    },
+    drop,
+    select: id => {
+      if (pending !== null) return;
+      if (guidesMarch) {
+        if (origin === id) setOrigin(null);
+        else if (origin !== null && routes?.[origin]?.includes(id)) drop(origin, id);
+        else if (routes?.[id] !== undefined && origin === null) setOrigin(id);
+      } else if (guidesExtort && (available.includes(id) || plan.sa.locations.includes(id))) {
+        dispatch({ type: "click", id, add: true });
+      }
+    },
+  };
+  const mapKey = JSON.stringify(mapHandlers.current);
+  useEffect(() => {
+    const guide = mapHandlers.current;
+    onMapGuide?.(guide === null ? null : {
+      ...guide,
+      select: (id, add) => mapHandlers.current?.select(id, add),
+      start: id => mapHandlers.current?.start(id),
+      drop: (from, to) => mapHandlers.current?.drop(from, to),
+    });
+    return () => { onMapGuide?.(null); };
+  }, [mapKey, onMapGuide]);
+  useEffect(() => { setOrigin(null); setPendingRoute(null); }, [op, sa, box, plan.target, mapActive]);
+
   const draft: Draft | null =
     box === null || op === null
       ? null
       : {
           box, op, plan,
-          sa: sa === null ? null : { action: sa, timing: saForm?.timing ?? saTiming },
+          sa: sa === null ? null : { action: sa, timing: saForm?.timing ?? effectiveTiming },
           subActions,
         };
   const command = draft === null ? null : toCommand(faction, draft, actions);
-  const key = JSON.stringify(command);
+  const key = JSON.stringify([head, command, previewVersion]);
   const rallyKey = JSON.stringify([box, op, plan.op, sa, saTiming, plan.sa]);
   const result = validation?.key === key ? validation.result : null;
   const rallyControls = validation?.rallyKey === rallyKey ? validation.result.rallyAgitation : undefined;
@@ -91,12 +195,19 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
 
   useEffect(() => {
     onDraft(command);
+    setPreviewError(null);
     if (command === null) {
       setValidation(null);
       return;
     }
     let live = true;
-    void api.validate(sessionId, command).then((r) => { if (live) setValidation({ key, rallyKey, result: r }); });
+    const check = head === undefined ? api.validate(sessionId, command) : api.validate(sessionId, command, head);
+    void check.then(r => { if (live) setValidation({ key, rallyKey, result: r }); }).catch((error: unknown) => {
+      if (!live) return;
+      setValidation(null);
+      setPreviewError(error instanceof Error ? error.message : "Could not validate the plan.");
+      if (error instanceof ApiError && error.status === 409) refreshHead?.();
+    });
     return () => { live = false; };
     // The command is rebuilt each render; `key` is its stable identity, so it is the only dependency.
   }, [key]);
@@ -111,39 +222,46 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
     setOp(resume?.op ?? null);
     setSa(null);
     setSaTiming("after");
+    setActivityOmitted(false);
+    setPendingRoute(null);
+    setOrigin(null);
     setSubSpaces([]);
     setSubValues({});
     dispatch({ type: "reset" });
   };
-  // The key listener is registered once and reads the latest render through this ref, so a key
-  // pressed right after a validation result arrives never sees an older plan.
-  const latest = useRef({ command, result, onCommit, clear });
-  latest.current = { command, result, onCommit, clear };
-  // Enter commits a valid plan and Esc clears it, anywhere on the page except the note bar.
+  const attempt = (): void => {
+    if (command === null || result?.ok !== true || committing.current || pending !== null || !confirmWarnings(result.warnings)) return;
+    committing.current = true;
+    setSaving(true);
+    void Promise.resolve(head === undefined ? onCommit(command) : onCommit(command, head)).then(success => {
+      if (success !== false) clear();
+      else { setValidation(null); setPreviewVersion(n => n + 1); }
+    }).catch((error: unknown) => {
+      setPreviewError(error instanceof Error ? error.message : "Could not commit the plan.");
+    }).finally(() => { committing.current = false; setSaving(false); });
+  };
+  const latest = useRef({ attempt, clear });
+  latest.current = { attempt, clear };
   useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      const target = e.target instanceof Element ? e.target : null;
-      if (target instanceof HTMLElement && (["INPUT","TEXTAREA","SELECT"].includes(target.tagName) || target.isContentEditable)) return;
-      const { command, result, onCommit, clear } = latest.current;
-      // The browser owns Escape while fullscreen is active; keep the unfinished plan.
-      if (e.key === "Escape" && document.fullscreenElement) return;
-      if (e.key === "Escape") clear();
-      // Enter commits only from the page itself. Buttons and map spaces keep Enter for their own action.
-      if (target !== null && target !== document.body) return;
-      if (e.key === "Enter" && command !== null && result?.ok === true) {
-        e.preventDefault();
-        if (!confirmWarnings(result.warnings)) return;
-        onCommit(command);
-        clear();
+    const onKey = (event: KeyboardEvent): void => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target instanceof HTMLElement && (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) || target.isContentEditable)) return;
+      if (event.key === "Escape" && !committing.current && !document.fullscreenElement) latest.current.clear();
+      if (event.key === "Enter" && (target === null || target === document.body)) {
+        event.preventDefault();
+        latest.current.attempt();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => { window.removeEventListener("keydown", onKey); };
   }, []);
   const pickBox = (b: string): void => {
-    if (b === "pass") onCommit({ type: "Pass", faction });
+    if (b === "pass") void onCommit({ type: "Pass", faction });
     else if (b === "event") document.getElementById("event-panel")?.focus();
-    else setBox(b);
+    else if (b !== box) {
+      clear();
+      setBox(b);
+    }
   };
 
   const spaceName = (id: string): string => view.spaces.find((s) => s.id === id)?.name ?? words(id);
@@ -172,22 +290,33 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
       <EligibilityTrack legal={legal} view={view} picked={box} onPick={pickBox} />
       {box === "limitedOp" && view.status.ceasefireDeclare && (
         <div className="row" aria-label="Ceasefire">
-          <button type="button" title={DECLARE_TEXT} onClick={() => { onCommit({ type: "DeclareCeasefire", faction }); clear(); }}>Declare Ceasefire</button>
+          <button type="button" title={DECLARE_TEXT} onClick={() => { void onCommit({ type: "DeclareCeasefire", faction }); clear(); }}>Declare Ceasefire</button>
           <span className="muted">{DECLARE_TEXT}</span>
         </div>
       )}
       {box !== null && OP_BOXES.includes(box) && (
         <ul className="operation-list" aria-label="Operations">
-          {actions.filter((a) => a.kind === "op").map((a) => (
+          {actions.filter((a) => a.kind === "op").map((a) => {
+            const blocked = a.id === "pkk.march" && head !== undefined ? picker?.values.includes(a.id) !== true : !a.ok && box !== "opSa";
+            return (
             <li key={a.id}>
-              <OpTip action={a} disabled={!a.ok && box !== "opSa"} text={a.ok || box !== "opSa" ? a.summary : `${a.summary} No legal standalone plan; a preceding SA may make one.`}>
-                <button type="button" disabled={!a.ok && box !== "opSa"} aria-pressed={op === a.id} onClick={() => { setOp(a.id); }}>
+              <OpTip action={a} disabled={blocked} text={a.ok || box !== "opSa" ? a.summary : `${a.summary} No legal standalone plan; a preceding SA may make one.`}>
+                <button type="button" disabled={blocked} aria-pressed={op === a.id} onClick={() => {
+                  if (a.id !== op) {
+                    setSa(null);
+                    setActivityOmitted(false);
+                    dispatch({ type: "reset" });
+                    setSubSpaces([]);
+                    setSubValues({});
+                    setOp(a.id);
+                  }
+                }}>
                   {a.label}
                 </button>
               </OpTip>{" "}
               <span className="muted">{a.cost}</span> {a.ok ? <Tip text={a.locations.map(spaceName).join(", ")}><span tabIndex={0}>OK{a.locations.length === 0 ? "" : ` in ${where(a.locations)}`}</span></Tip> : <span className="bad">{a.reason}</span>}
             </li>
-          ))}
+          ); })}
         </ul>
       )}
       {form !== undefined && (
@@ -197,7 +326,14 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
               <span className="stepper-label">SA</span>
               {actions.filter((a) => a.kind === "sa").map((a) => (
                 <Tip key={a.id} heading={a.label} text={a.summary}>
-                  <button type="button" aria-pressed={sa === a.id} onClick={() => { setSa(sa === a.id ? null : a.id); dispatch({ type: "clear", side: "sa" }); }}>
+                  <button type="button" aria-pressed={sa === a.id}
+                    disabled={a.id === "pkk.extort" && head !== undefined && activities?.values.includes(sa === a.id ? null : a.id) !== true}
+                    onClick={() => {
+                      setActivityOmitted(sa === a.id);
+                      setSa(sa === a.id ? null : a.id);
+                      setSaTiming("after");
+                      dispatch({ type: "clear", side: "sa" });
+                    }}>
                     {a.label}
                   </button>
                 </Tip>
@@ -207,15 +343,27 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
           {saForm !== undefined && saForm.timing === undefined && (
             <div className="row" role="group" aria-label="SA timing">
               <span className="stepper-label">SA timing</span>
-              <button type="button" aria-pressed={saTiming === "before"} onClick={() => { setSaTiming("before"); }}>
+              <button type="button" aria-pressed={effectiveTiming === "before"} disabled={sa === "pkk.extort" && head !== undefined && timing?.values.includes("before") !== true} onClick={() => { setSaTiming("before"); }}>
                 Before the Op
               </button>
-              <button type="button" aria-pressed={saTiming === "after"} onClick={() => { setSaTiming("after"); }}>
+              <button type="button" aria-pressed={effectiveTiming === "after"} disabled={sa === "pkk.extort" && head !== undefined && timing?.values.includes("after") !== true} onClick={() => { setSaTiming("after"); }}>
                 After the Op
               </button>
             </div>
           )}
-          <PlanForm view={view} faction={faction} op={form} sa={saForm} plan={plan} dispatch={dispatch} />
+          {mapGuided && <p role="status">
+            {choices.error ?? (pending !== null
+              ? counts.error ?? faces.error ?? "Checking the move."
+              : choices.reply === null ? "Checking legal choices."
+                : available.length === 0 ? "No more legal choices. Go back or clear the action."
+                  : guidesMarch ? (origin === null ? "Choose a legal origin." : "Choose a legal destination.") : "Choose an Extort territory.")}
+          </p>}
+          {mapGuided && (origin !== null || pending !== null || guidesExtort) && <button type="button" onClick={() => {
+            if (guidesExtort) dispatch({ type: "target", target: "op" });
+            setOrigin(null);
+            setPendingRoute(null);
+          }}>Back</button>}
+          <PlanForm view={view} faction={faction} op={form} sa={saForm} plan={plan} dispatch={dispatch} {...(head !== undefined && guideDraft !== null && form.id === "pkk.march" ? { guidance: { api, sessionId, head, draft: guideDraft } } : {})} />
           {form.subAction !== null && locations.length > 0 && (
             <div className="row" role="group" aria-label="Sub-action">
               <span className="stepper-label">{words(form.subAction.id)} in</span>
@@ -238,6 +386,7 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
           )}
         </>
       )}
+      {previewError !== null && <p role="alert">{previewError}</p>}
       {result !== null && (
         <div aria-label="Validation">
           {result.violations.map((v, i) => (
@@ -257,10 +406,10 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
         </div>
       )}
       <div className="row">
-        <button type="button" className="primary" disabled={command === null || result?.ok !== true} onClick={() => { if (command !== null && confirmWarnings(result?.warnings ?? [])) { onCommit(command); clear(); } }}>
+        <button type="button" className="primary" disabled={command === null || result?.ok !== true || saving || pending !== null} onClick={attempt}>
           Commit (Enter)
         </button>
-        <button type="button" onClick={clear}>
+        <button type="button" disabled={saving} onClick={clear}>
           Clear (Esc)
         </button>
       </div>

@@ -83,6 +83,8 @@ export interface BoardProps {
   readonly review?: { readonly removed: readonly string[]; readonly pieces: readonly { readonly space: string; readonly piece: string; readonly face?: string }[] };
   /** A drag from one space to another (UC-5). */
   readonly onDrag?: (from: string, to: string) => void;
+  readonly onDragStart?: (origin: string) => void;
+  readonly legalRoutes?: Readonly<Record<string, readonly string[]>>;
   /** Planned moves, drawn as arrows with their piece count. */
   readonly arrows?: readonly { readonly from: string; readonly to: string; readonly count: number }[];
   /** The last bot action's moves, drawn like planned moves (R1.3). */
@@ -235,7 +237,7 @@ function EuropeTrack({ track, onReveal, highlighted }: { readonly track: BoardVi
   </g>;
 }
 
-export function Board({ view, selected, onSelect, changed = [], review, onDrag, arrows = [], lastMoves = [], mode = "full", eligible = null, camera = {zoom:1,x:0,y:0}, onPan, onZoom, onReveal }: BoardProps) {
+export function Board({ view, selected, onSelect, changed = [], review, onDrag, onDragStart, legalRoutes, arrows = [], lastMoves = [], mode = "full", eligible = null, camera = {zoom:1,x:0,y:0}, onPan, onZoom, onReveal }: BoardProps) {
   const cells = regionCells(view.spaces);
   const spaces = view.spaces.filter(s => !isEuropeTrack(s));
   const europe = view.spaces.find(isEuropeTrack);
@@ -248,7 +250,7 @@ export function Board({ view, selected, onSelect, changed = [], review, onDrag, 
   const bw = base.w / camera.zoom;
   const bh = base.h / camera.zoom;
 
-  const [grab, setGrab] = useState<{ from: string; at: Pt | null } | null>(null);
+  const [grab, setGrab] = useState<{ from: string; at: Pt | null; moved: boolean } | null>(null);
   /** The space the tooltip describes, and the screen point it sits beside. */
   const [tip, setTip] = useState<string | null>(null);
   const tipAt = useRef<Pt>({ x: 0, y: 0 });
@@ -357,7 +359,31 @@ export function Board({ view, selected, onSelect, changed = [], review, onDrag, 
       role="img"
       aria-label="Board"
       className={`map mode-${mode}${grab === null ? "" : " dragging"}${review === undefined ? "" : " review-map"}`}
-      onPointerMove={(e) => { if (Math.hypot(e.clientX - longPressAt.current.clientX, e.clientY - longPressAt.current.clientY) > LONG_PRESS_SLOP) endLongPress(); if (panning) { const last = lastPointer.current; lastPointer.current = { x: e.clientX, y: e.clientY }; if (last !== null) { const scale = pixelsPerUnit(e.currentTarget); onPan?.((last.x - e.clientX) / scale, (last.y - e.clientY) / scale); } return; } if (grab !== null) setGrab({ ...grab, at: toMap(e.currentTarget, e) }); }}
+      onPointerMove={e => {
+        if (Math.hypot(e.clientX - longPressAt.current.clientX, e.clientY - longPressAt.current.clientY) > LONG_PRESS_SLOP) endLongPress();
+        if (panning) {
+          const last = lastPointer.current;
+          lastPointer.current = { x: e.clientX, y: e.clientY };
+          if (last !== null) {
+            const scale = pixelsPerUnit(e.currentTarget);
+            onPan?.((last.x - e.clientX) / scale, (last.y - e.clientY) / scale);
+          }
+          return;
+        }
+        if (grab === null) return;
+        if (!grab.moved && legalRoutes !== undefined) {
+          onDragStart?.(grab.from);
+          try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } catch {
+            // Capture is unavailable for a synthetic event or an inactive pointer.
+          }
+        }
+        const hit = legalRoutes === undefined ? null : spaceAt(e);
+        const at = legalRoutes === undefined ? toMap(e.currentTarget, e)
+          : hit !== null && legalRoutes[grab.from]?.includes(hit) === true ? centre(hit) : null;
+        setGrab({ ...grab, at, moved: true });
+      }}
       onClickCapture={(e) => {
         if (skipClick.current) { e.preventDefault(); e.stopPropagation(); skipClick.current = false; return; }
         const id = spaceOf(e.target)?.getAttribute("data-space");
@@ -371,7 +397,14 @@ export function Board({ view, selected, onSelect, changed = [], review, onDrag, 
         if (grab === null) return;
         const to = spaceAt(e);
         setGrab(null);
-        if (to !== null && to !== grab.from) onDrag?.(grab.from, to);
+        if (legalRoutes !== undefined && (grab.moved || (to !== null && to !== grab.from))) {
+          skipClick.current = true;
+          window.setTimeout(() => { skipClick.current = false; }, 0);
+          if (!grab.moved) onDragStart?.(grab.from);
+          if (to !== null && legalRoutes[grab.from]?.includes(to) === true) onDrag?.(grab.from, to);
+        } else if (legalRoutes === undefined && to !== null && to !== grab.from) {
+          onDrag?.(grab.from, to);
+        }
       }}
     >
       <defs>
@@ -395,7 +428,7 @@ export function Board({ view, selected, onSelect, changed = [], review, onDrag, 
           changed={changed.includes(s.id)}
           removed={review?.removed.includes(s.id) ?? false}
           onSelect={onSelect}
-          onGrab={(id) => { if (onDrag !== undefined) setGrab({ from: id, at: null }); }}
+          onGrab={id => { if (onDrag !== undefined && (legalRoutes === undefined || legalRoutes[id] !== undefined)) setGrab({ from: id, at: null, moved: false }); }}
         />
       ))}
       {cells.geographic && <AtlasGeography />}

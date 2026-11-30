@@ -39,6 +39,7 @@ export type DragMode = "into" | "both" | "route" | null;
 export type PlanEvent =
   | { readonly type: "click"; readonly id: string; readonly add: boolean }
   | { readonly type: "drag"; readonly from: string; readonly to: string }
+  | { readonly type: "route"; readonly side: Side; readonly origin: string; readonly destination: string; readonly count: number; readonly face: string | null }
   | { readonly type: "modes"; readonly op: DragMode; readonly sa: DragMode }
   | { readonly type: "target"; readonly target: Side }
   | { readonly type: "value"; readonly side: Side; readonly loc: string; readonly key: string; readonly value: string }
@@ -73,6 +74,19 @@ export function planReducer(state: PlanState, event: PlanEvent): PlanState {
       return { ...state, [state.target]: click(state[state.target], event.id, event.add) };
     case "drag":
       return { ...state, [state.target]: drag(state[state.target], event.from, event.to, state.modes[state.target]) };
+    case "route": {
+      const part = state[event.side];
+      const mode = state.modes[event.side];
+      if (mode === null || event.origin === event.destination) return state;
+      const loc = mode === "route" ? (part.locations[0] ?? event.destination) : event.destination;
+      const locations = [...new Set([...part.locations, loc, ...(mode === "both" ? [event.origin] : [])])];
+      const move = {
+        from: event.origin, count: event.count,
+        ...(mode === "route" && loc !== event.destination ? { to: event.destination } : {}),
+        ...(event.face === null ? {} : { face: event.face }),
+      };
+      return { ...state, [event.side]: { ...part, locations, moves: { ...part.moves, [loc]: [...(part.moves[loc] ?? []), move] } } };
+    }
     case "modes": {
       if (state.modes.op === event.op && state.modes.sa === event.sa) return state;
       // Moves follow the drag mode they were built for (a Garrison route has a `to` that Sweep or

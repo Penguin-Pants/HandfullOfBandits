@@ -41,7 +41,7 @@ import { codeFingerprint } from "../package/fingerprint.ts";
 import type { Cause } from "./cause.ts";
 import { enrichEntry, reviewSteps, type BotReview } from "./bot-review.ts";
 import { queryDraftChoices } from "../engine/coin/ops/draft-choices.ts";
-import { withinDraftLimits, type DraftChoiceReply, type DraftChoiceRequest } from "./draft-choices.ts";
+import { withinDraftLimits, type DraftChoiceReply, type DraftChoiceRequest, type DraftHead } from "./draft-choices.ts";
 import { operationState } from "../engine/coin/ops/choose-operation.ts";
 import { formsFor } from "./forms.ts";
 import { filterRows, reviewRow, type ReviewFilter, type ReviewRow } from "./review.ts";
@@ -429,8 +429,12 @@ export class SessionService {
     return replaySteps(this.engine, ruleset, row.scenario_id, row.seed, startHash, steps)?.id ?? null;
   }
 
-  validateCommand(sessionId: string, command: AnyCommand): CommandValidation {
-    const { head, ruleset } = this.session(sessionId);
+  validateCommand(sessionId: string, command: AnyCommand, expected?: DraftHead): CommandValidation {
+    const { session, head, ruleset } = this.session(sessionId);
+    if (expected !== undefined) {
+      this.checkReviewBranch(session, expected.branchId);
+      this.checkHead(head, expected.actionId, expected.stateHash);
+    }
     const result = this.engine.validate(ruleset, head.state, command);
     const position = rallyAgitationPosition(ruleset, head.state, command);
     if (position === null) return result;

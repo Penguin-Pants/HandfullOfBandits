@@ -1,9 +1,10 @@
 // Plan form (UC-5): the spaces, moves and choices of one action and its SA, all by mouse. Map
 // clicks pick spaces, a drag on the map adds a move, steppers set counts, buttons set choices.
-import type { BoardView, FormField } from "../api.ts";
+import type { Api, BoardView, DraftChoiceRequest, DraftHead, FormField } from "../api.ts";
 import { words } from "../common/names.ts";
 import { Stepper } from "../common/Stepper.tsx";
-import { dragMode, type PlanEvent, type PlanState, type Side, type Values } from "./plan.ts";
+import { useDraftChoice } from "./guidance.ts";
+import { dragMode, type Move, type PlanEvent, type PlanState, type Side, type Values } from "./plan.ts";
 
 /** Choice buttons for a fixed list of options; the pressed one is the value. */
 export function Choice({ label, name = label, options, value, onChange }: { readonly label: string; readonly name?: string; readonly options: readonly string[]; readonly value: string; readonly onChange: (v: string) => void }) {
@@ -31,8 +32,39 @@ export function Fields({ fields, values, onChange, at }: { readonly fields: read
   );
 }
 
+interface FieldGuide {
+  readonly api: Api;
+  readonly sessionId: string;
+  readonly head: DraftHead;
+  readonly draft: DraftChoiceRequest["draft"];
+}
+
+function MoveFieldChoices({ guide, side, loc, move, index, label, dispatch }: {
+  readonly guide: FieldGuide; readonly side: Side; readonly loc: string; readonly move: Move;
+  readonly index: number; readonly label: string; readonly dispatch: (event: PlanEvent) => void;
+}) {
+  const { api, sessionId, head, draft } = guide;
+  const offset = draft[side].locations.slice(0, draft[side].locations.indexOf(loc))
+    .reduce((total, id) => total + draft[side].moves.filter(m => m.to === id).length, 0);
+  const counts = useDraftChoice(api, sessionId, { head, draft, step: { kind: "moveField", side, index: offset + index, field: "count" } }).reply?.values ?? [];
+  const faces = useDraftChoice(api, sessionId, { head, draft, step: { kind: "moveField", side, index: offset + index, field: "face" } }).reply?.values ?? [];
+  return <>
+    <Stepper label="Pieces" name={"Pieces " + label} value={String(move.count)}
+      allowed={counts.flatMap(count => typeof count === "number" ? [String(count)] : [])}
+      onChange={count => { dispatch({ type: "move", side, loc, index, count: Number(count) }); }} />
+    <span className="choice" role="group" aria-label={"Face " + label}>
+      <span className="stepper-label">Face</span>
+      {faces.map(face => (face === null || typeof face === "string") && <button type="button" key={face ?? ""}
+        aria-pressed={face === (move.face ?? null)} onClick={() => { dispatch({ type: "move", side, loc, index, count: move.count, face }); }}>
+        {face === null ? "Any face" : words(face)}
+      </button>)}
+    </span>
+  </>;
+}
+
 export interface PlanFormProps {
   readonly view: BoardView;
+  readonly guidance?: FieldGuide;
   readonly faction: string;
   readonly op: { readonly id: string; readonly label: string; readonly fields: readonly FormField[]; readonly summary?: string };
   readonly sa?: { readonly id: string; readonly label: string; readonly fields: readonly FormField[]; readonly summary?: string } | undefined;
@@ -40,7 +72,7 @@ export interface PlanFormProps {
   readonly dispatch: (event: PlanEvent) => void;
 }
 
-export function PlanForm({ view, faction, op, sa, plan, dispatch }: PlanFormProps) {
+export function PlanForm({ view, faction, op, sa, plan, dispatch, guidance }: PlanFormProps) {
   const name = (id: string): string => view.spaces.find((s) => s.id === id)?.name ?? words(id);
   /** Faces this faction's mobile pieces can show, from the piece data: a preceding SA can flip
    * pieces, so the faces at the origin now are not the limit. */
@@ -75,8 +107,12 @@ export function PlanForm({ view, faction, op, sa, plan, dispatch }: PlanFormProp
                   <span>
                     {name(m.from)} → {name(m.to ?? loc)}
                   </span>
+                  {guidance !== undefined && form.id === "pkk.march"
+                    ? <MoveFieldChoices guide={guidance} side={side} loc={loc} move={m} index={index} label={label} dispatch={dispatch} />
+                    : <>
                   <Stepper label="Pieces" name={`Pieces ${label}`} value={String(m.count)} onChange={(v) => { dispatch({ type: "move", side, loc, index, count: Number(v) }); }} />
                   {options.length > 0 && <Choice label="Face" name={`Face ${label}`} options={options} value={m.face ?? ""} onChange={(v) => { dispatch({ type: "move", side, loc, index, count: m.count, face: v === "" ? null : v }); }} />}
+                    </>}
                   <button type="button" aria-label={`Remove move ${label}`} onClick={() => { dispatch({ type: "move", side, loc, index, count: 0 }); }}>
                     ✕
                   </button>

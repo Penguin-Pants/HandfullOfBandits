@@ -98,6 +98,9 @@ describe("HTTP API (P2-11)", () => {
       expect((await call("POST", `${url}/draft-choices`, stale)).status).toBe(409);
     }
     expect((await call("POST", `${url}/draft-choices`, { ...payload, step: { kind: "route" } })).status).toBe(400);
+    const preview = { command: { type: "Advance" }, head: payload.head };
+    expect((await call("POST", `${url}/validate`, preview)).status).toBe(200);
+    expect((await call("POST", `${url}/validate`, { ...preview, head: { ...preview.head, stateHash: "stale" } })).status).toBe(409);
     expect((await call<{ head: HeadView }>("GET", url)).body.head).toMatchObject(before.head);
     expect((await call("GET", `${url}/history`)).body).toEqual(history);
   });

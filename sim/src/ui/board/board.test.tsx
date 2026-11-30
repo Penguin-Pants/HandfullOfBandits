@@ -414,6 +414,32 @@ describe("map drag (UC-5)", () => {
     expect(onDrag).toHaveBeenCalledWith("hakkari", "sirnak");
   });
 
+  it("snaps the live arrow only to a legal destination and ignores illegal or cancelled drops", () => {
+    const onDrag = vi.fn();
+    const onDragStart = vi.fn();
+    render(<Board view={view} selected={[]} onSelect={vi.fn()} onDrag={onDrag} onDragStart={onDragStart} legalRoutes={{ hakkari: ["sirnak"] }} />);
+    const origin = screen.getByRole("button", { name: "Hakkari" });
+    const legal = screen.getByRole("button", { name: "Şırnak" });
+    const illegal = screen.getByRole("button", { name: "Van City" });
+    const arrows = screen.getByLabelText("Planned moves");
+    fireEvent.pointerDown(origin, { button: 0 });
+    fireEvent.pointerMove(legal);
+    expect(arrows.querySelector("line")).not.toBeNull();
+    fireEvent.pointerMove(illegal);
+    expect(arrows.querySelector("line")).toBeNull();
+    fireEvent.pointerUp(illegal);
+    expect(onDragStart).toHaveBeenCalledWith("hakkari");
+    expect(onDrag).not.toHaveBeenCalled();
+    fireEvent.pointerDown(origin, { button: 0 });
+    fireEvent.pointerMove(legal);
+    fireEvent.pointerCancel(legal);
+    expect(onDrag).not.toHaveBeenCalled();
+    fireEvent.pointerDown(origin, { button: 0 });
+    fireEvent.pointerMove(legal);
+    fireEvent.pointerUp(legal);
+    expect(onDrag).toHaveBeenCalledWith("hakkari", "sirnak");
+  });
+
   it("draws an arrow with the piece count for each planned move", () => {
     render(<Board view={view} selected={[]} onSelect={vi.fn()} arrows={[{ from: "hakkari", to: "sirnak", count: 3 }]} />);
     const moves = screen.getByLabelText("Planned moves");

@@ -6,9 +6,9 @@ import { Stepper } from "./Stepper.tsx";
 
 afterEach(cleanup);
 
-function Harness({ blank, max }: { blank?: string; max?: number }) {
+function Harness({ blank, max, allowed }: { blank?: string; max?: number; allowed?: readonly string[] }) {
   const [v, setV] = useState("");
-  return <Stepper label="Guards" value={v} onChange={setV} {...(max === undefined ? {} : { max })} {...(blank === undefined ? {} : { blank })} />;
+  return <Stepper label="Guards" value={v} onChange={setV} {...(max === undefined ? {} : { max })} {...(blank === undefined ? {} : { blank })} {...(allowed === undefined ? {} : { allowed })} />;
 }
 
 describe("Stepper (UC-5)", () => {
@@ -35,6 +35,21 @@ describe("Stepper (UC-5)", () => {
     fireEvent.click(screen.getByRole("button", { name: "More Guards" }));
     expect(out()).toBe("1");
     fireEvent.click(screen.getByRole("button", { name: "Less Guards" }));
+    fireEvent.click(screen.getByRole("button", { name: "Less Guards" }));
+    expect(out()).toBe("max");
+  });
+
+  it("steps through the current legal values, including gaps and the default", () => {
+    render(<Harness blank="max" allowed={["", "2", "5"]} />);
+    const out = (): string => screen.getByRole("group", { name: "Guards" }).querySelector("output")?.textContent ?? "";
+    expect(out()).toBe("max");
+    fireEvent.click(screen.getByRole("button", { name: "More Guards" }));
+    expect(out()).toBe("2");
+    fireEvent.click(screen.getByRole("button", { name: "More Guards" }));
+    expect(out()).toBe("5");
+    expect(screen.getByRole<HTMLButtonElement>("button", { name: "More Guards" }).disabled).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Less Guards" }));
+    expect(out()).toBe("2");
     fireEvent.click(screen.getByRole("button", { name: "Less Guards" }));
     expect(out()).toBe("max");
   });

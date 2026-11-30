@@ -6,12 +6,12 @@ Show every choice that can lead to a legal State or PKK Operation or Special Act
 
 Use the existing rules and `ChooseOperation` command format. Add a read-only query for choices during draft entry. The query uses the same validation as submission. Keep draft guidance in memory. Use the existing map controls, board geometry and selection border.
 
-**Implementation status.** Phase 1 complete. Phases 2 to 4 remain open. There are no open product decisions or confirmed out-of-scope defects.
+**Implementation status.** Phases 1 and 2 complete. Phases 3 and 4 remain open. There are no open product decisions or confirmed out-of-scope defects.
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
 | 1 | Complete | Draft API and handler coverage. Type check, lint and 1,969 tests passed. |
-| 2 | Open | March and Extort integration and submission recovery. |
+| 2 | Complete | March, Extort, command guards and stale-response recovery. Full suite and focused retest passed. |
 | 3 | Open | All action and field controls. |
 | 4 | Open | Map cues, browser checks and player instructions. |
 
@@ -69,6 +69,10 @@ Use the existing rules and `ChooseOperation` command format. Add a read-only que
 **Acceptance criteria.** AC-02 and AC-03 for choice sets, draft changes and drag behaviour. AC-05 for March and Extort.
 
 **Dependencies.** Phase 1.
+
+**Execution and review.** Pass 1 (F1) found that a drag could start from another origin during destination selection. The board uses only the selected origin's routes in that step. The commit path keeps the draft after refusal and uses the same head for preview and submit. Pass 2 (F2) found a regression against the existing button and Stepper workflow. The final controls use the existing buttons and skip any gaps in the legal counts.
+
+**Verification.** `make check` passed. The clean `make test` run passed all 1,974 tests. After the Stepper change, 244 focused engine, API and UI tests passed. The earlier shared-run failure was the existing CLI replay test's five-second timeout (F3, outside the feature). The clean full suite confirmed the replay passes.
 
 ## Phase 3. Guide every registered action and field
 
