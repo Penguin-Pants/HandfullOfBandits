@@ -40,6 +40,8 @@ import { actionHandlers } from "../engine/coin/ops/registry.ts";
 import { codeFingerprint } from "../package/fingerprint.ts";
 import type { Cause } from "./cause.ts";
 import { enrichEntry, reviewSteps, type BotReview } from "./bot-review.ts";
+import { queryDraftChoices } from "../engine/coin/ops/draft-choices.ts";
+import { withinDraftLimits, type DraftChoiceReply, type DraftChoiceRequest } from "./draft-choices.ts";
 import { operationState } from "../engine/coin/ops/choose-operation.ts";
 import { formsFor } from "./forms.ts";
 import { filterRows, reviewRow, type ReviewFilter, type ReviewRow } from "./review.ts";
@@ -436,6 +438,17 @@ export class SessionService {
     return { ...result, rallyAgitation: Object.fromEntries(locations.map(id => [
       id, agitationControls(ruleset, state, id, canAgitateAfterRally(ruleset, state, id)),
     ])) };
+  }
+
+  draftChoices(sessionId: string, request: DraftChoiceRequest): DraftChoiceReply {
+    const { session, head, ruleset } = this.session(sessionId);
+    this.checkReviewBranch(session, request.head.branchId);
+    this.checkHead(head, request.head.actionId, request.head.stateHash);
+    if (session.status === "readOnly") throw new ServiceError(409, "The session is read-only.");
+    if (!withinDraftLimits(ruleset, request.draft)) throw new ServiceError(400, "The draft exceeds the board limits.");
+    const choices = queryDraftChoices(ruleset, head.state, request.draft, request.step,
+      command => this.engine.validate(ruleset, head.state, command).ok);
+    return { ...choices, head: request.head };
   }
 
   /**

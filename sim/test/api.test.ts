@@ -80,6 +80,28 @@ describe("HTTP API (P2-11)", () => {
     expect(stale.status).toBe(409);
   });
 
+  it("queries the current draft without changing the head, random state or action history", async () => {
+    const url = `/api/sessions/${sessionId}`;
+    const before = (await call<{ session: { current_branch_id: string }; head: HeadView }>("GET", url)).body;
+    const history = (await call<unknown[]>("GET", `${url}/history`)).body;
+    const empty = { locations: [], fields: {}, moves: [] };
+    const payload = {
+      head: { branchId: before.session.current_branch_id, actionId: before.head.actionId, stateHash: before.head.stateHash },
+      draft: { faction: "state", box: "opOnly", op: empty, sa: empty, subActions: [] },
+      step: { kind: "operation" },
+    };
+    const reply = await call("POST", `${url}/draft-choices`, payload);
+    expect(reply.status).toBe(200);
+    expect(reply.body).toMatchObject({ head: payload.head, values: [], reason: expect.stringMatching(/No card/) as unknown });
+    for (const key of ["branchId", "actionId", "stateHash"]) {
+      const stale = { ...payload, head: { ...payload.head, [key]: "stale" } };
+      expect((await call("POST", `${url}/draft-choices`, stale)).status).toBe(409);
+    }
+    expect((await call("POST", `${url}/draft-choices`, { ...payload, step: { kind: "route" } })).status).toBe(400);
+    expect((await call<{ head: HeadView }>("GET", url)).body.head).toMatchObject(before.head);
+    expect((await call("GET", `${url}/history`)).body).toEqual(history);
+  });
+
   it("plays a short game to the end through the API, storing every action, the metrics row and the result", async () => {
     let state = head?.state;
     let headId = head?.actionId ?? "";
