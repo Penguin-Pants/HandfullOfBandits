@@ -11,7 +11,7 @@ const view = boardView(kurdish.ruleset,kurdish.data,turnOf("pkk"));
 afterEach(cleanup);
 describe("map navigation and layers", () => {
   it("zooms, pans with arrow keys and restores the exact fit camera", () => {
-    render(<MapCanvas view={view} selected={[]} onSelect={vi.fn()} />);
+    render(<MapCanvas navigationVisible view={view} selected={[]} onSelect={vi.fn()} />);
     fireEvent.click(screen.getByRole("button",{name:"Fit map"}));
     const board=screen.getByRole("img",{name:"Board"});
     const initial=board.getAttribute("viewBox");
@@ -26,9 +26,9 @@ describe("map navigation and layers", () => {
   });
   it("preserves selection access in every display mode and sends only supplied candidate IDs", () => {
     const select=vi.fn();
-    const {rerender}=render(<MapCanvas view={view} selected={[]} onSelect={select} eligible={["sirnak"]} />);
+    const {rerender}=render(<MapCanvas navigationVisible view={view} selected={[]} onSelect={select} eligible={["sirnak"]} />);
     for (const mode of MAP_MODES) {
-      rerender(<MapCanvas mode={mode} view={view} selected={[]} onSelect={select} eligible={["sirnak"]} />);
+      rerender(<MapCanvas navigationVisible mode={mode} view={view} selected={[]} onSelect={select} eligible={["sirnak"]} />);
       expect(screen.getByRole("img",{name:"Board"}).classList.contains(`mode-${mode}`)).toBe(true);
       expect(screen.getByRole("meter", {name:"Europe track"})).toBeTruthy();
       fireEvent.keyDown(screen.getByRole("button",{name:"Hakkari"}),{key:" "});
@@ -39,7 +39,7 @@ describe("map navigation and layers", () => {
   });
   it("finds a space by name and keeps the city independently selectable", () => {
     const select=vi.fn();
-    const {container}=render(<MapCanvas view={view} selected={[]} onSelect={select} />);
+    const {container}=render(<MapCanvas navigationVisible view={view} selected={[]} onSelect={select} />);
     fireEvent.change(screen.getByLabelText("Find space"),{target:{value:"diyarbakir-city"}});
     expect(select).toHaveBeenCalledWith("diyarbakir-city",false);
     const rail=container.querySelector('.map-space[data-space="diyarbakir-city"]');
@@ -86,7 +86,7 @@ it("keeps the Western Cities hit area and selection outline outside the country 
 
 it("finds the Europe track without adding it to an operation plan", () => {
   const select = vi.fn();
-  render(<MapCanvas view={view} selected={[]} onSelect={select} />);
+  render(<MapCanvas navigationVisible view={view} selected={[]} onSelect={select} />);
   expect(screen.getByRole("option", { name: "Europe track" })).toBeTruthy();
   fireEvent.change(screen.getByLabelText("Find space"), { target: { value: "europe" } });
   expect(select).not.toHaveBeenCalled();
@@ -101,7 +101,7 @@ describe("wheel zoom and drag pan", () => {
     Object.defineProperty(board, "releasePointerCapture", { value: vi.fn(), configurable: true });
   };
   it("zooms in steps with the wheel and stops the page from scrolling", () => {
-    render(<MapCanvas view={view} selected={[]} onSelect={vi.fn()} />);
+    render(<MapCanvas navigationVisible view={view} selected={[]} onSelect={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Fit map" }));
     const board = screen.getByRole("img", { name: "Board" });
     expect(fireEvent.wheel(board, { deltaY: -100 })).toBe(false);
@@ -110,7 +110,7 @@ describe("wheel zoom and drag pan", () => {
     expect(readout()).toBe("100%");
   });
   it("clamps wheel zoom between 100% and 400%", () => {
-    render(<MapCanvas view={view} selected={[]} onSelect={vi.fn()} />);
+    render(<MapCanvas navigationVisible view={view} selected={[]} onSelect={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Fit map" }));
     const board = screen.getByRole("img", { name: "Board" });
     fireEvent.wheel(board, { deltaY: 100 });
@@ -121,7 +121,7 @@ describe("wheel zoom and drag pan", () => {
   });
   it("pans with a primary-button drag on the background without selecting a space", () => {
     const select = vi.fn();
-    render(<MapCanvas view={view} selected={[]} onSelect={select} />);
+    render(<MapCanvas navigationVisible view={view} selected={[]} onSelect={select} />);
     fireEvent.click(screen.getByRole("button", { name: "Fit map" }));
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
@@ -137,7 +137,7 @@ describe("wheel zoom and drag pan", () => {
   });
   it("pans with a middle-button drag that starts on a space", () => {
     const onDrag = vi.fn();
-    render(<MapCanvas view={view} selected={[]} onSelect={vi.fn()} onDrag={onDrag} />);
+    render(<MapCanvas navigationVisible view={view} selected={[]} onSelect={vi.fn()} onDrag={onDrag} />);
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
     const board = screen.getByRole("img", { name: "Board" });
     withCapture(board);
@@ -150,7 +150,7 @@ describe("wheel zoom and drag pan", () => {
   });
   it("keeps drag-to-plan for a primary-button drag that starts on a space", () => {
     const onDrag = vi.fn();
-    render(<MapCanvas view={view} selected={[]} onSelect={vi.fn()} onDrag={onDrag} />);
+    render(<MapCanvas navigationVisible view={view} selected={[]} onSelect={vi.fn()} onDrag={onDrag} />);
     const board = screen.getByRole("img", { name: "Board" });
     withCapture(board);
     const before = board.getAttribute("viewBox");
@@ -161,7 +161,7 @@ describe("wheel zoom and drag pan", () => {
     expect(board.getAttribute("viewBox")).toBe(before);
   });
   it("keeps the map inside the view when panning at a low zoom", () => {
-    render(<MapCanvas view={view} selected={[]} onSelect={vi.fn()} />);
+    render(<MapCanvas navigationVisible view={view} selected={[]} onSelect={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Fit map" }));
     const board = screen.getByRole("img", { name: "Board" });
     const fit = board.getAttribute("viewBox");

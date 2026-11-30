@@ -164,8 +164,37 @@ describe("Play map space (UC-4)", () => {
     await waitFor(() => { expect(screen.queryByRole("complementary", { name: "Side panel" })).toBeNull(); });
   });
 
+  it("toggles Map navigation without remounting the board or changing its selection and camera", async () => {
+    await render1();
+    const board = screen.getByRole("img", { name: "Board" });
+    const zone = screen.getByRole("button", { name: "Şırnak" });
+    expect(menuChecked("View", "Map navigation")).toBe(false);
+    expect(screen.queryByLabelText("Find space")).toBeNull();
+    fireEvent.click(zone);
+    menu("Map", "Fit map");
+    const fit = board.getAttribute("viewBox");
+    menu("Map", "Zoom in");
+    const zoomed = board.getAttribute("viewBox");
+    expect(zoomed).not.toBe(fit);
+    const clear = screen.getByRole("button", { name: "Clear (Esc)" });
+    menu("View", "Map navigation");
+    expect(menuChecked("View", "Map navigation")).toBe(true);
+    expect(screen.getByRole("group", { name: "Map navigation" }).textContent).toContain("Map navigation");
+    screen.getByLabelText("Find space").focus();
+    menu("View", "Map navigation");
+    expect(document.activeElement).toBe(screen.getByRole("menuitem", { name: "View" }));
+    expect(screen.queryByRole("group", { name: "Map navigation" })).toBeNull();
+    expect(screen.getByRole("img", { name: "Board" })).toBe(board);
+    expect(board.getAttribute("viewBox")).toBe(zoomed);
+    expect(zone.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: "Clear (Esc)" })).toBe(clear);
+    menu("View", "Map navigation");
+    expect(screen.getByLabelText("Map zoom").textContent).toBe("125%");
+  });
+
   it("Map only keeps the selection, the camera and the action panel state", async () => {
     await render1();
+    menu("View", "Map navigation");
     fireEvent.change(screen.getByLabelText("Find space"), { target: { value: "sirnak" } });
     menu("Map", "Zoom in");
     expect(screen.getByLabelText("Map zoom").textContent).not.toBe("100%");
@@ -217,6 +246,7 @@ describe("Play hidden markers (P4-07)", () => {
     render(<Play api={api} sessionId="S" />);
     await screen.findByLabelText("Current card DK-012");
     menu("View", "Key");
+    menu("View", "Map navigation");
     fireEvent.change(screen.getByLabelText("Find space"), { target: { value: "sirnak" } });
     const botanText = (): string => { fireEvent.contextMenu(screen.getByRole("button", { name: "Şırnak" })); return screen.getByRole("tooltip").textContent; };
     const covert = (): number => document.querySelectorAll("[aria-label^='Covert (face down)']").length;

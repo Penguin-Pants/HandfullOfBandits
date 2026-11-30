@@ -14,7 +14,7 @@ export interface MapControls { readonly zoomIn: () => void; readonly zoomOut: ()
 
 /** Local camera and layer controls never alter game state or operation plans. The display mode
  * comes from the Map menu; the zoom group on the map and `controls` move the camera. */
-export function MapCanvas({mode = "full", controls, ...props}: BoardProps & {readonly mode?: MapMode; readonly controls?: Ref<MapControls>}) {
+export function MapCanvas({mode = "full", controls, navigationVisible, ...props}: BoardProps & {readonly mode?: MapMode; readonly controls?: Ref<MapControls>; readonly navigationVisible: boolean}) {
   const geographic = usesAtlas(props.view.spaces);
   const centreX = geographic ? ATLAS.width / 2 : 500;
   const centreY = geographic ? ATLAS.height / 2 : 350;
@@ -53,7 +53,8 @@ export function MapCanvas({mode = "full", controls, ...props}: BoardProps & {rea
     <div className="map-window">
       <Board {...props} onReveal={id => {const space=props.view.spaces.find(s => s.id === id); if (space !== undefined) setCamera(c => c.zoom <= 1 ? c : keep({...c,x:anchor(space).x+anchor(space).width/2-centreX,y:anchor(space).y+anchor(space).height/2-centreY}));}} mode={mode} camera={camera} onZoom={(dir,at) => {zoom(dir*.25,at);}} onPan={(dx,dy) => {setCamera(c => keep({...c,x:c.x+dx,y:c.y+dy}));}} />
       {props.eligible != null && <strong className="map-targets" role="status">{props.eligible.length} candidate targets · Outlined on map · Validate the full plan</strong>}
-      <div className="map-zoom" role="group" aria-label="Map navigation">
+      {navigationVisible && <div className="map-zoom" role="group" aria-label="Map navigation">
+        <strong>Map navigation</strong>
         <label className="find-space"><span>Find space</span> <select aria-label="Find space" value="" onChange={e => {
           const space = props.view.spaces.find(s => s.id === e.target.value);
           if (space === undefined) return;
@@ -64,7 +65,7 @@ export function MapCanvas({mode = "full", controls, ...props}: BoardProps & {rea
         <output aria-label="Map zoom">{Math.round(camera.zoom*100)}%</output>
         <button type="button" aria-label="Zoom in" disabled={camera.zoom >= MAX_ZOOM} onClick={() => {zoom(.25);}}>+</button>
         <button type="button" onClick={fit}>Fit map</button>
-      </div>
+      </div>}
     </div>
   </>;
 }

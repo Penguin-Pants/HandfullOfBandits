@@ -1,7 +1,7 @@
 /* global process, document, innerWidth, innerHeight, outerWidth, devicePixelRatio */
 // Headed X11 checks use native keyboard input, not DPR or page-scale emulation.
 import {execFileSync} from 'node:child_process';
-import {menu, menuChecked} from './menu.mjs';
+import {menu, menuChecked, showMapNavigation} from './menu.mjs';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -51,6 +51,7 @@ export async function nativeChecks({chromium,base,shots,check}) {
    await page.screenshot({path:join(shots,`native-zoom-${factor*100}.png`)});
   }
   key('Control_L','0');await page.waitForFunction(()=>Math.abs(devicePixelRatio-1)<.01);
+  await showMapNavigation(page);
   await page.getByRole('button',{name:'Fit map',exact:true}).click();
   await page.getByRole('button',{name:'Limited Op',exact:true}).click();
   await page.getByRole('button',{name:'March',exact:true}).click();
@@ -84,7 +85,7 @@ export async function nativeChecks({chromium,base,shots,check}) {
   await page.getByRole('menuitem',{name:'View',exact:true}).click();
   check(await page.getByRole('menuitem',{name:'Fullscreen',exact:true}).isVisible(),'native Escape updates fullscreen state');
   await page.getByRole('menuitem',{name:'View',exact:true}).click(); // Close the menu.
-  await page.keyboard.press('Escape'); // Close the note, after the browser has exited.
+  await page.getByLabel('Note text',{exact:true}).press('Escape'); // Close the note after the browser has exited.
   await menu(page,'View','Map only');
   check(await move.textContent()===draft&&await page.getByRole('img',{name:'Board'}).getAttribute('viewBox')===camera,'draft and camera survive native fullscreen and sidebar changes');
   check(await page.getByRole('button',{name:'Şırnak',exact:true}).getAttribute('aria-pressed')==='true'&&await menuChecked(page,'Map','Political'),'selection and display layer survive fullscreen');
