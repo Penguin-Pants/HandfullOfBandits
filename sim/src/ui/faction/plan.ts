@@ -37,11 +37,13 @@ export interface PlanState {
 export type DragMode = "into" | "both" | "route" | null;
 
 export type PlanEvent =
-  | { readonly type: "click"; readonly id: string; readonly add: boolean }
+  | { readonly type: "click"; readonly id: string; readonly add: boolean; readonly prune?: boolean }
   | { readonly type: "drag"; readonly from: string; readonly to: string }
+  | { readonly type: "route"; readonly side: Side; readonly origin: string; readonly destination: string; readonly count: number; readonly face: string | null }
   | { readonly type: "modes"; readonly op: DragMode; readonly sa: DragMode }
+  | { readonly type: "replace-location"; readonly side: Side; readonly from: string; readonly to: string }
   | { readonly type: "target"; readonly target: Side }
-  | { readonly type: "value"; readonly side: Side; readonly loc: string; readonly key: string; readonly value: string }
+  | { readonly type: "value"; readonly side: Side; readonly loc: string; readonly key: string; readonly value: string; readonly prune?: boolean }
   | { readonly type: "move"; readonly side: Side; readonly loc: string; readonly index: number; readonly count: number; readonly face?: string | null }
   | { readonly type: "clear"; readonly side: Side }
   | { readonly type: "reset" };
@@ -49,9 +51,13 @@ export type PlanEvent =
 const EMPTY: SidePlan = { locations: [], values: {}, moves: {} };
 export const emptyPlan: PlanState = { target: "op", modes: { op: null, sa: null }, op: EMPTY, sa: EMPTY };
 
-function click(plan: SidePlan, id: string, add: boolean): SidePlan {
+function click(plan: SidePlan, id: string, add: boolean, prune: boolean): SidePlan {
   const locations = add ? (plan.locations.includes(id) ? plan.locations.filter((l) => l !== id) : [...plan.locations, id]) : [id];
-  return { ...plan, locations };
+  if (!prune) return { ...plan, locations };
+  return {
+    locations, values: Object.fromEntries(Object.entries(plan.values).filter(([id]) => locations.includes(id))),
+    moves: Object.fromEntries(Object.entries(plan.moves).filter(([id]) => locations.includes(id))),
+  };
 }
 
 function drag(plan: SidePlan, from: string, to: string, mode: DragMode): SidePlan {
@@ -70,9 +76,22 @@ function drag(plan: SidePlan, from: string, to: string, mode: DragMode): SidePla
 export function planReducer(state: PlanState, event: PlanEvent): PlanState {
   switch (event.type) {
     case "click":
-      return { ...state, [state.target]: click(state[state.target], event.id, event.add) };
+      return { ...state, [state.target]: click(state[state.target], event.id, event.add, event.prune === true) };
     case "drag":
       return { ...state, [state.target]: drag(state[state.target], event.from, event.to, state.modes[state.target]) };
+    case "route": {
+      const part = state[event.side];
+      const mode = state.modes[event.side];
+      if (mode === null || event.origin === event.destination) return state;
+      const loc = mode === "route" ? (part.locations[0] ?? event.destination) : event.destination;
+      const locations = [...new Set([...part.locations, loc, ...(mode === "both" ? [event.origin] : [])])];
+      const move = {
+        from: event.origin, count: event.count,
+        ...(mode === "route" && loc !== event.destination ? { to: event.destination } : {}),
+        ...(event.face === null ? {} : { face: event.face }),
+      };
+      return { ...state, [event.side]: { ...part, locations, moves: { ...part.moves, [loc]: [...(part.moves[loc] ?? []), move] } } };
+    }
     case "modes": {
       if (state.modes.op === event.op && state.modes.sa === event.sa) return state;
       // Moves follow the drag mode they were built for (a Garrison route has a `to` that Sweep or
@@ -82,11 +101,25 @@ export function planReducer(state: PlanState, event: PlanEvent): PlanState {
     }
     case "clear":
       return { ...state, target: "op", [event.side]: EMPTY };
+    case "replace-location": {
+      const part = state[event.side];
+      const { from, to } = event;
+      if (from === to || !part.locations.includes(from) || part.locations.includes(to)) return state;
+      return { ...state, [event.side]: {
+        locations: part.locations.map(id => id === from ? to : id),
+        values: Object.fromEntries(Object.entries(part.values).map(([id, fields]) => [id === from ? to : id, fields])),
+        moves: Object.fromEntries(Object.entries(part.moves).map(([id, moves]) => [id === from ? to : id,
+          moves.map(move => move.to === from ? { ...move, to } : move)])),
+      } };
+    }
     case "target":
       return { ...state, target: event.target };
     case "value": {
       const plan = state[event.side];
-      return { ...state, [event.side]: { ...plan, values: { ...plan.values, [event.loc]: { ...plan.values[event.loc], [event.key]: event.value } } } };
+      const known = plan.values[event.loc] ?? {};
+      const prior = event.prune === true && event.key === "option" && known[event.key] !== event.value
+        ? Object.fromEntries(Object.entries(known).filter(([key]) => !["count", "troops", "police"].includes(key))) : known;
+      return { ...state, [event.side]: { ...plan, values: { ...plan.values, [event.loc]: { ...prior, [event.key]: event.value } } } };
     }
     case "move": {
       const plan = state[event.side];

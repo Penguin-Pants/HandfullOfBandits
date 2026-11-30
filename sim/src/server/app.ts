@@ -13,6 +13,7 @@ import { CLIENT_ERROR_KINDS, feedbackPrompt, type ClientError } from "../export/
 import { exportMarkdown } from "../export/markdown.ts";
 import { metricsTable } from "../export/metrics.ts";
 import { codeFingerprint, git } from "../package/fingerprint.ts";
+import { draftHeadSchema, draftRequestSchema } from "./draft-choices.ts";
 import { APP_VERSION, ServiceError, type SessionService } from "./service.ts";
 
 interface Id {
@@ -112,7 +113,18 @@ export function buildApp(service: SessionService, uiDir: string | null = null): 
     const { session, head } = service.session(request.params.id);
     return { session, head, botToAct: service.botToAct(request.params.id), botExtends: service.botExtends(request.params.id) };
   });
-  app.post<{ Params: Id }>("/api/sessions/:id/validate", (request) => service.validateCommand(request.params.id, command(body<{ command: unknown }>(request.body).command)));
+  app.post<{ Params: Id }>("/api/sessions/:id/validate", (request) => {
+    const input = body<{ command: unknown; head: unknown }>(request.body);
+    if (input.head === undefined) return service.validateCommand(request.params.id, command(input.command));
+    const parsed = draftHeadSchema.safeParse(input.head);
+    if (!parsed.success) throw new ServiceError(400, "The validation head is not well formed.");
+    return service.validateCommand(request.params.id, command(input.command), parsed.data);
+  });
+  app.post<{ Params: Id }>("/api/sessions/:id/draft-choices", { bodyLimit: 64 * 1024 }, (request) => {
+    const parsed = draftRequestSchema.safeParse(request.body);
+    if (!parsed.success) throw new ServiceError(400, "The draft choice request is not well formed.");
+    return service.draftChoices(request.params.id, parsed.data);
+  });
   app.post<{ Params: Id }>("/api/sessions/:id/commands", (request) => {
     const b = body<{ command: unknown; headActionId: string; headStateHash?: string; reviewBranchId?: string }>(request.body);
     if (typeof b.headActionId !== "string") throw new ServiceError(400, "headActionId is required.");

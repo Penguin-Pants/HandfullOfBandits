@@ -22,7 +22,7 @@ export function assaultRemovals(ruleset: Ruleset, state: GameState, loc: string,
 }
 
 /** Active Guerrillas, or Bases with no Guerrilla present. */
-function targets(state: GameState, loc: string): number {
+export function assaultTargets(state: GameState, loc: string): number {
   const active = count(state, loc, PIECE.guerrilla, FACE.active);
   return active > 0 ? active : count(state, loc, PIECE.guerrilla) === 0 ? count(state, loc, PIECE.pkkBase) : 0;
 }
@@ -38,7 +38,7 @@ export const assault: ActionHandler = {
     for (const loc of part.locations) {
       if (space(ruleset, loc)?.kind !== "domestic" && !(options.sa === "state.cross-border" && options.saLocations.includes(loc) && ["kdp-zone", "puk-zone"].includes(loc))) out.push(at(loc, "assaultWhere", "Assault selects domestic spaces or its Cross-Border zone.", ruleRef));
       else if (count(state, loc, PIECE.troops) === 0 && assaultRemovals(ruleset, state, loc) === 0) out.push(at(loc, "assaultTroops", "Assault needs Troops (Police count in a City).", ruleRef));
-      else if (targets(state, loc) === 0) out.push(at(loc, "assaultTargets", "No Active PKK piece is here. Underground Guerrillas protect Bases.", ruleRef));
+      else if (assaultTargets(state, loc) === 0) out.push(at(loc, "assaultTargets", "No Active PKK piece is here. Underground Guerrillas protect Bases.", ruleRef));
     }
     return out;
   },

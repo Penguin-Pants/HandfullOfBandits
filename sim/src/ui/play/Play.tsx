@@ -2,7 +2,7 @@
 // strip, the board, and the side panel with the game actions (faction, event or Propaganda panel).
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import { MenuBar, type Menu } from "../common/MenuBar.tsx";
-import type { AnyCommand, Api, BoardView, BotReview, BotReviewStep, CategoryRow, HistoryItem, LegalChoices, RuleLookup, SessionRow } from "../api.ts";
+import type { AnyCommand, Api, BoardView, BotReview, BotReviewStep, CategoryRow, DraftHead, HistoryItem, LegalChoices, RuleLookup, SessionRow } from "../api.ts";
 import { ApiError } from "../api.ts";
 import { createFocusStore } from "../focus-store.ts";
 import { Help } from "../help/Help.tsx";
@@ -19,6 +19,7 @@ import { words } from "../common/names.ts";
 import { ActiveCards } from "../cards/ActiveCards.tsx";
 import { CardFace, EventPanel } from "../event/EventPanel.tsx";
 import { PivotalPanel } from "../pivotal/PivotalPanel.tsx";
+import { sameHead, type MapDraftGuide } from "../faction/guidance.ts";
 import { FactionPanel } from "../faction/FactionPanel.tsx";
 import { arrowsOf, emptyPlans, plansReducer, type PlanEvent } from "../faction/plan.ts";
 import { PropagandaPanel } from "../propaganda/PropagandaPanel.tsx";
@@ -144,7 +145,7 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
   const toFaction = useCallback((e: PlanEvent): void => { dispatch({ ...e, owner: "faction" }); }, []);
   const toEvent = useCallback((e: PlanEvent): void => { dispatch({ ...e, owner: "event" }); }, []);
   /** The space last clicked, shown in the space detail. */
-  const [factionTargets, setFactionTargets] = useState<readonly string[] | null>(null);
+  const [factionGuide, setFactionGuide] = useState<MapDraftGuide | null>(null);
   const [eventTargets, setEventTargets] = useState<readonly string[] | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -294,8 +295,9 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
   const turnHeld = (): boolean => review !== null || rewinding.current || requestPending || jointPending.current || refreshRequired.current || retryJoint.current !== null ||
     (reviewMode && botToAct !== null && statePart === null);
 
-  const commit = async (command: AnyCommand): Promise<void> => {
-    if (data === null || turnHeld()) return;
+  const commit = async (command: AnyCommand, expected?: DraftHead): Promise<boolean> => {
+    if (data === null || turnHeld()) return false;
+    if (expected !== undefined && !sameHead(expected, { branchId: data.session.current_branch_id, actionId: data.head.actionId, stateHash: data.head.stateHash })) return false;
     setError(null);
     // A human State part of a joint phase goes to the PKK bot, which extends and commits it.
     const toPkkBot = data.botExtends === true && (command.type === "PropagandaChoice" || command.type === "Advance");
@@ -312,8 +314,8 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
       const branchId = data.session.current_branch_id;
       const result = toPkkBot
         ? await (jointFaction === null ? api.botStep(sessionId, data.head.actionId, data.head.stateHash, partial) : api.botStep(sessionId, data.head.actionId, data.head.stateHash, partial, branchId))
-        : await (jointFaction === null ? api.submit(sessionId, command, data.head.actionId, data.head.stateHash) : api.submit(sessionId, command, data.head.actionId, data.head.stateHash, branchId));
-      if (!current() && !(version === requestVersion.current && confirmsBoard(shown.current, result))) return;
+        : await (jointFaction === null && expected === undefined ? api.submit(sessionId, command, data.head.actionId, data.head.stateHash) : api.submit(sessionId, command, data.head.actionId, data.head.stateHash, branchId));
+      if (!current() && !(version === requestVersion.current && confirmsBoard(shown.current, result))) return false;
       if (jointFaction !== null && result.actionId !== null) {
         refreshRequired.current = true;
         if (pacing === speedVersion.current) queued.current = { source: data, actionId: result.actionId, faction: jointFaction, ...(result.review === undefined ? {} : { review: result.review }) };
@@ -322,15 +324,22 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
       draft.current = null;
       dispatch({ type: "resetAll" });
       await load();
+      return true;
     } catch (e) {
-      if (!current()) return;
+      if (!current()) return false;
       const message = e instanceof Error ? e.message : String(e);
-      if (jointFaction === null) setError(message);
+      if (jointFaction === null) {
+        const details = e instanceof ApiError && e.status === 422 && typeof e.detail === "object" && e.detail !== null
+          ? (e.detail as { violations?: readonly { message: string }[] }).violations?.map(v => v.message).join(" ") : undefined;
+        setError(details === undefined || details === "" ? message : details);
+        if (expected !== undefined && e instanceof ApiError && (e.status === 409 || e.status === 422)) await load();
+      }
       else {
         retryJoint.current = { at: boardKey(data), command };
         if (pacing === speedVersion.current && (!(e instanceof ApiError) || e.status >= 500)) uncertain.current = { source: data, faction: jointFaction };
         setBotError(message);
       }
+      return false;
     } finally {
       if (jointFaction !== null && version === requestVersion.current) {
         jointPending.current = false;
@@ -338,6 +347,30 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
       }
     }
   };
+
+  // Check the current head only while a visible faction draft needs guidance.
+  const guided = factionGuide !== null && plans.active === "faction" && reviewStep === undefined;
+  useEffect(() => {
+    if (!guided) return;
+    let active = true;
+    let checking = false;
+    const check = (): void => {
+      if (checking || document.visibilityState === "hidden" || shown.current === null) return;
+      checking = true;
+      void api.session(sessionId).then(next => {
+        if (active && shown.current !== null && boardKey(shown.current) !== boardKey(next)) void load();
+      }).catch(() => {
+        // Commit and the next draft request still check the current head on the server.
+      }).finally(() => { checking = false; });
+    };
+    const interval = window.setInterval(check, 3000);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [api, guided, load, sessionId]);
 
   const retryBot = async (): Promise<void> => {
     if (retrying.current) return;
@@ -386,15 +419,22 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
   const lastItem = history.filter((h) => h.action.status !== "undone").at(-1);
   const planArrows = reviewStep === undefined ? arrowsOf(plan) : [];
   const lastMoves = !reviewMode && planArrows.length === 0 && lastItem !== undefined && movesSeen !== lastItem.action.action_id ? botMoves(lastItem) : [];
+  const position = { branchId: data.session.current_branch_id, actionId: data.head.actionId, stateHash: data.head.stateHash };
+  const mapGuide = !guided || !sameHead(factionGuide.head, position) ? null : factionGuide;
   const select = (id: string, add: boolean): void => {
     if (reviewStep === undefined) {
       setMovesSeen(lastItem?.action.action_id ?? null);
-      dispatch({ type: "click", id, add });
+      if (mapGuide !== null) mapGuide.select(id, add);
+      else if (!guided) dispatch({ type: "click", id, add });
     }
     setFocused(id);
     focusStore.set({ panel: "board", selectedSpace: id });
   };
-  const selected = reviewStep === undefined ? plan[plan.target].locations : [];
+  const selected = reviewStep === undefined
+    ? [...new Set([
+      ...(mapGuide === null ? plan[plan.target].locations : [...plans.faction.op.locations, ...plans.faction.sa.locations]),
+      ...(mapGuide?.origin == null ? [] : [mapGuide.origin]),
+    ])] : [];
   const anchor = (): ReturnType<typeof defaultAnchor> =>
     defaultAnchor({ lastActionId: last.current.id, lastActionAt: last.current.at, now: Date.now(), draft: draft.current, selectedSpace: focusStore.get().selectedSpace });
   const invalidateReview = (): void => {
@@ -542,7 +582,10 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
           {review !== null && reviewStep !== undefined && cues !== undefined && <BotReviewPanel step={reviewStep} cues={cues} index={review.index} total={review.steps.length} onNext={advanceReview} onLocate={id => { mapControls.current?.frame([id]); }} />}
           <div className="panel map-panel">
             <div className="map-body">
-            <MapCanvas navigationVisible={navigation.visible} navigationPosition={navigation.position} onNavigationMove={position => { updateNavigation({ ...navigation, position }); }} controls={mapControls} mode={mode} eligible={reviewStep !== undefined ? null : plans.active === "event" ? eventTargets : factionTargets} view={board} selected={selected} onSelect={select} changed={cues?.locations ?? changed} {...(cues === undefined ? { onDrag: (from: string, to: string) => { dispatch({ type: "drag", from, to }); } } : { review: cues })} arrows={planArrows} lastMoves={lastMoves} />
+                        <MapCanvas navigationVisible={navigation.visible} navigationPosition={navigation.position} onNavigationMove={position => { updateNavigation({ ...navigation, position }); }} controls={mapControls} mode={mode} guided={guided} eligible={reviewStep !== undefined ? null : plans.active === "event" ? eventTargets : guided ? mapGuide?.available ?? [] : null} view={board} selected={selected} onSelect={select} changed={cues?.locations ?? changed} {...(cues === undefined ? { onDrag: (from: string, to: string) => {
+              if (mapGuide !== null) mapGuide.drop(from, to);
+              else if (!guided) dispatch({ type: "drag", from, to });
+            }, ...(guided ? { legalRoutes: mapGuide?.routes ?? {}, onDragStart: (id: string) => { mapGuide?.start(id); } } : {}) } : { review: cues })} arrows={planArrows} lastMoves={lastMoves} />
             </div>
             {SPACE_INSPECTOR && detail !== undefined && <div className="space-inspector" aria-live="polite"><button type="button" aria-label="Close space details" onClick={() => {setFocused(null);}}>×</button><SpaceDetail space={detail} tracks={view.status.tracks} /><p className="hint">{(legal.actions ?? []).filter(a => a.locations.includes(detail.id)).map(a => a.label).join(" · ") || "No standalone operation target listed for the acting faction."} Complete plans are checked by the rules engine.</p></div>}
             {showKey && (
@@ -568,7 +611,7 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
             </section>
           )}
           {botError !== null && <section className="panel" aria-label="Bot error"><p role="alert" className="bad">{botError}</p>{loadError === null && <button type="button" onClick={() => void retryBot()}>Retry</button>}</section>}
-          {!botTurn && legal.faction !== null && <FactionPanel onTargets={setFactionTargets} api={api} sessionId={sessionId} view={view} legal={legal} plan={plans.faction} dispatch={toFaction} onCommit={(c) => void commit(c)} onDraft={(c) => { draft.current = c; }} />}
+          {!botTurn && legal.faction !== null && <FactionPanel key={sessionId + legal.faction} head={position} onMapGuide={setFactionGuide} mapActive={plans.active === "faction"} refreshHead={() => { void load(); }} api={api} sessionId={sessionId} view={view} legal={legal} plan={plans.faction} dispatch={toFaction} onCommit={commit} onDraft={(c) => { draft.current = c; }} />}
           {(botTurn || view.status.phase === "pivotal" || view.status.phase === "propaganda") && <CardFace view={view} />}
           {botTurn ? null : view.status.phase === "pivotal" ? <PivotalPanel key={view.status.pending?.id} view={view} onCommit={c => void commit(c)} api={api} sessionId={sessionId} forms={legal.forms ?? []} plan={plans.event} dispatch={toEvent} onTargets={setEventTargets} onFreeAction={(open) => { dispatch({ type: "activate", owner: open ? "event" : "faction" }); }} /> : view.status.phase === "propaganda" ? (
             <>

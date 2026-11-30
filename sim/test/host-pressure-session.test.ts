@@ -36,9 +36,17 @@ it("saves, resumes, replays and undoes the rolling SA and replacement Rally as o
     expect(service.session(id).head.stateHash).toBe(pendingHash);
     expect(service.legalChoices(id)).toMatchObject({faction: "pkk", actions: [{id: "pkk.rally"}]});
     let session = service.session(id);
+    const empty = { locations: [], fields: {}, moves: [] };
+    const guidance = {
+      head: { branchId: session.session.current_branch_id, actionId: first.actionId, stateHash: pendingHash },
+      draft: { box: "opSa", faction: "pkk", operation: "pkk.rally", op: empty, sa: empty, subActions: [] } as const,
+      step: { kind: "activity" } as const,
+    };
+    expect(service.draftChoices(id, guidance)).toMatchObject({ values: [null], head: guidance.head });
     expect(service.replayCheck(session.session, session.ruleset)).toBeNull();
     const next = service.submit(id, {type: "ChooseOperation", faction: "pkk", box: "opSa", plan: {op: "pkk.rally", locations: ["sirnak"], sa: null}}, first.actionId, first.head.stateHash);
     expect(next.actionId).toBe(first.actionId);
+    expect(() => service.draftChoices(id, guidance)).toThrow(/moved on/);
     expect(() => service.submit(id,{type: "Pass",faction: "state"},first.actionId,first.head.stateHash)).toThrow(/moved on/);
     expect(getAction(db, next.actionId)?.status).toBe("committed");
     expect(listCommands(db, next.actionId)).toHaveLength(2);

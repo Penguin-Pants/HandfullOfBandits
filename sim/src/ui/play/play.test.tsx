@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { setMarkers, turnOf, withCard } from "../../../test/board.ts";
+import { engine, ruleset, setMarkers, setPieces, turnOf, withCard } from "../../../test/board.ts";
 import { kurdish } from "../../../test/kurdish-package.ts";
 import { mockApi } from "../../../test/ui/mock-api.ts";
 import { menu, menuChecked } from "../../../test/ui/menu.ts";
-import type { HistoryItem } from "../api.ts";
+import { ApiError, type HistoryItem } from "../api.ts";
+import { queryDraftChoices } from "../../engine/coin/ops/draft-choices.ts";
+import { formsFor } from "../../server/forms.ts";
 import { boardView } from "../../server/view.ts";
 import type { Head, LegalChoices, SessionRow } from "../api.ts";
 import { Play } from "./Play.tsx";
@@ -342,4 +344,179 @@ describe("Play first card and Undo (UI simplification)", () => {
     expect(confirm).not.toHaveBeenCalled();
     expect(undo).not.toHaveBeenCalled();
   });
+});
+
+describe("legal move guidance", () => {
+  const validity = { ok: true, violations: [], warnings: [], preview: { effects: [] } } as const;
+  const guideActions: NonNullable<LegalChoices["actions"]> = [
+    { id: "pkk.march", kind: "op", label: "March", cost: "1", summary: "", fields: [{ key: "moves", kind: "moves", label: "Moves" }], subAction: null, ok: true, locations: ["sirnak"], reason: null },
+    { id: "pkk.rally", kind: "op", label: "Rally", cost: "1", summary: "", fields: [], subAction: null, ok: true, locations: ["sirnak"], reason: null },
+    { id: "pkk.extort", kind: "sa", label: "Extort", cost: "0", summary: "", fields: [], subAction: null, ok: true, locations: [], reason: null },
+  ];
+  const boardHead = head("S-A4", "DK-001", "pkk");
+  const choices: LegalChoices = { ...legalFor("pkk"), boxes: [{ box: "opSa", allowed: true, reason: null }], actions: guideActions };
+  const playApi = (overrides: Parameters<typeof mockApi>[0]) => mockApi({
+    session: () => Promise.resolve({ session: { name: "t", status: "active", current_branch_id: "B1" } as SessionRow, head: boardHead }),
+    legal: () => Promise.resolve(choices),
+    draftChoices: (_id, request) => Promise.resolve({
+      head: request.head, reason: null,
+      values: request.step.kind === "operation" ? ["pkk.rally"] : request.step.kind === "location" ? ["hakkari", "sirnak"] : [],
+    }),
+    validate: (_session, command) => {
+      const locations = (command["plan"] as { locations?: readonly string[] } | undefined)?.locations;
+      return Promise.resolve({ ...validity, ok: (locations?.length ?? 0) > 0 });
+    },
+    ...overrides,
+  });
+  const map = (id: string): HTMLElement => {
+    const control = document.querySelector<HTMLElement>('[data-space="' + id + '"]');
+    if (control === null) throw new Error("Missing board space " + id);
+    return control;
+  };
+  const choose = async (name: string): Promise<void> => {
+    const button = (): HTMLButtonElement => screen.getByRole("button", { name });
+    await waitFor(() => { expect(button().disabled).toBe(false); });
+    fireEvent.click(button());
+  };
+
+  it("shows the selected March origin and rejects an illegal destination before adding a legal route", async () => {
+    const api = playApi({
+      draftChoices: (_id, request) => Promise.resolve({
+        head: request.head, reason: null,
+        ...(request.step.kind === "route" ? { routes: { hakkari: ["sirnak"] } } : {}),
+        values: request.step.kind === "operation" ? ["pkk.march"]
+          : request.step.kind === "route" ? ["hakkari"] : request.step.kind === "moveField"
+            ? request.step.field === "count" ? [1, 2] : [null, "underground"] : [],
+      }),
+    });
+    render(<Play api={api} sessionId="S" />);
+    await choose("Op + SA");
+    await choose("March");
+    await screen.findByText("Choose a legal origin.");
+    await waitFor(() => { expect(map("hakkari").classList.contains("eligible")).toBe(true); });
+    fireEvent.click(map("iran"));
+    expect(map("iran").getAttribute("aria-pressed")).toBe("false");
+    fireEvent.keyDown(map("hakkari"), { key: "Enter" });
+    await screen.findByText("Choose a legal destination.");
+    expect(map("hakkari").getAttribute("aria-pressed")).toBe("true");
+    expect(map("sirnak").classList.contains("eligible")).toBe(true);
+    fireEvent.keyDown(map("iran"), { key: " " });
+    expect(map("hakkari").getAttribute("aria-pressed")).toBe("true");
+    expect(screen.queryByLabelText(/Move Hakkari/u)).toBeNull();
+    fireEvent.keyDown(map("sirnak"), { key: "Enter" });
+    expect(await screen.findByLabelText("Pieces Hakkari to Şırnak")).toBeTruthy();
+    expect(map("sirnak").getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("keeps Extort selections and removes their cue from the new-target step", async () => {
+    const api = playApi({
+      draftChoices: (_id, { head: at, step, draft }) => Promise.resolve({
+        head: at, reason: null,
+        values: step.kind === "operation" ? ["pkk.rally"]
+          : step.kind === "activity" ? ["pkk.extort", null] : step.kind === "timing" ? ["before", "after"]
+            : step.kind === "location" ? ["hakkari", "sirnak"].filter(loc => loc === step.replace || !draft.sa.locations.includes(loc)) : [],
+      }),
+    });
+    render(<Play api={api} sessionId="S" />);
+    await choose("Op + SA");
+    await choose("Rally");
+    await choose("Extort");
+    await choose("Extort spaces");
+    await screen.findByText("Choose an Extort territory.");
+    await waitFor(() => { expect(map("hakkari").classList.contains("eligible")).toBe(true); });
+    fireEvent.click(map("iran"));
+    expect(map("iran").getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(map("hakkari"));
+    await waitFor(() => { expect(map("sirnak").classList.contains("eligible")).toBe(true); });
+    expect(map("hakkari").getAttribute("aria-pressed")).toBe("true");
+    expect(map("hakkari").classList.contains("eligible")).toBe(false);
+    await choose("Change Hakkari");
+    await waitFor(() => { expect(map("hakkari").classList.contains("eligible")).toBe(true); });
+    expect(map("hakkari").getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(map("hakkari"));
+    await waitFor(() => { expect(map("hakkari").classList.contains("eligible")).toBe(false); });
+    fireEvent.click(map("sirnak"));
+    expect(await screen.findByText("No more legal choices. Go back or clear the action.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Clear (Esc)" }));
+    expect(map("hakkari").getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("keeps a refused draft, checks the same head, then lets the player retry", async () => {
+    const api = playApi({});
+    const submit = vi.fn<typeof api.submit>()
+      .mockRejectedValueOnce(new ApiError(422, "The command is not legal.", { violations: [{ message: "The draft could not be committed." }] }))
+      .mockResolvedValueOnce({ actionId: "S-A5", head: boardHead, entries: [] });
+    render(<Play api={{ ...api, submit }} sessionId="S" />);
+    await choose("Op + SA");
+    await choose("Rally");
+    await waitFor(() => { expect(map("hakkari").classList.contains("eligible")).toBe(true); });
+    fireEvent.click(map("hakkari"));
+    await choose("Commit (Enter)");
+    expect(await screen.findByText("The draft could not be committed.")).toBeTruthy();
+    expect(map("hakkari").getAttribute("aria-pressed")).toBe("true");
+    await choose("Commit (Enter)");
+    await waitFor(() => { expect(map("hakkari").getAttribute("aria-pressed")).toBe("false"); });
+    expect(submit.mock.calls.map(call => call.slice(2))).toEqual([["S-A4", "S-A4", "B1"], ["S-A4", "S-A4", "B1"]]);
+  });
+
+  function realGuidance(faction: "state" | "pkk", state = turnOf(faction)) {
+    const live = { ...head("S-A4", "DK-001", faction), state, view: boardView(ruleset, kurdish.data, state) };
+    const forms = formsFor(ruleset, state).filter(form => form.id.startsWith(faction + "."));
+    const operationIds = faction === "state" ? ["state.train"] : ["pkk.rally"];
+    const activityIds = faction === "state" ? ["state.diplomacy"] : ["pkk.strike-collaborators"];
+    return playApi({
+      session: () => Promise.resolve({ session: { name: "t", status: "active", current_branch_id: "B1" } as SessionRow, head: live }),
+      legal: () => Promise.resolve({
+        ...choices, faction, actions: forms.filter(form => [...operationIds, ...activityIds].includes(form.id)).map(form => ({
+          ...form, kind: operationIds.includes(form.id) ? "op" : "sa", ok: true, reason: null, locations: [],
+        })),
+      }),
+      draftChoices: (_id, request) => Promise.resolve({ head: request.head, ...queryDraftChoices(
+        ruleset, state, request.draft, request.step, command => engine.validate(ruleset, state, command).ok,
+      ) }),
+      validate: (_id, command) => Promise.resolve(engine.validate(ruleset, state, command)),
+    });
+  }
+
+  it("guides State Train quantities and offers Europe for Diplomacy", async () => {
+    render(<Play api={realGuidance("state")} sessionId="S" />);
+    await choose("Op + SA");
+    await choose("Train");
+    await waitFor(() => { expect(map("diyarbakir-city").classList.contains("eligible")).toBe(true); });
+    fireEvent.click(map("diyarbakir-city"));
+    const training = await screen.findByRole("group", { name: "Diyarbakır City (Amed) Option" });
+    const place = (): HTMLButtonElement => within(training).getByRole("button", { name: "Place" });
+    await waitFor(() => { expect(place().disabled).toBe(false); });
+    fireEvent.click(place());
+    await choose("More Diyarbakır City (Amed) Troops");
+    await choose("More Diyarbakır City (Amed) Troops");
+    await waitFor(() => { expect(within(screen.getByRole("group", { name: "Diyarbakır City (Amed) Troops" })).getByText("1")).toBeTruthy(); });
+    await choose("Diplomacy");
+    await choose("Diplomacy spaces");
+    await choose("Europe track");
+    await waitFor(() => { expect(screen.getByRole<HTMLButtonElement>("button", { name: "Commit (Enter)" }).disabled).toBe(false); });
+  }, 30_000);
+
+  it("offers the legal after timing and removal counts for Strike Collaborators", async () => {
+    const pkk = turnOf("pkk");
+    const law = setPieces({ ...pkk, flags: { ...pkk.flags, law3175: true } }, "hakkari", "guards", 2);
+    render(<Play api={realGuidance("pkk", law)} sessionId="S" />);
+    await choose("Op + SA");
+    await choose("Rally");
+    await waitFor(() => { expect(map("sirnak").classList.contains("eligible")).toBe(true); });
+    fireEvent.click(map("sirnak"));
+    await choose("Strike Collaborators");
+    await choose("After the Op");
+    await choose("Strike Collaborators spaces");
+    await waitFor(() => { expect(map("hakkari").classList.contains("eligible")).toBe(true); });
+    fireEvent.click(map("hakkari"));
+    await choose("More Hakkari Guards");
+    await choose("More Hakkari Guards");
+    const guards = screen.getByRole("group", { name: "Hakkari Guards" });
+    expect(within(guards).getByText("1")).toBeTruthy();
+    await choose("More Hakkari Guards");
+    expect(within(guards).getByText("2")).toBeTruthy();
+    await waitFor(() => { expect(within(guards).getByRole<HTMLButtonElement>("button", { name: "More Hakkari Guards" }).disabled).toBe(true); });
+  }, 30_000);
+
 });

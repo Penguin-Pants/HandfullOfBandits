@@ -291,8 +291,8 @@ h3 {font-size:16px;}
 .atlas-subtitle {font:600 12px system-ui,sans-serif; fill:#514735;}
 .atlas-overflow {font:600 12px system-ui,sans-serif; fill:#403b30; stroke:#f5eedc; stroke-width:3px; paint-order:stroke;}
 .city-name {font-size:13px;}
-.map-space.eligible .atlas-area {fill:#d3b446; fill-opacity:.24; stroke:#7a641f; stroke-width:2; vector-effect:non-scaling-stroke;}
-.map-space.ineligible .atlas-area {fill:#e1dccf; fill-opacity:.22;}
+.map:not(.guided) .map-space.eligible .atlas-area {fill:#d3b446; fill-opacity:.24; stroke:#7a641f; stroke-width:2; vector-effect:non-scaling-stroke;}
+.map:not(.guided) .map-space.ineligible .atlas-area {fill:#e1dccf; fill-opacity:.22;}
 .map-space:focus-visible .atlas-area, .map-space:hover .atlas-area {fill:#f6ce69; fill-opacity:.26; stroke:#315e73; stroke-width:2.5; vector-effect:non-scaling-stroke;}
 .map-space:focus-visible {outline:none;}
 .mode-forces .atlas-counter, .mode-forces .atlas-political {display:none;}
@@ -442,8 +442,8 @@ body:has(.play-screen) .tip {font-size:16px;}
 .map-space.selected .atlas-outline {stroke:#f0c54a; stroke-width:4;}
 .map-space.neighbor:not(.selected) .atlas-outline {stroke:#8fd0d6; stroke-width:3; stroke-dasharray:7 4;}
 .map-space:focus-visible .atlas-area, .map-space:hover .atlas-area {fill:#fff3c4; fill-opacity:.22; stroke:none;}
-.map-space.eligible .atlas-area {fill:#f3d868; fill-opacity:.3; stroke:#5a4810;}
-.map-space.ineligible .atlas-area {fill:#3b352b; fill-opacity:.2;}
+.map:not(.guided) .map-space.eligible .atlas-area {fill:#f3d868; fill-opacity:.3; stroke:#5a4810;}
+.map:not(.guided) .map-space.ineligible .atlas-area {fill:#3b352b; fill-opacity:.2;}
 /* Keyboard focus comes after the eligibility rules: a white casing and a dark line show on every terrain and tint. */
 .map-space:focus-visible .atlas-edge {stroke:#fff; stroke-opacity:.95; stroke-width:9;}
 .map-space:focus-visible .atlas-outline {stroke:#12323d; stroke-width:4.5; stroke-dasharray:none;}
@@ -616,3 +616,8 @@ body:has(.play-screen) .tip {font-size:16px;}
 }
 .agitation-spend .agitation-total {position:sticky; bottom:0; background:var(--panel); display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:14px; padding-top:8px; border-top:1px solid var(--line); margin-top:8px;}
 .play-screen .side .agitation-total button {font-size:14px; white-space:nowrap;}
+
+
+/* Legal availability remains separate from the selected territory border. */
+.map .legal-fill { fill: #438f57; fill-opacity: .26; pointer-events: none; }
+.map .legal-diamond { fill: none; stroke: #1a6134; stroke-width: 1.5; stroke-linejoin: round; pointer-events: none; }

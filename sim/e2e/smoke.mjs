@@ -221,6 +221,7 @@ try {
   // UC-5: a March is planned by a mouse drag on the map, never by typed text.
   await page.getByRole("button", { name: "Limited Op" }).click();
   await page.getByRole("button", { name: "March", exact: true }).click();
+  await page.locator('[data-legal-fill="hakkari"]').waitFor({ state: "attached" });
   const centre = async (name) => {
     const b = await page.locator("text.map-label", { hasText: name }).first().boundingBox();
     return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
@@ -233,16 +234,32 @@ try {
   await page.getByLabel("Move Hakkari to Şırnak", { exact: true }).waitFor();
   await page.getByLabel("Preview").waitFor();
   check((await page.locator("[aria-label='Planned moves'] line").count()) === 1, "March planned by a drag: move row, arrow and legal preview");
-  const draftCamera = await page.getByRole('img', {name:'Board'}).getAttribute('viewBox');
+  const draftCamera = await page.getByRole('group', {name:'Board', exact:true}).getAttribute('viewBox');
   await menu(page, 'View', 'Map navigation');
   check(await page.getByRole('menuitem', {name:'View',exact:true}).evaluate(el => el === document.activeElement), 'Hiding Map navigation returns focus to View');
   await showMapNavigation(page);
-  check(await page.getByLabel('Move Hakkari to Şırnak', {exact:true}).isVisible() && await page.getByRole('img', {name:'Board'}).getAttribute('viewBox') === draftCamera, 'Map navigation toggle preserves the March draft and camera');
+  check(await page.getByLabel('Move Hakkari to Şırnak', {exact:true}).isVisible() && await page.getByRole('group', {name:'Board', exact:true}).getAttribute('viewBox') === draftCamera, 'Map navigation toggle preserves the March draft and camera');
   check((await page.locator("aside input, aside select, aside textarea").count()) === 0, "no text, number or list fields in the right column");
   await page.getByRole("button", { name: "Clear (Esc)" }).click();
   await page.getByRole("button", { name: "Pass" }).last().click();
   await page.getByLabel("Status", { exact: true }).getByText(/^1st: PKK \(Pass\)/).waitFor();
   check(true, "one action committed (PKK Pass)");
+  await page.getByRole("button", { name: "Op + SA", exact: true }).click();
+  await page.getByRole("button", { name: "Train", exact: true }).click();
+  const city = page.locator('[data-space="diyarbakir-city"]');
+  await page.locator('[data-space="diyarbakir-city"].eligible').waitFor({ state: "attached" });
+  const barred = page.locator('[data-space="iran"]');
+  await barred.press("Enter");
+  check(await barred.getAttribute("aria-pressed") === "false", "State Train refuses an unavailable space");
+  await city.press("Enter");
+  const training = page.getByRole("group", { name: "Diyarbakır City (Amed) Option" });
+  await training.getByRole("button", { name: "Place", exact: true }).click();
+  const more = page.getByRole("button", { name: "More Diyarbakır City (Amed) Troops", exact: true });
+  await more.click();
+  await more.click();
+  await page.getByLabel("Preview", { exact: true }).waitFor();
+  check(await city.getAttribute("aria-pressed") === "true", "State Train uses the live draft API for a legal location, option and quantity");
+  await page.getByRole("button", { name: "Clear (Esc)", exact: true }).click();
   await page.locator("svg").first().click({ position: { x: 5, y: 5 } });
   await page.keyboard.press("n");
   await page.getByLabel("Note text").fill("Smoke note on the pass #balance");
