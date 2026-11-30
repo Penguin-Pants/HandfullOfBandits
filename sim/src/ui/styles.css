@@ -256,7 +256,8 @@ h3 {font-size:16px;}
 .vt-cell {font-size:16px;}
 .map-panel {padding:0; overflow:hidden; background:#ede4cf; color:#403b30; border-color:#95856c; gap:0;}
 .map-body {display:flex; flex:1; min-height:0; flex-direction:column; gap:0;}
-.map-window {flex:1; min-height:0; display:flex; overflow:hidden;}
+.map-viewport {position:relative; flex:1; min-height:0; min-width:0; display:flex;}
+.map-window {flex:1; min-height:0; min-width:0; display:flex; overflow:hidden;}
 .map-window .map {width:100%; height:100%; border:0; border-radius:0; background:#eee3c8;}
 .track-card {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; width:100%; max-height:150px; padding:8px 12px; border:0; border-radius:0; box-shadow:none; background:#e8dfcb; color:#403b30; flex:none; overflow:visible; align-self:stretch;}
 .track-row {font-size:16px; min-width:0; align-content:start;}
@@ -550,8 +551,12 @@ body:has(.play-screen) .tip {font-size:16px;}
 .play-screen .forces-group {gap:8px; flex-wrap:nowrap; white-space:nowrap;}
 .forces-row {padding:0 4px;}
 .fullscreen-message {margin:0; padding:4px 12px; background:#fbf5e9; color:#453c2d;}
-.map-zoom {position:absolute; right:10px; bottom:10px; z-index:3; display:flex; gap:4px; align-items:center; padding:4px; background:#fbf5e9e6; color:#2b241a; border:1px solid var(--line); border-radius:6px;}
+.map-zoom {position:absolute; left:10px; bottom:10px; z-index:3; display:flex; flex-wrap:wrap; width:max-content; max-width:calc(100% - 20px); gap:4px; align-items:center; padding:4px; background:#fbf5e9e6; color:#2b241a; border:1px solid var(--line); border-radius:6px;}
 .map-zoom button {background:#fffbf2; color:#453c2d; border-color:#b6a88c; padding:4px 8px;}
+.map-zoom .find-space {min-width:0;}
+.map-zoom .find-space select {max-width:min(185px, 100%);}
+.map-zoom-handle {touch-action:none; cursor:grab;}
+.map-zoom-handle:active {cursor:grabbing;}
 .map-zoom output {min-width:3.5em; text-align:center;}
 .map-targets {position:absolute; left:10px; top:10px; z-index:3; padding:4px 10px; background:#fbf5e9e6; color:#2b241a; border:1px solid var(--line); border-radius:6px; font-size:16px;}
 .card-face header {margin-bottom:4px;}

@@ -6,7 +6,8 @@ import {mkdtempSync,mkdirSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {nativeChecks} from './native.mjs';
-import {menu} from './menu.mjs';
+import {mapNavigationChecks} from './map-navigation.mjs';
+import {menu, showMapNavigation} from './menu.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const temp=mkdtempSync(join(tmpdir(),'hob-ux-'));
 // Screenshots and validation.json go to a temp folder unless HOB_SCREENSHOTS names one.
@@ -108,7 +109,7 @@ try {
   const only=await measure();
   check(only.noScroll&&only.ratio>=.85,'board covers 85% of the window in Map only '+label,only);
   await page.screenshot({path:join(shots,`board-first-${label}-maponly.png`)});
-  await menu(page,'View','Map only');await page.getByRole('button',{name:'Fit map'}).click();
+  await menu(page,'View','Map only');await showMapNavigation(page);await page.getByRole('button',{name:'Fit map'}).click();
   const board=page.getByRole('img',{name:'Board'}),zoom=page.getByLabel('Map zoom'),box=await board.boundingBox();
   const px=box.x+box.width/2+120,py=box.y+box.height/2+60;
   const under=()=>board.evaluate((svg,[x,y])=>{const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM().inverse());return [p.x,p.y];},[px,py]);
@@ -192,7 +193,7 @@ try {
   if(json.head?.view && stressMode==='legacy')json.head.view.spaces.find(s=>s.id==='hakkari').x-=20;
   await route.fulfill({response,json});
  });
- await page.reload();await page.getByRole('button',{name:'Resume',exact:true}).first().click();await page.getByLabel('Find space').selectOption('sirnak');
+ await page.reload();await page.getByRole('button',{name:'Resume',exact:true}).first().click();await showMapNavigation(page);await page.getByLabel('Find space').selectOption('sirnak');
  check(await page.locator('[data-info="sirnak"] .atlas-overflow').count()===1,'dense overflow is explicit');
  check((await hoverText('sirnak')).includes('Stress 8'),'dense inspection retains all groups');
  await page.screenshot({path:join(shots,'dense-state.png')});
@@ -208,8 +209,10 @@ try {
  check(await page.locator('.political-layer').first().isVisible()===false,'legacy Terrain hides alignment');
  await menu(page,'Map','Full');
  check(await page.locator('.force-layer').first().isVisible(),'legacy Full restores forces');
+ await showMapNavigation(page);
  await page.getByLabel('Find space').selectOption('europe');
  check(await page.getByRole('meter',{name:'Europe track'}).getAttribute('aria-valuemin')==='0'&&await page.getByRole('meter',{name:'Europe track'}).getAttribute('aria-valuemax')==='5','Europe scale remains readable in legacy layouts');
+ await mapNavigationChecks({browser,base,shots,check});
  await nativeChecks({chromium,base,shots,check});
  check(errors.length===0,'no browser runtime errors',errors);
 }finally{writeFileSync(join(shots,'validation.json'),JSON.stringify(report,null,2));await browser?.close();const exited=server.exitCode===null&&server.signalCode===null?new Promise(r=>server.once('exit',r)):undefined;server.kill();await exited;rmSync(temp,{recursive:true,force:true});}

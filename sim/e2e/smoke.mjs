@@ -3,7 +3,7 @@
 // Needs a built UI (`npm run build`) and Playwright with Chromium (not a project dependency).
 // Run: make e2e
 import { createEngine } from "../src/engine/index.ts";
-import { menu } from "./menu.mjs";
+import { menu, showMapNavigation } from "./menu.mjs";
 import { coinHandlers } from "../src/engine/coin/handlers.ts";
 import { loadPackage, readPackageDir } from "../src/package/load.ts";
 import { scriptedPolicy } from "../src/cli/play.ts";
@@ -130,6 +130,11 @@ try {
   await page.keyboard.press('Space');
   check(await legitimacy.evaluate(el => el.open), 'compact tracks expand with the keyboard');
   await page.keyboard.press('Space');
+  check(await page.getByRole('group', {name:'Map navigation'}).count() === 0, 'Map navigation starts hidden');
+  await showMapNavigation(page);
+  const initialNavigation = await page.getByRole('group', {name:'Map navigation'}).boundingBox();
+  const initialMap = await page.locator('.map-window').boundingBox();
+  check(Math.abs(initialNavigation.x - initialMap.x - 10) < 2 && Math.abs(initialMap.y + initialMap.height - initialNavigation.y - initialNavigation.height - 10) < 2, 'Map navigation first opens at the bottom left');
   await page.getByLabel('Find space').selectOption('europe');
   const europe = page.getByRole('meter', {name:'Europe track',exact:true});
   check(await europe.getAttribute('aria-valuemin') === '0' && await europe.getAttribute('aria-valuemax') === '5' && await page.getByRole('button', {name:'Europe',exact:true}).count() === 0, 'Europe is a read-only 0 to 5 track');
@@ -211,6 +216,7 @@ try {
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.waitForTimeout(300);
   check(await page.locator(".note-closed button").count() === 0, "no fixed Note button over the right column at 1600 x 900");
+  await showMapNavigation(page);
   await page.getByRole("button", {name:"Fit map"}).click();
   // UC-5: a March is planned by a mouse drag on the map, never by typed text.
   await page.getByRole("button", { name: "Limited Op" }).click();
@@ -227,6 +233,11 @@ try {
   await page.getByLabel("Move Hakkari to Şırnak", { exact: true }).waitFor();
   await page.getByLabel("Preview").waitFor();
   check((await page.locator("[aria-label='Planned moves'] line").count()) === 1, "March planned by a drag: move row, arrow and legal preview");
+  const draftCamera = await page.getByRole('img', {name:'Board'}).getAttribute('viewBox');
+  await menu(page, 'View', 'Map navigation');
+  check(await page.getByRole('menuitem', {name:'View',exact:true}).evaluate(el => el === document.activeElement), 'Hiding Map navigation returns focus to View');
+  await showMapNavigation(page);
+  check(await page.getByLabel('Move Hakkari to Şırnak', {exact:true}).isVisible() && await page.getByRole('img', {name:'Board'}).getAttribute('viewBox') === draftCamera, 'Map navigation toggle preserves the March draft and camera');
   check((await page.locator("aside input, aside select, aside textarea").count()) === 0, "no text, number or list fields in the right column");
   await page.getByRole("button", { name: "Clear (Esc)" }).click();
   await page.getByRole("button", { name: "Pass" }).last().click();

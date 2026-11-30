@@ -13,3 +13,7 @@ export async function menuChecked(page, top, item) {
   await page.getByRole('menuitem', {name: top, exact: true}).click();
   return checked === 'true';
 }
+
+export async function showMapNavigation(page) {
+  if (!await menuChecked(page, 'View', 'Map navigation')) await menu(page, 'View', 'Map navigation');
+}

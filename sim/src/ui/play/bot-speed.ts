@@ -10,8 +10,12 @@ export type BotSpeedChoice = (typeof BOT_SPEEDS)[number];
 export const BOT_DELAYS: Readonly<Record<Exclude<BotSpeedChoice, "pause">, number>> = { slow: 3000, normal: 1500, fast: 500, step: 0 };
 
 export const savedBotSpeed = (): BotSpeedChoice => {
-  const value = localStorage.getItem(BOT_SPEED_SETTING);
-  return BOT_SPEEDS.find((s) => s === value) ?? "normal";
+  try {
+    const value = localStorage.getItem(BOT_SPEED_SETTING);
+    return BOT_SPEEDS.find((s) => s === value) ?? "normal";
+  } catch {
+    return "normal";
+  }
 };
 
 type Move = { readonly from: string; readonly to: string; readonly count: number };
