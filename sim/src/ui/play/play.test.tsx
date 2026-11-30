@@ -12,7 +12,7 @@ import { Play } from "./Play.tsx";
 
 // T-UI-04: Undo restores the board and the faction panel.
 beforeEach(() => { vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} }); });
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); localStorage.removeItem("hob.mapNavigation"); });
 
 function head(id: string, card: string, acting: "state" | "pkk"): Head {
   const state = withCard(turnOf(acting), card);
@@ -191,6 +191,22 @@ describe("Play map space (UC-4)", () => {
     expect(screen.getByRole("button", { name: "Clear (Esc)" })).toBe(clear);
     menu("View", "Map navigation");
     expect(screen.getByLabelText("Map zoom").textContent).toBe("125%");
+  });
+
+  it("loads play and keeps an in-memory Map navigation preference when storage is denied", async () => {
+    const read = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("Storage denied"); });
+    const write = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("Storage denied"); });
+    try {
+      await render1();
+      menu("View", "Map navigation");
+      expect(screen.getByRole("group", { name: "Map navigation" })).toBeTruthy();
+      expect(menuChecked("View", "Map navigation")).toBe(true);
+      menu("View", "Map navigation");
+      expect(screen.queryByRole("group", { name: "Map navigation" })).toBeNull();
+    } finally {
+      read.mockRestore();
+      write.mockRestore();
+    }
   });
 
   it("Map only keeps the selection, the camera and the action panel state", async () => {

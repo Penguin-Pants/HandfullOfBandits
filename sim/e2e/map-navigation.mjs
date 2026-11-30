@@ -1,4 +1,4 @@
-/* global document */
+/* global document, localStorage */
 import {join} from 'node:path';
 import {menu, showMapNavigation} from './menu.mjs';
 
@@ -6,6 +6,7 @@ export async function mapNavigationChecks({browser, base, shots, check}) {
   const page = await browser.newPage({viewport: {width: 1920, height: 1080}, hasTouch: true});
   try {
     await page.goto(base);
+    await page.getByLabel('Name', {exact: true}).fill('Map navigation checks');
     await page.getByRole('button', {name: 'Start', exact: true}).click();
     const board = page.getByRole('img', {name: 'Board'});
     await board.waitFor();
@@ -82,6 +83,47 @@ export async function mapNavigationChecks({browser, base, shots, check}) {
     await page.setViewportSize({width: 1920, height: 1080});
     const restorePosition = await navigation.boundingBox();
     check(near(touchPlacement, restorePosition), 'Growing the map restores the preferred toolbar position');
+    const placement = () => navigation.evaluate(bar => [bar.style.left, bar.style.top]);
+    const preferred = await placement();
+    const saved = () => page.evaluate(() => localStorage.getItem('hob.mapNavigation'));
+    const savedBeforePreview = await saved();
+    await handle.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({width: 390, height: 844});
+    await page.setViewportSize({width: 1920, height: 1080});
+    check(await saved() === savedBeforePreview, 'Cancelling a move and resizing preserve the stored placement');
+    await menu(page, 'View', 'Map navigation');
+    await page.reload();
+    const savedGame = page.getByRole('row').filter({hasText: 'Map navigation checks'});
+    await savedGame.getByRole('button', {name: 'Resume', exact: true}).click();
+    await board.waitFor();
+    await menu(page, 'Map', 'Fit map');
+    check(await navigation.count() === 0 && await postureClear(), 'Reload and resume restore hidden navigation and leave PUK posture clear');
+    await showMapNavigation(page);
+    check(JSON.stringify(await placement()) === JSON.stringify(preferred) && await postureClear(), 'Reopening restores the saved placement and leaves PUK posture clear');
+    await menu(page, 'Game', 'Home');
+    await page.getByLabel('Name', {exact: true}).fill('Map navigation second game');
+    await page.getByRole('button', {name: 'Start', exact: true}).click();
+    await board.waitFor();
+    check(await navigation.count() === 1 && JSON.stringify(await placement()) === JSON.stringify(preferred), 'A new game restores visible navigation at the saved placement');
+    await page.evaluate(() => localStorage.setItem('hob.mapNavigation', '{"visible":true,"position":{"x":-1,"y":2}}'));
+    await page.reload();
+    await savedGame.getByRole('button', {name: 'Resume', exact: true}).click();
+    await board.waitFor();
+    const recovery = await navigation.boundingBox();
+    const viewport = await page.locator('.map-window').boundingBox();
+    check(Math.abs(recovery.x - viewport.x - 10) < 2 && Math.abs(viewport.y + viewport.height - recovery.y - recovery.height - 10) < 2, 'Invalid saved placement falls back to bottom left and preserves visibility');
+    await page.addInitScript(() => {
+      Object.defineProperty(globalThis, 'localStorage', {get: () => { throw new Error('Browser storage denied'); }});
+    });
+    await page.reload();
+    await savedGame.getByRole('button', {name: 'Resume', exact: true}).click();
+    await board.waitFor();
+    check(await navigation.count() === 0, 'Play opens with navigation hidden when browser storage is denied');
+    await showMapNavigation(page);
+    check(await navigation.isVisible(), 'The View toggle works with browser storage denied');
   } finally {
     await page.close();
   }

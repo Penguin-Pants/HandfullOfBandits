@@ -27,6 +27,12 @@ Each card has two turns: the First Eligible faction acts, then the Second Eligib
 
 A mistake: click **Undo (Ctrl+Z)** and confirm. Undo never deletes anything. The History keeps it, struck through.
 
+### Map navigation
+
+The floating **Map navigation** controls start hidden. Open **View → Map navigation** to show them at the bottom left on first use. Use the same item to hide them and reveal any map content underneath.
+
+Drag the **Map navigation** handle to move the controls. With the keyboard, focus the handle, press **Enter** or **Space** and move with the arrow keys. Press **Enter** or **Space** again to place it, or **Escape** to cancel. This browser remembers whether the controls are visible and where you last placed them. The **Map** menu also has the zoom commands and **Fit map**.
+
 ## 3. The Propaganda card
 
 Each Campaign has one Propaganda card. Rounds 1 to 4 end with Redeploy and Reset, then the next Campaign starts. The fifth Propaganda round ends the game after Agitation. The right panel lists the Propaganda steps: Victory, Resources, Upkeep, Legitimacy and Emergency Rule, Legal Politics, Civic Action, Agitation, Redeploy and Reset.

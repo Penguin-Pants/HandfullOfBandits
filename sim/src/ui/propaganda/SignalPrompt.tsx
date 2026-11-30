@@ -8,7 +8,13 @@ export const SIGNAL_CATEGORY = "legal-politics-signal";
 export const SIGNAL_SETTING = "hob.prompt.legalPoliticsSignal";
 export const SIGNAL_QUESTION = "Did Legal Space or Offices change a decision this round?";
 
-export const signalEnabled = (): boolean => localStorage.getItem(SIGNAL_SETTING) === "on";
+export const signalEnabled = (): boolean => {
+  try {
+    return localStorage.getItem(SIGNAL_SETTING) === "on";
+  } catch {
+    return false;
+  }
+};
 
 export interface SignalPromptProps {
   readonly api: Api;

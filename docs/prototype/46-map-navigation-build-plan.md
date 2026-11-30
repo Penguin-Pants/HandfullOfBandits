@@ -1,6 +1,6 @@
 # 46 Map navigation build plan
 
-**Status** Phases 1 and 2 are complete. Phase 3 remains.
+**Status** All three phases are complete. AC1 to AC8 passed verification.
 
 **Source** The confirmed Map navigation requirements supplied with this task. The source has no IDs. `R1` to `R8` and `AC1` to `AC8` below identify source requirements and their verification checks for this plan.
 
@@ -10,9 +10,11 @@
 | --- | --- | --- |
 | 1 | Complete | `make check`, all 1,956 tests and both browser suites passed, including native fullscreen on X11. F2 review findings covered callers that assumed default visibility and a native check that sent Escape to the View button during note dismissal. Updated the callers and sent Escape to the note field. |
 | 2 | Complete | `make check`, all 1,960 tests and Chromium UX checks passed. The UX checks included mouse, touch, keyboard, PUK posture and native fullscreen. F2 fixes stabilised the native zoom input and batched repeated pan-test events. The isolated full-suite rerun cleared four CLI timeouts seen under concurrent validation. |
-| 3 | Pending | Browser storage, final verification and player guide remain. |
+| 3 | Complete | Browser-local settings and the player guide are complete. `make check`, all 1,965 tests, `make e2e` and `make ux` passed. Chromium verified the PUK posture, reload and resume, new games, denied storage and native fullscreen. F2 review found that existing Bot speed and Propaganda prompt reads could abort play before the toolbar fallback. Those reads now use their defaults when storage is denied. |
 
-**Blockers and out-of-scope fixes** None.
+**Blockers** None.
+
+**F3 proposed follow-up** Make writes from the Bot speed and Home Propaganda prompt settings recover when browser storage is denied. Map navigation only needs those settings to open safely.
 
 ## 1. Outcome and repository basis
 
@@ -121,4 +123,4 @@ Players can uncover the PUK host posture or any other map content by hiding or r
 
 - **Deferred** Automatic overlap avoidance, corner snapping, a position reset and cross-browser synchronisation. The bottom-right example does not establish a preset location.
 - **Out of scope** Map geography, rules, saved games, action history and changes to navigation commands.
-- **Open questions and blockers** None. The two-pass planning review checked every requirement against the phase and test that owns it, then checked the design against the current menu focus handling, camera ownership, narrow map scrolling and browser-test callers.
+- **Open questions and blockers** None. The two-pass implementation review checked each phase against its acceptance criteria, then checked scope, test reliability, input isolation and reuse of existing menu and camera paths. The final UI matches AC1 to AC8.
