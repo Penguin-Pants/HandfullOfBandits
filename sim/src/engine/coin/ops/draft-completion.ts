@@ -226,13 +226,17 @@ function* parts(ctx: Context, handler: ActionHandler, draft: DraftPart, options:
       && route.max >= (m.count ?? 1) && (m.face == null || count(s, m.from, piece, m.face) >= (m.count ?? 1))))) return;
     if (id === "pkk.march" && fixed.some(loc => !routes.some(route => route.to === loc))) return;
   }
+  const standaloneRally = id === "pkk.rally" && options.sa === null;
+  const rallyCanBuildBase = id === "pkk.rally" && (s.pools[PIECE.pkkBase]?.available ?? 0) > 0;
+  const fixedRally = standaloneRally && fixed.length > 0 && !(permitMore && rallyCanBuildBase);
   const viable = domain.filter(loc => {
+    if (fixedRally && !fixed.includes(loc)) return false;
     if (piece !== null) return true;
     const fields = fieldDomains(r, s, id, loc);
     return [...assignments(fields, draft.fields[loc] ?? {}, id)].some(values => {
       const part = { locations: [loc], perLocation: { [loc]: encode(values) } };
       const violations = handler.check(r, s, part, options);
-      return violations.every(v => id === "pkk.rally" && v.code === "rallySupply")
+      return violations.every(v => rallyCanBuildBase && v.code === "rallySupply")
         && handler.cost(r, s, part, options) <= resources(r, s, options.faction);
     });
   });
@@ -243,7 +247,12 @@ function* parts(ctx: Context, handler: ActionHandler, draft: DraftPart, options:
   const unit = each ? Math.min(...viable.map(loc => handler.cost(r, s, { locations: [loc], perLocation: {} }, options))) : 0;
   const affordable = unit > 0 ? Math.min(max, Math.floor(resources(r, s, options.faction) / unit)) : max;
   const minimum = id === "state.air-mobility" ? 2 : 1;
-  const cap = permitMore ? affordable : Math.min(affordable, Math.max(minimum, fixed.length));
+  const fixedSize = Math.max(minimum, fixed.length);
+  // Extra Rally locations come after the chosen ones (06 s4.1). Without a companion
+  // activity, only one extra Base can be needed for the supply or restraint check.
+  const maxLocations = !permitMore || standaloneRally
+    ? fixedSize + (permitMore && rallyCanBuildBase ? 1 : 0) : affordable;
+  const cap = Math.min(affordable, maxLocations);
   if (fixed.some(loc => !viable.includes(loc)) || new Set(draft.locations).size !== draft.locations.length) return;
   viable.sort((a, b) => Number(priority.includes(b)) - Number(priority.includes(a)));
   const ordered = id === "pkk.rally" || id === "pkk.attack" || id === "pkk.march";
@@ -424,18 +433,19 @@ function witness(ctx: Context, op: ActionHandler, activity: ActionHandler | null
   const linked = activity !== null && linkedToOp(activity.id);
   const subSpaces = draft.subActions.map(sub => sub.space);
   const sawActivity = activity !== null;
-  // Rules 3.1, 3.3.1 and 4.3.3: no extra Rally location or spend can rescue an
-  // unchanged Europe track when the only two effects cancel out.
-  if (op.id === "pkk.rally" && activity?.id === "pkk.strike-collaborators" && draft.op.locations.includes(EUROPE_SPACE)) {
+  // Rules 3.1, 3.3.1 and 4.3.3: only Rally and Strike affect Europe here.
+  // Host Pressure rolls a die, so the validator can defer the no-effect check.
+  if (op.id === "pkk.rally" && activity?.id !== "pkk.host-pressure" && draft.op.locations.includes(EUROPE_SPACE)) {
+    const strike = activity?.id === "pkk.strike-collaborators" ? activity : null;
     const projected = preview(r, s, exec => {
-      const rally = (): void => { adjustEurope(exec, param(r, "rally.europeGain", "number"), op.ruleRef); };
-      const strike = (): void => {
+      const applyStrike = (): void => {
+        if (strike === null) return;
         exec.apply({ type: "adjustTrack", track: TRACK.europe, delta: -param(r, "strike.europeLoss", "number"),
-          ruleRef: activity.ruleRef, assumptionRef: null });
+          ruleRef: strike.ruleRef, assumptionRef: null });
       };
-      if (timing === "before") strike();
-      rally();
-      if (timing === "after") strike();
+      if (timing === "before") applyStrike();
+      adjustEurope(exec, param(r, "rally.europeGain", "number"), op.ruleRef);
+      if (timing === "after") applyStrike();
     });
     if (projected.tracks[TRACK.europe] === s.tracks[TRACK.europe]) return false;
   }

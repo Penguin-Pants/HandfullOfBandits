@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { engine, inCampaign, op, ruleset, setLevel, setPieces, setTrack, turnOf } from "../../../../test/board.ts";
 import { neighbors } from "../../core/terms.ts";
 import type { GameState } from "../../core/types.ts";
@@ -6,6 +6,7 @@ import { queryDraftChoices } from "./draft-choices.ts";
 import { actionIds } from "./draft-domains.ts";
 import type { DraftPart, DraftStep, OperationDraft } from "./draft.ts";
 import { actionHandlers } from "./registry.ts";
+import { rally } from "./pkk/rally.ts";
 
 const empty: DraftPart = { locations: [], fields: {}, moves: [] };
 const defaultDraft: OperationDraft = { faction: "pkk", box: "opOnly", op: empty, sa: empty, subActions: [] };
@@ -18,6 +19,37 @@ const pkkTurn = turnOf("pkk");
 describe("operation draft guidance", () => {
   it("checks every action in the registry", () => {
     expect([...actionIds].sort()).toEqual(Object.keys(actionHandlers).sort());
+  });
+
+  it.each([[0, 0], [2, 1]])("shows Rally spaces at maximum Europe with %i Available Guerrillas and %i Bases", (guerrillas, bases) => {
+    const active = setPieces(setPieces(pkkTurn, "hakkari", "guerrilla", 0), "hakkari", "guerrilla", 1, "active");
+    const capped = setTrack(setTrack(active, "resources.pkk", 18), "europe", 5);
+    const state = { ...capped, pools: {
+      ...capped.pools, guerrilla: { available: guerrillas, outOfPlay: 0 }, pkkBase: { available: bases, outOfPlay: 0 },
+    } };
+    const check = rally.check.bind(rally);
+    let calls = 0;
+    const measured = vi.spyOn(rally, "check").mockImplementation((...args) => {
+      if (++calls > 4_000) throw new Error("Rally is still checking impossible plans");
+      return check(...args);
+    });
+    try {
+      const reply = choices(state, { operation: "pkk.rally" }, { kind: "location", side: "op" });
+      expect(reply.values).toContain("hakkari");
+      expect(reply.values.includes("elazig")).toBe(guerrillas > 0);
+      expect(reply.values).not.toContain("europe");
+    } finally {
+      measured.mockRestore();
+    }
+  });
+
+  it("keeps Europe available when a Rally Base can break Reciprocal Restraint", () => {
+    const state = setTrack(setTrack(setPieces(pkkTurn, "hakkari", "guerrilla", 3), "europe", 5), "ceasefire", "reciprocalRestraint");
+    const witness = op("pkk", "opOnly", {
+      op: "pkk.rally", locations: ["europe", "hakkari"], perLocation: { hakkari: { option: "base" } },
+    });
+    expect(engine.validate(ruleset, state, witness).ok).toBe(true);
+    expect(choices(state, { operation: "pkk.rally" }, { kind: "location", side: "op" }).values).toContain("europe");
   });
 
   it("matches independent March completions, including restricted entry and insufficient Guerrillas", () => {
