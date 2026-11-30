@@ -14,6 +14,7 @@ import { EndSession } from "../notes/EndSession.tsx";
 import { NoteBar } from "../notes/NoteBar.tsx";
 import { Legend, SpaceDetail } from "../board/Board.tsx";
 import { MAP_MODES, MapCanvas, type MapControls, type MapMode } from "../board/MapCanvas.tsx";
+import type { MapNavigationPosition } from "../board/MapNavigation.tsx";
 import { withoutHidden } from "../board/markers.tsx";
 import { words } from "../common/names.ts";
 import { ActiveCards } from "../cards/ActiveCards.tsx";
@@ -158,6 +159,7 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
   const [showTracks, setShowTracks] = useState(true);
   const [showForces, setShowForces] = useState(false);
   const [navigationVisible, setNavigationVisible] = useState(false);
+  const [navigationPosition, setNavigationPosition] = useState<MapNavigationPosition | null>(null);
   const [mapOnly, setMapOnly] = useState(false);
   const [mode, setMode] = useState<MapMode>("full");
   const mapControls = useRef<MapControls>(null);
@@ -537,7 +539,7 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
           {review !== null && reviewStep !== undefined && cues !== undefined && <BotReviewPanel step={reviewStep} cues={cues} index={review.index} total={review.steps.length} onNext={advanceReview} onLocate={id => { mapControls.current?.frame([id]); }} />}
           <div className="panel map-panel">
             <div className="map-body">
-            <MapCanvas navigationVisible={navigationVisible} controls={mapControls} mode={mode} eligible={reviewStep !== undefined ? null : plans.active === "event" ? eventTargets : factionTargets} view={board} selected={selected} onSelect={select} changed={cues?.locations ?? changed} {...(cues === undefined ? { onDrag: (from: string, to: string) => { dispatch({ type: "drag", from, to }); } } : { review: cues })} arrows={planArrows} lastMoves={lastMoves} />
+            <MapCanvas navigationVisible={navigationVisible} navigationPosition={navigationPosition} onNavigationMove={setNavigationPosition} controls={mapControls} mode={mode} eligible={reviewStep !== undefined ? null : plans.active === "event" ? eventTargets : factionTargets} view={board} selected={selected} onSelect={select} changed={cues?.locations ?? changed} {...(cues === undefined ? { onDrag: (from: string, to: string) => { dispatch({ type: "drag", from, to }); } } : { review: cues })} arrows={planArrows} lastMoves={lastMoves} />
             </div>
             {SPACE_INSPECTOR && detail !== undefined && <div className="space-inspector" aria-live="polite"><button type="button" aria-label="Close space details" onClick={() => {setFocused(null);}}>×</button><SpaceDetail space={detail} tracks={view.status.tracks} /><p className="hint">{(legal.actions ?? []).filter(a => a.locations.includes(detail.id)).map(a => a.label).join(" · ") || "No standalone operation target listed for the acting faction."} Complete plans are checked by the rules engine.</p></div>}
             {showKey && (

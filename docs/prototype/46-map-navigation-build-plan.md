@@ -1,6 +1,6 @@
 # 46 Map navigation build plan
 
-**Status** Phase 1 is complete. Phases 2 and 3 remain.
+**Status** Phases 1 and 2 are complete. Phase 3 remains.
 
 **Source** The confirmed Map navigation requirements supplied with this task. The source has no IDs. `R1` to `R8` and `AC1` to `AC8` below identify source requirements and their verification checks for this plan.
 
@@ -8,8 +8,8 @@
 
 | Phase | Status | Evidence and review |
 | --- | --- | --- |
-| 1 | Complete | `make check`, all 1,956 tests and both browser suites passed, including native fullscreen on X11. The review found callers that assumed default visibility and a native check that sent Escape to the View button during note dismissal. Updated the callers and sent Escape to the note field. |
-| 2 | Pending | Bounded movement and layout recovery remain. |
+| 1 | Complete | `make check`, all 1,956 tests and both browser suites passed, including native fullscreen on X11. F2 review findings covered callers that assumed default visibility and a native check that sent Escape to the View button during note dismissal. Updated the callers and sent Escape to the note field. |
+| 2 | Complete | `make check`, all 1,960 tests and Chromium UX checks passed. The UX checks included mouse, touch, keyboard, PUK posture and native fullscreen. F2 fixes stabilised the native zoom input and batched repeated pan-test events. The isolated full-suite rerun cleared four CLI timeouts seen under concurrent validation. |
 | 3 | Pending | Browser storage, final verification and player guide remain. |
 
 **Blockers and out-of-scope fixes** None.

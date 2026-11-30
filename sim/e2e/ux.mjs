@@ -6,6 +6,7 @@ import {mkdtempSync,mkdirSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {nativeChecks} from './native.mjs';
+import {mapNavigationChecks} from './map-navigation.mjs';
 import {menu, showMapNavigation} from './menu.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const temp=mkdtempSync(join(tmpdir(),'hob-ux-'));
@@ -211,6 +212,7 @@ try {
  await showMapNavigation(page);
  await page.getByLabel('Find space').selectOption('europe');
  check(await page.getByRole('meter',{name:'Europe track'}).getAttribute('aria-valuemin')==='0'&&await page.getByRole('meter',{name:'Europe track'}).getAttribute('aria-valuemax')==='5','Europe scale remains readable in legacy layouts');
+ await mapNavigationChecks({browser,base,shots,check});
  await nativeChecks({chromium,base,shots,check});
  check(errors.length===0,'no browser runtime errors',errors);
 }finally{writeFileSync(join(shots,'validation.json'),JSON.stringify(report,null,2));await browser?.close();const exited=server.exitCode===null&&server.signalCode===null?new Promise(r=>server.once('exit',r)):undefined;server.kill();await exited;rmSync(temp,{recursive:true,force:true});}

@@ -43,7 +43,11 @@ export async function nativeChecks({chromium,base,shots,check}) {
   await page.getByRole('heading',{name:/(First|Second) Eligible$/}).first().waitFor();
   for(const factor of [1,1.25,1.5]){
    if(factor===1)key('Control_L','0');
-   if(factor===1.25){key('Control_L','equal');key('Control_L','equal');}
+   if(factor===1.25){
+    key('Control_L','equal');
+    await page.waitForFunction(()=>Math.abs(devicePixelRatio-1.1)<.01);
+    key('Control_L','equal');
+   }
    if(factor===1.5)key('Control_L','equal');
    await page.waitForFunction(f=>Math.abs(devicePixelRatio-f)<.01,factor);
    const geometry=await page.evaluate(()=>({innerWidth,innerHeight,outerWidth,devicePixelRatio,fits:document.documentElement.scrollWidth<=innerWidth}));
@@ -71,6 +75,14 @@ export async function nativeChecks({chromium,base,shots,check}) {
   await page.getByRole('menuitem',{name:'View',exact:true}).click();
   check(await page.getByRole('menuitem',{name:'Exit fullscreen',exact:true}).isVisible(),'native fullscreen entry and menu state');
   await page.getByRole('menuitem',{name:'View',exact:true}).click(); // Close the menu without Escape, which leaves fullscreen.
+  const nav = page.getByRole('group',{name:'Map navigation'});
+  const withinMap = () => nav.evaluate(bar => {
+   const window = document.querySelector('.map-window'), map = window.getBoundingClientRect(), r = bar.getBoundingClientRect();
+   return r.left >= map.left && r.right <= map.left + window.clientWidth + 1 && r.top >= map.top && r.bottom <= map.top + window.clientHeight + 1;
+  });
+  const handle = page.getByRole('button',{name:'Move Map navigation'});
+  await handle.focus();await page.keyboard.press('Enter');await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowUp');await page.keyboard.press('Enter');
+  check(await withinMap() && await move.textContent()===draft && await page.getByRole('img',{name:'Board'}).getAttribute('viewBox')===camera,'Toolbar movement in fullscreen preserves the draft and camera');
   await page.screenshot({path:join(shots,'native-fullscreen.png')});
   await page.keyboard.press('?');await page.getByLabel('Help',{exact:true}).waitFor();
   check(await page.getByRole('button',{name:'Close (?)',exact:true}).isVisible(),'Help in fullscreen');
@@ -87,6 +99,7 @@ export async function nativeChecks({chromium,base,shots,check}) {
   await page.getByRole('menuitem',{name:'View',exact:true}).click(); // Close the menu.
   await page.getByLabel('Note text',{exact:true}).press('Escape'); // Close the note after the browser has exited.
   await menu(page,'View','Map only');
+  check(await withinMap(),'Toolbar remains within the map after fullscreen and Map only');
   check(await move.textContent()===draft&&await page.getByRole('img',{name:'Board'}).getAttribute('viewBox')===camera,'draft and camera survive native fullscreen and sidebar changes');
   check(await page.getByRole('button',{name:'Şırnak',exact:true}).getAttribute('aria-pressed')==='true'&&await menuChecked(page,'Map','Political'),'selection and display layer survive fullscreen');
   check(await page.getByLabel('Last action',{exact:true}).evaluate(el=>el.open),'supporting disclosure stays open through layout changes');

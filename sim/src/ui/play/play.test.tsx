@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setMarkers, turnOf, withCard } from "../../../test/board.ts";
 import { kurdish } from "../../../test/kurdish-package.ts";
 import { mockApi } from "../../../test/ui/mock-api.ts";
@@ -11,7 +11,8 @@ import type { Head, LegalChoices, SessionRow } from "../api.ts";
 import { Play } from "./Play.tsx";
 
 // T-UI-04: Undo restores the board and the faction panel.
-afterEach(cleanup);
+beforeEach(() => { vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} }); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 function head(id: string, card: string, acting: "state" | "pkk"): Head {
   const state = withCard(turnOf(acting), card);
