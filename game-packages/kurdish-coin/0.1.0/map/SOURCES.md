@@ -45,3 +45,7 @@ Turkish provinces outside the playable area are drawn as faded terrain marked "O
 The Van City and Batman City illustrations (`van-city.webp`, `batman-city.webp`) are sepia etching conversions of two Wikimedia Commons photos under CC BY-SA 4.0 and carry the same license: "Van Kalesi Erek Dağına karşı.jpg" by SezerBaydar and "Batman city.jpg" by Sohaip saad khalil. `diyarbakir-city.png` is unchanged. City art opacity is 40 percent.
 
 Names are the package names (the DEC-60 presentation override of `Diyarbakir` is removed).
+
+## KDP–PUK boundary (DEC-84, 29 November 2026)
+
+The KDP Zone follows the existing Iraqi frontier beside Hakkari and Şırnak. The schematic boundary with the PUK Zone starts farther south-east, inside the Iraqi portion of the atlas. The PUK name, posture and piece stack sit inside the revised outline. The atlas test compares the shared borders of the Iraqi zones with their movement links to Turkey and to each other.

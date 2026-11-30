@@ -7,6 +7,7 @@ import { toBoard } from "./layout.ts";
 import { inside, usesAtlas } from "./region.ts";
 
 const view = boardView(kurdish.ruleset, kurdish.data, turnOf("pkk"));
+const iraqiZones = ["kdp-zone", "puk-zone"];
 const edges = (id: string): Set<string> => new Set(ATLAS.spaces[id]?.rings.flatMap(r => r.flatMap((a, i) => {
   const b = r[(i + 1) % r.length];
   if (b === undefined || a[0] === b[0] && a[1] === b[1]) return [];
@@ -41,9 +42,19 @@ describe("approved atlas geometry", () => {
   it("shares the Syria frontier with KDP without a Mardin–KDP border", () => {
     expect(shares("syria-bekaa", "kdp-zone")).toBe(true);
     expect(shares("mardin", "kdp-zone")).toBe(false);
-    expect(shares("kdp-zone", "puk-zone")).toBe(true);
     expect(view.links).toHaveLength(36);
     expect(view.links.some(l => [l.a,l.b].includes("syria-bekaa") && [l.a,l.b].includes("kdp-zone"))).toBe(false);
+  });
+
+  it("draws the Iraqi zones' movement borders with Turkey and each other (DEC-84)", () => {
+    const spaces = view.spaces.filter(s => s.kind === "domestic" || iraqiZones.includes(s.id));
+    for (const zone of iraqiZones) {
+      const touching = spaces.filter(s => s.id !== zone && shares(zone, s.id)).map(s => s.id).sort();
+      const linked = spaces.filter(s => view.links.some(l =>
+        (l.a === zone && l.b === s.id) || (l.b === zone && l.a === s.id)
+      )).map(s => s.id).sort();
+      expect(touching, zone).toEqual(linked);
+    }
   });
 
   it("keeps piece stack anchors inside their areas", () => {
@@ -85,7 +96,8 @@ describe("approved atlas geometry", () => {
   });
 
   it("draws each space block, at its own scale, entirely inside the space border", () => {
-    for (const s of view.spaces.filter(x => x.kind === "domestic" && !x.tags.includes("noLandLinks"))) {
+    const onMap = view.spaces.filter(s => (s.kind === "domestic" && !s.tags.includes("noLandLinks")) || iraqiZones.includes(s.id));
+    for (const s of onMap) {
       const area = ATLAS.spaces[s.id];
       if (area === undefined) throw new Error(`${s.id} has no area`);
       expect(area.scale ?? 1, s.id).toBeGreaterThanOrEqual(0.6);

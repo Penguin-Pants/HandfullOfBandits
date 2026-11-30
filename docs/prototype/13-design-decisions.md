@@ -89,6 +89,7 @@ Status: planning document. Records simulator decisions (DEC-nn). Game design dec
 | DEC-55 | ARGK Formed flips all Guerrillas Underground in every space with a PKK Base, including spaces receiving no new Guerrillas and when no Guerrillas are placed | Flip only in chosen placement spaces | Designer decision 2026-10-30, resolving Q-08 (05 s4; DK-015) | High |
 | DEC-54 | (Amended by DEC-62.) When Host Pressure before Rally makes the planned locations illegal, retain the roll and paid SA cost and let the PKK choose new legal Rally locations. Save this choice within the same action transaction | Skip newly illegal locations | Designer decision 2026-10-30 (06 s1.3, s5.4; 07 s5.1) | High |
 | DEC-53 | At Reset, flip all Guerrillas Underground, including those in Hostile or Aligned host boxes. Reset overrides the posture exposure rule at this step (research 05 s6.8 item 2; 07 s5.1) | Keep Guerrillas Active in those boxes at Reset | Designer decision 2026-10-30, resolving the P3a-01 conflict | High |
+| DEC-84 | Apply the approved KDP–PUK boundary to the simulator atlas (2026-11-29). Draw the KDP Zone along the Hakkari and Şırnak frontier and the PUK Zone farther south-east | Add a direct movement link between Hakkari and the PUK Zone | The board now shows the movement links in research 03 §4.1 | High |
 
 ## 2. Prototype assumptions (rules)
 
