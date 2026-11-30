@@ -1,5 +1,7 @@
 // Approved atlas board with live counters, selection and drag planning.
 // Older layouts and other packages retain the schematic fallback (DEC-60).
+import { type Territory } from "./legal-markers.ts";
+import { useLegalMarkers } from "./use-legal-markers.ts";
 import { ATLAS } from "./atlas-data.ts";
 import type { AtlasSpace } from "./atlas-data.ts";
 import { atlasLayout, AtlasContext, AtlasGeography, AtlasInfo, CITY_ART, edgePath } from "./Atlas.tsx";
@@ -47,7 +49,7 @@ function TipList({ heading, items }: { readonly heading: string; readonly items:
 }
 
 /** Space data, opened by a right-click, a touch long press or keyboard focus: one item on each line, then the pointer actions. */
-function SpaceTip({ space, eligible, tipRef }: { readonly space: SpaceView; readonly eligible: boolean | null; readonly tipRef: React.Ref<HTMLDivElement> }) {
+function SpaceTip({ space, eligible, status, tipRef }: { readonly space: SpaceView; readonly eligible: boolean | null; readonly status: string | null; readonly tipRef: React.Ref<HTMLDivElement> }) {
   return (
     <div ref={tipRef} id={TIP_ID} role="tooltip" className="space-tip">
       <strong>{space.name}</strong>
@@ -58,7 +60,8 @@ function SpaceTip({ space, eligible, tipRef }: { readonly space: SpaceView; read
         <TipList heading="Pieces" items={space.pieces.map(pieceText)} />
         {space.markers.length > 0 && <TipList heading="Markers" items={space.markers.map(markerText)} />}
       </dl>
-      {eligible !== null && <p className="space-tip-note">{eligible ? "Candidate target. Validate the complete plan before you commit." : "Not a standalone target. Inspect or validate a combined plan for details."}</p>}
+      {status !== null && <p className="space-tip-note">{status}</p>}
+      {status === null && eligible !== null && <p className="space-tip-note">{eligible ? "Candidate target. Validate the complete plan before you commit." : "Not a standalone target. Inspect or validate a combined plan for details."}</p>}
       <p>Click: select</p>
       <p>Shift-click: add to selection</p>
       <p>Drag: move pieces to another space</p>
@@ -71,6 +74,7 @@ export interface BoardProps {
   readonly onReveal?: (id:string) => void;
   readonly mode?: "full" | "forces" | "political" | "terrain";
   readonly eligible?: readonly string[] | null;
+  readonly guided?: boolean;
   readonly camera?: {readonly zoom: number; readonly x: number; readonly y: number};
   readonly onPan?: (dx: number, dy: number) => void;
   /** A wheel step: direction (1 in, -1 out) and the pointer offset from the view centre in map units. */
@@ -120,15 +124,17 @@ function Tokens({ space, view, x, y, highlights }: { space: SpaceView; view: Boa
   );
 }
 
-function Space({ space, cell, atlas, selected, neighbor, changed, removed, eligible, described, onSelect, onGrab }: { space: SpaceView; cell: Point[] | null; atlas: AtlasSpace | undefined; selected: boolean; neighbor: boolean; changed: boolean; removed: boolean; eligible: boolean | null; described: boolean; onSelect: BoardProps["onSelect"]; onGrab: (id: string) => void }) {
+function Space({ space, cell, atlas, selected, neighbor, changed, removed, eligible, described, guidance, onSelect, onGrab }: { space: SpaceView; cell: Point[] | null; atlas: AtlasSpace | undefined; selected: boolean; neighbor: boolean; changed: boolean; removed: boolean; eligible: boolean | null; described: boolean; guidance: boolean; onSelect: BoardProps["onSelect"]; onGrab: (id: string) => void }) {
   const outline = selected ? "var(--accent)" : changed ? "var(--changed)" : null;
   const changedClass = changed && !selected ? "changed-outline" : undefined;
-  const box = cell === null ? { x: space.x - INSET_W / 2, y: space.y - INSET_H / 2 } : null;
+  const box = cell === null ? insetBox(space) : null;
+  const status = guidance ? moveStatus(eligible === true, selected) : undefined;
   return (
     <g
       role="button"
       aria-label={space.name}
       aria-pressed={selected}
+      aria-description={status}
       aria-describedby={described ? TIP_ID : undefined}
       tabIndex={0}
       className={`map-space${neighbor ? " neighbor" : ""}${selected ? " selected" : ""}${removed ? " review-removal" : ""}${eligible === true ? " eligible" : eligible === false ? " ineligible" : ""}`}
@@ -137,6 +143,7 @@ function Space({ space, cell, atlas, selected, neighbor, changed, removed, eligi
       onClick={(e) => { onSelect(space.id, e.shiftKey); }}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(space.id, e.shiftKey); } }}
     >
+      {status !== undefined && <title>{status}</title>}
       {atlas !== undefined ? (
         <>
           <path d={atlas.path} fill="#fff6dd" fillOpacity={.1} fillRule="evenodd" className="atlas-area" />
@@ -145,19 +152,51 @@ function Space({ space, cell, atlas, selected, neighbor, changed, removed, eligi
             <circle cx={atlas.circle[0]} cy={atlas.circle[1]} r={atlas.circle[2]} fill="#f2e9d6" />
             <image href={CITY_ART[space.id] ?? "/diyarbakir-city.png"} x={atlas.circle[0] - atlas.circle[2]} y={atlas.circle[1] - atlas.circle[2]} width={atlas.circle[2] * 2} height={atlas.circle[2] * 2} opacity={.4} clipPath={`url(#clip-city-${space.id})`} pointerEvents="none" />
           </>}
+          {guidance && eligible === true && (atlas.circle === undefined
+            ? <path d={atlas.path} className="legal-fill" data-legal-fill={space.id} fillRule="evenodd" aria-hidden="true" pointerEvents="none" />
+            : <circle cx={atlas.circle[0]} cy={atlas.circle[1]} r={atlas.circle[2]} className="legal-fill" data-legal-fill={space.id} aria-hidden="true" pointerEvents="none" />)}
           <path d={edgePath(atlas)} className="atlas-edge" fill="none" vectorEffect="non-scaling-stroke" strokeLinejoin="round" pointerEvents="none" />
           <path d={edgePath(atlas)} className={changedClass === undefined ? "atlas-outline" : `atlas-outline ${changedClass}`} fill="none" stroke={outline ?? "#f4ecd6"} strokeWidth={outline === null ? 2.2 : 4} vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeDasharray={changed && !selected ? "8 5" : undefined} pointerEvents="none" />
         </>
       ) : box === null ? (
         <>
           <path d={pathOf(cell ?? [])} fill={levelColor(space.level)} stroke="var(--cell-line)" strokeWidth={1.2} strokeDasharray="6 3" />
+          {guidance && eligible === true && <path d={pathOf(cell ?? [])} className="legal-fill" data-legal-fill={space.id} aria-hidden="true" pointerEvents="none" />}
           {outline !== null && <path className={changedClass} d={pathOf(cell ?? [])} fill="none" stroke={outline} strokeWidth={6} strokeDasharray={selected ? undefined : "8 5"} />}
         </>
       ) : (
-        <rect className={changedClass} x={box.x} y={box.y} width={INSET_W} height={INSET_H} rx={6} fill={levelColor(space.level)} stroke={outline ?? "var(--cell-line)"} strokeWidth={outline === null ? 1.5 : 5} />
+        <>
+          <rect className={changedClass} x={box.x} y={box.y} width={INSET_W} height={INSET_H} rx={6} fill={levelColor(space.level)} stroke={outline ?? "var(--cell-line)"} strokeWidth={outline === null ? 1.5 : 5} />
+          {guidance && eligible === true && <rect x={box.x} y={box.y} width={INSET_W} height={INSET_H} rx={6}
+            className="legal-fill" data-legal-fill={space.id} aria-hidden="true" pointerEvents="none" />}
+        </>
       )}
     </g>
   );
+}
+
+function moveStatus(legal: boolean, selected: boolean): string {
+  if (legal && selected) return "Legal for this step and selected.";
+  return legal ? "Legal for this step." : selected ? "Selected." : "Unavailable for this step.";
+}
+
+function insetBox(space: SpaceView): Pt {
+  return { x: space.x - INSET_W / 2, y: space.y - INSET_H / 2 };
+}
+
+function markerShape(space: SpaceView, atlas: AtlasSpace | undefined, cell: readonly Point[] | undefined): Territory {
+  if (atlas?.circle !== undefined) {
+    const [x, y, radius] = atlas.circle;
+    return { ellipse: { centre: [x, y], rx: radius, ry: radius } };
+  }
+  if (atlas !== undefined) return { rings: atlas.rings };
+  if (cell !== undefined) return { rings: [cell] };
+  const { x, y } = insetBox(space);
+  const right = x + INSET_W;
+  const bottom = y + INSET_H;
+  const cut = 6;
+  return { rings: [[[x + cut, y], [right - cut, y], [right, y + cut], [right, bottom - cut],
+    [right - cut, bottom], [x + cut, bottom], [x, bottom - cut], [x, y + cut]]] };
 }
 
 type Pt = { readonly x: number; readonly y: number };
@@ -237,7 +276,7 @@ function EuropeTrack({ track, onReveal, highlighted }: { readonly track: BoardVi
   </g>;
 }
 
-export function Board({ view, selected, onSelect, changed = [], review, onDrag, onDragStart, legalRoutes, arrows = [], lastMoves = [], mode = "full", eligible = null, camera = {zoom:1,x:0,y:0}, onPan, onZoom, onReveal }: BoardProps) {
+export function Board({ view, selected, onSelect, changed = [], review, onDrag, onDragStart, legalRoutes, arrows = [], lastMoves = [], mode = "full", eligible = null, guided = false, camera = {zoom:1,x:0,y:0}, onPan, onZoom, onReveal }: BoardProps) {
   const cells = regionCells(view.spaces);
   const spaces = view.spaces.filter(s => !isEuropeTrack(s));
   const europe = view.spaces.find(isEuropeTrack);
@@ -247,6 +286,12 @@ export function Board({ view, selected, onSelect, changed = [], review, onDrag, 
   const svgRef = useRef<SVGSVGElement>(null);
   const lastPointer = useRef<Pt | null>(null);
   const base = cells.geographic ? {x:0,y:0,w:ATLAS.width,h:ATLAS.height} : {x:0,y:0,w:MAP_W,h:MAP_H};
+  const territories = guided && eligible !== null ? Object.fromEntries(spaces.filter(space => eligible.includes(space.id)).map(space => [
+    space.id, markerShape(space, cells.geographic ? atlasLayout(space) : undefined,
+      isInset(space) ? undefined : cells.domestic.get(space.id) ?? cells.external.get(space.id)),
+  ])) : {};
+  const markerVersion = guided ? JSON.stringify([eligible, view, mode, camera, arrows, lastMoves]) : "";
+  const diamonds = useLegalMarkers(svgRef, territories, markerVersion);
   const bw = base.w / camera.zoom;
   const bh = base.h / camera.zoom;
 
@@ -356,9 +401,9 @@ export function Board({ view, selected, onSelect, changed = [], review, onDrag, 
         setPanning(true); skipClick.current = true; lastPointer.current = { x: e.clientX, y: e.clientY };
         e.currentTarget.setPointerCapture(e.pointerId);
       }}
-      role="img"
+      role={guided ? "group" : "img"}
       aria-label="Board"
-      className={`map mode-${mode}${grab === null ? "" : " dragging"}${review === undefined ? "" : " review-map"}`}
+      className={`map mode-${mode}${guided ? " guided" : ""}${grab === null ? "" : " dragging"}${review === undefined ? "" : " review-map"}`}
       onPointerMove={e => {
         if (Math.hypot(e.clientX - longPressAt.current.clientX, e.clientY - longPressAt.current.clientY) > LONG_PRESS_SLOP) endLongPress();
         if (panning) {
@@ -422,6 +467,7 @@ export function Board({ view, selected, onSelect, changed = [], review, onDrag, 
           cell={isInset(s) ? null : (cells.domestic.get(s.id) ?? cells.external.get(s.id) ?? null)}
           atlas={cells.geographic ? atlasLayout(s) : undefined}
           eligible={eligible === null ? null : eligible.includes(s.id)}
+          guidance={guided}
           described={s.id === tip}
           selected={selected.includes(s.id)}
           neighbor={view.links.some(l => l.a === s.id && selected.includes(l.b) || l.b === s.id && selected.includes(l.a))}
@@ -440,6 +486,7 @@ export function Board({ view, selected, onSelect, changed = [], review, onDrag, 
           <path d={d} className="casing" vectorEffect="non-scaling-stroke" /><path d={d} className="ring" vectorEffect="non-scaling-stroke" />
         </g>;
       })}
+      <g data-board-content="">
       {spaces.map((s) => {
         const layout = cells.geographic ? atlasLayout(s) : undefined;
         const highlights = s.pieces.filter(p => review?.pieces.some(cue => cue.space === s.id && cue.piece === p.piece && (cue.face === undefined || cue.face === p.face))).map(p => `${p.piece}:${p.face}`);
@@ -450,6 +497,12 @@ export function Board({ view, selected, onSelect, changed = [], review, onDrag, 
         const at = spaceOfTrack(t.id, view.spaces);
         return at === undefined || isEuropeTrack(at) ? null : <BoxTrack geographic={cells.geographic} key={t.id} track={t} space={at} />;
       })}
+      </g>
+      {guided && <g aria-hidden="true" pointerEvents="none">
+        {Object.entries(diamonds).map(([id, path]) => eligible?.includes(id) === true
+          ? <path key={id} d={path} className="legal-diamond" data-legal-diamond={id} vectorEffect="non-scaling-stroke" />
+          : null)}
+      </g>}
       <g pointerEvents="none" aria-label="Planned moves">
         {drawn(arrows)}
         {from !== null && grab?.at != null && <Arrow a={from} b={grab.at} live />}
@@ -460,7 +513,7 @@ export function Board({ view, selected, onSelect, changed = [], review, onDrag, 
         </g>
       )}
     </svg>
-    {tipSpace !== undefined && <SpaceTip space={tipSpace} eligible={eligible === null ? null : eligible.includes(tipSpace.id)} tipRef={tipRef} />}
+    {tipSpace !== undefined && <SpaceTip space={tipSpace} eligible={eligible === null ? null : eligible.includes(tipSpace.id)} status={guided ? moveStatus(eligible?.includes(tipSpace.id) === true, selected.includes(tipSpace.id)) : null} tipRef={tipRef} />}
   </>);
 }
 

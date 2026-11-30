@@ -256,7 +256,8 @@ h3 {font-size:16px;}
 .vt-cell {font-size:16px;}
 .map-panel {padding:0; overflow:hidden; background:#ede4cf; color:#403b30; border-color:#95856c; gap:0;}
 .map-body {display:flex; flex:1; min-height:0; flex-direction:column; gap:0;}
-.map-window {flex:1; min-height:0; display:flex; overflow:hidden;}
+.map-viewport {position:relative; flex:1; min-height:0; min-width:0; display:flex;}
+.map-window {flex:1; min-height:0; min-width:0; display:flex; overflow:hidden;}
 .map-window .map {width:100%; height:100%; border:0; border-radius:0; background:#eee3c8;}
 .track-card {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; width:100%; max-height:150px; padding:8px 12px; border:0; border-radius:0; box-shadow:none; background:#e8dfcb; color:#403b30; flex:none; overflow:visible; align-self:stretch;}
 .track-row {font-size:16px; min-width:0; align-content:start;}
@@ -290,8 +291,8 @@ h3 {font-size:16px;}
 .atlas-subtitle {font:600 12px system-ui,sans-serif; fill:#514735;}
 .atlas-overflow {font:600 12px system-ui,sans-serif; fill:#403b30; stroke:#f5eedc; stroke-width:3px; paint-order:stroke;}
 .city-name {font-size:13px;}
-.map-space.eligible .atlas-area {fill:#d3b446; fill-opacity:.24; stroke:#7a641f; stroke-width:2; vector-effect:non-scaling-stroke;}
-.map-space.ineligible .atlas-area {fill:#e1dccf; fill-opacity:.22;}
+.map:not(.guided) .map-space.eligible .atlas-area {fill:#d3b446; fill-opacity:.24; stroke:#7a641f; stroke-width:2; vector-effect:non-scaling-stroke;}
+.map:not(.guided) .map-space.ineligible .atlas-area {fill:#e1dccf; fill-opacity:.22;}
 .map-space:focus-visible .atlas-area, .map-space:hover .atlas-area {fill:#f6ce69; fill-opacity:.26; stroke:#315e73; stroke-width:2.5; vector-effect:non-scaling-stroke;}
 .map-space:focus-visible {outline:none;}
 .mode-forces .atlas-counter, .mode-forces .atlas-political {display:none;}
@@ -441,8 +442,8 @@ body:has(.play-screen) .tip {font-size:16px;}
 .map-space.selected .atlas-outline {stroke:#f0c54a; stroke-width:4;}
 .map-space.neighbor:not(.selected) .atlas-outline {stroke:#8fd0d6; stroke-width:3; stroke-dasharray:7 4;}
 .map-space:focus-visible .atlas-area, .map-space:hover .atlas-area {fill:#fff3c4; fill-opacity:.22; stroke:none;}
-.map-space.eligible .atlas-area {fill:#f3d868; fill-opacity:.3; stroke:#5a4810;}
-.map-space.ineligible .atlas-area {fill:#3b352b; fill-opacity:.2;}
+.map:not(.guided) .map-space.eligible .atlas-area {fill:#f3d868; fill-opacity:.3; stroke:#5a4810;}
+.map:not(.guided) .map-space.ineligible .atlas-area {fill:#3b352b; fill-opacity:.2;}
 /* Keyboard focus comes after the eligibility rules: a white casing and a dark line show on every terrain and tint. */
 .map-space:focus-visible .atlas-edge {stroke:#fff; stroke-opacity:.95; stroke-width:9;}
 .map-space:focus-visible .atlas-outline {stroke:#12323d; stroke-width:4.5; stroke-dasharray:none;}
@@ -550,8 +551,12 @@ body:has(.play-screen) .tip {font-size:16px;}
 .play-screen .forces-group {gap:8px; flex-wrap:nowrap; white-space:nowrap;}
 .forces-row {padding:0 4px;}
 .fullscreen-message {margin:0; padding:4px 12px; background:#fbf5e9; color:#453c2d;}
-.map-zoom {position:absolute; right:10px; bottom:10px; z-index:3; display:flex; gap:4px; align-items:center; padding:4px; background:#fbf5e9e6; color:#2b241a; border:1px solid var(--line); border-radius:6px;}
+.map-zoom {position:absolute; left:10px; bottom:10px; z-index:3; display:flex; flex-wrap:wrap; width:max-content; max-width:calc(100% - 20px); gap:4px; align-items:center; padding:4px; background:#fbf5e9e6; color:#2b241a; border:1px solid var(--line); border-radius:6px;}
 .map-zoom button {background:#fffbf2; color:#453c2d; border-color:#b6a88c; padding:4px 8px;}
+.map-zoom .find-space {min-width:0;}
+.map-zoom .find-space select {max-width:min(185px, 100%);}
+.map-zoom-handle {touch-action:none; cursor:grab;}
+.map-zoom-handle:active {cursor:grabbing;}
 .map-zoom output {min-width:3.5em; text-align:center;}
 .map-targets {position:absolute; left:10px; top:10px; z-index:3; padding:4px 10px; background:#fbf5e9e6; color:#2b241a; border:1px solid var(--line); border-radius:6px; font-size:16px;}
 .card-face header {margin-bottom:4px;}
@@ -611,3 +616,8 @@ body:has(.play-screen) .tip {font-size:16px;}
 }
 .agitation-spend .agitation-total {position:sticky; bottom:0; background:var(--panel); display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:14px; padding-top:8px; border-top:1px solid var(--line); margin-top:8px;}
 .play-screen .side .agitation-total button {font-size:14px; white-space:nowrap;}
+
+
+/* Legal availability remains separate from the selected territory border. */
+.map .legal-fill { fill: #438f57; fill-opacity: .26; pointer-events: none; }
+.map .legal-diamond { fill: none; stroke: #1a6134; stroke-width: 1.5; stroke-linejoin: round; pointer-events: none; }

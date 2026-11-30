@@ -1,5 +1,6 @@
 import { ATLAS } from "./atlas-data.ts";
-import { useImperativeHandle, useState, type Ref } from "react";
+import { useImperativeHandle, useRef, useState, type Ref } from "react";
+import { MapNavigation, type MapNavigationPosition } from "./MapNavigation.tsx";
 import { presentation } from "./layout.ts";
 import { usesAtlas } from "./region.ts";
 import { Board, type BoardProps } from "./Board.tsx";
@@ -14,7 +15,16 @@ export interface MapControls { readonly zoomIn: () => void; readonly zoomOut: ()
 
 /** Local camera and layer controls never alter game state or operation plans. The display mode
  * comes from the Map menu; the zoom group on the map and `controls` move the camera. */
-export function MapCanvas({mode = "full", controls, ...props}: BoardProps & {readonly mode?: MapMode; readonly controls?: Ref<MapControls>}) {
+interface MapCanvasProps extends BoardProps {
+  readonly mode?: MapMode;
+  readonly controls?: Ref<MapControls>;
+  readonly navigationVisible: boolean;
+  readonly navigationPosition: MapNavigationPosition | null;
+  readonly onNavigationMove: (position: MapNavigationPosition) => void;
+}
+
+export function MapCanvas({mode = "full", controls, navigationVisible, navigationPosition, onNavigationMove, ...props}: MapCanvasProps) {
+  const viewport = useRef<HTMLDivElement>(null);
   const geographic = usesAtlas(props.view.spaces);
   const centreX = geographic ? ATLAS.width / 2 : 500;
   const centreY = geographic ? ATLAS.height / 2 : 350;
@@ -49,11 +59,12 @@ export function MapCanvas({mode = "full", controls, ...props}: BoardProps & {rea
     setCamera(keep({ zoom, x: (left + right) / 2 - centreX, y: (top + bottom) / 2 - centreY }));
   };
   useImperativeHandle(controls, () => ({zoomIn: () => {zoom(.25);}, zoomOut: () => {zoom(-.25);}, fit, frame}));
-  return <>
-    <div className="map-window">
+  return <div className="map-viewport">
+    <div className="map-window" ref={viewport}>
       <Board {...props} onReveal={id => {const space=props.view.spaces.find(s => s.id === id); if (space !== undefined) setCamera(c => c.zoom <= 1 ? c : keep({...c,x:anchor(space).x+anchor(space).width/2-centreX,y:anchor(space).y+anchor(space).height/2-centreY}));}} mode={mode} camera={camera} onZoom={(dir,at) => {zoom(dir*.25,at);}} onPan={(dx,dy) => {setCamera(c => keep({...c,x:c.x+dx,y:c.y+dy}));}} />
-      {props.eligible != null && <strong className="map-targets" role="status">{props.eligible.length} candidate targets · Outlined on map · Validate the full plan</strong>}
-      <div className="map-zoom" role="group" aria-label="Map navigation">
+      {props.eligible != null && <strong className="map-targets" role="status">{props.guided ? `${String(props.eligible.length)} legal choices` : `${String(props.eligible.length)} candidate targets · Outlined on map · Validate the full plan`}</strong>}
+    </div>
+    {navigationVisible && <MapNavigation viewport={viewport} position={navigationPosition} onMove={onNavigationMove}>
         <label className="find-space"><span>Find space</span> <select aria-label="Find space" value="" onChange={e => {
           const space = props.view.spaces.find(s => s.id === e.target.value);
           if (space === undefined) return;
@@ -64,7 +75,6 @@ export function MapCanvas({mode = "full", controls, ...props}: BoardProps & {rea
         <output aria-label="Map zoom">{Math.round(camera.zoom*100)}%</output>
         <button type="button" aria-label="Zoom in" disabled={camera.zoom >= MAX_ZOOM} onClick={() => {zoom(.25);}}>+</button>
         <button type="button" onClick={fit}>Fit map</button>
-      </div>
-    </div>
-  </>;
+    </MapNavigation>}
+  </div>;
 }

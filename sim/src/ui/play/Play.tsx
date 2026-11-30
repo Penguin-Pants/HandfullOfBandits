@@ -29,6 +29,7 @@ import { StatusBar } from "../status/StatusBar.tsx";
 import { TrackCard } from "../status/TrackCard.tsx";
 import { skipQuestion } from "../propaganda/phases.ts";
 import { useFullscreen } from "./fullscreen.ts";
+import { readMapNavigationSettings, saveMapNavigationSettings, type MapNavigationSettings } from "./map-navigation-settings.ts";
 import { BotWhy } from "../history/BotWhy.tsx";
 import { BOT_DELAYS, BOT_SPEED_LABELS, BOT_SPEEDS, botMoves, saveBotSpeed, savedBotSpeed, type BotSpeedChoice } from "./bot-speed.ts";
 import { BotReviewPanel } from "./BotReviewPanel.tsx";
@@ -158,6 +159,11 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
   const [showKey, setShowKey] = useState(false);
   const [showTracks, setShowTracks] = useState(true);
   const [showForces, setShowForces] = useState(false);
+  const [navigation, setNavigation] = useState(readMapNavigationSettings);
+  const updateNavigation = (settings: MapNavigationSettings): void => {
+    setNavigation(settings);
+    saveMapNavigationSettings(settings);
+  };
   const [mapOnly, setMapOnly] = useState(false);
   const [mode, setMode] = useState<MapMode>("full");
   const mapControls = useRef<MapControls>(null);
@@ -531,6 +537,7 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
     ] },
     { label: "View", items: [
       check("Map only", mapOnly, toggleMapOnly, "M"),
+      check("Map navigation", navigation.visible, () => { updateNavigation({ ...navigation, visible: !navigation.visible }); }),
       { label: fullscreen.active ? "Exit fullscreen" : "Fullscreen", disabled: fullscreen.pending, onSelect: () => void fullscreen.toggle() },
       "separator",
       check("Tracks", showTracks, () => { setShowTracks(!showTracks); }),
@@ -575,7 +582,7 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
           {review !== null && reviewStep !== undefined && cues !== undefined && <BotReviewPanel step={reviewStep} cues={cues} index={review.index} total={review.steps.length} onNext={advanceReview} onLocate={id => { mapControls.current?.frame([id]); }} />}
           <div className="panel map-panel">
             <div className="map-body">
-            <MapCanvas controls={mapControls} mode={mode} eligible={reviewStep !== undefined ? null : plans.active === "event" ? eventTargets : guided ? mapGuide?.available ?? [] : null} view={board} selected={selected} onSelect={select} changed={cues?.locations ?? changed} {...(cues === undefined ? { onDrag: (from: string, to: string) => {
+                        <MapCanvas navigationVisible={navigation.visible} navigationPosition={navigation.position} onNavigationMove={position => { updateNavigation({ ...navigation, position }); }} controls={mapControls} mode={mode} guided={guided} eligible={reviewStep !== undefined ? null : plans.active === "event" ? eventTargets : guided ? mapGuide?.available ?? [] : null} view={board} selected={selected} onSelect={select} changed={cues?.locations ?? changed} {...(cues === undefined ? { onDrag: (from: string, to: string) => {
               if (mapGuide !== null) mapGuide.drop(from, to);
               else if (!guided) dispatch({ type: "drag", from, to });
             }, ...(guided ? { legalRoutes: mapGuide?.routes ?? {}, onDragStart: (id: string) => { mapGuide?.start(id); } } : {}) } : { review: cues })} arrows={planArrows} lastMoves={lastMoves} />

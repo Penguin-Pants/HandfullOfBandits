@@ -6,14 +6,14 @@ Show every choice that can lead to a legal State or PKK Operation or Special Act
 
 Use the existing rules and `ChooseOperation` command format. Add a read-only query for choices during draft entry. The query uses the same validation as submission. Keep draft guidance in memory. Use the existing map controls, board geometry and selection border.
 
-**Implementation status.** Phases 1 to 3 complete. Phase 4 remains open. There are no open product decisions or confirmed out-of-scope defects.
+**Implementation status.** All four phases are complete. There is no remaining implementation work or open product decision.
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
 | 1 | Complete | Draft API and handler coverage. Type check, lint and 1,969 tests passed. |
 | 2 | Complete | March, Extort, command guards and stale-response recovery. Full suite and focused retest passed. |
 | 3 | Complete | All action and field controls. 1,977 tests and Chromium smoke passed. |
-| 4 | Open | Map cues, browser checks and player instructions. |
+| 4 | Complete | Map cues, player instructions and integrated sign-off. 1,992 tests and both Chromium suites passed. |
 
 **Out of scope.** Event card entry and free-action guidance, Propaganda, new game rules, bot candidate generation, general interface redesign and changes to the print set.
 
@@ -117,6 +117,12 @@ Use the existing rules and `ChooseOperation` command format. Add a read-only que
 **Acceptance criteria.** AC-02 and AC-03 pass on the displayed board. AC-04 passes geometry assertions, keyboard checks and visual inspection. Record the scenarios, zoom levels and screenshots with the implementation review.
 
 **Dependencies.** Phases 2 and 3.
+
+**Execution and review.** Pass 1 (F1) found that map-space coordinates alone could give the wrong clearance around scaled labels and counters. The placement uses rendered screen bounds, including stroke width. The fill and diamond do not intercept pointer input. Pass 2 (F2) found that the image role hid the guided territory controls from the accessibility tree. Guided play uses a labelled group with separate choice descriptions and pressed states. The browser review also found that an Operation switch could keep a location edit from the old draft (F2). The switch now clears the edit before it shows the new choices. The integration with main preserves the movable Map navigation controls.
+
+**Verification.** The final integrated build passed `make check`, `make test` (1,992 tests), `make e2e` and `make ux`. Chromium checked March, Extort, clear and crowded spaces, a city circle, the schematic map, switching Operations during an edit, keyboard input, layers, panning and all 25% zoom steps from 100% to 400%. A headed Chromium run on X11 passed the native zoom, fullscreen and navigation tests. Parallel validation hit timeouts in native Escape and the existing CLI replay. Both passed on isolated runs. Screenshots were reviewed at [100%](ui/legal-move-guidance/map-100.jpg), [200%](ui/legal-move-guidance/map-200.jpg) and [400%](ui/legal-move-guidance/map-400.jpg).
+
+**Follow-up (F3).** Measure the existing CLI replay test on loaded runners before changing its five-second timeout. Update the player guide's Pass step to describe its immediate submission. Confirm draft-choice round trips against the 100 ms target on a player machine. A zero-resource March route query with an Extort funding path took 100 to 188 ms in three engine samples during parallel runner load.
 
 ## Registry coverage matrix
 

@@ -344,6 +344,7 @@ export function FactionPanel({ head, mapActive = true, onMapGuide, refreshHead, 
                   if (a.id !== op) {
                     setSa(null);
                     setActivityOmitted(false);
+                    setReplacement(null);
                     dispatch({ type: "reset" });
                     setSubSpaces([]);
                     setSubValues({});

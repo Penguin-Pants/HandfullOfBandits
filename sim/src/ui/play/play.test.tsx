@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { engine, ruleset, setMarkers, setPieces, turnOf, withCard } from "../../../test/board.ts";
 import { kurdish } from "../../../test/kurdish-package.ts";
 import { mockApi } from "../../../test/ui/mock-api.ts";
@@ -13,7 +13,8 @@ import type { Head, LegalChoices, SessionRow } from "../api.ts";
 import { Play } from "./Play.tsx";
 
 // T-UI-04: Undo restores the board and the faction panel.
-afterEach(cleanup);
+beforeEach(() => { vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} }); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); localStorage.removeItem("hob.mapNavigation"); });
 
 function head(id: string, card: string, acting: "state" | "pkk"): Head {
   const state = withCard(turnOf(acting), card);
@@ -166,8 +167,53 @@ describe("Play map space (UC-4)", () => {
     await waitFor(() => { expect(screen.queryByRole("complementary", { name: "Side panel" })).toBeNull(); });
   });
 
+  it("toggles Map navigation without remounting the board or changing its selection and camera", async () => {
+    await render1();
+    const board = screen.getByRole("img", { name: "Board" });
+    const zone = screen.getByRole("button", { name: "Şırnak" });
+    expect(menuChecked("View", "Map navigation")).toBe(false);
+    expect(screen.queryByLabelText("Find space")).toBeNull();
+    fireEvent.click(zone);
+    menu("Map", "Fit map");
+    const fit = board.getAttribute("viewBox");
+    menu("Map", "Zoom in");
+    const zoomed = board.getAttribute("viewBox");
+    expect(zoomed).not.toBe(fit);
+    const clear = screen.getByRole("button", { name: "Clear (Esc)" });
+    menu("View", "Map navigation");
+    expect(menuChecked("View", "Map navigation")).toBe(true);
+    expect(screen.getByRole("group", { name: "Map navigation" }).textContent).toContain("Map navigation");
+    screen.getByLabelText("Find space").focus();
+    menu("View", "Map navigation");
+    expect(document.activeElement).toBe(screen.getByRole("menuitem", { name: "View" }));
+    expect(screen.queryByRole("group", { name: "Map navigation" })).toBeNull();
+    expect(screen.getByRole("img", { name: "Board" })).toBe(board);
+    expect(board.getAttribute("viewBox")).toBe(zoomed);
+    expect(zone.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: "Clear (Esc)" })).toBe(clear);
+    menu("View", "Map navigation");
+    expect(screen.getByLabelText("Map zoom").textContent).toBe("125%");
+  });
+
+  it("loads play and keeps an in-memory Map navigation preference when storage is denied", async () => {
+    const read = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("Storage denied"); });
+    const write = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("Storage denied"); });
+    try {
+      await render1();
+      menu("View", "Map navigation");
+      expect(screen.getByRole("group", { name: "Map navigation" })).toBeTruthy();
+      expect(menuChecked("View", "Map navigation")).toBe(true);
+      menu("View", "Map navigation");
+      expect(screen.queryByRole("group", { name: "Map navigation" })).toBeNull();
+    } finally {
+      read.mockRestore();
+      write.mockRestore();
+    }
+  });
+
   it("Map only keeps the selection, the camera and the action panel state", async () => {
     await render1();
+    menu("View", "Map navigation");
     fireEvent.change(screen.getByLabelText("Find space"), { target: { value: "sirnak" } });
     menu("Map", "Zoom in");
     expect(screen.getByLabelText("Map zoom").textContent).not.toBe("100%");
@@ -219,6 +265,7 @@ describe("Play hidden markers (P4-07)", () => {
     render(<Play api={api} sessionId="S" />);
     await screen.findByLabelText("Current card DK-012");
     menu("View", "Key");
+    menu("View", "Map navigation");
     fireEvent.change(screen.getByLabelText("Find space"), { target: { value: "sirnak" } });
     const botanText = (): string => { fireEvent.contextMenu(screen.getByRole("button", { name: "Şırnak" })); return screen.getByRole("tooltip").textContent; };
     const covert = (): number => document.querySelectorAll("[aria-label^='Covert (face down)']").length;

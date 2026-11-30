@@ -448,6 +448,20 @@ describe("map drag (UC-5)", () => {
   });
 });
 
+it("keeps availability and selection accessible when the marker cannot be measured", () => {
+  const { container } = render(<Board view={view} selected={["hakkari", "sirnak"]}
+    guided eligible={["hakkari", "bitlis"]} onSelect={vi.fn()} />);
+  const hakkari = screen.getByRole("button", { name: "Hakkari" });
+  expect(hakkari.getAttribute("aria-description")).toBe("Legal for this step and selected.");
+  expect(hakkari.getAttribute("aria-pressed")).toBe("true");
+  expect(hakkari.querySelector("title")?.textContent).toBe("Legal for this step and selected.");
+  expect(screen.getByRole("button", { name: "Şırnak" }).getAttribute("aria-description")).toBe("Selected.");
+  expect(container.querySelectorAll("[data-legal-fill]")).toHaveLength(2);
+  expect(container.querySelector("[data-legal-diamond]")).toBeNull();
+  fireEvent.focus(hakkari);
+  expect(screen.getByRole("tooltip").textContent).toContain("Legal for this step and selected.");
+});
+
 describe("approved atlas board", () => {
   it("separates real geography from selectable areas and removes river lines", () => {
     const { container } = render(<Board view={view} selected={[]} onSelect={vi.fn()} />);
