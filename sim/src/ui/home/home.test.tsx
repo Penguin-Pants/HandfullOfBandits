@@ -114,4 +114,17 @@ describe("Home theme content", () => {
     expect(await screen.findByRole("heading", { name: "New game" })).toBeTruthy();
     expect(screen.getByLabelText<HTMLSelectElement>("Scenario").value).toBe("ready");
   });
+
+  it("clears the variant preview when a scenario card resets the setup", async () => {
+    const pkg = { ...okPackage, scenarios: [{ id: "ready", title: "Ready campaign", blockedBy: [], testOnly: false }], variants: [{ name: "v1", ok: true, hash: "c".repeat(64), issues: [], scenario: null }] };
+    const checkVariant = vi.fn(() => Promise.resolve({ ok: true, issues: [], hash: "c".repeat(64), changes: [{ kind: "level", space: "hakkari", id: null, face: null, from: 0, to: 1 }], setup: { spaces: [], factions: [], tracks: [] } } as never));
+    render(<Home api={mockApi({ packages: () => Promise.resolve([pkg]), checkVariant })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    fireEvent.click(await screen.findByRole("button", { name: "New game" }));
+    fireEvent.change(await screen.findByLabelText("Setup variant"), { target: { value: "v1" } });
+    await waitFor(() => { expect(checkVariant).toHaveBeenCalled(); });
+    fireEvent.click(screen.getByRole("button", { name: "Campaign home" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Use this scenario" }));
+    await screen.findByRole("heading", { name: "New game" });
+    expect(screen.queryByText(/Changes from standard setup/)).toBeNull();
+  });
 });

@@ -290,7 +290,7 @@ export function Home({ api, onOpen, onCheck, onSetup, initialView = "home" }: Ho
           <h2><span>{s.title}</span></h2>
           <div>
             {s.blockedBy.length > 0 && <p className="campaign-mono">Blocked: {s.blockedBy.length} errors</p>}
-            <button type="button" disabled={s.blockedBy.length > 0} onClick={() => { change({ scenarioId: s.id, variant: "", options: {} }); show("new"); }}>Use this scenario</button>
+            <button type="button" disabled={s.blockedBy.length > 0} onClick={() => { setVariantCheck(null); change({ scenarioId: s.id, variant: "", options: {} }); show("new"); }}>Use this scenario</button>
           </div>
         </article>)}</div>
       </section>}
