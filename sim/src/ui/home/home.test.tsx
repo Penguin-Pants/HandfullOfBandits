@@ -84,3 +84,34 @@ describe("Home", () => {
     expect(onSetup).toHaveBeenCalledWith(pkg, "short");
   });
 });
+
+describe("Home theme content", () => {
+  it("shows the unofficial mark, both faction cards and the disclaimer", async () => {
+    render(<Home api={mockApi()} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    expect(screen.getByRole("img", { name: /Unofficial prototype/ })).toBeTruthy();
+    expect(screen.getByText(/Not affiliated with GMT Games/)).toBeTruthy();
+    expect(await screen.findByText(/Scores Support/)).toBeTruthy();
+    expect(screen.getByText(/Scores Opposition/)).toBeTruthy();
+    expect(screen.getByText(/Package kurdish-coin 0\.1\.0/)).toBeTruthy();
+  });
+
+  it("shows the latest save with its scenario, seed and bot, and continues it", async () => {
+    const row = { session_id: "S9", name: "my-game", status: "active", scenario_id: "full-campaign", seed: 7, seats: JSON.stringify({ state: "S-ADAPT@4" }), updated_at: "2026-11-29T10:00:00.000Z" } as never;
+    const onOpen = vi.fn();
+    render(<Home api={mockApi({ sessions: () => Promise.resolve([row]) })} onOpen={onOpen} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    expect(await screen.findByText(/Full campaign · seed 7/)).toBeTruthy();
+    expect(screen.getByText(/bot S-ADAPT@4/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(onOpen).toHaveBeenCalledWith("S9");
+  });
+
+  it("disables a blocked scenario card and opens New game from a clean one", async () => {
+    const clean = { ...okPackage, scenarios: [{ id: "ready", title: "Ready campaign", blockedBy: [], testOnly: false }, ...okPackage.scenarios.filter((s) => s.id === "full-campaign")] };
+    render(<Home api={mockApi({ packages: () => Promise.resolve([clean]) })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    const cards = await screen.findAllByRole("button", { name: "Use this scenario" });
+    expect((cards[1] as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(cards[0] as HTMLButtonElement);
+    expect(await screen.findByRole("heading", { name: "New game" })).toBeTruthy();
+    expect(screen.getByLabelText<HTMLSelectElement>("Scenario").value).toBe("ready");
+  });
+});

@@ -617,17 +617,39 @@ body:has(.play-screen) .tip {font-size:16px;}
 .agitation-spend .agitation-total {position:sticky; bottom:0; background:var(--panel); display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:14px; padding-top:8px; border-top:1px solid var(--line); margin-top:8px;}
 .play-screen .side .agitation-total button {font-size:14px; white-space:nowrap;}
 
-/* Campaign home and setup. Photo source: https://engelsbergideas.com/wp-content/uploads/2025/10/PKK-guerillas-1990s.jpg */
-.campaign-screen { max-width: 70rem; margin-inline: auto; display: grid; gap: .75rem; }
+/* Campaign home and setup. Photo source: https://engelsbergideas.com/wp-content/uploads/2025/10/PKK-guerillas-1990s.jpg
+   COIN-style theme (DEC-85): scoped to .campaign-screen so the game UI keeps its own tokens. Fonts: SIL Open Font License, files in ./home/fonts. */
+@font-face { font-family: "Oswald"; font-weight: 600; font-display: swap; src: url("./home/fonts/oswald-600.woff2") format("woff2"); }
+@font-face { font-family: "Oswald"; font-weight: 700; font-display: swap; src: url("./home/fonts/oswald-700.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-display: swap; src: url("./home/fonts/source-serif-4-400.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: italic; font-display: swap; src: url("./home/fonts/source-serif-4-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 700; font-display: swap; src: url("./home/fonts/source-serif-4-700.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("./home/fonts/ibm-plex-mono-500.woff2") format("woff2"); }
+:root:has(.campaign-screen), body:has(.campaign-screen) { background: #ece4cf; }
+.campaign-screen {
+  --bg: #ece4cf; --fg: #1c1a16; --muted: #5d574a; --line: #1c1a16; --panel: #f6f0df; --accent: #8a5f1c; --bad: #a4202c;
+  --brass: #a8782a; --ink: #1c1a16; --head: Oswald, "Arial Narrow", Impact, sans-serif; --serif: "Source Serif 4", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  max-width: 70rem; margin-inline: auto; display: grid; gap: 1.1rem; color: var(--fg); font-family: var(--serif);
+}
 .campaign-screen h1, .campaign-screen h2, .campaign-screen p { margin: 0; overflow-wrap: anywhere; }
-.campaign-screen h1 { font-family: Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.45rem); }
-.campaign-screen h2 { font-size: 1.05rem; }
+.campaign-screen h1 { font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(1.7rem, 4vw, 2.45rem); }
+.campaign-screen h2 { font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 1.1rem; }
 .campaign-screen button, .campaign-screen select, .campaign-screen input:not([type="checkbox"]) { min-height: 2.5rem; }
+.campaign-screen button { font-family: var(--head); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; border: 2px solid var(--ink); border-radius: 0; }
+.campaign-screen select, .campaign-screen input { border: 2px solid var(--ink); border-radius: 0; }
 .campaign-screen button:focus-visible, .campaign-screen a:focus-visible, .campaign-screen summary:focus-visible,
-.campaign-screen select:focus-visible, .campaign-screen input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.campaign-screen select:focus-visible, .campaign-screen input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .campaign-nav, .campaign-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.campaign-nav button[aria-current], .campaign-records button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.campaign-nav { gap: 0; border: 2px solid var(--ink); width: max-content; max-width: 100%; }
+.campaign-nav button { border: 0; border-right: 2px solid var(--ink); background: transparent; }
+.campaign-nav button:last-child { border-right: 0; }
+.campaign-nav button[aria-current] { background: var(--ink); color: #ece4cf; box-shadow: none; }
+.campaign-records button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.campaign-mast { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; background: var(--ink); color: #ece4cf; padding: .55rem 1rem; border-bottom: 4px solid var(--brass);
+  font: 600 .85rem var(--head); letter-spacing: .18em; text-transform: uppercase; }
 .campaign-hero {
+  position: relative;
   color: #fff7e6;
   background-color: #173233;
   background-image:
@@ -637,19 +659,35 @@ body:has(.play-screen) .tip {font-size:16px;}
   background-size: cover;
   display: grid;
   align-items: end;
-  min-height: clamp(16rem, 34vw, 24rem);
-  border-radius: .65rem;
+  min-height: clamp(20rem, 40vw, 29rem);
+  border: 3px solid var(--ink);
   padding: clamp(1.2rem, 5vw, 3rem);
+  padding-top: 4rem;
 }
 .campaign-hero > div { display: grid; gap: .75rem; justify-items: start; max-width: min(38rem, 62%); }
-.campaign-hero h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); line-height: 1.05; }
-.campaign-screen .campaign-primary { background: #20585b; border-color: #20585b; color: #fff; font-weight: 650; }
-.campaign-hero .campaign-primary { background: #e0eddd; border-color: #e0eddd; color: #1d3836; }
+.campaign-hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: 1; }
+.campaign-kicker { font: 600 .9rem var(--head); letter-spacing: .3em; text-transform: uppercase; color: #d8b36a; }
+.campaign-strip { position: absolute; inset: 0 0 auto 0; display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; background: #0c1a1bcc; font: 500 .78rem var(--mono); letter-spacing: .05em; }
+.campaign-strip li { padding: .5rem 1rem; border-right: 1px solid #ffffff33; }
+.fan-mark { max-width: 100%; height: auto; }
+.campaign-screen .campaign-primary { background: var(--brass); border-color: var(--brass); color: #14110b; font-weight: 700; }
+.campaign-hero button:not(.campaign-primary) { background: transparent; color: #fff7e6; border-color: #fff7e6; }
+.campaign-hero .campaign-primary { background: var(--brass); border-color: var(--brass); color: #14110b; }
 .campaign-screen .campaign-primary:disabled { opacity: .58; }
+.campaign-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.campaign-card { display: grid; align-content: start; background: var(--panel); border: 2px solid var(--ink); }
+.campaign-card h2 { padding: .5rem .9rem; background: var(--ink); color: #fff; margin: 0; }
+.campaign-card-state h2 { background: #c62828; }
+.campaign-card-pkk h2 { background: #2e7d32; }
+.campaign-card > div { display: grid; gap: .5rem; padding: .9rem; justify-items: start; }
+.campaign-mono { font: 500 .85rem var(--mono); color: var(--muted); }
+.campaign-scenarios { display: grid; gap: .7rem; }
+.campaign-scenarios > h2 { border-bottom: 3px double var(--ink); padding-bottom: .3rem; }
+.campaign-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; border-top: 3px solid var(--ink); padding-top: .7rem; font: 500 .8rem var(--mono); color: var(--muted); }
 .campaign-panel, .campaign-fields { display: grid; align-content: start; gap: .65rem; min-width: 0; }
-.campaign-panel { padding: clamp(.85rem, 3vw, 1.5rem); }
+.campaign-panel { padding: clamp(.85rem, 3vw, 1.5rem); border: 2px solid var(--ink); border-radius: 0; }
 .campaign-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; align-items: start; }
-.campaign-grid > section { display: grid; gap: .55rem; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+.campaign-grid > section { display: grid; gap: .55rem; padding: .8rem; border: 2px solid var(--ink); border-radius: 0; background: var(--panel); }
 .campaign-form { display: grid; gap: .9rem; border: 0; margin: 0; padding: 0; min-width: 0; }
 .campaign-fields label { display: grid; gap: .2rem; }
 .campaign-fields select, .campaign-fields input:not([type="checkbox"]) { max-width: 100%; }
