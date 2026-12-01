@@ -110,21 +110,13 @@ Turn position, eligibility, all tracks, both scores with threshold and margin, H
 1. Session history: one row per log entry or note. Columns: ID, turn position, faction, kind, text. Expand row for data and rule refs. Click a row to open the state viewer at that point.
 2. Feedback review: as in 07 s7.
 
-## 6. Home screen
+## 6. Campaign home
 
-```
-+----------------------------------------------------------+
-| Package: [kurdish-coin 0.3.1 (R7)  v]   Check: 0 errors, 4 warnings (PA list)
-| Scenario: [Scenario A 1984-1989  v]                       |
-| Options: syriaMarchRestricted [B v]                        |
-| Seed: [ 482913 ] [random]   Name: [ A-seed482913-try2  ]  |
-| [Start]                                                   |
-+----------------------------------------------------------+
-| Saved sessions: name | package | scenario | turn | status | [Resume] [Export]
-+----------------------------------------------------------+
-```
-
-The Start button is disabled while validation has errors. Warnings list each PA.
+- **Home.** Continue opens the latest game in progress. If there is no game in progress, New game becomes the main action. Saved games is always available.
+- **New game.** Show the package, scenario, starting setup and opponent. Group rule choices, seed, game name, playtest prompt, package check and setup editor under Advanced options. Explain why a game cannot start.
+- **Guided setup.** Campaign, Sides, Rules and Review use the same choices as New game. Back and Exit guide keep the draft. Start with defaults skips the guide.
+- **Saved games.** Select a save to resume or view it. Export offers JSON, Markdown and CSV files for notes, actions and metrics.
+- **Deletion.** Confirm the named game and give Cancel initial focus. Delete game log clears recorded entries on all branches. It keeps commands, snapshots, notes, metrics and the undo warning. Delete saved game removes the record and its data. A regression case can block deletion because replay needs the save. Existing backups and exports keep their original data.
 
 ## 7. Accessibility and scale
 

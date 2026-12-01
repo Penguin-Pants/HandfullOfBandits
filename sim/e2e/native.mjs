@@ -39,7 +39,8 @@ export async function nativeChecks({chromium,base,shots,check}) {
   const window=tree.split('\n').find(line=>line.includes('Handful of Bandits'))?.trim().split(' ')[0];
   if(!window)throw new Error('X11 Chromium window not found');
   const key=(...keys)=>execFileSync('python3',['-c',xkey,window,...keys]);
-  await page.getByRole('button',{name:'Start',exact:true}).click();
+  await page.getByRole('button',{name:'New game',exact:true}).click();
+  await page.getByRole('button',{name:'Start game',exact:true}).click();
   await page.getByRole('heading',{name:/(First|Second) Eligible$/}).first().waitFor();
   for(const factor of [1,1.25,1.5]){
    if(factor===1)key('Control_L','0');
@@ -120,7 +121,7 @@ export async function nativeChecks({chromium,base,shots,check}) {
    const command=scriptedPolicy(engine,loaded.ruleset,head.state);
    const response=await page.request.post(`${base}/api/sessions/${created.sessionId}/commands`,{data:{command,headActionId:head.actionId,headStateHash:head.stateHash}});if(!response.ok())throw new Error(await response.text());head=(await response.json()).head;
   }
-  await page.goto(base);await page.getByRole('row').filter({has:page.locator(`[href="/api/sessions/${created.sessionId}/export"]`)}).getByRole('button',{name:'Resume',exact:true}).click();
+  await page.goto(base);await page.getByRole('button',{name:'Continue',exact:true}).click();
   const choice=page.getByLabel('Emergency Rule step',{exact:true});await choice.waitFor();
   check(await choice.getByRole('button').count()>0&&await choice.evaluate(el=>el.closest('details')===null),'required Propaganda choice is directly available');
   await menu(page,'View','Fullscreen');await page.waitForFunction(()=>!!document.fullscreenElement);

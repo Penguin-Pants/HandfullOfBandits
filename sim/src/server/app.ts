@@ -108,6 +108,9 @@ export function buildApp(service: SessionService, uiDir: string | null = null): 
     });
     return reply.status(201).send(created);
   });
+  app.delete<{ Params: Id }>("/api/sessions/:id/log", (request) => ({ removed: service.clearGameLog(request.params.id) }));
+  app.delete<{ Params: Id }>("/api/sessions/:id", (request) => ({ deleted: service.deleteGame(request.params.id) }));
+
   app.get<{ Params: Id }>("/api/sessions/:id", (request) => {
     const { session, head } = service.session(request.params.id);
     return { session, head, botToAct: service.botToAct(request.params.id), botExtends: service.botExtends(request.params.id) };

@@ -33,9 +33,9 @@ describe("App menu bar", () => {
   it("returns Home from a Play screen that failed to load", async () => {
     const row = { session_id: "S1", name: "saved", scenario_id: "short", seed: 1, status: "active" } as SessionRow;
     render(<App api={mockApi({ sessions: () => Promise.resolve([row]), session: () => Promise.reject(new Error("gone")) })} />);
-    fireEvent.click(await screen.findByRole("button", { name: "Resume" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Continue" }));
     expect(await screen.findByRole("alert")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Home" }));
-    expect(await screen.findByRole("button", { name: "Resume" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Continue" })).toBeTruthy();
   });
 });

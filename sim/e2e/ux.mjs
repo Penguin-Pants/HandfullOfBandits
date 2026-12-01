@@ -25,7 +25,7 @@ try {
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('dialog',d=>d.accept());
  // The first card is revealed without a click; the Faction panel heading names the acting faction.
  const ready=()=>page.getByRole('heading',{name:/(First|Second) Eligible$/}).first().waitFor();
- await page.goto(base);await page.getByRole('button',{name:'Start',exact:true}).click();
+ await page.goto(base);await page.getByRole('button',{name:'New game',exact:true}).click();await page.getByRole('button',{name:'Start game',exact:true}).click();
  await ready();
  const geometry=await page.evaluate(()=>{
   const svg=document.querySelector('[aria-label="Board"]'),outside=[],collisions=[];
@@ -54,7 +54,7 @@ try {
  check(geometry.outside.length===0,'interior contents remain in their regions',geometry);
  check(await page.locator('.atlas-overflow').count()===0,'normal setup shows every force and marker group');
  for(const [width,height,label] of [[1920,1080,'1920'],[1536,864,'1536'],[2560,1440,'2560'],[1366,768,'1366']]) {
-  await page.setViewportSize({width,height});await page.reload();await page.getByRole('button',{name:'Resume',exact:true}).first().click();
+  await page.setViewportSize({width,height});await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).first().click();
   await ready();
   const metrics=await page.evaluate(()=>{
    const svg=document.querySelector('[aria-label="Board"]'),texts=[...svg.querySelectorAll('.atlas-label:not(.city-name)')],scale=svg.getScreenCTM().a;
@@ -90,7 +90,7 @@ try {
 
  // Phase 3: board-first full-window layout and wheel and drag navigation at the two target sizes.
  for(const [width,height,label] of [[1920,1080,'1920'],[1366,768,'1366']]) {
-  await page.setViewportSize({width,height});await page.reload();await page.getByRole('button',{name:'Resume',exact:true}).first().click();
+  await page.setViewportSize({width,height});await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).first().click();
   await ready();await page.waitForTimeout(300);
   const measure=()=>page.evaluate(()=>{
    const rect=sel=>document.querySelector(sel)?.getBoundingClientRect(),board=rect('[aria-label="Board"]'),root=document.documentElement;
@@ -193,15 +193,15 @@ try {
   if(json.head?.view && stressMode==='legacy')json.head.view.spaces.find(s=>s.id==='hakkari').x-=20;
   await route.fulfill({response,json});
  });
- await page.reload();await page.getByRole('button',{name:'Resume',exact:true}).first().click();await showMapNavigation(page);await page.getByLabel('Find space').selectOption('sirnak');
+ await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).first().click();await showMapNavigation(page);await page.getByLabel('Find space').selectOption('sirnak');
  check(await page.locator('[data-info="sirnak"] .atlas-overflow').count()===1,'dense overflow is explicit');
  check((await hoverText('sirnak')).includes('Stress 8'),'dense inspection retains all groups');
  await page.screenshot({path:join(shots,'dense-state.png')});
- stressMode='empty';await page.reload();await page.getByRole('button',{name:'Resume',exact:true}).first().click();
+ stressMode='empty';await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).first().click();
  await ready();
  check(await page.locator('.atlas-stack').count()===0,'empty spaces retain labels without phantom forces');
  await page.screenshot({path:join(shots,'empty-state.png')});
- stressMode='legacy';await page.reload();await page.getByRole('button',{name:'Resume',exact:true}).first().click();
+ stressMode='legacy';await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).first().click();
  await ready();
  check(await page.locator('.atlas-area').count()===0,'older coordinate snapshots use schematic fallback');
  await menu(page,'Map','Terrain');

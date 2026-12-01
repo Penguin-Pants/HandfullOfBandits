@@ -3,7 +3,7 @@
 // undo after a die roll or random pick sets `undoneAfterRandom` (06 s6 item 7, DEC-33).
 import type { Db } from "../store/migrate.ts";
 import { forkOf, getAction, listActions, type ActionRow } from "../store/repos/actions.ts";
-import { insertEntries, listEntries } from "../store/repos/log-entries.ts";
+import { insertEntries, listEntries, logEntryTail } from "../store/repos/log-entries.ts";
 
 export interface UndoResult {
   readonly undone: string;
@@ -23,13 +23,15 @@ export function undoLast(db: Db, sessionId: string, branchId: string): UndoResul
     const previous = live.at(-2) ?? (fork === null ? undefined : (getAction(db, fork) ?? undefined));
     if (target === undefined || previous === undefined || target.kind === "setup") throw new RangeError("Nothing to undo.");
     const entries = listEntries(db, target.action_id);
-    const undoneAfterRandom = entries.some((e) => e.kind === "DieRolled");
+    const clearedRoll = db.prepare("SELECT had_roll FROM cleared_log_tails WHERE action_id = ?").pluck().get(target.action_id);
+    const undoneAfterRandom = clearedRoll === 1 || entries.some((e) => e.kind === "DieRolled");
+    const tail = logEntryTail(db, target.action_id);
     db.prepare("UPDATE actions SET status = 'undone' WHERE action_id = ?").run(target.action_id);
     insertEntries(
       db,
       target.action_id,
-      [{ kind: "Undo", stateSeq: entries.at(-1)?.state_seq ?? 0, ruleRef: "06 s6", assumptionRef: null, data: { undoneAfterRandom, headAfter: previous.action_id }, text: `Action ${target.action_id} undone.${undoneAfterRandom ? " It used a random result." : ""}` }],
-      entries.length + 1,
+      [{ kind: "Undo", stateSeq: tail.state_seq, ruleRef: "06 s6", assumptionRef: null, data: { undoneAfterRandom, headAfter: previous.action_id }, text: `Action ${target.action_id} undone.${undoneAfterRandom ? " It used a random result." : ""}` }],
+      tail.n + 1,
     );
     db.prepare("UPDATE sessions SET head_action_id = ?, status = CASE WHEN status = 'ended' THEN 'active' ELSE status END, result = NULL WHERE session_id = ?").run(previous.action_id, sessionId);
     return { undone: target.action_id, head: previous.action_id, undoneAfterRandom };

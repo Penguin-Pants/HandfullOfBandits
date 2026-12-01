@@ -44,7 +44,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 1908, height: 904 } });
   page.on("dialog", (d) => void d.accept());
   await page.goto(base);
-  const start = page.getByRole("button", { name: "Start" });
+  await page.getByRole("button", {name: "New game", exact: true}).click();
+  const start = page.getByRole("button", { name: "Start game", exact: true });
   await start.waitFor();
   for (let i = 0; i < 50 && !(await start.isEnabled()); i++) await page.waitForTimeout(100);
   check(await start.isEnabled(), "Home: Start is enabled for the first unblocked scenario");
@@ -179,7 +180,7 @@ try {
   // UC-4: the map is large enough to read at the designer's 1907 x 863 screen.
   await page.setViewportSize({ width: 1907, height: 863 });
   await page.reload();
-  await page.getByRole("button", {name:"Resume", exact:true}).first().click();
+  await page.getByRole("button", {name:"Continue", exact:true}).first().click();
   await page.getByRole("heading", {name:/(First|Second) Eligible$/}).first().waitFor();
   await page.waitForTimeout(300);
   const mapHeight = await page.evaluate(() => document.querySelector('[aria-label="Board"]').getBoundingClientRect().height);
@@ -257,17 +258,20 @@ try {
   check(exported.exportMeta.schema === "coin-sim-export/1" && exported.annotations.length === 1 && exported.actions.some((a) => a.status === "undone"), "JSON export holds the note and the undone action");
   // Phase 3a automated flow. IC-3a still requires the designer's own UI playthrough.
   await menu(page, "Game", "Home");
-  await page.getByLabel("Scenario", {exact: true}).selectOption("full-campaign");
+  await page.getByRole("button", {name: "Saved games", exact: true}).click();
+  await page.getByRole("button", {name: new RegExp(sessions[0].name)}).click();
+  const record = page.getByRole("region", {name: "Selected saved game"});
+  await record.getByText("Export", {exact: true}).click();
+  const links = await Promise.all(["JSON", "Markdown", "Notes CSV", "Actions CSV", "Metrics CSV"].map((name) => record.getByRole("link", {name, exact: true}).getAttribute("href")));
+  const bodies = await Promise.all(links.map(async (href) => (await fetch(`${base}${href}`)).text()));
+  check(links.every((h) => h !== null) && bodies[1].includes("# Playtest export") && bodies[2].startsWith("annotation_id") && bodies[3].startsWith("action_id") && bodies[4].length > 0, "Saved games exports JSON, Markdown and the three CSV files");
+  await page.getByRole("button", {name: "New game", exact: true}).click();
+  await page.getByText("Advanced options", {exact: true}).click();
   await page.getByLabel("Seed", {exact: true}).fill("7");
   await page.getByLabel("Opponent", {exact: true}).selectOption("");
-  check(await page.getByRole("button", {name: "Start",exact: true}).isEnabled(), "Home: the full campaign starts without exclusions");
-  // P4-12: the Home row links to every export format; each link downloads a file.
-  const row = page.getByRole("row").filter({hasText: sessions[0].name});
-  const links = await Promise.all(["JSON", "Markdown", "Notes", "Actions", "Metrics"].map((name) => row.getByRole("link", {name, exact: true}).getAttribute("href")));
-  const bodies = await Promise.all(links.map(async (href) => (await fetch(`${base}${href}`)).text()));
-  check(links.every((h) => h !== null) && bodies[1].includes("# Playtest export") && bodies[2].startsWith("annotation_id") && bodies[3].startsWith("action_id") && bodies[4].length > 0, "Home row links download JSON, Markdown and the three CSV files");
+  check(await page.getByRole("button", {name: "Start game",exact: true}).isEnabled(), "Home: the full campaign starts without exclusions");
   const creation = page.waitForResponse(r => r.url().endsWith("/api/sessions") && r.request().method() === "POST");
-  await page.getByRole("button", {name: "Start",exact: true}).click();
+  await page.getByRole("button", {name: "Start game",exact: true}).click();
   const created = await (await creation).json();
   const packages = await (await fetch(`${base}/api/packages`)).json();
   const pkg = packages.find(p => p.packageId === "kurdish-coin");
@@ -287,7 +291,9 @@ try {
   }
   check(head.state.turn.propagandaRound === 5, "The full campaign completes five rounds through the session API");
   await page.reload();
-  await page.getByRole("row").filter({hasText: "full-campaign-seed7"}).getByRole("button", {name: "Resume",exact: true}).click();
+  await page.getByRole("button", {name: "Saved games", exact: true}).click();
+  await page.getByRole("button", {name: /full-campaign-seed7/}).click();
+  await page.getByRole("button", {name: "View game", exact: true}).click();
   await page.getByLabel("Status", { exact: true }).getByText(/^Game over:/).waitFor();
   check(true, "Full campaign result renders in the UI");
   await page.keyboard.press("n");
@@ -298,12 +304,14 @@ try {
   check(aExport.sessions[0].scenario_id === "full-campaign" && aExport.annotations.length === 1 && aExport.metrics.filter(m => m.propaganda_round !== undefined).length === 5, "Full campaign export contains the session, five round metrics and UI note");
   // Audit Plan 2 S1: a State bot seat. The human PKK passes on card 1; the bot then acts by itself and says why.
   await menu(page, "Game", "Home");
+  await page.getByRole("button", {name: "New game", exact: true}).click();
+  await page.getByText("Advanced options", {exact: true}).click();
   await page.getByLabel("Seed", {exact: true}).fill("8");
-  await page.getByLabel("Name", {exact: true}).fill("bot-seat");
+  await page.getByLabel("Game name", {exact: true}).fill("bot-seat");
   const opponent = page.getByLabel("Opponent", {exact: true});
   check((await opponent.inputValue()).startsWith("S-"), "Home: a State bot is the default opponent");
   const botCreation = page.waitForResponse(r => r.url().endsWith("/api/sessions") && r.request().method() === "POST");
-  await page.getByRole("button", {name: "Start",exact: true}).click();
+  await page.getByRole("button", {name: "Start game",exact: true}).click();
   const botSession = await (await botCreation).json();
   await page.locator('[aria-label^="Current card "]').first().waitFor();
   await menu(page, "Bot", "Step by step");
@@ -312,7 +320,9 @@ try {
   check(pass.ok, "the human PKK passes on card 1");
   await page.reload();
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("row").filter({hasText: "bot-seat"}).getByRole("button", {name: "Resume",exact: true}).click();
+  await page.getByRole("button", {name: "Saved games", exact: true}).click();
+  await page.getByRole("button", {name: /bot-seat/}).click();
+  await page.getByRole("button", {name: "Resume", exact: true}).click();
   const review = page.getByRole("region", { name: "Bot review" });
   await review.waitFor({ timeout: 60_000 });
   check((await review.getByRole("heading").textContent()).startsWith("State ·"), "Step by step persists and reviews the acting faction at a narrow viewport");
@@ -329,12 +339,30 @@ try {
   check(liveHead === reviewedHead, "keyboard acknowledgement does not commit an action");
   await page.reload();
   await page.setViewportSize({ width: 1908, height: 904 });
-  await page.getByRole("row").filter({hasText: "bot-seat"}).getByRole("button", {name: "Resume",exact: true}).click();
+  await page.getByRole("button", {name: "Saved games", exact: true}).click();
+  await page.getByRole("button", {name: /bot-seat/}).click();
+  await page.getByRole("button", {name: "Resume", exact: true}).click();
   await page.getByLabel("Last action").getByText(/^Last action: State /).waitFor({timeout: 60_000});
   check(await review.count() === 0, "resuming a session opens the live board without replaying past review steps");
   await page.getByLabel("Last action").locator("summary").first().click();
   await page.getByText("Why?", {exact: true}).click();
   check(await page.getByText(/^Chosen: /).count() === 1, "the State bot acted on its own and the Last action shows why");
+  await menu(page, "Game", "Home");
+  await page.getByRole("button", { name: "Saved games", exact: true }).click();
+  await page.getByRole("button", { name: /bot-seat/ }).click();
+  const confirmation = page.getByRole("dialog");
+  await page.getByRole("button", { name: "Delete game log", exact: true }).click();
+  check(await confirmation.getByRole("button", { name: "Cancel" }).evaluate(el => el === document.activeElement), "Delete game log gives Cancel initial focus");
+  await page.keyboard.press("Escape");
+  await confirmation.waitFor({ state: "hidden" });
+  await page.getByRole("button", { name: "Delete game log", exact: true }).click();
+  await confirmation.getByRole("button", { name: "Delete game log", exact: true }).click();
+  await page.getByRole("status").filter({ hasText: "Game log deleted for bot-seat" }).waitFor();
+  check(await page.getByRole("button", { name: "Resume", exact: true }).isEnabled(), "Clearing the log leaves the save resumable");
+  await page.getByRole("button", { name: "Delete saved game", exact: true }).click();
+  await confirmation.getByRole("button", { name: "Delete saved game", exact: true }).click();
+  await page.getByRole("status").filter({ hasText: "Saved game deleted: bot-seat" }).waitFor();
+  check(await page.getByRole("button", { name: /bot-seat/ }).count() === 0, "Deleting a saved game removes its record");
 } finally {
   await browser?.close();
   // Windows holds the SQLite file open until the server exits; rmSync before that throws EPERM.
