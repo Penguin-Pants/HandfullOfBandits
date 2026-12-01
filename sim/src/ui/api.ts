@@ -12,12 +12,10 @@ import type { Cell as MetricsCell, MetricsTable } from "../export/metrics.ts";
 import type { ActionRow } from "../store/repos/actions.ts";
 import type { LogEntryRow } from "../store/repos/log-entries.ts";
 import type { AnyCommand, CommandValidation, GameState, Question, RuleLookup, ValidationResult, Violation } from "../server/api-types.ts";
-import type { DraftChoiceReply, DraftChoiceRequest, DraftHead } from "../server/draft-choices.ts";
 import type { ActionForm, FormField } from "../server/forms.ts";
 import type { UiFocus } from "../annotate/types.ts";
 import type { ClientError, FeedbackReport } from "../export/feedback-prompt.ts";
 
-export type { DraftChoiceReply, DraftChoiceRequest, DraftHead };
 export type { ActionForm, AnyCommand, ClientError, CommandValidation, FormField, Question, UiFocus, ValidationResult, Violation };
 export type { ExperimentDetail, ExperimentGameRow, ExperimentSummary, SeatPlayer };
 export type { SetupBase, SetupChange, VariantCheck, VariantSummary };
@@ -168,9 +166,8 @@ export const api = {
   /** Let the seated bot act. `partial`: a human State part of Redeploy or Legal Politics for a PKK bot. */
   botStep: (id: string, headActionId: string, headStateHash: string, partial: Record<string, unknown> | null = null, reviewBranchId?: string) =>
     call<{ actionId: string | null; partial: Record<string, unknown> | null; options: Record<string, unknown>[] | null; records: BotRecord[]; review?: BotReview }>("POST", `/sessions/${id}/bot-step`, { headActionId, headStateHash, partial, reviewBranchId }),
-  validate: (id: string, command: AnyCommand, head?: DraftHead) => call<CommandValidation>("POST", `/sessions/${id}/validate`, { command, head }),
+  validate: (id: string, command: AnyCommand) => call<CommandValidation>("POST", `/sessions/${id}/validate`, { command }),
   submit: (id: string, command: AnyCommand, headActionId: string, headStateHash?: string, reviewBranchId?: string) => call<{ actionId: string; head: Head; entries: LogEntryRow[]; review?: BotReview }>("POST", `/sessions/${id}/commands`, { command, headActionId, headStateHash, reviewBranchId }),
-  draftChoices: (id: string, request: DraftChoiceRequest) => call<DraftChoiceReply>("POST", `/sessions/${id}/draft-choices`, request),
   legal: (id: string) => call<LegalChoices>("GET", `/sessions/${id}/legal`),
   history: (id: string) => call<HistoryItem[]>("GET", `/sessions/${id}/history`),
   state: (hash: string) => call<{ state: GameState; derived: unknown }>("GET", `/states/${hash}`),

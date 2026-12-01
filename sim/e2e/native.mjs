@@ -59,14 +59,13 @@ export async function nativeChecks({chromium,base,shots,check}) {
   await page.getByRole('button',{name:'Fit map',exact:true}).click();
   await page.getByRole('button',{name:'Limited Op',exact:true}).click();
   await page.getByRole('button',{name:'March',exact:true}).click();
-  await page.locator('[data-legal-fill="hakkari"]').waitFor({state:'attached'});
   const centre=async name=>{const b=await page.locator('text.map-label',{hasText:name}).first().boundingBox();return {x:b.x+b.width/2,y:b.y+b.height/2};};
   const from=await centre('Hakkari'),to=await centre('Şırnak');
   await page.mouse.move(from.x,from.y);await page.mouse.down();await page.mouse.move(to.x,to.y,{steps:8});await page.mouse.up();
   const move=page.getByLabel('Move Hakkari to Şırnak',{exact:true});await move.waitFor();await page.getByLabel('Preview',{exact:true}).waitFor();
   await page.getByLabel('Find space',{exact:true}).selectOption('sirnak');
   await menu(page,'Map','Political');
-  const camera=await page.getByRole('group',{name:'Board',exact:true}).getAttribute('viewBox'),draft=await move.textContent();
+  const camera=await page.getByRole('img',{name:'Board'}).getAttribute('viewBox'),draft=await move.textContent();
   await page.locator('[aria-label="Last action"] > summary').click();
   const width=await page.locator('.map-panel').evaluate(el=>el.getBoundingClientRect().width);
   await menu(page,'View','Map only');
@@ -83,7 +82,7 @@ export async function nativeChecks({chromium,base,shots,check}) {
   });
   const handle = page.getByRole('button',{name:'Move Map navigation'});
   await handle.focus();await page.keyboard.press('Enter');await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowUp');await page.keyboard.press('Enter');
-  check(await withinMap() && await move.textContent()===draft && await page.getByRole('group',{name:'Board',exact:true}).getAttribute('viewBox')===camera,'Toolbar movement in fullscreen preserves the draft and camera');
+  check(await withinMap() && await move.textContent()===draft && await page.getByRole('img',{name:'Board'}).getAttribute('viewBox')===camera,'Toolbar movement in fullscreen preserves the draft and camera');
   await page.screenshot({path:join(shots,'native-fullscreen.png')});
   await page.keyboard.press('?');await page.getByLabel('Help',{exact:true}).waitFor();
   check(await page.getByRole('button',{name:'Close (?)',exact:true}).isVisible(),'Help in fullscreen');
@@ -101,7 +100,7 @@ export async function nativeChecks({chromium,base,shots,check}) {
   await page.getByLabel('Note text',{exact:true}).press('Escape'); // Close the note after the browser has exited.
   await menu(page,'View','Map only');
   check(await withinMap(),'Toolbar remains within the map after fullscreen and Map only');
-  check(await move.textContent()===draft&&await page.getByRole('group',{name:'Board',exact:true}).getAttribute('viewBox')===camera,'draft and camera survive native fullscreen and sidebar changes');
+  check(await move.textContent()===draft&&await page.getByRole('img',{name:'Board'}).getAttribute('viewBox')===camera,'draft and camera survive native fullscreen and sidebar changes');
   check(await page.getByRole('button',{name:'Şırnak',exact:true}).getAttribute('aria-pressed')==='true'&&await menuChecked(page,'Map','Political'),'selection and display layer survive fullscreen');
   check(await page.getByLabel('Last action',{exact:true}).evaluate(el=>el.open),'supporting disclosure stays open through layout changes');
   await menu(page,'View','Fullscreen');await page.waitForFunction(()=>!!document.fullscreenElement);

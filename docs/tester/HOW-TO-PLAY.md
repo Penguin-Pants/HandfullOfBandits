@@ -19,9 +19,7 @@ Each card has two turns: the First Eligible faction acts, then the Second Eligib
 1. Read the top bar: the card, who is 1st and who is 2nd, and the score of each faction.
 2. The panel on the right shows the acting faction. Click one box: **Event**, **Limited Op**, **Op Only**, **Op + SA** or **Pass**. Point at a box to see what it leaves open for the other faction.
 3. For **Pass**, click **Commit (Enter)**.
-4. For an Operation, pick an available Operation. A green fill marks legal territories for the current step. A hollow diamond shows when there is room. The solid border marks your selection. Hover or focus a territory to read its status.
-   To move pieces, choose an origin, then choose a legal destination. Use a drag, or focus each space and press **Enter** or **Space**. An invalid drop keeps the origin selected. Use the form to change quantities and piece faces.
-   **Back** or **Clear (Esc)** lets you recover from an empty step. If the position changes before the server accepts your action, read the message and check the current choices before trying again.
+4. For an Operation, pick the Operation in the panel. Then click spaces on the map. To move pieces, drag from the start space to the destination. Each drag moves 1 piece.
 5. Read the preview in the panel. Click **Commit (Enter)**. Spaces that changed get an amber outline.
 6. For the **Event**, use **Execute unshaded (U)** or **Execute shaded (S)** under the card text.
 7. Answer each question the panel asks. Then the other faction acts the same way.
