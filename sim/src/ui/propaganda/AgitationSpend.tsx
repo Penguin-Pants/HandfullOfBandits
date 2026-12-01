@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import type { BoardView, CommandValidation } from "../api.ts";
 import { Stepper } from "../common/Stepper.tsx";
 
@@ -31,11 +31,10 @@ export function agitationRows(view: BoardView, selected: readonly string[], draf
   });
 }
 
-export function AgitationColumns({ rows, rally = false, onChange, renderCount }: {
+export function AgitationColumns({ rows, rally = false, onChange }: {
   readonly rows: ReturnType<typeof agitationRows>;
   readonly rally?: boolean;
   readonly onChange: (id: string, spend: Spend) => void;
-  readonly renderCount?: (space: string, key: Action, name: string, value: number, change: (value: number) => void) => ReactNode;
 }) {
   return (
     <>
@@ -48,13 +47,11 @@ export function AgitationColumns({ rows, rally = false, onChange, renderCount }:
                 {space.name}
                 {eligible && !rally && <small>{space.control === "pkk" ? "PKK Control" : "PKK Base"}</small>}
               </th>
-              {!eligible && renderCount === undefined ? <td colSpan={3}>{rally ? "Cannot Agitate after Rally placement." : "Needs a PKK Base or PKK Control."}
+              {!eligible ? <td colSpan={3}>{rally ? "Cannot Agitate after Rally placement." : "Needs a PKK Base or PKK Control."}
                 {rally && ACTIONS.some(({ key }) => spend[key] > 0) && <button type="button" onClick={() => { onChange(space.id, NONE); }}>Clear Agitation</button>}
               </td> : ACTIONS.map(({ key, label }) => (
                 <td key={key}>
-                  {renderCount !== undefined ? renderCount(space.id, key, label + " in " + space.name, spend[key], value => {
-                    onChange(space.id, { ...spend, [key]: value });
-                  }) : limits[key] === 0 && spend[key] === 0 ? <small>{key === "shifts" ? (space.level === null ? "No scale" : "At limit") : "None"}</small> : (
+                  {limits[key] === 0 && spend[key] === 0 ? <small>{key === "shifts" ? (space.level === null ? "No scale" : "At limit") : "None"}</small> : (
                     <>
                       <Stepper label={label} name={`${label} in ${space.name}`} value={String(spend[key])}
                         max={key === "shifts" && blockers.length > 0 ? 0 : limits[key]}

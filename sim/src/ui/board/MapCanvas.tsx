@@ -62,7 +62,7 @@ export function MapCanvas({mode = "full", controls, navigationVisible, navigatio
   return <div className="map-viewport">
     <div className="map-window" ref={viewport}>
       <Board {...props} onReveal={id => {const space=props.view.spaces.find(s => s.id === id); if (space !== undefined) setCamera(c => c.zoom <= 1 ? c : keep({...c,x:anchor(space).x+anchor(space).width/2-centreX,y:anchor(space).y+anchor(space).height/2-centreY}));}} mode={mode} camera={camera} onZoom={(dir,at) => {zoom(dir*.25,at);}} onPan={(dx,dy) => {setCamera(c => keep({...c,x:c.x+dx,y:c.y+dy}));}} />
-      {props.eligible != null && <strong className="map-targets" role="status">{props.guided ? `${String(props.eligible.length)} legal choices` : `${String(props.eligible.length)} candidate targets · Outlined on map · Validate the full plan`}</strong>}
+      {props.eligible != null && <strong className="map-targets" role="status">{props.eligible.length} candidate targets · Outlined on map · Validate the full plan</strong>}
     </div>
     {navigationVisible && <MapNavigation viewport={viewport} position={navigationPosition} onMove={onNavigationMove}>
         <label className="find-space"><span>Find space</span> <select aria-label="Find space" value="" onChange={e => {

@@ -28,7 +28,6 @@ export function mockApi(overrides: Partial<Api> = {}): Api {
     session: never,
     validate: never,
     submit: never,
-    draftChoices: (_id, request) => Promise.resolve({ head: request.head, values: [], reason: null }),
     legal: never,
     history: () => Promise.resolve([]),
     state: never,
