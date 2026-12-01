@@ -617,7 +617,7 @@ body:has(.play-screen) .tip {font-size:16px;}
 .agitation-spend .agitation-total {position:sticky; bottom:0; background:var(--panel); display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:14px; padding-top:8px; border-top:1px solid var(--line); margin-top:8px;}
 .play-screen .side .agitation-total button {font-size:14px; white-space:nowrap;}
 
-/* Campaign home and setup. The hero uses the same relief artwork as the board. */
+/* Campaign home and setup. Photo source: https://engelsbergideas.com/wp-content/uploads/2025/10/PKK-guerillas-1990s.jpg */
 .campaign-screen { max-width: 70rem; margin-inline: auto; display: grid; gap: .75rem; }
 .campaign-screen h1, .campaign-screen h2, .campaign-screen p { margin: 0; overflow-wrap: anywhere; }
 .campaign-screen h1 { font-family: Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.45rem); }
@@ -629,14 +629,19 @@ body:has(.play-screen) .tip {font-size:16px;}
 .campaign-nav button[aria-current], .campaign-records button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .campaign-hero {
   color: #fff7e6;
-  background: linear-gradient(90deg, #173233 5%, #173233ed 43%, #17323358), url("/board-highland.webp") center 48% / cover, #173233;
+  background-color: #173233;
+  background-image:
+    linear-gradient(90deg, #173233fb, #173233ed 43%, #173233b8 65%, #1732331a),
+    url("./home/campaign-home.jpg");
+  background-position: center, center 48%;
+  background-size: cover;
   display: grid;
   align-items: end;
   min-height: clamp(16rem, 34vw, 24rem);
   border-radius: .65rem;
   padding: clamp(1.2rem, 5vw, 3rem);
 }
-.campaign-hero > div { display: grid; gap: .75rem; justify-items: start; max-width: 38rem; }
+.campaign-hero > div { display: grid; gap: .75rem; justify-items: start; max-width: min(38rem, 62%); }
 .campaign-hero h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); line-height: 1.05; }
 .campaign-screen .campaign-primary { background: #20585b; border-color: #20585b; color: #fff; font-weight: 650; }
 .campaign-hero .campaign-primary { background: #e0eddd; border-color: #e0eddd; color: #1d3836; }
