@@ -54,6 +54,8 @@ export function exportJson(db: Db, options: ExportOptions): CoinSimExport {
   const metrics: Row[] = [];
   const hashes = new Set<string>();
   const packageHashes = new Set<string>();
+  const clearedFlags = db.prepare("SELECT entry_id, data FROM cleared_stop_rule_flags WHERE action_id = ? ORDER BY n");
+  const clearedRoll = db.prepare("SELECT had_roll FROM cleared_log_tails WHERE action_id = ?").pluck();
   for (const id of options.sessionIds) {
     const s = getSession(db, id);
     if (s === null) throw new RangeError(`Unknown session "${id}"`);
@@ -66,13 +68,18 @@ export function exportJson(db: Db, options: ExportOptions): CoinSimExport {
     for (const a of db.prepare("SELECT branch_id FROM branches WHERE session_id = ?").all(id) as { branch_id: string }[]) {
       for (const action of listActions(db, a.branch_id)) {
         const entries = listEntries(db, action.action_id).map((e) => ({ ...e, data: parse(e.data) }));
+        for (const e of clearedFlags.all(action.action_id) as { entry_id: string; data: string }[]) {
+          flags.push({ action_id: action.action_id, entry_id: e.entry_id, ...(parse(e.data) as Row) });
+        }
         for (const e of entries.filter((x) => x.kind === "StopRuleFlag")) flags.push({ action_id: action.action_id, entry_id: e.entry_id, ...(e.data as Row) });
         const undo = entries.find((e) => e.kind === "Undo");
+        const hadClearedRoll = undo === undefined && action.status === "undone" ? clearedRoll.get(action.action_id) : undefined;
         actions.push({
           ...action,
           commands: listCommands(db, action.action_id).map((c) => ({ ...c, payload: parse(c.payload), validation: parse(c.validation), rng_before: parse(c.rng_before) })),
           entries,
-          undoneAfterRandom: undo === undefined ? null : ((undo.data as Row)["undoneAfterRandom"] ?? false),
+          undoneAfterRandom: undo !== undefined ? ((undo.data as Row)["undoneAfterRandom"] ?? false)
+            : hadClearedRoll === undefined ? null : hadClearedRoll === 1,
           botDecisions: botDecisionsOf(db, action.action_id),
         });
         if (action.state_hash_before !== null) hashes.add(action.state_hash_before);

@@ -25,6 +25,8 @@ export function mockApi(overrides: Partial<Api> = {}): Api {
     packages: () => Promise.resolve([okPackage]),
     sessions: () => Promise.resolve([]),
     createSession: never,
+    clearGameLog: never,
+    deleteGame: never,
     session: never,
     validate: never,
     submit: never,

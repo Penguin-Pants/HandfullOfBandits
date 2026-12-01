@@ -40,3 +40,11 @@ export function listEntries(db: Db, actionId: string): LogEntryRow[] {
 export function logEntriesOf(db: Db, actionId: string): LogEntry[] {
   return listEntries(db, actionId).map((e) => ({ kind: e.kind, stateSeq: e.state_seq, ruleRef: e.rule_ref, assumptionRef: e.assumption_ref, data: JSON.parse(e.data) as JsonObject }) as LogEntry);
 }
+
+/** The last assigned entry position, even after the recorded entries are cleared. */
+export function logEntryTail(db: Db, actionId: string): { n: number; state_seq: number } {
+  const row = db.prepare(`SELECT n, state_seq FROM log_entries WHERE action_id = @actionId
+    UNION ALL SELECT n, state_seq FROM cleared_log_tails WHERE action_id = @actionId
+    ORDER BY n DESC LIMIT 1`).get({ actionId }) as { n: number; state_seq: number } | undefined;
+  return row ?? { n: 0, state_seq: 0 };
+}

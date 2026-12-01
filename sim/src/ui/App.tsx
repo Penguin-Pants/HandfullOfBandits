@@ -12,7 +12,7 @@ import { Setup } from "./setup/Setup.tsx";
 import { StateViewer } from "./state-viewer/StateViewer.tsx";
 
 type Screen =
-  | { readonly name: "home" }
+  | { readonly name: "home"; readonly view?: "new" }
   | { readonly name: "check"; readonly pkg: PackageSummary }
   | { readonly name: "play"; readonly sessionId: string }
   | { readonly name: "review" }
@@ -23,7 +23,9 @@ type Screen =
 
 export function App({ api }: { readonly api: Api }) {
   const [screen, setScreen] = useState<Screen>({ name: "home" });
-  const home = (): void => { setScreen({ name: "home" }); };
+  const [homeVisit, setHomeVisit] = useState(0);
+  const home = (): void => { setHomeVisit((visit) => visit + 1); setScreen({ name: "home" }); };
+  const newGame = (): void => { setScreen({ name: "home", view: "new" }); };
   const review = (): void => { setScreen({ name: "review" }); };
   // F opens Feedback review from every screen, except while typing in a field.
   useEffect(() => {
@@ -45,9 +47,9 @@ export function App({ api }: { readonly api: Api }) {
   return (
     <>
       {screen.name !== "play" && <MenuBar menus={[{ label: "Game", items: screens }]} />}
-      {screen.name === "home" && <Home api={api} onOpen={(sessionId) => { setScreen({ name: "play", sessionId }); }} onCheck={(pkg) => { setScreen({ name: "check", pkg }); }} onSetup={(pkg, scenarioId) => { setScreen({ name: "setup", pkg, scenarioId }); }} />}
-      {screen.name === "setup" && <Setup api={api} pkg={screen.pkg} scenarioId={screen.scenarioId} onBack={home} />}
-      {screen.name === "check" && <PackageCheck pkg={screen.pkg} onBack={home} />}
+      {screen.name === "home" && <Home key={homeVisit} api={api} {...(screen.view === undefined ? {} : { initialView: screen.view })} onOpen={(sessionId) => { setScreen({ name: "play", sessionId }); }} onCheck={(pkg) => { setScreen({ name: "check", pkg }); }} onSetup={(pkg, scenarioId) => { setScreen({ name: "setup", pkg, scenarioId }); }} />}
+      {screen.name === "setup" && <Setup api={api} pkg={screen.pkg} scenarioId={screen.scenarioId} onBack={newGame} />}
+      {screen.name === "check" && <PackageCheck pkg={screen.pkg} onBack={newGame} />}
       {screen.name === "play" && (
         <Play api={api} sessionId={screen.sessionId} screens={screens} onExit={home} onOpenState={(before, after) => { setScreen({ name: "state", sessionId: screen.sessionId, before, after, back: screen }); }} />
       )}

@@ -132,7 +132,7 @@ export function captureWindowErrors(target: Window): () => void {
   };
 }
 
-async function call<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
+async function call<T>(method: "GET" | "POST" | "DELETE", path: string, body?: unknown): Promise<T> {
   const failed = (status: number, message: string): void => { recordError({ kind: "request", method, path: `/api${path}`, status, message }); };
   let res: Response;
   try {
@@ -155,6 +155,8 @@ export const metricsQuery = (sessionIds: readonly string[]): string => (sessionI
 export const api = {
   packages: () => call<PackageSummary[]>("GET", "/packages"),
   sessions: () => call<SessionRow[]>("GET", "/sessions"),
+  clearGameLog: (id: string) => call<{ removed: number }>("DELETE", `/sessions/${encodeURIComponent(id)}/log`),
+  deleteGame: (id: string) => call<{ deleted: boolean }>("DELETE", `/sessions/${encodeURIComponent(id)}`),
   createSession: (body: { dir: string; scenarioId: string; seed: number; name: string; options: Record<string, string | number>; seats?: Record<string, string>; variant?: string }) =>
     call<{ sessionId: string; head: Head }>("POST", "/sessions", body),
   /** Setup editor (audit Plan 4 V2): check an overlay, import YAML text or open a saved variant. */

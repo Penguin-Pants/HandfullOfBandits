@@ -21,22 +21,45 @@ describe("startBlockers", () => {
 });
 
 describe("Home", () => {
+  it("opens on Campaign home and keeps the seed and rule choices across guided setup", async () => {
+    const createSession = vi.fn(() => Promise.resolve({ sessionId: "S1", head: {} as never }));
+    render(<Home api={mockApi({ createSession })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    expect(screen.getByRole("heading", { name: "A Handful of Bandits" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Continue" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Start a new game" }));
+    await screen.findByRole("button", { name: "Guided setup" });
+    fireEvent.click(screen.getByText("Advanced options"));
+    fireEvent.change(screen.getByLabelText("Seed"), { target: { value: "42" } });
+    fireEvent.click(screen.getByRole("button", { name: "Guided setup" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next · Sides" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next · Rules" }));
+    fireEvent.change(screen.getByLabelText("PKK March into Restricted Syria–Bekaa"), { target: { value: "deny" } });
+    fireEvent.click(screen.getByRole("button", { name: "Next · Review" }));
+    expect(screen.getByText("42", { exact: true })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Start game" }));
+    await waitFor(() => {
+      expect(createSession).toHaveBeenCalledWith(expect.objectContaining({ seed: 42, options: { syriaMarchRestricted: "deny" } }));
+    });
+  });
+
   it("enables Start for a clean scenario, disables it for the blocked full campaign, and lists PA warnings", async () => {
-    render(<Home api={mockApi()} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
-    const start = await screen.findByRole("button", { name: "Start" });
+    render(<Home initialView="new" api={mockApi()} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    const start = await screen.findByRole("button", { name: "Start game" });
     await waitFor(() => { expect((start as HTMLButtonElement).disabled).toBe(false); });
     fireEvent.change(screen.getByLabelText("Scenario"), { target: { value: "full-campaign" } });
     expect((start as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByText(/blocked: 1 errors/)).toBeTruthy();
-    expect(screen.getByText(/1 prototype assumptions active/)).toBeTruthy();
+    fireEvent.click(screen.getByText("Advanced options"));
+    expect(screen.getByText(/1 prototype assumptions/)).toBeTruthy();
   });
 
   it("starts a session with the seed, name and options, then opens it", async () => {
     const createSession = vi.fn(() => Promise.resolve({ sessionId: "S1", head: {} as never }));
     const onOpen = vi.fn();
-    render(<Home api={mockApi({ createSession })} onOpen={onOpen} onCheck={vi.fn()} onSetup={vi.fn()} />);
-    const start = await screen.findByRole("button", { name: "Start" });
+    render(<Home initialView="new" api={mockApi({ createSession })} onOpen={onOpen} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    const start = await screen.findByRole("button", { name: "Start game" });
     await waitFor(() => { expect((start as HTMLButtonElement).disabled).toBe(false); });
+    fireEvent.click(screen.getByText("Advanced options"));
     fireEvent.change(screen.getByLabelText("Seed"), { target: { value: "42" } });
     fireEvent.click(start);
     await waitFor(() => { expect(onOpen).toHaveBeenCalledWith("S1"); });
@@ -47,8 +70,8 @@ describe("Home", () => {
     const createSession = vi.fn(() => Promise.resolve({ sessionId: "S2", head: {} as never }));
     const onSetup = vi.fn();
     const pkg = { ...okPackage, variants: [{ name: "thresholds-43-38", ok: true, hash: "c".repeat(64), issues: [], scenario: "short" }, { name: "broken", ok: false, hash: null, issues: [], scenario: null }, { name: "other", ok: true, hash: "e".repeat(64), issues: [], scenario: "full-campaign" }] };
-    render(<Home api={mockApi({ createSession, packages: () => Promise.resolve([pkg]) })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={onSetup} />);
-    const start = await screen.findByRole("button", { name: "Start" });
+    render(<Home initialView="new" api={mockApi({ createSession, packages: () => Promise.resolve([pkg]) })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={onSetup} />);
+    const start = await screen.findByRole("button", { name: "Start game" });
     await waitFor(() => { expect((start as HTMLButtonElement).disabled).toBe(false); });
     expect(screen.getByRole<HTMLOptionElement>("option", { name: "Variant broken (errors)" }).disabled).toBe(true);
     // A variant of another scenario is not offered (PR #130 review).
@@ -56,6 +79,7 @@ describe("Home", () => {
     fireEvent.change(screen.getByLabelText("Setup variant"), { target: { value: "thresholds-43-38" } });
     fireEvent.click(start);
     await waitFor(() => { expect(createSession).toHaveBeenCalledWith({ dir: okPackage.dir, scenarioId: "short", seed: 1, name: "short-thresholds-43-38-seed1", options: {}, variant: "thresholds-43-38" }); });
+    fireEvent.click(screen.getByText("Advanced options"));
     fireEvent.click(screen.getByRole("button", { name: "Setup editor" }));
     expect(onSetup).toHaveBeenCalledWith(pkg, "short");
   });

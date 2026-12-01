@@ -4,10 +4,20 @@ import {menu, showMapNavigation} from './menu.mjs';
 
 export async function mapNavigationChecks({browser, base, shots, check}) {
   const page = await browser.newPage({viewport: {width: 1920, height: 1080}, hasTouch: true});
+  const startNamedGame = async (name) => {
+    await page.getByRole('button', {name: 'New game', exact: true}).click();
+    await page.getByText('Advanced options', {exact: true}).click();
+    await page.getByLabel('Game name', {exact: true}).fill(name);
+    await page.getByRole('button', {name: 'Start game', exact: true}).click();
+  };
+  const resumeMapGame = async () => {
+    await page.getByRole('button', {name: 'Saved games', exact: true}).click();
+    await page.getByRole('button', {name: /Map navigation checks/}).click();
+    await page.getByRole('button', {name: 'Resume', exact: true}).click();
+  };
   try {
     await page.goto(base);
-    await page.getByLabel('Name', {exact: true}).fill('Map navigation checks');
-    await page.getByRole('button', {name: 'Start', exact: true}).click();
+    await startNamedGame('Map navigation checks');
     const board = page.getByRole('img', {name: 'Board'});
     await board.waitFor();
     const navigation = page.getByRole('group', {name: 'Map navigation'});
@@ -96,21 +106,19 @@ export async function mapNavigationChecks({browser, base, shots, check}) {
     check(await saved() === savedBeforePreview, 'Cancelling a move and resizing preserve the stored placement');
     await menu(page, 'View', 'Map navigation');
     await page.reload();
-    const savedGame = page.getByRole('row').filter({hasText: 'Map navigation checks'});
-    await savedGame.getByRole('button', {name: 'Resume', exact: true}).click();
+    await resumeMapGame();
     await board.waitFor();
     await menu(page, 'Map', 'Fit map');
     check(await navigation.count() === 0 && await postureClear(), 'Reload and resume restore hidden navigation and leave PUK posture clear');
     await showMapNavigation(page);
     check(JSON.stringify(await placement()) === JSON.stringify(preferred) && await postureClear(), 'Reopening restores the saved placement and leaves PUK posture clear');
     await menu(page, 'Game', 'Home');
-    await page.getByLabel('Name', {exact: true}).fill('Map navigation second game');
-    await page.getByRole('button', {name: 'Start', exact: true}).click();
+    await startNamedGame('Map navigation second game');
     await board.waitFor();
     check(await navigation.count() === 1 && JSON.stringify(await placement()) === JSON.stringify(preferred), 'A new game restores visible navigation at the saved placement');
     await page.evaluate(() => localStorage.setItem('hob.mapNavigation', '{"visible":true,"position":{"x":-1,"y":2}}'));
     await page.reload();
-    await savedGame.getByRole('button', {name: 'Resume', exact: true}).click();
+    await resumeMapGame();
     await board.waitFor();
     const recovery = await navigation.boundingBox();
     const viewport = await page.locator('.map-window').boundingBox();
@@ -119,7 +127,7 @@ export async function mapNavigationChecks({browser, base, shots, check}) {
       Object.defineProperty(globalThis, 'localStorage', {get: () => { throw new Error('Browser storage denied'); }});
     });
     await page.reload();
-    await savedGame.getByRole('button', {name: 'Resume', exact: true}).click();
+    await resumeMapGame();
     await board.waitFor();
     check(await navigation.count() === 0, 'Play opens with navigation hidden when browser storage is denied');
     await showMapNavigation(page);

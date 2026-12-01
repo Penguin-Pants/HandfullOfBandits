@@ -34,6 +34,7 @@ import { listCommands } from "../store/repos/commands.ts";
 import { listEntries, logEntriesOf, type LogEntryRow } from "../store/repos/log-entries.ts";
 import { saveMetrics } from "../store/repos/metrics.ts";
 import { loadPackageContent, savePackageVersion } from "../store/repos/packages.ts";
+import { clearSessionLog, deleteSavedSession } from "../store/repos/session-deletion.ts";
 import { createBranch, createSession, getSession, type SessionRow } from "../store/repos/sessions.ts";
 import { loadState } from "../store/repos/states.ts";
 import { actionHandlers } from "../engine/coin/ops/registry.ts";
@@ -393,7 +394,19 @@ export class SessionService {
   }
 
   listSessions(): SessionRow[] {
-    return this.db.prepare("SELECT * FROM sessions ORDER BY updated_at DESC").all() as SessionRow[];
+    return this.db.prepare("SELECT * FROM sessions ORDER BY updated_at DESC, rowid DESC").all() as SessionRow[];
+  }
+
+  clearGameLog(sessionId: string): number {
+    return clearSessionLog(this.db, sessionId);
+  }
+
+  deleteGame(sessionId: string): boolean {
+    const result = deleteSavedSession(this.db, sessionId);
+    if (result === "referenced") throw new ServiceError(409, "A regression case uses this game. The save is required to replay that case.");
+    this.checked.delete(sessionId);
+    this.partials.delete(sessionId);
+    return result === "deleted";
   }
 
   session(sessionId: string): { session: SessionRow; head: Head; ruleset: Ruleset; data: PackageData } {
