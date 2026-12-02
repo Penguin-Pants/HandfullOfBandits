@@ -10,7 +10,7 @@ Status: planning document. Wireframes are text sketches.
 4. Every action shows its expected effects before commit, where no roll is needed.
 5. Notes never take the user out of context.
 6. Keyboard first for frequent steps. Mouse for map selection.
-7. Plain styling. Light and dark themes through CSS variables only.
+7. Plain styling through CSS variables. The COIN screens are parchment only; no dark theme (DEC-87, DEC-93).
 
 ## 2. Screens
 

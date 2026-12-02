@@ -201,7 +201,7 @@ Each phase ends with `make check`, `make test`, `make e2e`, `make ux` and a scre
 
 ## 12. Draft decision entries
 
-The log ends at DEC-88. The drafts below use the next free numbers. The owner may change them.
+Recorded 2026-12-02 as DEC-90 to DEC-93, because DEC-89 went to the Rules area first. Draft DEC-89 is DEC-90, draft DEC-90 is DEC-91, draft DEC-91 is DEC-92 and draft DEC-92 is DEC-93. The owner waived the colour-blind check for the prototype.
 
 | ID | Decision | Rejected alternatives | Reason | Confidence |
 |---|---|---|---|---|

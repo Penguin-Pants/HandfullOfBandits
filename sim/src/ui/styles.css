@@ -326,7 +326,7 @@ h3 {font-size:16px;}
 .track-card.expanded .track-row {padding:0; min-width:0; flex:1 1 110px;}
 .track-card.expanded [data-track="emergencyRule"] {flex-basis:160px;}
 /* COIN track tiles (47 s7, phase 3): ink frame and hard shadow, Oswald caps labels, mono figures.
-   Line height 1 keeps each tile at 45 px, so the strip holds its height (DEC-91 draft). */
+   Line height 1 keeps each tile at 45 px, so the strip holds its height (DEC-92). */
 .track-card.expanded .track-summary {display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; min-height:44px; box-sizing:border-box; padding:2px 8px; border:2px solid var(--ink); border-radius:0; background:var(--panel); box-shadow:2px 2px 0 var(--ink); color:var(--fg); font-size:16px; line-height:1;}
 .track-card.expanded summary {cursor:pointer;}
 .track-summary b {font-size:20px; line-height:1; font-variant-numeric:tabular-nums;}
@@ -429,7 +429,7 @@ body:has(.play-screen) .tip {font-size:16px;}
   --chip-coercion:#222; --chip-state-harm:#8e1b1b; --chip-pkk-harm:#1b5e20; --chip-disputed-harm:#6d4c41; --chip-displacement:#5d4037;
   --chip-reception:#1565c0; --chip-covert:#424242; --chip-office:#6a1b9a; --chip-europe-ban:#37474f; --chip-leadership:#00695c; --chip-other:#555;
 }
-/* Map names hold 22 px: smaller names failed the readable-name checks (47 s3, DEC-91 draft).
+/* Map names hold 22 px: smaller names failed the readable-name checks (47 s3, DEC-92).
    Upper case with open tracking reads as a printed COIN map (47 s4 option B). */
 .atlas-label {font:700 22px var(--label-font); letter-spacing:.06em; text-transform:uppercase; fill:var(--map-ink); stroke:var(--map-halo); stroke-opacity:.92; stroke-width:4.5px; stroke-linejoin:round; paint-order:stroke;}
 .atlas-subtitle {fill:var(--map-ink); stroke:var(--map-halo); stroke-width:3px; paint-order:stroke;}
@@ -761,7 +761,7 @@ html:has(.coin-theme), html:has(.coin-play), body:has(.coin-theme), body:has(.co
 .rules-glossary dd { margin: .1rem 0 0; font-size: 1.0625rem; }
 @media (max-width: 800px) { .rules-layout { grid-template-columns: 1fr; } .rules-toc { position: static; max-height: none; } }
 
-/* Phase 1 of docs/prototype/47: COIN frame for overlays and dialogs (DEC-90 draft). Ink title bar, hard shadow, brass rules. */
+/* Phase 1 of docs/prototype/47: COIN frame for overlays and dialogs (DEC-91). Ink title bar, hard shadow, brass rules. */
 .coin-play .overlay { border-radius: 0; box-shadow: 6px 6px 0 var(--ink); }
 .coin-play .overlay > .panel, .coin-play .overlay > [role="dialog"], .coin-play footer.panel { padding: 0 14px 14px; border: 3px solid var(--ink); border-radius: 0; background: var(--panel); }
 .coin-play footer.panel { padding-top: 10px; box-shadow: 6px 6px 0 var(--ink); }
@@ -773,7 +773,7 @@ html:has(.coin-theme), html:has(.coin-play), body:has(.coin-theme), body:has(.co
 .coin-play .history-list > li { padding: 6px 0; border-bottom: 1px solid #1c1a1626; }
 .coin-play .history-id { font: 500 16px var(--mono); letter-spacing: 0; text-transform: none; background: #e4d8ba; border: 2px solid var(--ink); }
 
-/* Phase 2 of docs/prototype/47: COIN card frame for the current card, Pivotal window and Active cards (DEC-90 draft). */
+/* Phase 2 of docs/prototype/47: COIN card frame for the current card, Pivotal window and Active cards (DEC-91). */
 .play-screen.coin-play .card-face { padding: 0; border: 3px solid var(--ink); border-radius: 0; background: var(--panel); box-shadow: 4px 4px 0 var(--ink); }
 .play-screen.coin-play .card-face header { margin: 0; padding: 8px 12px 10px; background: var(--ink); color: var(--bg); border-bottom: 4px solid var(--brass); }
 .play-screen.coin-play .card-face header .muted { color: #d9c9a0; font-family: var(--head); text-transform: uppercase; letter-spacing: .12em; }
