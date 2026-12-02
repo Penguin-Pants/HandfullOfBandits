@@ -701,7 +701,7 @@ html:has(.coin-theme), html:has(.coin-play), body:has(.coin-theme), body:has(.co
 .campaign-kicker { font: 600 1rem var(--head); letter-spacing: .3em; text-transform: uppercase; color: #d8b36a; }
 .campaign-strip { position: absolute; inset: 0 0 auto 0; display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; background: #0c1a1bcc; font: 500 1rem var(--mono); letter-spacing: .05em; }
 .campaign-strip li { padding: .5rem 1rem; border-right: 1px solid #ffffff33; }
-.fan-mark { max-width: 100%; height: auto; }
+.fan-mark { max-width: 100%; height: auto; overflow: visible; }
 .campaign-screen .campaign-primary { background: var(--brass); border-color: var(--brass); color: #14110b; font-weight: 700; }
 .campaign-hero button:not(.campaign-primary) { background: transparent; color: #fff7e6; border-color: #fff7e6; }
 .campaign-hero .campaign-primary { background: var(--brass); border-color: var(--brass); color: #14110b; }
