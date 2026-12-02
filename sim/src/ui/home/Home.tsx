@@ -11,6 +11,7 @@ export interface HomeProps {
   readonly onOpen: (sessionId: string) => void;
   readonly onCheck: (pkg: PackageSummary) => void;
   readonly onSetup: (pkg: PackageSummary, scenarioId: string) => void;
+  readonly onRules: () => void;
   readonly initialView?: "home" | "new";
 }
 
@@ -39,7 +40,7 @@ interface SetupChoices {
 
 const defaults: SetupChoices = { dir: "", scenarioId: "", variant: "", options: {}, seed: "1", name: "", bot: "" };
 
-export function Home({ api, onOpen, onCheck, onSetup, initialView = "home" }: HomeProps) {
+export function Home({ api, onOpen, onCheck, onSetup, onRules, initialView = "home" }: HomeProps) {
   const [view, setView] = useState<"home" | "new" | "guide" | "saved">(initialView);
   const [step, setStep] = useState(0);
   const [packages, setPackages] = useState<PackageSummary[]>([]);
@@ -250,6 +251,7 @@ export function Home({ api, onOpen, onCheck, onSetup, initialView = "home" }: Ho
       <button type="button" aria-current={view === "home" ? "page" : undefined} disabled={starting} onClick={() => { show("home"); }}>Campaign home</button>
       <button type="button" aria-current={view === "new" || view === "guide" ? "page" : undefined} disabled={starting} onClick={() => { show("new"); }}>New game</button>
       <button type="button" aria-current={view === "saved" ? "page" : undefined} disabled={starting} onClick={() => { show("saved"); }}>Saved games</button>
+      <button type="button" disabled={starting} onClick={onRules}>Rules</button>
     </nav>
     {view === "home" && <>
       <section className="campaign-hero">

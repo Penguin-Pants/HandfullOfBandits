@@ -212,6 +212,26 @@ try {
  await showMapNavigation(page);
  await page.getByLabel('Find space').selectOption('europe');
  check(await page.getByRole('meter',{name:'Europe track'}).getAttribute('aria-valuemin')==='0'&&await page.getByRole('meter',{name:'Europe track'}).getAttribute('aria-valuemax')==='5','Europe scale remains readable in legacy layouts');
+
+ // Rules area (DEC-89): all three views read at 16 px or more, deep links land on their section and the glossary links to rules.
+ {
+  const rules=await browser.newPage({viewport:{width:1366,height:768}});
+  await rules.goto(base+'/#rule-3-3-1');
+  await rules.getByRole('navigation',{name:'Contents'}).waitFor();
+  check(await rules.evaluate(()=>document.activeElement?.id==='rule-3-3-1'),'Rules deep link focuses its section');
+  await rules.screenshot({path:join(shots,'rules-text.png')});
+  const small=()=>rules.evaluate(()=>{const out=[];for(const el of document.querySelectorAll('body *')){if(el.getClientRects().length===0||![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()!==''))continue;if(parseFloat(getComputedStyle(el).fontSize)<16)out.push(el.className||el.tagName);}return [...new Set(out)];});
+  check((await small()).length===0,'Rules text is 16 px or more',await small());
+  await rules.getByRole('link',{name:'Faction sheets'}).click();await rules.getByRole('heading',{name:'State',exact:true}).waitFor();
+  await rules.screenshot({path:join(shots,'rules-factions.png')});
+  check((await small()).length===0,'Faction sheets are 16 px or more',await small());
+  await rules.getByRole('link',{name:'Glossary'}).click();await rules.getByText('Underground',{exact:true}).waitFor();
+  await rules.screenshot({path:join(shots,'rules-glossary.png')});
+  check((await small()).length===0,'Glossary is 16 px or more',await small());
+  await rules.getByRole('link',{name:'Rule 1.2'}).first().click();
+  check(await rules.evaluate(()=>document.location.hash.startsWith('#rule-')&&document.getElementById(document.location.hash.slice(1))!==null),'Glossary term links to a rule section');
+  await rules.close();
+ }
  await mapNavigationChecks({browser,base,shots,check});
  await nativeChecks({chromium,base,shots,check});
  check(errors.length===0,'no browser runtime errors',errors);
