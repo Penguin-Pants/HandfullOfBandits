@@ -245,7 +245,7 @@ export function Home({ api, onOpen, onCheck, onSetup, initialView = "home" }: Ho
   const latestScenario = pkg?.scenarios.find((s) => s.id === latest?.scenario_id)?.title ?? latest?.scenario_id;
   const latestBots = Object.values(latest === undefined ? {} : (JSON.parse(latest.seats === "" ? "{}" : latest.seats) as Record<string, string>));
 
-  return <main className="screen campaign-screen">
+  return <main className="screen campaign-screen coin-theme">
     <nav className="campaign-nav campaign-actions" aria-label="Campaign navigation">
       <button type="button" aria-current={view === "home" ? "page" : undefined} disabled={starting} onClick={() => { show("home"); }}>Campaign home</button>
       <button type="button" aria-current={view === "new" || view === "guide" ? "page" : undefined} disabled={starting} onClick={() => { show("new"); }}>New game</button>
