@@ -761,7 +761,7 @@ The Ceasefire track has three steps: **None → Declared → Reciprocal Restrain
 
 **Base:** immobile infrastructure. Domestic PKK Bases score; external Bases do not (1.2).
 
-**Campaign:** the current period, advanced by Reset. Some cards from the previous pile may remain after a Propaganda card (6.9).
+**Campaign:** the current period, advanced by Reset. Some cards from the previous pile may remain after a Propaganda card (1.1).
 
 **Capability:** a lasting Event effect that stays for the game (5.2).
 
@@ -813,7 +813,7 @@ The Ceasefire track has three steps: **None → Declared → Reciprocal Restrain
 
 **Support:** the State side of the five political levels of a domestic space. Passive Support contributes Pop and Active Support contributes twice Pop to Total Support (1.6).
 
-**Underground:** a Guerrilla state protected from ordinary Assault, not an absence from Control counts (1.2).
+**Underground:** a Guerrilla state protected from ordinary Assault, not an absence from Control counts (3.2.4).
 
 # 10.0 Scenario and Setup
 
