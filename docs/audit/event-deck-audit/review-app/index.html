@@ -330,24 +330,34 @@ function fallback(){local=true;setReady();const mem={...ov};try{ov=JSON.parse(lo
   $('#warn').innerHTML='<div class="warn">Shared storage is not available. Reviews save in this browser only; use Copy JSON to keep them.</div>';setSave('Browser only');apply()}
 let unsub=null;
 function dropDb(){if(unsub){try{unsub()}catch{}unsub=null}db=null}
+async function syncTo(h,entries){/* newer browser entry wins; stops if the handle was dropped */
+  for(const[id,o]of Object.entries(entries)){if(!o)continue;if(db!==h)return false;
+    const r=await h.collection('reviews').doc(id).get();if(db!==h)return false;
+    const rts=((r.data()||{}).ts||0);
+    if(o.tomb){if(r.exists&&(o.ts||0)>rts)await h.collection('reviews').doc(id).delete()}
+    else if(!r.exists||(o.ts||0)>rts)await h.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}
+  return db===h}
+function clearSaved(raw){try{if(localStorage.getItem('deckReview')===raw)localStorage.removeItem('deckReview')}catch{}}
 (async()=>{let to=setTimeout(()=>{if(!ready){dropDb();fallback()}},10000);
   try{db=await window.claude?.use?.('db')}catch{db=null}
   if(!db){clearTimeout(to);if(!local)fallback();return}
-  for(const id of [...queued]){const o=ov[id];try{if(o)await db.collection('reviews').doc(id).set({...o,ts:Date.now()});else await db.collection('reviews').doc(id).delete();queued.delete(id)}catch{}}
-  if(!local){/* browser-only reviews from an earlier visit: copy the newer ones to shared storage */
-    let saved={};try{saved=JSON.parse(localStorage.getItem('deckReview')||'{}')}catch{}
-    let ok=true;for(const[id,o]of Object.entries(saved)){if(!o)continue;try{const r=await db.collection('reviews').doc(id).get();
-      if(o.tomb){if(r.exists&&(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).delete()}else if(!r.exists||(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}catch{ok=false}}
-    if(ok&&Object.keys(saved).length)try{localStorage.removeItem('deckReview')}catch{}}
-  if(local){/* db arrived after the browser-only fallback: copy browser changes to shared storage, then switch */
+  const h=db;
+  for(const id of [...queued]){const o=ov[id];try{if(o)await h.collection('reviews').doc(id).set({...o,ts:Date.now()});else await h.collection('reviews').doc(id).delete();queued.delete(id)}catch{}}
+  if(db!==h)return;
+  if(!local){/* browser-only reviews from an earlier visit */
+    let raw=null,saved={};try{raw=localStorage.getItem('deckReview');saved=JSON.parse(raw||'{}')}catch{}
+    let ok=false;try{ok=await syncTo(h,saved)}catch{}
+    if(db!==h)return;
+    if(ok&&raw)clearSaved(raw)}
+  if(local){/* storage arrived after the browser-only fallback */
+    let raw=null;try{raw=localStorage.getItem('deckReview')}catch{}
     const pend={...ov};local=false;ready=false;$('#note').disabled=true;$('#warn').innerHTML='';setSave('Syncing browser changes…');
-    try{for(const[id,o]of Object.entries(pend)){if(!o)continue;const r=await db.collection('reviews').doc(id).get();
-      if(o.tomb){if(r.exists&&(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).delete()}else if(!r.exists||(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}
-      try{localStorage.removeItem('deckReview')}catch{}}
-    catch(e){local=true;fallback();return}}
-  if(!db)return;
+    let ok=false;try{ok=await syncTo(h,pend)}catch{}
+    if(!ok){if(db===h)dropDb();if(!local){ready=false;fallback()}return}
+    if(raw)clearSaved(raw)}
+  if(db!==h)return;
   if(!ready)setTimeout(()=>{if(!ready&&!local){dropDb();fallback()}},10000);
-  unsub=db.collection('reviews').onSnapshot(s=>{if(local)return;clearTimeout(to);const o={};s.docs.forEach(d=>{o[d.id]=d.data()});ov=o;if(!s.metadata.fromCache)setReady();
+  unsub=h.collection('reviews').onSnapshot(s=>{if(local||db!==h)return;clearTimeout(to);const o={};s.docs.forEach(d=>{o[d.id]=d.data()});ov=o;if(!s.metadata.fromCache)setReady();
     setSave(s.metadata.fromCache?'Syncing…':'Saved');apply()},e=>{clearTimeout(to);if(!ready){dropDb();fallback()}else setSave('Storage error: '+(e&&e.code||''))});
 })();
 }
