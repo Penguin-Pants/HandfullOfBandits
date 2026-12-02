@@ -537,6 +537,17 @@ body:has(.play-screen) .tip {font-size:16px;}
 .menu kbd {background:transparent; color:#5c513d; border:0; padding:0;}
 .menu [role="separator"] {border-top:1px solid #d8ccb2; margin:4px 0;}
 .menubar-status {margin-left:auto; min-width:0;}
+/* COIN-style menu bar for the non-Play screens (DEC-85). Play keeps the plain bar. */
+.menubar-coin { background: #1c1a16; color: #ece4cf; border-bottom: 4px solid #a8782a; min-height: 44px; padding: 0 1rem; }
+.menubar-coin .menubar-menu > button { font: 600 .9rem Oswald, "Arial Narrow", Impact, sans-serif; letter-spacing: .16em; text-transform: uppercase; border-radius: 0; min-height: 40px; }
+.menubar-coin .menubar-menu > button[aria-expanded="true"], .menubar-coin .menubar-menu > button:hover { background: #a8782a; color: #14110b; }
+.menubar-coin .menu { top: 100%; background: #f6f0df; color: #1c1a16; border: 2px solid #1c1a16; border-radius: 0; box-shadow: 5px 5px 0 #1c1a16; }
+.menubar-coin .menu > button { font-family: "Source Serif 4", Georgia, serif; }
+.menubar-coin .menu > button:hover, .menubar-coin .menu > button:focus-visible { background: #ece4cf; box-shadow: inset 4px 0 0 #a8782a; }
+.menubar-coin .menu kbd { font: 500 .8rem "IBM Plex Mono", ui-monospace, monospace; color: #5d574a; }
+.menubar-coin .menu [role="separator"] { border-top-color: #1c1a16; }
+.menubar-coin button:focus-visible { outline: 3px solid #d8b36a; outline-offset: -3px; }
+.menubar-title { font: 600 .85rem Oswald, "Arial Narrow", Impact, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
 .status-line {display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:2px 14px; font-size:16px;}
 .status-line .chip.acting {background:#315e73; color:#fff; border:0; font-size:16px;}
 .status-line .score-details {position:relative; color:inherit; font-size:16px;}
@@ -646,8 +657,6 @@ body:has(.play-screen) .tip {font-size:16px;}
 .campaign-nav button:last-child { border-right: 0; }
 .campaign-nav button[aria-current] { background: var(--ink); color: #ece4cf; box-shadow: none; }
 .campaign-records button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.campaign-mast { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; background: var(--ink); color: #ece4cf; padding: .55rem 1rem; border-bottom: 4px solid var(--brass);
-  font: 600 .85rem var(--head); letter-spacing: .18em; text-transform: uppercase; }
 .campaign-hero {
   position: relative;
   color: #fff7e6;
@@ -715,6 +724,7 @@ body:has(.play-screen) .tip {font-size:16px;}
 .campaign-delete p, .campaign-delete .campaign-actions { margin-top: .65rem; }
 .campaign-notice:empty { margin: 0; }
 @media (max-width: 600px) {
+  .campaign-hero { padding-top: 8rem; }
   .campaign-grid { grid-template-columns: minmax(0, 1fr); }
   .campaign-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

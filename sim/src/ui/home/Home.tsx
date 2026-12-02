@@ -246,10 +246,6 @@ export function Home({ api, onOpen, onCheck, onSetup, initialView = "home" }: Ho
   const latestBots = Object.values(latest === undefined ? {} : (JSON.parse(latest.seats === "" ? "{}" : latest.seats) as Record<string, string>));
 
   return <main className="screen campaign-screen">
-    <header className="campaign-mast">
-      <span>A Handful of Bandits</span>
-      <span>{pkg === undefined ? "Loading package" : `Package ${pkg.packageId ?? pkg.dir} ${pkg.version ?? ""}`}</span>
-    </header>
     <nav className="campaign-nav campaign-actions" aria-label="Campaign navigation">
       <button type="button" aria-current={view === "home" ? "page" : undefined} disabled={starting} onClick={() => { show("home"); }}>Campaign home</button>
       <button type="button" aria-current={view === "new" || view === "guide" ? "page" : undefined} disabled={starting} onClick={() => { show("new"); }}>New game</button>
@@ -257,7 +253,7 @@ export function Home({ api, onOpen, onCheck, onSetup, initialView = "home" }: Ho
     </nav>
     {view === "home" && <>
       <section className="campaign-hero">
-        <ul className="campaign-strip" aria-label="Game facts"><li>1984 to 1999</li><li>2 players</li><li>Unofficial COIN-style fan game</li></ul>
+        <ul className="campaign-strip" aria-label="Game facts"><li>1984 to 1999</li><li>2 players</li>{pkg !== undefined && <li>Package {pkg.packageId ?? pkg.dir} {pkg.version ?? ""}</li>}<li>Unofficial COIN-style fan game</li></ul>
         <div>
           <FanMark />
           <p className="campaign-kicker">State vs PKK</p>
