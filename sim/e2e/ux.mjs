@@ -27,6 +27,9 @@ try {
  const ready=()=>page.getByRole('heading',{name:/(First|Second) Eligible$/}).first().waitFor();
  await page.goto(base);await page.getByRole('button',{name:'New game',exact:true}).click();await page.getByRole('button',{name:'Start game',exact:true}).click();
  await ready();
+ // 47 s4 phase 4: the overlap and containment checks below must measure the upper-case 22 px names.
+ const names=await page.evaluate(()=>[...document.querySelectorAll('.atlas-label')].map(t=>{const c=getComputedStyle(t);return `${c.textTransform} ${c.fontSize}`;}));
+ check(names.length>0&&names.every(n=>n==='uppercase 22px'),'map names render in upper case at 22 px',[...new Set(names)]);
  const geometry=await page.evaluate(()=>{
   const svg=document.querySelector('[aria-label="Board"]'),outside=[],collisions=[];
   for(const info of svg.querySelectorAll('[data-info]:not([data-callout])')) {

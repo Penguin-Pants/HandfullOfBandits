@@ -27,7 +27,7 @@ export function spriteOf(piece: PieceView): string | null {
 export function PieceIcon({ piece, color, x, y, bare = false, size: asked, highlighted = false }: { readonly piece: PieceView; readonly color: string; readonly x: number; readonly y: number; readonly bare?: boolean; readonly size?: number; readonly highlighted?: boolean }) {
   const code: Readonly<Record<string,string>> = {troops:"T",police:"P",guards:"G"};
   const letter=code[piece.piece];
-  const factionColor = piece.faction === "state" ? "#bd1f2c" : piece.faction === "pkk" ? "#26734e" : color;
+  const factionColor = piece.faction === "state" ? "var(--state)" : piece.faction === "pkk" ? "var(--pkk)" : color;
   const fill = piece.colorVariant === "light" ? `color-mix(in srgb, ${factionColor} 55%, white)` : factionColor;
   const stroke = piece.isBase ? "black" : "var(--token-line)";
   const h = SIZE / 2;
@@ -44,7 +44,7 @@ export function PieceIcon({ piece, color, x, y, bare = false, size: asked, highl
       <g aria-label={bare ? undefined : `${piece.piece} ${piece.face} ${String(piece.count)}`} data-sprite={sprite}>
         {ring(canvas * .36)}
         {Array.from({ length: pile }, (_, i) => pile - 1 - i).map(back => <image key={back} href={`/pieces/${sprite}.png`} x={x - size / 2 - back * 5} y={y - size / 2 - back * 5} width={size} height={size} />)}
-        {letter !== undefined && <text x={x} y={y + size * TOP_FACE} textAnchor="middle" dominantBaseline="central" className="piece-code" style={size < SPRITE ? { fontSize: 10 * k } : undefined} fill={piece.colorVariant === "light" ? "#3a1218" : "#fff"}>{letter}</text>}
+        {letter !== undefined && <text x={x} y={y + size * TOP_FACE} textAnchor="middle" dominantBaseline="central" className="piece-code" style={size < SPRITE ? { fontSize: 10 * k } : undefined} fill={piece.colorVariant === "light" ? "var(--piece-light-text)" : "var(--counter-on-color)"}>{letter}</text>}
         {!bare && <text x={x + (piece.shape === "disc" ? 18 : 14) * k} y={y + 5} className="map-count">{piece.count}</text>}
       </g>
     );
@@ -70,14 +70,14 @@ export function PieceIcon({ piece, color, x, y, bare = false, size: asked, highl
     <g aria-label={bare ? undefined : `${piece.piece} ${piece.face} ${String(piece.count)}`}>
       {ring(SIZE * .8)}
       {shape}
-      {letter !== undefined && <text x={x} y={y+3} textAnchor="middle" className="piece-code" fill={piece.colorVariant === "light" ? "#332c20" : "#fff"}>{letter}</text>}
+      {letter !== undefined && <text x={x} y={y+3} textAnchor="middle" className="piece-code" fill={piece.colorVariant === "light" ? "var(--flat-light-text)" : "var(--counter-on-color)"}>{letter}</text>}
       {piece.emblem === "starCircle" && <>
-        <circle cx={x} cy={y} r={h * 0.7} fill="#e5be52" />
+        <circle cx={x} cy={y} r={h * 0.7} fill="var(--emblem-disc)" />
         <polygon points={Array.from({ length: 10 }, (_, i) => {
           const angle = -Math.PI / 2 + i * Math.PI / 5;
           const radius = h * (i % 2 === 0 ? 0.52 : 0.23);
           return `${String(x + radius * Math.cos(angle))},${String(y + radius * Math.sin(angle))}`;
-        }).join(" ")} fill="#bd1f2c" />
+        }).join(" ")} fill="var(--emblem-star)" />
       </>}
       {!bare && (
         <text x={x + h + 2} y={y + 5} className="map-count">

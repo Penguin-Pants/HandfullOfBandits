@@ -46,6 +46,7 @@ describe("painted-wood piece sprites", () => {
     expect(other).not.toContain("<image");
     expect(other).toContain('fill="#2e7d32"');
     const star = icon({ faction: "other", face: "active", emblem: "starCircle" });
-    expect(star).toContain('fill="#e5be52"');
+    expect(star).toContain('fill="var(--emblem-disc)"');
+    expect(star).toContain('fill="var(--emblem-star)"');
   });
 });
