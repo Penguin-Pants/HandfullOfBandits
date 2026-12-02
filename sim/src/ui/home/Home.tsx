@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Api, PackageSummary, SeatPlayer, SessionRow, VariantCheck } from "../api.ts";
 import { SIGNAL_QUESTION, SIGNAL_SETTING, signalEnabled } from "../propaganda/SignalPrompt.tsx";
 import { changeText } from "../setup/Setup.tsx";
+import { FanMark } from "./FanMark.tsx";
 import { SavedGames } from "./SavedGames.tsx";
 import { startBlockers } from "./start-rule.ts";
 
@@ -16,6 +17,14 @@ export interface HomeProps {
 const steps = ["Campaign", "Sides", "Rules", "Review"] as const;
 const firstScenario = (pkg: PackageSummary | undefined): string => pkg?.scenarios.find((s) => s.blockedBy.length === 0)?.id ?? pkg?.scenarios[0]?.id ?? "";
 const ruleLabels: Readonly<Record<string, string>> = { hotPursuit: "State hot pursuit in the KDP zone", syriaMarchRestricted: "PKK March into Restricted Syria–Bekaa" };
+// Scoring lines per faction for the home cards (research 09 s1; victory.yaml scores).
+const factionNotes: Readonly<Record<string, readonly { readonly id: string; readonly name: string; readonly text: string }[]>> = {
+  "kurdish-coin": [
+    { id: "state", name: "State", text: "Scores Support (Active Support counts double) plus Legitimacy." },
+    { id: "pkk", name: "PKK", text: "Scores Opposition (Active Opposition counts double) plus domestic PKK Bases." },
+  ],
+};
+const savedOn = (iso: string): string => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }); };
 const message = (error: unknown): string => error instanceof Error ? error.message : String(error);
 
 interface SetupChoices {
@@ -231,23 +240,65 @@ export function Home({ api, onOpen, onCheck, onSetup, initialView = "home" }: Ho
     <div><dt>Playtest prompt</dt><dd>{signal ? "On" : "Off"}</dd></div>
   </dl>;
 
+  const notes = (pkg?.packageId != null ? factionNotes[pkg.packageId] : undefined) ?? [];
+  const playable = pkg?.scenarios.filter((s) => !s.testOnly) ?? [];
+  const latestScenario = pkg?.scenarios.find((s) => s.id === latest?.scenario_id)?.title ?? latest?.scenario_id;
+  const latestBots = Object.values(latest === undefined ? {} : (JSON.parse(latest.seats === "" ? "{}" : latest.seats) as Record<string, string>));
+
   return <main className="screen campaign-screen">
+    <header className="campaign-mast">
+      <span>A Handful of Bandits</span>
+      <span>{pkg === undefined ? "Loading package" : `Package ${pkg.packageId ?? pkg.dir} ${pkg.version ?? ""}`}</span>
+    </header>
     <nav className="campaign-nav campaign-actions" aria-label="Campaign navigation">
       <button type="button" aria-current={view === "home" ? "page" : undefined} disabled={starting} onClick={() => { show("home"); }}>Campaign home</button>
       <button type="button" aria-current={view === "new" || view === "guide" ? "page" : undefined} disabled={starting} onClick={() => { show("new"); }}>New game</button>
       <button type="button" aria-current={view === "saved" ? "page" : undefined} disabled={starting} onClick={() => { show("saved"); }}>Saved games</button>
     </nav>
-    {view === "home" && <section className="campaign-hero">
-      <div>
-        <h1 ref={heading} tabIndex={-1}>A Handful of Bandits</h1>
-        {scenario && <p>{scenario.title}</p>}
-        {latest && <p>Continue <strong>{latest.name}</strong>.</p>}
-        <div className="campaign-actions">
-          {latest && <button className="campaign-primary" type="button" onClick={() => { onOpen(latest.session_id); }}>Continue</button>}
-          <button className={latest ? undefined : "campaign-primary"} type="button" onClick={() => { show("new"); }}>Start a new game</button>
+    {view === "home" && <>
+      <section className="campaign-hero">
+        <ul className="campaign-strip" aria-label="Game facts"><li>1984 to 1999</li><li>2 players</li><li>Unofficial COIN-style fan game</li></ul>
+        <div>
+          <FanMark />
+          <p className="campaign-kicker">State vs PKK</p>
+          <h1 ref={heading} tabIndex={-1}>A Handful of Bandits</h1>
+          {scenario && <p>{scenario.title}</p>}
+          {latest && <p>Continue <strong>{latest.name}</strong>.</p>}
+          <div className="campaign-actions">
+            {latest && <button className="campaign-primary" type="button" onClick={() => { onOpen(latest.session_id); }}>Continue</button>}
+            <button className={latest ? undefined : "campaign-primary"} type="button" onClick={() => { show("new"); }}>Start a new game</button>
+          </div>
         </div>
-      </div>
-    </section>}
+      </section>
+      {(latest !== undefined || notes.length > 0) && <div className="campaign-cards">
+        {latest !== undefined && <article className="campaign-card campaign-card-save">
+          <h2><span>Latest save</span></h2>
+          <div>
+            <p><strong>{latest.name}</strong></p>
+            <p className="campaign-mono">{latestScenario} · seed {latest.seed}</p>
+            <p className="campaign-mono">Saved {savedOn(latest.updated_at)}{latestBots.length > 0 && ` · bot ${latestBots.join(", ")}`}</p>
+          </div>
+        </article>}
+        {notes.map((n) => <article key={n.id} className={`campaign-card campaign-card-${n.id}`}>
+          <h2><span>{n.name}</span></h2>
+          <div><p>{n.text}</p></div>
+        </article>)}
+      </div>}
+      {playable.length > 0 && <section className="campaign-scenarios" aria-label="Scenarios">
+        <h2>Scenarios</h2>
+        <div className="campaign-cards">{playable.map((s) => <article key={s.id} className="campaign-card">
+          <h2><span>{s.title}</span></h2>
+          <div>
+            {s.blockedBy.length > 0 && <p className="campaign-mono">Blocked: {s.blockedBy.length} errors</p>}
+            <button type="button" disabled={s.blockedBy.length > 0} onClick={() => { setVariantCheck(null); change({ scenarioId: s.id, variant: "", options: {} }); show("new"); }}>Use this scenario</button>
+          </div>
+        </article>)}</div>
+      </section>}
+      <footer className="campaign-foot">
+        <span>Unofficial fan prototype. Not affiliated with GMT Games.</span>
+        <span>Photo: PKK guerrillas, 1990s (engelsbergideas.com)</span>
+      </footer>
+    </>}
     {(view === "home" || view === "saved") && sessionError !== null && <div className="campaign-actions">
       <p className="bad" role="alert">Saved games could not load. {sessionError}</p>
       <button type="button" onClick={() => { setSessionError(null); setSessionAttempt((attempt) => attempt + 1); }}>Retry saved games</button>
