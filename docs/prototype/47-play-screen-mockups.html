@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>47 Play screen COIN look: before and after mockups</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 18px/1.5 Georgia, serif; background: #ece4cf; color: #1c1a16; margin: 0; padding: 24px; }
+  h1, h2 { font-family: Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+  h1 { margin-top: 0; }
+  p { max-width: 62rem; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; align-items: start; margin-bottom: 36px; }
+  figure { margin: 0; border: 3px solid #1c1a16; background: #f6f0df; }
+  figcaption { background: #1c1a16; color: #ece4cf; padding: 6px 12px; font: 600 16px Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+  figure.after figcaption { background: #a8782a; color: #fff; }
+  img { display: block; width: 100%; height: auto; }
+  .wide { grid-template-columns: 1fr; }
+  .note { border-left: 6px solid #a8782a; padding: 4px 14px; background: #f6f0df; }
+</style>
+</head>
+<body>
+<h1>Play screen COIN look: mockups</h1>
+<p class="note">Analysis only. Every "after" image is the real running app with a temporary stylesheet injected at run time. No repository code changed. Data is a real new game (State vs PKK, card DK-011). Report: <a href="47-play-screen-coin-look.md">47-play-screen-coin-look.md</a>. The prototype stylesheet also ran through the full <code>make ux</code> script and passed 104 of 104 checks.</p>
+
+<h2>1. Card frame (event panel, Pivotal and Momentum)</h2>
+<p>Ink header bar with brass rule, card ID tag, side blocks with a faction-color bar. The bar color follows the side owner. The word UNSHADED or SHADED and the owner name stay in text, so color is never the only cue.</p>
+<div class="pair">
+  <figure><figcaption>Before</figcaption><img src="47-assets/before-sidebar.png" alt="Sidebar before: plain card panel"></figure>
+  <figure class="after"><figcaption>After</figcaption><img src="47-assets/after-sidebar.png" alt="Sidebar after: COIN card frame"></figure>
+</div>
+<p>Worst case: both sides at 239 characters (the longest side in the package). Card height at 1920 px wide: 515 px before, 512 px after. At 1366 px wide: 607 px before, 634 px after.</p>
+<div class="pair">
+  <figure><figcaption>Before, long text</figcaption><img src="47-assets/before-longcard.png" alt="Long card before"></figure>
+  <figure class="after"><figcaption>After, long text</figcaption><img src="47-assets/after-longcard.png" alt="Long card after"></figure>
+</div>
+
+<h2>2. Track strip and victory track</h2>
+<p>Ink-framed tiles, Oswald caps labels, mono figures, brass five-point cells on the victory track, square score markers. Strip height is 48 px against 47 px before. The 1366 px Map only check passes with a margin of 0.0005.</p>
+<div class="pair wide">
+  <figure><figcaption>Before</figcaption><img src="47-assets/before-strip.png" alt="Strip before"></figure>
+  <figure class="after"><figcaption>After</figcaption><img src="47-assets/after-strip.png" alt="Strip after"></figure>
+</div>
+<div class="pair wide">
+  <figure><figcaption>Before, victory track open</figcaption><img src="47-assets/before-top.png" alt="Victory track before"></figure>
+  <figure class="after"><figcaption>After, victory track open</figcaption><img src="47-assets/after-top.png" alt="Victory track after"></figure>
+</div>
+
+<h2>3. Overlays: History and Help</h2>
+<p>Ink title bar, hard shadow, brass heading rules. In History the action ID button shows "A2" instead of the 30-character session ID (the full ID moves to the tooltip).</p>
+<div class="pair">
+  <figure><figcaption>Before, History</figcaption><img src="47-assets/before-history.png" alt="History before"></figure>
+  <figure class="after"><figcaption>After, History</figcaption><img src="47-assets/after-history.png" alt="History after"></figure>
+  <figure><figcaption>Before, Help</figcaption><img src="47-assets/before-help.png" alt="Help before"></figure>
+  <figure class="after"><figcaption>After, Help</figcaption><img src="47-assets/after-help.png" alt="Help after"></figure>
+</div>
+
+<h2>4. Map names (optional, riskier)</h2>
+<p>Names in small caps style (upper case, wider letter spacing), same 22 px size, ink ring on counters. A 16 px version failed the "readable names" check at three widths, so the size stays at 22 px.</p>
+<div class="pair">
+  <figure><figcaption>Before</figcaption><img src="47-assets/before-map.jpg" alt="Map before"></figure>
+  <figure class="after"><figcaption>After</figcaption><img src="47-assets/after-map.jpg" alt="Map after"></figure>
+</div>
+
+<h2>5. Colour-blind check (rough)</h2>
+<p>Deuteranopia filter over the "after" map. This filter is a crude matrix, not a verified color model. It shows that the plates and pieces still separate by text, shape and lightness. A proper simulator run is still open.</p>
+<div class="pair wide">
+  <figure class="after"><figcaption>After, deuteranopia filter</figcaption><img src="47-assets/after-deut-map.jpg" alt="Map under deuteranopia filter"></figure>
+</div>
+
+<h2>Full screen, before and after (1920 by 1080)</h2>
+<div class="pair wide">
+  <figure><figcaption>Before</figcaption><img src="47-assets/before-full.jpg" alt="Full screen before"></figure>
+  <figure class="after"><figcaption>After</figcaption><img src="47-assets/after-full.jpg" alt="Full screen after"></figure>
+</div>
+</body>
+</html>
