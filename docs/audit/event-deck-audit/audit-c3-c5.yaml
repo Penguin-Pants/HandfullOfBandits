@@ -132,6 +132,7 @@
   defects: ["Posture shift overstates Syrian compliance."]
   action: "Keep the Base removal; shift posture only as a fallback."
   rev:
+    date: "1992-04"
     title: "Turkey-Syria Accord (Apr 1992)"
     u: "Bekaa camp closed: remove 1 PKK Base from Syria-Bekaa if 2 or more are there. Otherwise Syria posture one step toward Hostile."
   changes: "Either the Base or the posture, not both."
@@ -531,6 +532,7 @@
   defects: ["Date covers only the signing."]
   action: "Date the card Mar-Dec 1995."
   rev:
+    date: "1995-03"
     title: "EU-Turkey Customs Union (Mar-Dec 1995)"
   changes: "Date only."
   flavor: "Turkey and the EU agreed a customs union in March 1995. The European Parliament made its assent depend on human rights reforms, and Turkey amended Article 8."
@@ -581,6 +583,7 @@
   defects: ["Location not tied to Mardin."]
   action: "Fix the location to Mardin."
   rev:
+    date: "1994-01-22"
     title: "Raid on Two Guard Villages in Mardin (Jan 1994)"
     u: "Place a PKK Harm marker in Mardin. Europe -1. Place 1 Village Guard there (needs Law 3175)."
     s: "Block only: place a PKK Harm marker in Mardin. No other effect."
@@ -658,6 +661,7 @@
   defects: ["Date error.", "Stale research reference."]
   action: "Correct the date. Cite rule 5.5."
   rev:
+    date: "1997-04"
     title: "Susurluk Commission Report (Apr 1997)"
     s: "Reveal up to 2 Covert markers at random. Then apply Guard Abuse (5.5)."
   changes: "Date and rule reference."
@@ -763,6 +767,7 @@
   defects: ["Exact report date unconfirmed."]
   action: "Keep effects. Use 1998 as the date."
   rev:
+    date: "1998"
     title: "Parliamentary Migration Commission (1998)"
   changes: "Title and date."
   flavor: "In 1998 a parliamentary commission reported on the mass migration from emptied villages. It recognized hundreds of thousands of displaced people, far below rights groups' estimates."

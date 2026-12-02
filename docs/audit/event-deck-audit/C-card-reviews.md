@@ -140,6 +140,7 @@ Original text is quoted from `docs/rules/prototype-card-reference.md`. **Propose
 **Proposed revision**
 
 - Title: KDP Cools on the PKK (1985-1987)
+- Date: 1985
 
 **Why.** Title and date only. The Always line already models a gradual cooling.
 
@@ -312,6 +313,7 @@ Original text is quoted from `docs/rules/prototype-card-reference.md`. **Propose
 **Proposed revision**
 
 - Title: Spring Attack Wave (1985)
+- Date: 1985
 
 **Why.** Date and title only.
 
@@ -342,6 +344,7 @@ Original text is quoted from `docs/rules/prototype-card-reference.md`. **Propose
 **Proposed revision**
 
 - Title: Ankara Calls It a Guerrilla War (1985)
+- Date: 1985
 
 **Why.** Title only.
 
@@ -445,6 +448,7 @@ Original text is quoted from `docs/rules/prototype-card-reference.md`. **Propose
 **Proposed revision**
 
 - Title: Turkey-Iraq Hot Pursuit Accord (1984)
+- Date: 1984
 - Unshaded: Hot pursuit agreed: the State conducts a free Sweep with Cross-Border in the KDP Zone (4.2.2; early hot pursuit allows at most 3 Troops there).
 - Shaded: Neighbors protest the raids: State Resources -2. Europe +1.
 
@@ -1196,6 +1200,7 @@ Original text is quoted from `docs/rules/prototype-card-reference.md`. **Propose
 **Proposed revision**
 
 - Title: Turkey-Syria Accord (Apr 1992)
+- Date: 1992-04
 - Unshaded: Bekaa camp closed: remove 1 PKK Base from Syria-Bekaa if 2 or more are there. Otherwise Syria posture one step toward Hostile.
 
 **Why.** Either the Base or the posture, not both.
@@ -1862,6 +1867,7 @@ Original text is quoted from `docs/rules/prototype-card-reference.md`. **Propose
 **Proposed revision**
 
 - Title: EU-Turkey Customs Union (Mar-Dec 1995)
+- Date: 1995-03
 
 **Why.** Date only.
 
@@ -1948,6 +1954,7 @@ Original text is quoted from `docs/rules/prototype-card-reference.md`. **Propose
 **Proposed revision**
 
 - Title: Raid on Two Guard Villages in Mardin (Jan 1994)
+- Date: 1994-01-22
 - Unshaded: Place a PKK Harm marker in Mardin. Europe -1. Place 1 Village Guard there (needs Law 3175).
 - Shaded: Block only: place a PKK Harm marker in Mardin. No other effect.
 
@@ -2053,6 +2060,7 @@ Original text is quoted from `docs/rules/prototype-card-reference.md`. **Propose
 **Proposed revision**
 
 - Title: Susurluk Commission Report (Apr 1997)
+- Date: 1997-04
 - Shaded: Reveal up to 2 Covert markers at random. Then apply Guard Abuse (5.5).
 
 **Why.** Date and rule reference.
@@ -2233,6 +2241,7 @@ Original text is quoted from `docs/rules/prototype-card-reference.md`. **Propose
 **Proposed revision**
 
 - Title: Parliamentary Migration Commission (1998)
+- Date: 1998
 
 **Why.** Title and date.
 

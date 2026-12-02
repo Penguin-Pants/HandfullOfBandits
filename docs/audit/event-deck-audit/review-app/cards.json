@@ -8,6 +8,7 @@
 "origin": "existing",
 "orig": {
 "title": "Eruh and Şemdinli (15 Aug 1984)",
+"date": "1984-08-15",
 "u": "Martial law reinforcement: place 2 Troops from Available in Hakkari or Siirt. State Resources +2.",
 "s": "Opening raids: place 2 Underground Guerrillas in Hakkari and 1 in Siirt. Shift Siirt one level toward Opposition.",
 "always": "",
@@ -16,6 +17,7 @@
 },
 "prop": {
 "title": "Eruh and Şemdinli (15 Aug 1984)",
+"date": "1984-08-15",
 "u": "Martial law reinforcement: place 2 Troops from Available in Hakkari or Siirt. State Resources +2.",
 "s": "Opening raids: place 2 Underground Guerrillas in Hakkari and 1 in Siirt. Shift Siirt one level toward Opposition.",
 "flavor": "On 15 August 1984 PKK units raided state posts in Eruh and Şemdinli. Prime Minister Özal first dismissed the attackers as a few bandits; the raids opened a fifteen-year war."
@@ -73,6 +75,7 @@
 "origin": "existing",
 "orig": {
 "title": "Raid in Siirt (17 Aug 1984)",
+"date": "1984-08-17",
 "u": "Police alert: the State conducts a free Garrison. Its Activation must be in Siirt.",
 "s": "Second strike: place 1 Underground Guerrilla in Siirt, then the PKK conducts a free Attack in Siirt with Ambush.",
 "always": "",
@@ -81,6 +84,7 @@
 },
 "prop": {
 "title": "Raid in Siirt (17 Aug 1984)",
+"date": "1984-08-17",
 "u": "Police alert: the State conducts a free Garrison. Its Activation must be in Siirt.",
 "s": "Second strike: place 1 Underground Guerrilla in Siirt, then the PKK conducts a free Attack in Siirt with Ambush.",
 "flavor": "Days after Eruh and Şemdinli, a further raid reportedly struck a police post in Siirt. Ankara still treated the attacks as banditry rather than an organized insurgency."
@@ -129,6 +133,7 @@
 "origin": "existing",
 "orig": {
 "title": "Law 3175 (Mar 1985)",
+"date": "1985-03-26",
 "u": "Guard recruitment: place up to 2 Village Guards in each of up to 2 Mountain or Plain spaces with State Control and Police.",
 "s": "Recruitment under pressure and pay: State Resources -3. Shift one space with a Village Guard and no PKK Harm marker, or one Mountain space with State Control, one level toward Opposition.",
 "always": "Move all 16 Guards from Out of Play to Available. Set the Law in effect.",
@@ -137,6 +142,7 @@
 },
 "prop": {
 "title": "Law 3175 (Mar 1985)",
+"date": "1985-03-26",
 "u": "Guard recruitment: place up to 2 Village Guards in each of up to 2 Mountain or Plain spaces with State Control and Police.",
 "s": "Recruitment under pressure and pay: State Resources -3. Shift one space with a Village Guard and no PKK Harm marker, or one Mountain space with State Control, one level toward Opposition.",
 "flavor": "Law 3175 (March 1985) let the state arm and pay Kurdish villagers as temporary village guards. The system grew to tens of thousands and made villages choose a side."
@@ -192,6 +198,7 @@
 "origin": "existing",
 "orig": {
 "title": "ERNK Founded (Mar 1985)",
+"date": "1985-03-21",
 "u": "Front network exposed: remove 1 Guerrilla from Diyarbakır City or Western Cities, or PKK Resources -2 (State choice).",
 "s": "PKK Capability (ERNK): Agitate in a Rally may select a City with a PKK Guerrilla even without a PKK Base or PKK Control.",
 "always": "",
@@ -200,6 +207,7 @@
 },
 "prop": {
 "title": "ERNK Founded (Mar 1985)",
+"date": "1985-03-21",
 "u": "Front network exposed: remove 1 Guerrilla from any City, or PKK Resources -2 (State choice).",
 "s": "PKK Capability (ERNK): Agitate in a Rally may select a City with a PKK Guerrilla even without a PKK Base or PKK Control.",
 "flavor": "In March 1985 the PKK created the ERNK, a political front to organize supporters in towns, cities and the diaspora. It gave the armed movement a civilian network."
@@ -246,10 +254,11 @@
 "campaign": "C1",
 "type": "event",
 "mandatory": true,
-"date": "1985-10",
+"date": "1985",
 "origin": "existing",
 "orig": {
 "title": "KDP Orders PKK Out (Oct 1985)",
+"date": "1985-10",
 "u": "KDP posture one more step toward Hostile.",
 "s": "Guests stay: the PKK moves up to 3 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground, free, or places 2 Underground Guerrillas in the PUK Zone. PKK Resources +1.",
 "always": "If KDP is Host, set it to Tolerant. The date of the KDP break is disputed (1985, 1987 or 1988). October 1985 is a design assumption. Evidence: Low.",
@@ -258,6 +267,7 @@
 },
 "prop": {
 "title": "KDP Cools on the PKK (1985-1987)",
+"date": "1985",
 "u": "KDP posture one more step toward Hostile.",
 "s": "Guests stay: the PKK moves up to 3 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground, free, or places 2 Underground Guerrillas in the PUK Zone. PKK Resources +1.",
 "flavor": "A 1983 protocol let the PKK train in KDP-held Iraqi Kurdistan. Turkish pressure on the KDP grew after 1985, and the protocol had collapsed by 1987."
@@ -308,6 +318,7 @@
 "origin": "existing",
 "orig": {
 "title": "Chiefs Enter the Guard System (1985)",
+"date": "1985",
 "u": "State Capability (Tribal Allies): Train may place Village Guards in a Mountain or Plain space with State Control even without Police. Needs Law 3175.",
 "s": "Armed retinues: apply Guard Abuse (07, section 4.7). Then shift one space with a Village Guard one level toward Opposition.",
 "always": "",
@@ -316,6 +327,7 @@
 },
 "prop": {
 "title": "Chiefs Enter the Guard System (1985)",
+"date": "1985",
 "u": "State Capability (Tribal Allies): Train may place Village Guards in a Mountain or Plain space with State Control even without Police. Needs Law 3175.",
 "s": "Armed retinues: apply Guard Abuse (07, section 4.7). Then shift one space with a Village Guard one level toward Opposition.",
 "flavor": "Tribal chiefs enrolled whole retinues as village guards, gaining state pay and weapons. Some used them against rivals and civilians, a pattern later documented by rights groups."
@@ -366,6 +378,7 @@
 "origin": "existing",
 "orig": {
 "title": "ERNK Action Campaign (Jun-Nov 1985)",
+"date": "1985-06",
 "u": "Police raids: the State conducts a free Garrison. Place 1 Police in Diyarbakır City.",
 "s": "PKK Momentum: until the next Reset, each Rally may Agitate in one extra space (normal cost).",
 "always": "",
@@ -374,6 +387,7 @@
 },
 "prop": {
 "title": "ERNK Action Campaign (Jun-Nov 1985)",
+"date": "1985-06",
 "u": "Police raids: the State conducts a free Garrison. Place 1 Police in Diyarbakır City.",
 "s": "PKK Momentum: until the next Reset, each Rally may Agitate in one extra space (normal cost).",
 "flavor": "Through 1985 the new ERNK front tried to build support committees in southeastern towns. Police raids answered with mass detentions."
@@ -420,6 +434,7 @@
 "origin": "existing",
 "orig": {
 "title": "Former Member Killed Abroad (Nov 1985)",
+"date": "1985-11-02",
 "u": "Europe -1. PKK Resources -1.",
 "s": "Damage control: Europe -1. PKK Resources +1.",
 "always": "",
@@ -428,6 +443,7 @@
 },
 "prop": {
 "title": "Former Member Killed Abroad (Nov 1985)",
+"date": "1985-11-02",
 "u": "Swedish police pursue PKK networks: Europe -1. PKK Resources -2.",
 "s": "Block only: Europe -1. No other effect.",
 "flavor": "In November 1985 a former PKK member who had broken with the leadership was shot dead in Stockholm. The killing put PKK networks in Europe under police scrutiny."
@@ -481,6 +497,7 @@
 "origin": "existing",
 "orig": {
 "title": "Bekaa Training Academy (1986)",
+"date": "1986",
 "u": "Camp watched: the State conducts a free Diplomacy targeting Syria with +1.",
 "s": "PKK Capability (Academy): while Syria is Host or Tolerant, a Rally in Syria-Bekaa places up to 2 extra Guerrillas there.",
 "always": "",
@@ -489,6 +506,7 @@
 },
 "prop": {
 "title": "Bekaa Training Academy (1986)",
+"date": "1986",
 "u": "Camp watched: the State conducts a free Diplomacy targeting Syria with +1.",
 "s": "PKK Capability (Academy): while Syria is Host or Tolerant, a Rally in Syria-Bekaa places up to 2 extra Guerrillas there.",
 "flavor": "With Syrian tolerance, the PKK trained recruits in the Lebanese Bekaa valley from the mid-1980s. The camp made Damascus the movement's main external lifeline."
@@ -539,6 +557,7 @@
 "origin": "existing",
 "orig": {
 "title": "Rival Kurdish Groups (1986)",
+"date": "1986",
 "u": "Recruits divided: PKK Resources -2. State Momentum: until the next Reset, a PKK Rally in a Mountain space places 1 fewer Guerrilla (minimum 1).",
 "s": "Rivals do not field a force: PKK Resources +2. Place 1 Underground Guerrilla in Van hinterland or Ağrı-Iğdır.",
 "always": "",
@@ -547,6 +566,7 @@
 },
 "prop": {
 "title": "PKK Fights Rival Kurdish Groups (1984-1987)",
+"date": "1986",
 "u": "Recruits divided: PKK Resources -2. State Momentum: until the next Reset, a PKK Rally in a Mountain space places 1 fewer Guerrilla (minimum 1).",
 "s": "Rivals do not field a force: PKK Resources +2. Place 1 Underground Guerrilla in Van hinterland or Ağrı-Iğdır.",
 "flavor": "The PKK used force against rival Kurdish organizations and hostile tribes to become the dominant armed Kurdish movement in Turkey. Its rivals accused it of assassinations."
@@ -596,10 +616,11 @@
 "campaign": "C1",
 "type": "momentum",
 "mandatory": false,
-"date": "1986-03",
+"date": "1985",
 "origin": "existing",
 "orig": {
 "title": "PKK Spring Offensive (Mar 1986)",
+"date": "1986-03",
 "u": "Patrol security: the State conducts a free Sweep in up to 2 Mountain spaces.",
 "s": "PKK Momentum: until the next Reset, Ambush may select up to 3 Attack spaces.",
 "always": "",
@@ -608,6 +629,7 @@
 },
 "prop": {
 "title": "Spring Attack Wave (1985)",
+"date": "1985",
 "u": "Patrol security: the State conducts a free Sweep in up to 2 Mountain spaces.",
 "s": "PKK Momentum: until the next Reset, Ambush may select up to 3 Attack spaces.",
 "flavor": "In spring 1985 the PKK launched a new wave of raids on gendarmerie posts and village guards. The attacks ended official talk of isolated bandits."
@@ -651,10 +673,11 @@
 "campaign": "C1",
 "type": "event",
 "mandatory": false,
-"date": "1985-05-24",
+"date": "1985",
 "origin": "existing",
 "orig": {
 "title": "Ankara Names a Guerrilla War (May 1985)",
+"date": "1985-05-24",
 "u": "War budget: State Resources +4. Place 2 Troops from Available in any Mountain spaces.",
 "s": "Recognition of the conflict: Europe +1. PKK Resources +1.",
 "always": "",
@@ -663,6 +686,7 @@
 },
 "prop": {
 "title": "Ankara Calls It a Guerrilla War (1985)",
+"date": "1985",
 "u": "War budget: State Resources +4. Place 2 Troops from Available in any Mountain spaces.",
 "s": "Recognition of the conflict: Europe +1. PKK Resources +1.",
 "flavor": "In 1985 Interior Minister Yıldırım Akbulut described the PKK campaign as a guerrilla war. The admission brought more troops and money to the southeast."
@@ -710,6 +734,7 @@
 "origin": "existing",
 "orig": {
 "title": "Border Attack and Air Raid into Northern Iraq (Aug 1986)",
+"date": "1986-08-12",
 "u": "Hot pursuit raid: the State conducts a free Assault with Cross-Border in the KDP Zone (06, section 3.2, hot pursuit: at most 3 Troops). No extra Resources.",
 "s": "Camps rebuilt after the raid: the PKK places up to 2 Underground Guerrillas in the KDP Zone if its posture is Host or Tolerant. PKK Resources +1.",
 "always": "",
@@ -718,6 +743,7 @@
 },
 "prop": {
 "title": "Border Attack and Air Raid into Northern Iraq (Aug 1986)",
+"date": "1986-08-12",
 "u": "Hot pursuit raid: the State conducts a free Sweep with Cross-Border in the KDP Zone (4.2.2; early hot pursuit allows at most 3 Troops there), then a free Assault there.",
 "s": "Camps rebuilt after the raid: the PKK places up to 2 Underground Guerrillas in the KDP Zone if its posture is Host or Tolerant. PKK Resources +1.",
 "flavor": "After a PKK ambush near Uludere killed twelve soldiers in August 1986, Turkish aircraft and troops struck PKK camps across the Iraqi border. Iran and Libya condemned the raid."
@@ -772,6 +798,7 @@
 "origin": "existing",
 "orig": {
 "title": "Human Rights Association Founded (Jul 1986)",
+"date": "1986-07-17",
 "u": "Tolerated civil society: Legitimacy +1.",
 "s": "Documentation begins: Europe +1.",
 "always": "",
@@ -780,6 +807,7 @@
 },
 "prop": {
 "title": "Human Rights Association Founded (Jul 1986)",
+"date": "1986-07-17",
 "u": "Tolerated civil society: Legitimacy +1.",
 "s": "Documentation begins: Europe +1.",
 "flavor": "Lawyers, writers and former prisoners founded the Human Rights Association in July 1986. Its branches in the southeast became the main civilian record of abuses by all sides."
@@ -825,6 +853,7 @@
 "origin": "existing",
 "orig": {
 "title": "Propaganda",
+"date": "",
 "u": "",
 "s": "",
 "always": "",
@@ -833,6 +862,7 @@
 },
 "prop": {
 "title": "Propaganda",
+"date": "",
 "u": "",
 "s": "",
 "flavor": "1984-1986: the PKK's war begins. Ankara's martial-law regime responds with troops and village guards."
@@ -859,10 +889,11 @@
 "campaign": "C1",
 "type": "event",
 "mandatory": false,
-"date": "1986-09",
+"date": "1984",
 "origin": "existing",
 "orig": {
 "title": "Neighbors Condemn the Raid (Sep 1986)",
+"date": "1986-09",
 "u": "Ankara names the raid a reprisal for the loss of its soldiers: Legitimacy +1. State Resources +1.",
 "s": "Iran and Libya condemn the raid: shift Syria posture one step toward Host, or Europe +1 if Syria is already Host. PKK Resources +1.",
 "always": "",
@@ -871,6 +902,7 @@
 },
 "prop": {
 "title": "Turkey-Iraq Hot Pursuit Accord (1984)",
+"date": "1984",
 "u": "Hot pursuit agreed: the State conducts a free Sweep with Cross-Border in the KDP Zone (4.2.2; early hot pursuit allows at most 3 Troops there).",
 "s": "Neighbors protest the raids: State Resources -2. Europe +1.",
 "flavor": "In 1984 Baghdad, at war with Iran, let Turkish forces pursue Kurdish fighters up to five kilometres into Iraq. The accord lapsed in 1988; Iran and Libya condemned the raids it allowed."
@@ -931,6 +963,7 @@
 "origin": "existing",
 "orig": {
 "title": "Air Raids on Camps in Iraq (Mar 1987)",
+"date": "1987-03-04",
 "u": "Remove 1 Guerrilla from the KDP Zone, or 1 PKK Base there if no Guerrilla remains. Place a Disputed Harm marker in the KDP Zone if it has none.",
 "s": "Camps disperse: move up to 3 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground.",
 "always": "",
@@ -939,6 +972,7 @@
 },
 "prop": {
 "title": "Air Raids on Camps in Iraq (Mar 1987)",
+"date": "1987-03-04",
 "u": "Remove 1 Guerrilla, Underground or Active, from the KDP Zone, or 1 PKK Base there if no Guerrilla remains. Place a Disputed Harm marker in the KDP Zone if it has none.",
 "s": "Camps disperse: move up to 3 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground.",
 "flavor": "On 4 March 1987 Turkish jets bombed camps in northern Iraq after PKK raids. Civilian casualties were reported and disputed."
@@ -989,6 +1023,7 @@
 "origin": "existing",
 "orig": {
 "title": "Killings at Pınarcık (Jun 1987)",
+"date": "1987-06-20",
 "u": "Place a Disputed Harm marker in Mardin. Place up to 2 Village Guards there (needs Law 3175). Europe -1.",
 "s": "Place a Disputed Harm marker in Mardin. The PKK may pay 2 Resources to remove 1 PKK Harm marker anywhere.",
 "always": "",
@@ -997,6 +1032,7 @@
 },
 "prop": {
 "title": "Killings at Pınarcık (Jun 1987)",
+"date": "1987-06-20",
 "u": "Place a PKK Harm marker in Mardin. Place up to 2 Village Guards there (needs Law 3175). Europe -1.",
 "s": "Block only: place a PKK Harm marker in Mardin. No other effect.",
 "flavor": "On 20 June 1987 gunmen killed 30 people, half of them children, in the village-guard village of Pınarcık in Mardin. Most accounts attribute the massacre to the PKK."
@@ -1050,6 +1086,7 @@
 "origin": "existing",
 "orig": {
 "title": "Syria Security Protocol (Jul 1987)",
+"date": "1987-07",
 "u": "The State conducts a free Diplomacy targeting Syria with +1.",
 "s": "Paper limits: Syria posture one step toward Host. The PKK conducts a free Rally in Syria-Bekaa.",
 "always": "If Syria is Host, set it to Tolerant.",
@@ -1058,6 +1095,7 @@
 },
 "prop": {
 "title": "Syria Security Protocol (Jul 1987)",
+"date": "1987-07",
 "u": "The State conducts a free Diplomacy targeting Syria with +1.",
 "s": "Paper limits: Syria posture one step toward Host. The PKK conducts a free Rally in Syria-Bekaa.",
 "flavor": "In July 1987 Özal visited Damascus and signed a security protocol in which Syria promised to curb anti-Turkish groups. The PKK kept its Syrian and Bekaa bases."
@@ -1110,6 +1148,7 @@
 "origin": "existing",
 "orig": {
 "title": "OHAL (Jul 1987)",
+"date": "1987-07-19",
 "u": "Regional governor: the State conducts a free Garrison, then a free Sweep in one space.",
 "s": "Emergency rule draws scrutiny: Legitimacy -1. Europe +1.",
 "always": "If Emergency Rule is Martial Law, set it to OHAL.",
@@ -1118,6 +1157,7 @@
 },
 "prop": {
 "title": "OHAL (Jul 1987)",
+"date": "1987-07-19",
 "u": "Regional governor: the State conducts a free Garrison, then a free Sweep in one space.",
 "s": "Emergency rule draws scrutiny: Legitimacy -1. Europe +1.",
 "flavor": "In July 1987 a civilian state of emergency replaced martial law in the southeast. A regional 'super-governor' coordinated security forces across eight, later more, provinces."
@@ -1170,6 +1210,7 @@
 "origin": "existing",
 "orig": {
 "title": "Attacks on Rival Newroz Gatherings (Mar 1987)",
+"date": "1987-03",
 "u": "Place a Disputed Harm marker in Şırnak or Mardin (State choice). Europe -1.",
 "s": "Block only: place a Disputed Harm marker in Şırnak or Mardin (PKK choice). No other effect.",
 "always": "",
@@ -1178,6 +1219,7 @@
 },
 "prop": {
 "title": "Attacks on Rival Newroz Gatherings (Mar 1987)",
+"date": "1987-03",
 "u": "Place a Disputed Harm marker in Şırnak or Mardin (State choice). Europe -1.",
 "s": "Block only: place a Disputed Harm marker in Şırnak or Mardin (PKK choice). No other effect.",
 "flavor": "Newroz gatherings were contested ground between Kurdish organizations in the 1980s. Clashes at rival celebrations were reported, with blame disputed."
@@ -1226,6 +1268,7 @@
 "origin": "existing",
 "orig": {
 "title": "Special Strike Force Planned (Jul 1987)",
+"date": "1987-07",
 "u": "State Capability (Strike Force): Air Mobility may move up to 6 Troops among up to 4 spaces.",
 "s": "Plan stalls: State Resources -3. PKK Resources +1.",
 "always": "",
@@ -1234,6 +1277,7 @@
 },
 "prop": {
 "title": "Special Strike Force Planned (Jul 1987)",
+"date": "1987-07",
 "u": "State Capability (Strike Force): Air Mobility may move up to 6 Troops among up to 4 spaces.",
 "s": "Plan stalls: State Resources -3. PKK Resources +1.",
 "flavor": "Turkey expanded helicopter-borne commando forces for the southeast as the war grew. Air mobility let small units reach mountain districts quickly."
@@ -1280,6 +1324,7 @@
 "origin": "existing",
 "orig": {
 "title": "Final Anfal in Badinan (Aug 1988)",
+"date": "1988-08-25",
 "u": "Border sealed: place 2 Troops in Hakkari and 1 in Şırnak.",
 "s": "World attention to Kurds: Europe +1.",
 "always": "",
@@ -1288,6 +1333,7 @@
 },
 "prop": {
 "title": "Final Anfal in Badinan (Aug 1988)",
+"date": "1988-08-25",
 "u": "Border sealed: place 2 Troops in Hakkari and 1 in Şırnak.",
 "s": "World attention to Kurds: Europe +1.",
 "flavor": "In August 1988 Iraqi forces launched the final Anfal offensive in Badinan, using chemical weapons. Turkey closed and reinforced the border as refugees fled north."
@@ -1333,6 +1379,7 @@
 "origin": "existing",
 "orig": {
 "title": "Iraqi Kurdish Refugees Admitted (Aug-Sep 1988)",
+"date": "1988-09",
 "u": "Humanitarian opening: Legitimacy +2. State Resources -2.",
 "s": "Camps under strain: place 1 Reception marker in Diyarbakır City. Europe +1.",
 "always": "",
@@ -1341,6 +1388,7 @@
 },
 "prop": {
 "title": "Iraqi Kurdish Refugees Admitted (Aug-Sep 1988)",
+"date": "1988-09",
 "u": "Humanitarian opening: Legitimacy +2. State Resources -2.",
 "s": "Camps under strain: place 1 Reception marker in Diyarbakır City. Europe +1.",
 "flavor": "Turkey admitted tens of thousands of Iraqi Kurds fleeing Anfal in 1988. They stayed for years in camps near Diyarbakır, Mardin and Muş."
@@ -1391,6 +1439,7 @@
 "origin": "existing",
 "orig": {
 "title": "Attacks on Village Schools (Nov 1988)",
+"date": "1988-11",
 "u": "Place a PKK Harm marker in Mardin, Elazığ or Bingöl-Tunceli (State choice). Europe -1.",
 "s": "Block only: place a PKK Harm marker in one of those spaces (PKK choice). No other effect.",
 "always": "",
@@ -1399,6 +1448,7 @@
 },
 "prop": {
 "title": "Attacks on Village Schools (Nov 1988)",
+"date": "1988-11",
 "u": "Place a PKK Harm marker in Mardin, Elazığ or Bingöl-Tunceli (State choice). Europe -1.",
 "s": "Block only: place a PKK Harm marker in one of those spaces (PKK choice). No other effect.",
 "flavor": "The PKK burned village schools and killed teachers in the late 1980s, calling them agents of assimilation. Many schools in the region closed."
@@ -1449,6 +1499,7 @@
 "origin": "existing",
 "orig": {
 "title": "Local Elections (Mar 1989)",
+"date": "1989-03-26",
 "u": "Institutions renewed: Legitimacy +2.",
 "s": "Opposition mayors in the southeast: shift Diyarbakır City or Mardin one level toward Opposition.",
 "always": "",
@@ -1457,6 +1508,7 @@
 },
 "prop": {
 "title": "Local Elections (Mar 1989)",
+"date": "1989-03-26",
 "u": "Institutions renewed: Legitimacy +2.",
 "s": "Opposition mayors in the southeast: shift Diyarbakır City or Mardin one level toward Opposition.",
 "flavor": "In March 1989 the social democratic SHP swept southeastern town halls with Kurdish candidates. Local politics became a channel for Kurdish demands."
@@ -1502,6 +1554,7 @@
 "origin": "existing",
 "orig": {
 "title": "Regional Force Doubled (1989)",
+"date": "1989-08",
 "u": "Place up to 4 Troops from Available in Şırnak and Hakkari. The State conducts a free Sweep in Şırnak.",
 "s": "Rising tempo: the PKK conducts a free Attack in one space with an Underground Guerrilla and Troops. State Resources -2.",
 "always": "",
@@ -1510,6 +1563,7 @@
 },
 "prop": {
 "title": "Regional Force Doubled (1989)",
+"date": "1989-08",
 "u": "Place up to 4 Troops from Available in Şırnak and Hakkari. The State conducts a free Sweep in Şırnak.",
 "s": "Rising tempo: the PKK conducts a free Attack in one space with an Underground Guerrilla and Troops. State Resources -2.",
 "flavor": "As attacks spread, Ankara sent more gendarmerie and army units to the southeast. Reinforcement brought more patrols and more clashes."
@@ -1555,6 +1609,7 @@
 "origin": "existing",
 "orig": {
 "title": "Paris Kurdish Conference (Oct 1989)",
+"date": "1989-10-14",
 "u": "Diplomatic protest: the State conducts a free Diplomacy targeting the Europe track.",
 "s": "Europe +1. The PKK conducts a free Rally on the Europe track.",
 "always": "",
@@ -1563,6 +1618,7 @@
 },
 "prop": {
 "title": "Paris Kurdish Conference (Oct 1989)",
+"date": "1989-10-14",
 "u": "Diplomatic protest: the State conducts a free Diplomacy targeting the Europe track.",
 "s": "Europe +1. The PKK conducts a free Rally on the Europe track.",
 "flavor": "In October 1989 the Kurdish Institute of Paris hosted an international conference on the Kurds, with Danielle Mitterrand's support. Several Turkish deputies attended."
@@ -1613,6 +1669,7 @@
 "origin": "existing",
 "orig": {
 "title": "SHP Expels Kurdish Deputies (Nov 1989)",
+"date": "1989-11",
 "u": "Party discipline holds: shift Şanlıurfa or Adıyaman one level toward Support if it has State Control and Police.",
 "s": "Expelled deputies speak abroad: Europe +1. Shift Diyarbakır City one level toward Opposition.",
 "always": "",
@@ -1621,6 +1678,7 @@
 },
 "prop": {
 "title": "SHP Expels Kurdish Deputies (Nov 1989)",
+"date": "1989-11",
 "u": "Party discipline holds: shift Şanlıurfa or Adıyaman one level toward Support if it has State Control and Police.",
 "s": "Expelled deputies speak abroad: Europe +1. Shift Diyarbakır City one level toward Opposition.",
 "flavor": "The SHP expelled seven Kurdish deputies after the Paris conference. The expulsions led directly to the first pro-Kurdish legal party, HEP, in 1990."
@@ -1666,6 +1724,7 @@
 "origin": "existing",
 "orig": {
 "title": "İkikaya Village Killings (Nov 1989)",
+"date": "1989-11-24",
 "u": "Place a PKK Harm marker in Hakkari. Europe -1. Place 1 Village Guard in Hakkari (needs Law 3175).",
 "s": "Block only: place a PKK Harm marker in Hakkari. No other effect.",
 "always": "",
@@ -1674,6 +1733,7 @@
 },
 "prop": {
 "title": "İkiyaka Village Killings (Nov 1989)",
+"date": "1989-11-24",
 "u": "Place a PKK Harm marker in Hakkari. Europe -1. Place 1 Village Guard in Hakkari (needs Law 3175).",
 "s": "Block only: place a PKK Harm marker in Hakkari. No other effect.",
 "flavor": "On 24 November 1989 PKK fighters killed 28 people, including children, in İkiyaka village near Yüksekova. Many victims belonged to village-guard families."
@@ -1721,6 +1781,7 @@
 "origin": "existing",
 "orig": {
 "title": "Çukurca Villagers Refuse Guard Duty (1989)",
+"date": "1989-12-22",
 "u": "Prosecutions hold the line: place 1 Police and 1 Village Guard in Hakkari.",
 "s": "Guards hand back weapons: remove up to 2 Village Guards from Hakkari or Şırnak to Available. No Harm marker. State Resources -1.",
 "always": "",
@@ -1729,6 +1790,7 @@
 },
 "prop": {
 "title": "Çukurca Villagers Refuse Guard Duty (1989)",
+"date": "1989-12-22",
 "u": "Prosecutions hold the line: place 1 Police and 1 Village Guard in Hakkari.",
 "s": "Guards hand back weapons: remove up to 2 Village Guards from Hakkari or Şırnak to Available. No Harm marker. State Resources -1.",
 "flavor": "Villages that refused to join the guard system faced pressure from the state; villages that joined faced PKK attack. Some returned their weapons."
@@ -1775,6 +1837,7 @@
 "origin": "existing",
 "orig": {
 "title": "Lawyer Access Decree (Sep 1989)",
+"date": "1989-09-26",
 "u": "Custody reform: Legitimacy +2.",
 "s": "Lawyers barred again: Legitimacy -1. Europe +1.",
 "always": "",
@@ -1783,6 +1846,7 @@
 },
 "prop": {
 "title": "Lawyer Access Decree (Sep 1989)",
+"date": "1989-09-26",
 "u": "Custody reform on paper: Legitimacy +1.",
 "s": "Lawyers barred again: Legitimacy -1. Europe +1.",
 "flavor": "A September 1989 decree promised detainees immediate access to a lawyer. Human rights groups reported that police and gendarmes rarely allowed it."
@@ -1830,6 +1894,7 @@
 "origin": "existing",
 "orig": {
 "title": "Abuse and Killings in Custody Reported (1989)",
+"date": "1989",
 "u": "Block only: place a State Harm marker in Mardin or Hakkari (State choice). No other effect.",
 "s": "Place a State Harm marker in Mardin or Hakkari (PKK choice). Legitimacy -1. Shift that space one level toward Opposition.",
 "always": "",
@@ -1838,6 +1903,7 @@
 },
 "prop": {
 "title": "Abuse and Killings in Custody Reported (1989)",
+"date": "1989",
 "u": "Block only: place a State Harm marker in Mardin or Hakkari (State choice). No other effect.",
 "s": "Place a State Harm marker in Mardin or Hakkari (PKK choice). Legitimacy -1. Shift that space one level toward Opposition.",
 "flavor": "Amnesty International and Helsinki Watch reported systematic torture and deaths in custody in the southeast at the end of the 1980s. The reports fed European criticism of Turkey."
@@ -1890,6 +1956,7 @@
 "origin": "existing",
 "orig": {
 "title": "Governors Exile Local Party Members (Sep 1989)",
+"date": "1989-09",
 "u": "Emergency powers: the State conducts a free Garrison with Activation in Şırnak or Bingöl-Tunceli.",
 "s": "Banishment without trial: Legitimacy -1. Shift Şırnak one level toward Opposition.",
 "always": "",
@@ -1898,6 +1965,7 @@
 },
 "prop": {
 "title": "Governors Exile Local Party Members (Sep 1989)",
+"date": "1989-09",
 "u": "Emergency powers: the State conducts a free Garrison with Activation in Şırnak or Bingöl-Tunceli.",
 "s": "Banishment without trial: Legitimacy -1. Shift Şırnak one level toward Opposition.",
 "flavor": "Not used: merged into DK-036."
@@ -1946,6 +2014,7 @@
 "origin": "existing",
 "orig": {
 "title": "Propaganda",
+"date": "",
 "u": "",
 "s": "",
 "always": "",
@@ -1954,6 +2023,7 @@
 },
 "prop": {
 "title": "Propaganda",
+"date": "",
 "u": "",
 "s": "",
 "flavor": "1987-1989: emergency rule, the village guards and attacks on villages widen the war."
@@ -1984,6 +2054,7 @@
 "origin": "existing",
 "orig": {
 "title": "OHAL Powers (KHK 413, Apr 1990)",
+"date": "1990-04-09",
 "u": "If Emergency Rule is OHAL, set it to OHAL Extended Powers. Village Clearance is now available (DD-07.2; 07, section 8.2).",
 "s": "Press curbs: Legitimacy -2. Europe +1.",
 "always": "",
@@ -1992,6 +2063,7 @@
 },
 "prop": {
 "title": "OHAL Powers (KHK 413, Apr 1990)",
+"date": "1990-04-09",
 "u": "If Emergency Rule is OHAL, set it to OHAL Extended Powers.",
 "s": "Press curbs and internal exile: Legitimacy -2. Europe +1.",
 "flavor": "Decree 413 of April 1990 let the regional governor censor the press, ban strikes and exile people he judged a threat. Critics called it a censorship and exile decree."
@@ -2045,6 +2117,7 @@
 "origin": "existing",
 "orig": {
 "title": "HEP Founded (Jun 1990)",
+"date": "1990-06-07",
 "u": "The State may place the Closure Case marker now if none is on the track (07, section 6.3).",
 "s": "Political opening: shift one space with a PKK Base and no Office one level toward Opposition.",
 "always": "Set Legal Space to Open. Then run Legal Politics lines 3 and 4 twice (8.5). Lines 5 and 6 do not run. HEP Founded: Legal Space to Open. Offices placed by procedure lines 3 and 4 (twice).",
@@ -2053,6 +2126,7 @@
 },
 "prop": {
 "title": "HEP Founded (Jun 1990)",
+"date": "1990-06-07",
 "u": "The State may place the Closure Case marker now if none is on the track (8.5).",
 "s": "Political opening: shift one space with a PKK Base and no Office one level toward Opposition.",
 "flavor": "In June 1990 expelled SHP deputies founded the People's Labor Party (HEP). It opened a legal channel for Kurdish politics and faced prosecution from its first year."
@@ -2099,6 +2173,7 @@
 "origin": "existing",
 "orig": {
 "title": "KHK 430 (Dec 1990)",
+"date": "1990-12-15",
 "u": "State Momentum: until the next Reset, Sweep costs 1 Resource per space at any Emergency Rule step. The State conducts a free Garrison.",
 "s": "Near-immunity for governors draws scrutiny: Legitimacy -2.",
 "always": "",
@@ -2107,6 +2182,7 @@
 },
 "prop": {
 "title": "KHK 430 (Dec 1990)",
+"date": "1990-12-15",
 "u": "State Momentum: until the next Reset, Sweep costs 1 Resource per space at any Emergency Rule step. The State conducts a free Garrison.",
 "s": "Near-immunity for governors draws scrutiny: Legitimacy -2.",
 "flavor": "Decree 430 of December 1990 widened emergency powers and barred lawsuits against officials for acts under them. Rights groups called it a grant of impunity."
@@ -2159,6 +2235,7 @@
 "origin": "existing",
 "orig": {
 "title": "Law 3713 (Apr 1991)",
+"date": "1991-04-12",
 "u": "Language ban lifted: Legitimacy +2. Shift one City with State Control and Police one level toward Support.",
 "s": "Article 8 prosecutions: Legitimacy -1. Europe +1.",
 "always": "",
@@ -2167,6 +2244,7 @@
 },
 "prop": {
 "title": "Law 3713 (Apr 1991)",
+"date": "1991-04-12",
 "u": "Language ban lifted: Legitimacy +2. Shift one City with State Control and Police one level toward Support.",
 "s": "Article 8 prosecutions: Legitimacy -1. Europe +1.",
 "flavor": "The April 1991 Anti-Terror Law lifted the ban on spoken Kurdish. Its Article 8 also made 'separatist propaganda' a crime, which jailed hundreds of writers and politicians."
@@ -2217,6 +2295,7 @@
 "origin": "existing",
 "orig": {
 "title": "Northern Iraq Vacuum (Apr 1991)",
+"date": "1991-04-06",
 "u": "Coalition presence: the State conducts a free Sweep in the KDP Zone through Cross-Border (access rules apply).",
 "s": "Power vacuum: place 2 Guerrillas and 1 PKK Base in the KDP Zone or PUK Zone (posture permitting).",
 "always": "Set the Vacuum in effect for the rest of the game. A Tolerant KDP or PUK then allows Cross-Border (4.2.2) and PKK Bases in its box (8.1.2).",
@@ -2225,6 +2304,7 @@
 },
 "prop": {
 "title": "Northern Iraq Vacuum (Apr 1991)",
+"date": "1991-04-06",
 "u": "Coalition presence: the State conducts a free Sweep in the KDP Zone through Cross-Border (access rules apply).",
 "s": "Power vacuum: place 2 Guerrillas and 1 PKK Base in the KDP Zone or PUK Zone (posture permitting).",
 "flavor": "After the 1991 Gulf War, a Kurdish uprising and Allied protection ended Baghdad's control of northern Iraq. The PKK moved camps into the vacuum; Turkey gained room to strike them."
@@ -2275,6 +2355,7 @@
 "origin": "existing",
 "orig": {
 "title": "Operation in Northern Iraq (Aug 1991)",
+"date": "1991-08-05",
 "u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border (access and Disputed Harm rules apply).",
 "s": "Criticism of the operation: Legitimacy -1. Move up to 3 Guerrillas from the KDP Zone to the PUK Zone, Underground.",
 "always": "",
@@ -2283,6 +2364,7 @@
 },
 "prop": {
 "title": "Operation in Northern Iraq (Aug 1991)",
+"date": "1991-08-05",
 "u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border (access and Disputed Harm rules apply).",
 "s": "Criticism of the operation: Legitimacy -1. Move up to 3 Guerrillas from the KDP Zone to the PUK Zone, Underground.",
 "flavor": "In August 1991 Turkish aircraft and troops hit PKK camps across the Iraqi border after an attack on a border post. It was the first large operation into the post-war vacuum."
@@ -2333,6 +2415,7 @@
 "origin": "existing",
 "orig": {
 "title": "Election Brings HEP Deputies to Parliament (Oct 1991)",
+"date": "1991-10-20",
 "u": "Deputies enter parliament: Legitimacy +1. If Legal Space is Open, run Legal Politics line 4 once.",
 "s": "Votes in the southeast: shift Mardin, Batman or Diyarbakır hinterland one level toward Opposition if it has no Office.",
 "always": "",
@@ -2341,6 +2424,7 @@
 },
 "prop": {
 "title": "Election Brings HEP Deputies to Parliament (Oct 1991)",
+"date": "1991-10-20",
 "u": "Deputies enter parliament: Legitimacy +1. If Legal Space is Open, run Legal Politics line 4 once.",
 "s": "Votes in the southeast: shift Mardin, Batman or Diyarbakır hinterland one level toward Opposition if it has no Office.",
 "flavor": "In October 1991 HEP candidates won seats on the SHP list. At the swearing-in, Leyla Zana added a sentence in Kurdish, provoking uproar in parliament."
@@ -2386,6 +2470,7 @@
 "origin": "existing",
 "orig": {
 "title": "Newroz Killings (Mar 1992)",
+"date": "1992-03-21",
 "u": "Block only: place a State Harm marker in Mardin and in Şırnak. No other effect.",
 "s": "Place a State Harm marker in Mardin and in Şırnak. Legitimacy -1. Europe +1. Shift Mardin one level toward Opposition.",
 "always": "",
@@ -2394,6 +2479,7 @@
 },
 "prop": {
 "title": "Newroz Killings (Mar 1992)",
+"date": "1992-03-21",
 "u": "Block only: place a State Harm marker in Mardin and in Şırnak. No other effect.",
 "s": "Place a State Harm marker in Mardin and in Şırnak. Legitimacy -1. Europe +1. Shift Mardin one level toward Opposition.",
 "flavor": "At Newroz in March 1992 security forces opened fire on crowds in Cizre, Nusaybin and Şırnak. Dozens died, and the killings deepened the urban uprising (serhildan)."
@@ -2444,6 +2530,7 @@
 "origin": "existing",
 "orig": {
 "title": "Turkey-Syria Accord (1992)",
+"date": "1992-04",
 "u": "Bekaa camp closed: Syria posture one step toward Hostile. Remove 1 PKK Base from Syria-Bekaa if 2 or more are there.",
 "s": "Leader stays: move up to 2 Guerrillas from Syria-Bekaa to Mardin or Şanlıurfa, free. State Resources -2.",
 "always": "",
@@ -2452,6 +2539,7 @@
 },
 "prop": {
 "title": "Turkey-Syria Accord (Apr 1992)",
+"date": "1992-04",
 "u": "Bekaa camp closed: remove 1 PKK Base from Syria-Bekaa if 2 or more are there. Otherwise Syria posture one step toward Hostile.",
 "s": "Leader stays: move up to 2 Guerrillas from Syria-Bekaa to Mardin or Şanlıurfa, free. State Resources -2.",
 "flavor": "In April 1992 Syria signed a new security protocol and announced the closure of a PKK camp in the Bekaa. The camp moved elsewhere in the valley within months."
@@ -2504,6 +2592,7 @@
 "origin": "existing",
 "orig": {
 "title": "Şırnak Town Battle (Aug 1992)",
+"date": "1992-08-18",
 "u": "Block only: place a State Harm marker in Şırnak and 1 Reception marker in Diyarbakır City. No other effect.",
 "s": "Place a State Harm marker in Şırnak and 1 Reception marker in Diyarbakır City. Legitimacy -1. Shift Diyarbakır City one level toward Opposition.",
 "always": "",
@@ -2512,6 +2601,7 @@
 },
 "prop": {
 "title": "Şırnak Town Battle (Aug 1992)",
+"date": "1992-08-18",
 "u": "Block only: place a State Harm marker in Şırnak and 1 Reception marker in Diyarbakır City. No other effect.",
 "s": "Place a State Harm marker in Şırnak and 1 Reception marker in Diyarbakır City. Legitimacy -1. Shift Diyarbakır City one level toward Opposition.",
 "flavor": "In August 1992 fighting in Şırnak left much of the town burned and damaged. Officials blamed a PKK attack; residents and rights groups blamed the security forces."
@@ -2563,6 +2653,7 @@
 "origin": "existing",
 "orig": {
 "title": "Large Operation with KDP Help (Oct-Nov 1992)",
+"date": "1992-10-12",
 "u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border. If KDP is Hostile or Aligned with Turkey, ignore the Mountain modifier.",
 "s": "Fighters slip away: move up to 4 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground. State Resources -3.",
 "always": "",
@@ -2571,6 +2662,7 @@
 },
 "prop": {
 "title": "Large Operation with KDP Help (Oct-Nov 1992)",
+"date": "1992-10-12",
 "u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border. If KDP is Hostile or Aligned with Turkey, ignore the Mountain modifier.",
 "s": "Fighters slip away: move up to 4 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground. State Resources -3.",
 "flavor": "In autumn 1992 Iraqi Kurdish parties turned on the PKK while Turkish troops attacked its camps from the north. Thousands of PKK fighters surrendered to the PUK."
@@ -2621,6 +2713,7 @@
 "origin": "existing",
 "orig": {
 "title": "Houses Burned at Kelekçi (Nov 1992)",
+"date": "1992-11-10",
 "u": "Block only: place a State Harm marker in Diyarbakır hinterland. No other effect.",
 "s": "Place a State Harm marker in Diyarbakır hinterland. Legitimacy -1. Europe +1.",
 "always": "",
@@ -2629,6 +2722,7 @@
 },
 "prop": {
 "title": "Houses Burned at Kelekçi (Nov 1992)",
+"date": "1992-11-10",
 "u": "Block only: place a State Harm marker in Diyarbakır hinterland. No other effect.",
 "s": "Place a State Harm marker in Diyarbakır hinterland. Legitimacy -1. Europe +1.",
 "flavor": "In November 1992 houses in Kelekçi village near Diyarbakır were burned. In 1996 the European Court of Human Rights held Turkey responsible in Akdivar and Others."
@@ -2680,6 +2774,7 @@
 "origin": "existing",
 "orig": {
 "title": "Journalists and Press Staff Killed (1992)",
+"date": "1992",
 "u": "Block only: place a Disputed Harm marker in Diyarbakır City. No other effect.",
 "s": "Place a Disputed Harm marker in Diyarbakır City. Reveal 1 Covert marker at random. Europe +1.",
 "always": "",
@@ -2688,6 +2783,7 @@
 },
 "prop": {
 "title": "Journalists and Press Staff Killed (1992)",
+"date": "1992",
 "u": "Block only: place a Disputed Harm marker in Diyarbakır City. No other effect.",
 "s": "Place a Disputed Harm marker in Diyarbakır City. Reveal 1 Covert marker at random. Europe +1.",
 "flavor": "In 1992 gunmen killed journalists, distributors and the veteran writer Musa Anter. Most cases were never solved, and suspicion fell on state-linked groups."
@@ -2740,6 +2836,7 @@
 "origin": "existing",
 "orig": {
 "title": "Özgür Gündem Begins Publication (May 1992)",
+"date": "1992-05-30",
 "u": "Press prosecutions: State Momentum: until the next Reset, Agitation in Diyarbakır City costs 1 more per step.",
 "s": "Reporting raises the cost of harm: Europe +1. PKK Momentum: until the next Reset, each revealed Covert marker costs Legitimacy 1 more.",
 "always": "",
@@ -2748,6 +2845,7 @@
 },
 "prop": {
 "title": "Özgür Gündem Begins Publication (May 1992)",
+"date": "1992-05-30",
 "u": "Press prosecutions: State Momentum: until the next Reset, Agitation in Diyarbakır City costs 1 more per step.",
 "s": "Reporting raises the cost of harm: Europe +1. PKK Momentum: until the next Reset, each revealed Covert marker costs Legitimacy 1 more.",
 "flavor": "The daily Özgür Gündem began publishing in May 1992. Prosecutors seized issues and its staff were killed or jailed, but it gave the conflict a Kurdish-perspective press."
@@ -2799,6 +2897,7 @@
 "origin": "existing",
 "orig": {
 "title": "Prosecutor Files to Close HEP (Jul 1992)",
+"date": "1992-07-03",
 "u": "Place the Closure Case marker now if none is on the track. Legal Space to Prosecuted.",
 "s": "The case draws attention abroad: Europe +1.",
 "always": "",
@@ -2807,6 +2906,7 @@
 },
 "prop": {
 "title": "Prosecutor Files to Close HEP (Jul 1992)",
+"date": "1992-07-03",
 "u": "Place the Closure Case marker now if none is on the track. Legal Space to Prosecuted.",
 "s": "The case draws attention abroad: Europe +1.",
 "flavor": "In July 1992 the chief prosecutor asked the Constitutional Court to close HEP for separatism. The case set a pattern repeated against each successor party."
@@ -2852,6 +2952,7 @@
 "origin": "existing",
 "orig": {
 "title": "Attack on Boğazköy Gendarme Station (Nov 1992)",
+"date": "1992-11-01",
 "u": "Reinforcement: place 2 Police and 1 Troop in Diyarbakır hinterland.",
 "s": "The PKK conducts a free Attack with Ambush in Diyarbakır hinterland or an adjacent space with an Underground Guerrilla.",
 "always": "",
@@ -2860,6 +2961,7 @@
 },
 "prop": {
 "title": "Attack on Boğazköy Gendarme Station (Nov 1992)",
+"date": "1992-11-01",
 "u": "Reinforcement: place 2 Police and 1 Troop in Diyarbakır hinterland.",
 "s": "The PKK conducts a free Attack with Ambush in Diyarbakır hinterland or an adjacent space with an Underground Guerrilla.",
 "flavor": "In 1992 the PKK attacked gendarmerie posts with large units, aiming to hold ground. The army answered with reinforcements and village operations."
@@ -2905,6 +3007,7 @@
 "origin": "existing",
 "orig": {
 "title": "Unattributed Killings in the Southeast (1992)",
+"date": "1992",
 "u": "Apply 07, section 10.1: remove 1 Office or 1 Guerrilla, in that priority, from the highest-Pop eligible space among Şırnak, Mardin, Diyarbakır City and Diyarbakır hinterland. Place a Disputed Harm marker there.",
 "s": "Apply 07, section 10.1 as unshaded. Then Europe +1 (calls for an inquiry).",
 "always": "",
@@ -2913,6 +3016,7 @@
 },
 "prop": {
 "title": "Unattributed Killings in the Southeast (1992)",
+"date": "1992",
 "u": "Apply 5.6: remove 1 Office or 1 Guerrilla from the highest-Pop eligible space among Şırnak, Mardin, Diyarbakır City and Diyarbakır hinterland. Place a Disputed Harm marker there.",
 "s": "Apply 5.6 as unshaded. Then Europe +1 (calls for an inquiry).",
 "flavor": "In the early 1990s hundreds of Kurdish activists, journalists and suspected PKK supporters were shot by 'unknown perpetrators'. Kurdish Hizbullah carried out many killings; state links were alleged."
@@ -2965,6 +3069,7 @@
 "origin": "existing",
 "orig": {
 "title": "Propaganda",
+"date": "",
 "u": "",
 "s": "",
 "always": "",
@@ -2973,6 +3078,7 @@
 },
 "prop": {
 "title": "Propaganda",
+"date": "",
 "u": "",
 "s": "",
 "flavor": "1990-1992: serhildan, legal Kurdish politics and the post-Gulf War vacuum transform the conflict."
@@ -3003,6 +3109,7 @@
 "origin": "existing",
 "orig": {
 "title": "PKK Unilateral Ceasefire (Mar 1993)",
+"date": "1993-03-17",
 "u": "Ceasefire not recognized: State Resources +3. The State conducts a free Garrison.",
 "s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1 (07, section 7.1). Shift up to 2 spaces with PKK pieces and no Office one level toward Opposition.",
 "always": "",
@@ -3011,6 +3118,7 @@
 },
 "prop": {
 "title": "PKK Unilateral Ceasefire (Mar 1993)",
+"date": "1993-03-17",
 "u": "Ceasefire not recognized: State Resources +3. The State conducts a free Garrison.",
 "s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1 (8.6). Shift up to 2 spaces with PKK pieces and no Office one level toward Opposition.",
 "flavor": "In March 1993, with Jalal Talabani mediating, Öcalan announced a unilateral ceasefire in Lebanon. President Özal was reported open to a political approach."
@@ -3061,6 +3169,7 @@
 "origin": "existing",
 "orig": {
 "title": "Ceasefire Extended at Bar Elias (Apr 1993)",
+"date": "1993-04-16",
 "u": "If Ceasefire is Declared, the State may accept now: Ceasefire to Reciprocal Restraint and Legitimacy +1. Otherwise no effect.",
 "s": "If Ceasefire is None, set it to Declared. PUK posture one step toward Host. Europe +1.",
 "always": "",
@@ -3069,6 +3178,7 @@
 },
 "prop": {
 "title": "Ceasefire Extended at Bar Elias (Apr 1993)",
+"date": "1993-04-16",
 "u": "If Ceasefire is Declared, the State may accept now: Ceasefire to Reciprocal Restraint and Legitimacy +1. Otherwise no effect.",
 "s": "If Ceasefire is None, set it to Declared. PUK posture one step toward Host. Europe +1.",
 "flavor": "In April 1993 Öcalan extended the ceasefire without a time limit. Kurdish politicians urged Ankara to respond."
@@ -3114,6 +3224,7 @@
 "origin": "existing",
 "orig": {
 "title": "President Özal Dies (Apr 1993)",
+"date": "1993-04-17",
 "u": "Spoiler: if Ceasefire is Declared or Reciprocal Restraint, set it to None with no Restraint Broken marker. State Resources +2.",
 "s": "Uncertainty in Ankara: State Resources -3. PKK Resources +1.",
 "always": "",
@@ -3122,6 +3233,7 @@
 },
 "prop": {
 "title": "President Özal Dies (Apr 1993)",
+"date": "1993-04-17",
 "u": "Security line prevails: if Ceasefire is Declared or Reciprocal Restraint, set it to None with no Restraint Broken marker. State Resources +2.",
 "s": "Uncertainty in Ankara: State Resources -3. PKK Resources +1.",
 "flavor": "President Turgut Özal died of a heart attack in April 1993. With him went the strongest advocate in Ankara of a political approach to the Kurdish question."
@@ -3172,6 +3284,7 @@
 "origin": "existing",
 "orig": {
 "title": "Bingöl Road Killings (May 1993)",
+"date": "1993-05-24",
 "u": "Place a PKK Harm marker in Bingöl-Tunceli. Ceasefire to None; place the PKK Restraint Broken marker. Europe -1.",
 "s": "Block only: place a PKK Harm marker in Bingöl-Tunceli. Ceasefire to None. No other effect.",
 "always": "",
@@ -3180,6 +3293,7 @@
 },
 "prop": {
 "title": "Bingöl Road Killings (May 1993)",
+"date": "1993-05-24",
 "u": "Place a PKK Harm marker in Bingöl-Tunceli. Ceasefire to None; place the PKK Restraint Broken marker. Europe -1.",
 "s": "Block only: place a PKK Harm marker in Bingöl-Tunceli. Ceasefire to None. No other effect.",
 "flavor": "On 24 May 1993 PKK fighters stopped a bus on the Bingöl-Elazığ road and killed 33 unarmed conscripts. The killings ended the ceasefire."
@@ -3230,6 +3344,7 @@
 "origin": "existing",
 "orig": {
 "title": "Constitutional Court Dissolves HEP (Jul 1993)",
+"date": "1993-07-14",
 "u": "If a Closure Case marker is on the track, resolve Legal Politics line 1 now (ban).",
 "s": "The ban draws protest: Europe +1. Shift Diyarbakır City one level toward Opposition if it has no Office.",
 "always": "",
@@ -3238,6 +3353,7 @@
 },
 "prop": {
 "title": "Constitutional Court Dissolves HEP (Jul 1993)",
+"date": "1993-07-14",
 "u": "If a Closure Case marker is on the track, resolve Legal Politics line 1 now (ban).",
 "s": "The ban draws protest: Europe +1. Shift Diyarbakır City one level toward Opposition if it has no Office.",
 "flavor": "In July 1993 the Constitutional Court closed HEP for separatism. Its deputies had already formed a successor, DEP."
@@ -3283,6 +3399,7 @@
 "origin": "existing",
 "orig": {
 "title": "PKK Attacks on Turkish Offices in Europe (Jun 1993)",
+"date": "1993-06-24",
 "u": "Europe -2. Legitimacy +1.",
 "s": "Diaspora networks raise funds: PKK Resources +2. Europe -1.",
 "always": "",
@@ -3291,6 +3408,7 @@
 },
 "prop": {
 "title": "PKK Attacks on Turkish Offices in Europe (Jun 1993)",
+"date": "1993-06-24",
 "u": "Europe -2. Legitimacy +1.",
 "s": "Diaspora networks raise funds: PKK Resources +2. Europe -1.",
 "flavor": "On 24 June 1993 PKK supporters attacked Turkish diplomatic and business offices in dozens of European cities. The attacks hardened European governments against the PKK."
@@ -3343,6 +3461,7 @@
 "origin": "existing",
 "orig": {
 "title": "Deputy Shot Dead in Batman (Sep 1993)",
+"date": "1993-09-04",
 "u": "Place a Disputed Harm marker in Batman City. A prosecution opens: Legitimacy +1.",
 "s": "Place a Disputed Harm marker in Batman City. Reveal 1 Covert marker at random. Europe +1.",
 "always": "",
@@ -3351,6 +3470,7 @@
 },
 "prop": {
 "title": "Deputy Shot Dead in Batman (Sep 1993)",
+"date": "1993-09-04",
 "u": "Place a Disputed Harm marker in Batman City. A prosecution opens: Legitimacy +1.",
 "s": "Place a Disputed Harm marker in Batman City. Reveal 1 Covert marker at random. Europe +1.",
 "flavor": "In September 1993 DEP deputy Mehmet Sincar was shot dead in Batman while investigating killings there. Suspects named by police were later acquitted."
@@ -3397,6 +3517,7 @@
 "origin": "existing",
 "orig": {
 "title": "Destruction in Lice (Oct 1993)",
+"date": "1993-10-22",
 "u": "Block only: place a State Harm marker in Diyarbakır hinterland and 1 Reception marker in Diyarbakır City. No other effect.",
 "s": "Place a State Harm marker in Diyarbakır hinterland and 1 Reception marker in Diyarbakır City. Legitimacy -1. Shift Diyarbakır City one level toward Opposition.",
 "always": "",
@@ -3405,6 +3526,7 @@
 },
 "prop": {
 "title": "Destruction in Lice (Oct 1993)",
+"date": "1993-10-22",
 "u": "Block only: place a State Harm marker in Diyarbakır hinterland and 1 Reception marker in Diyarbakır City. No other effect.",
 "s": "Place a State Harm marker in Diyarbakır hinterland and 1 Reception marker in Diyarbakır City. Legitimacy -1. Shift Diyarbakır City one level toward Opposition.",
 "flavor": "In October 1993 the regional gendarmerie commander was shot in Lice. In the following days much of the town burned and many residents fled to Diyarbakır."
@@ -3456,6 +3578,7 @@
 "origin": "existing",
 "orig": {
 "title": "Germany Bans PKK and ERNK (Nov 1993)",
+"date": "1993-11-22",
 "u": "Place the Europe Ban marker on the Europe track (04, section 3.6). If Europe is above 3, set it to 3. PKK Resources -2.",
 "s": "Protests across Europe: Europe +1. Do not place the Europe Ban marker.",
 "always": "",
@@ -3464,6 +3587,7 @@
 },
 "prop": {
 "title": "Germany Bans PKK and ERNK (Nov 1993)",
+"date": "1993-11-22",
 "u": "Place the Europe Ban marker (1.7). If Europe is above 3, set it to 3. PKK Resources -2.",
 "s": "Protests across Europe: Europe +1. Do not place the Europe Ban marker.",
 "flavor": "In November 1993 Germany banned the PKK and its front ERNK after attacks on Turkish targets. Germany held Europe's largest Kurdish community."
@@ -3511,6 +3635,7 @@
 "origin": "existing",
 "orig": {
 "title": "DEP Founded (May 1993)",
+"date": "1993-05-07",
 "u": "The State may place the Closure Case marker if none is on the track.",
 "s": "Non-player side: if Legal Space is Banned, resolve Legal Politics line 2 now. Otherwise place 1 Office in the line 4 order.",
 "always": "",
@@ -3519,6 +3644,7 @@
 },
 "prop": {
 "title": "DEP Founded (May 1993)",
+"date": "1993-05-07",
 "u": "The State may place the Closure Case marker if none is on the track.",
 "s": "Non-player side: if Legal Space is Banned, resolve Legal Politics line 2 now. Otherwise place 1 Office in the line 4 order.",
 "flavor": "Expecting HEP's closure, its deputies founded the Democracy Party (DEP) in May 1993. The party carried on in parliament until its own ban."
@@ -3564,6 +3690,7 @@
 "origin": "existing",
 "orig": {
 "title": "Parliament Lifts DEP Immunity (Mar 1994)",
+"date": "1994-03-02",
 "u": "Remove 2 Offices. Legitimacy -1.",
 "s": "Arrests of deputies draw protest: Legitimacy -2. Europe +1.",
 "always": "",
@@ -3572,6 +3699,7 @@
 },
 "prop": {
 "title": "Parliament Lifts DEP Immunity (Mar 1994)",
+"date": "1994-03-02",
 "u": "Remove 2 Offices. Legitimacy -1.",
 "s": "Arrests of deputies draw protest: Legitimacy -2. Europe +1.",
 "flavor": "In March 1994 parliament lifted the immunity of DEP deputies. Police arrested Leyla Zana and others outside the building; they were later sentenced to 15 years."
@@ -3617,6 +3745,7 @@
 "origin": "existing",
 "orig": {
 "title": "HADEP Founded (May 1994)",
+"date": "1994-05-11",
 "u": "Legal Space to Prosecuted if it is Open.",
 "s": "Non-player side: if Legal Space is Banned, resolve Legal Politics line 2 now without the minus 1. Otherwise place 1 Office in the line 4 order.",
 "always": "",
@@ -3625,6 +3754,7 @@
 },
 "prop": {
 "title": "HADEP Founded (May 1994)",
+"date": "1994-05-11",
 "u": "Legal Space to Prosecuted if it is Open.",
 "s": "Non-player side: if Legal Space is Banned, resolve Legal Politics line 2 now without the minus 1. Otherwise place 1 Office in the line 4 order.",
 "flavor": "In May 1994 activists founded the People's Democracy Party (HADEP) as DEP faced closure. HADEP became the main pro-Kurdish party for the rest of the decade."
@@ -3670,6 +3800,7 @@
 "origin": "existing",
 "orig": {
 "title": "Constitutional Court Dissolves DEP (Jun 1994)",
+"date": "1994-06-16",
 "u": "If a Closure Case marker is on the track, resolve Legal Politics line 1 now. Otherwise place the Closure Case marker.",
 "s": "Deputies leave for Europe: Europe +1. Legitimacy -1.",
 "always": "",
@@ -3678,6 +3809,7 @@
 },
 "prop": {
 "title": "Constitutional Court Dissolves DEP (Jun 1994)",
+"date": "1994-06-16",
 "u": "If a Closure Case marker is on the track, resolve Legal Politics line 1 now. Otherwise place the Closure Case marker.",
 "s": "Deputies leave for Europe: Europe +1. Legitimacy -1.",
 "flavor": "In June 1994 the Constitutional Court dissolved DEP. Six deputies went to Europe, where some later joined the Kurdistan Parliament in Exile."
@@ -3723,6 +3855,7 @@
 "origin": "existing",
 "orig": {
 "title": "HRW Forced-Displacement Report (Oct 1994)",
+"date": "1994-10",
 "u": "Official denial: if fewer than 2 Displacement markers are on the map, Legitimacy +1; otherwise Legitimacy -1.",
 "s": "Legitimacy -1 per 2 Displacement markers on the map (round down, maximum -3). Europe +1.",
 "always": "",
@@ -3731,6 +3864,7 @@
 },
 "prop": {
 "title": "HRW Forced-Displacement Report (Oct 1994)",
+"date": "1994-10",
 "u": "Official denial: if fewer than 2 Displacement markers are on the map, Legitimacy +1; otherwise Legitimacy -1.",
 "s": "Legitimacy -1 per 2 Displacement markers on the map (round down, maximum -3). Europe +1.",
 "flavor": "In October 1994 Helsinki Watch documented the forced evacuation and burning of Kurdish villages by security forces. Ankara denied a policy of displacement."
@@ -3777,6 +3911,7 @@
 "origin": "existing",
 "orig": {
 "title": "KDP-PUK Civil War (May 1994)",
+"date": "1994-05",
 "u": "KDP seeks Turkish help: KDP posture one step toward Aligned with Turkey.",
 "s": "Vacuum widens: place 2 Guerrillas in the PUK Zone and 1 PKK Base in the KDP Zone or PUK Zone (posture permitting).",
 "always": "",
@@ -3785,6 +3920,7 @@
 },
 "prop": {
 "title": "KDP-PUK Civil War (May 1994)",
+"date": "1994-05",
 "u": "KDP seeks Turkish help: KDP posture one step toward Aligned with Turkey.",
 "s": "Vacuum widens: place 2 Guerrillas in the PUK Zone and 1 PKK Base in the KDP Zone or PUK Zone (posture permitting).",
 "flavor": "In May 1994 the two main Iraqi Kurdish parties went to war with each other. The KDP turned to Ankara, and the PKK moved into the gaps."
@@ -3835,6 +3971,7 @@
 "origin": "existing",
 "orig": {
 "title": "Operation Steel (Mar-May 1995)",
+"date": "1995-03-20",
 "u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border, moving up to 10 Troops from Hakkari or Şırnak (access and Disputed Harm rules apply).",
 "s": "Fighters disperse and return: move up to 4 Guerrillas from the KDP Zone to Hakkari or Şırnak, Underground. Legitimacy -1. Europe +1.",
 "always": "",
@@ -3843,6 +3980,7 @@
 },
 "prop": {
 "title": "Operation Steel (Mar-May 1995)",
+"date": "1995-03-20",
 "u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border, moving up to 10 Troops from Hakkari or Şırnak (access and Disputed Harm rules apply).",
 "s": "Fighters disperse and return: move up to 4 Guerrillas from the KDP Zone to Hakkari or Şırnak, Underground. Legitimacy -1. Europe +1.",
 "flavor": "In March 1995 some 35,000 Turkish troops crossed into northern Iraq in Operation Steel. Many PKK fighters slipped away before the six-week operation ended."
@@ -3889,10 +4027,11 @@
 "campaign": "C4",
 "type": "momentum",
 "mandatory": false,
-"date": "1995-03-06",
+"date": "1995-03",
 "origin": "existing",
 "orig": {
 "title": "EU-Turkey Customs Union (Mar 1995)",
+"date": "1995-03-06",
 "u": "Legitimacy +2. State Resources +3.",
 "s": "European conditions: Europe +1. PKK Momentum: until the next Reset, Village Clearance costs Legitimacy 1 more.",
 "always": "",
@@ -3901,6 +4040,7 @@
 },
 "prop": {
 "title": "EU-Turkey Customs Union (Mar-Dec 1995)",
+"date": "1995-03",
 "u": "Legitimacy +2. State Resources +3.",
 "s": "European conditions: Europe +1. PKK Momentum: until the next Reset, Village Clearance costs Legitimacy 1 more.",
 "flavor": "Turkey and the EU agreed a customs union in March 1995. The European Parliament made its assent depend on human rights reforms, and Turkey amended Article 8."
@@ -3951,6 +4091,7 @@
 "origin": "existing",
 "orig": {
 "title": "Second Unilateral Ceasefire (Dec 1995)",
+"date": "1995-12-15",
 "u": "Ceasefire not recognized: the State conducts a free Sweep in one Mountain space. State Resources +2.",
 "s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. PKK Resources +2.",
 "always": "",
@@ -3959,6 +4100,7 @@
 },
 "prop": {
 "title": "Second Unilateral Ceasefire (Dec 1995)",
+"date": "1995-12-15",
 "u": "Ceasefire not recognized: the State conducts a free Sweep in one Mountain space. State Resources +2.",
 "s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. PKK Resources +2.",
 "flavor": "In December 1995, before Turkish elections, the PKK declared a second unilateral ceasefire. The army continued operations."
@@ -4004,6 +4146,7 @@
 "origin": "existing",
 "orig": {
 "title": "US Lending Conditions (1994)",
+"date": "1994",
 "u": "Aid flows: State Resources +4.",
 "s": "Conditions attached: Legitimacy -1. PKK Momentum: until the next Reset, each Village Clearance also costs 2 State Resources.",
 "always": "",
@@ -4012,6 +4155,7 @@
 },
 "prop": {
 "title": "US Congress Conditions Aid (1994-1995)",
+"date": "1994",
 "u": "Aid flows: State Resources +4.",
 "s": "Conditions attached: Legitimacy -1. PKK Momentum: until the next Reset, each Village Clearance also costs 2 State Resources.",
 "flavor": "In 1994 the US Congress withheld part of Turkey's aid over human rights and Cyprus, and asked how US weapons were used in the southeast. Ankara rejected conditions."
@@ -4064,6 +4208,7 @@
 "origin": "existing",
 "orig": {
 "title": "Raid on Two Guard Villages (Jan 1994)",
+"date": "1994-01-22",
 "u": "Place a PKK Harm marker in one space with a Village Guard (State choice). Europe -1. Place 1 Village Guard there.",
 "s": "Block only: place a PKK Harm marker in one space with a Village Guard (PKK choice). No other effect.",
 "always": "",
@@ -4072,6 +4217,7 @@
 },
 "prop": {
 "title": "Raid on Two Guard Villages in Mardin (Jan 1994)",
+"date": "1994-01-22",
 "u": "Place a PKK Harm marker in Mardin. Europe -1. Place 1 Village Guard there (needs Law 3175).",
 "s": "Block only: place a PKK Harm marker in Mardin. No other effect.",
 "flavor": "On 22 January 1994 PKK fighters raided two village-guard villages in Mardin, killing guards, women and children. Such raids were meant to stop villages joining the guards."
@@ -4119,6 +4265,7 @@
 "origin": "existing",
 "orig": {
 "title": "Propaganda",
+"date": "",
 "u": "",
 "s": "",
 "always": "",
@@ -4127,6 +4274,7 @@
 },
 "prop": {
 "title": "Propaganda",
+"date": "",
 "u": "",
 "s": "",
 "flavor": "1993-1995: the ceasefire collapses, villages are emptied and the war reaches its height."
@@ -4157,6 +4305,7 @@
 "origin": "existing",
 "orig": {
 "title": "Suicide Attacks (Jun-Oct 1996)",
+"date": "1996-06-30",
 "u": "Place a PKK Harm marker in Bingöl-Tunceli. Europe -1. The State conducts a free Garrison.",
 "s": "Block only: place a PKK Harm marker in Bingöl-Tunceli. No other effect.",
 "always": "",
@@ -4165,6 +4314,7 @@
 },
 "prop": {
 "title": "Suicide Attacks (Jun-Oct 1996)",
+"date": "1996-06-30",
 "u": "Place a PKK Harm marker in Bingöl-Tunceli. Europe -1. The State conducts a free Garrison.",
 "s": "Block only: place a PKK Harm marker in Bingöl-Tunceli. No other effect.",
 "flavor": "On 30 June 1996 a PKK militant blew herself up at a military ceremony in Tunceli. Several suicide attacks followed that year."
@@ -4210,6 +4360,7 @@
 "origin": "existing",
 "orig": {
 "title": "Susurluk Car Crash (Nov 1996)",
+"date": "1996-11-03",
 "u": "Contained inquiry: reveal 1 Covert marker at random. A minister resigns: Legitimacy +1.",
 "s": "Reveal up to 2 Covert markers at random (07, section 10.2). Europe +1.",
 "always": "",
@@ -4218,6 +4369,7 @@
 },
 "prop": {
 "title": "Susurluk Car Crash (Nov 1996)",
+"date": "1996-11-03",
 "u": "Contained inquiry: reveal 1 Covert marker at random. A minister resigns: Legitimacy +1.",
 "s": "Reveal up to 2 Covert markers at random (5.6). Europe +1.",
 "flavor": "In November 1996 a crash near Susurluk killed a police chief and a fugitive gunman in the same car as a village-guard leader and MP. It exposed links between state, militia and crime."
@@ -4266,10 +4418,11 @@
 "campaign": "C5",
 "type": "event",
 "mandatory": false,
-"date": "1997-05-16",
+"date": "1997-04",
 "origin": "existing",
 "orig": {
 "title": "Susurluk Commission Report (May 1997)",
+"date": "1997-05-16",
 "u": "The State may pay 1 Resource to remove 1 State Harm marker. Then dissent notes limit the report: reveal 1 Covert marker at random.",
 "s": "Reveal up to 2 Covert markers at random. Then apply Guard Abuse (07, section 4.7).",
 "always": "",
@@ -4278,6 +4431,7 @@
 },
 "prop": {
 "title": "Susurluk Commission Report (Apr 1997)",
+"date": "1997-04",
 "u": "The State may pay 1 Resource to remove 1 State Harm marker. Then dissent notes limit the report: reveal 1 Covert marker at random.",
 "s": "Reveal up to 2 Covert markers at random. Then apply Guard Abuse (5.5).",
 "flavor": "In April 1997 a parliamentary commission reported on Susurluk, complaining it was denied documents. A January 1998 Prime Ministry report admitted state-linked killings."
@@ -4332,6 +4486,7 @@
 "origin": "existing",
 "orig": {
 "title": "Emergency Rule Narrowed (1996-1998)",
+"date": "1997",
 "u": "Province relief: Legitimacy +1. The State may move Emergency Rule one step toward Normalizing now.",
 "s": "Emergency rule renewed elsewhere: Legitimacy -1. Europe +1.",
 "always": "",
@@ -4340,6 +4495,7 @@
 },
 "prop": {
 "title": "Emergency Rule Narrowed (1996-1998)",
+"date": "1997",
 "u": "Province relief: Legitimacy +1. The State may move Emergency Rule one step toward Normalizing now.",
 "s": "Emergency rule renewed elsewhere: Legitimacy -1. Europe +1.",
 "flavor": "From the mid-1990s Ankara removed provinces from emergency rule one by one, starting with Mardin in 1996 and Batman, Bingöl and Bitlis in 1997. Others stayed until 2002."
@@ -4387,6 +4543,7 @@
 "origin": "existing",
 "orig": {
 "title": "Operation Hammer (May-Jul 1997)",
+"date": "1997-05-12",
 "u": "With KDP help: the State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border. If KDP is Hostile, ignore the Mountain modifier and move KDP one step toward Aligned with Turkey.",
 "s": "Fighters shift to the PUK Zone: move up to 4 Guerrillas from the KDP Zone to the PUK Zone, Underground. State Resources -2.",
 "always": "",
@@ -4395,6 +4552,7 @@
 },
 "prop": {
 "title": "Operation Hammer (May-Jul 1997)",
+"date": "1997-05-12",
 "u": "With KDP help: the State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border. If KDP is Hostile, ignore the Mountain modifier and move KDP one step toward Aligned with Turkey.",
 "s": "Fighters shift to the PUK Zone: move up to 4 Guerrillas from the KDP Zone to the PUK Zone, Underground. State Resources -2.",
 "flavor": "In May 1997 Turkish forces launched Operation Hammer in northern Iraq, fighting alongside the KDP. The PKK shifted toward PUK-held areas."
@@ -4440,6 +4598,7 @@
 "origin": "existing",
 "orig": {
 "title": "US Designates the PKK (Oct 1997)",
+"date": "1997-10-08",
 "u": "Europe -1. PKK Resources -2.",
 "s": "Networks adapt: the PKK conducts a free Rally on the Europe track.",
 "always": "",
@@ -4448,6 +4607,7 @@
 },
 "prop": {
 "title": "US Designates the PKK (Oct 1997)",
+"date": "1997-10-08",
 "u": "Europe -1. PKK Resources -2.",
 "s": "Networks adapt: the PKK conducts a free Rally on the Europe track.",
 "flavor": "In October 1997 the United States listed the PKK as a foreign terrorist organization. Fund-raising and diplomacy abroad became harder."
@@ -4493,6 +4653,7 @@
 "origin": "existing",
 "orig": {
 "title": "Ankara Process in Northern Iraq (1996-1997)",
+"date": "1996-10-23",
 "u": "Move KDP posture or PUK posture one step toward Hostile, or from Hostile to Aligned with Turkey.",
 "s": "Calm in northern Iraq: move up to 3 Guerrillas between the KDP Zone and PUK Zone, free. Place 1 PKK Base in one of them (posture permitting).",
 "always": "",
@@ -4501,6 +4662,7 @@
 },
 "prop": {
 "title": "Ankara Process in Northern Iraq (1996-1997)",
+"date": "1996-10-23",
 "u": "Move KDP posture or PUK posture one step toward Hostile, or from Hostile to Aligned with Turkey.",
 "s": "Calm in northern Iraq: move up to 3 Guerrillas between the KDP Zone and PUK Zone, free. Place 1 PKK Base in one of them (posture permitting).",
 "flavor": "From October 1996 Turkey hosted talks between the KDP and PUK, aiming to secure the border and isolate the PKK. A fragile calm followed."
@@ -4546,6 +4708,7 @@
 "origin": "existing",
 "orig": {
 "title": "HADEP Congress Flag Case (1996-1997)",
+"date": "1996-06",
 "u": "Place the Closure Case marker if none is on the track. Legal Space to Prosecuted.",
 "s": "Convictions draw protest: Legitimacy -1. Europe +1.",
 "always": "",
@@ -4554,6 +4717,7 @@
 },
 "prop": {
 "title": "HADEP Congress Flag Case (1996-1997)",
+"date": "1996-06",
 "u": "Place the Closure Case marker if none is on the track. Legal Space to Prosecuted.",
 "s": "Convictions draw protest: Legitimacy -1. Europe +1.",
 "flavor": "At HADEP's June 1996 congress a masked man lowered the Turkish flag. The party's leaders were jailed and a closure case followed."
@@ -4599,6 +4763,7 @@
 "origin": "existing",
 "orig": {
 "title": "Strasbourg Judgments (1997-1998)",
+"date": "1998-04-24",
 "u": "Pay damages: State Resources -3. Remove 1 State Harm marker.",
 "s": "Legitimacy -1 per 2 State Harm markers on the map (round down, maximum -3). Europe +1.",
 "always": "",
@@ -4607,6 +4772,7 @@
 },
 "prop": {
 "title": "Strasbourg Judgments (1997-1998)",
+"date": "1998-04-24",
 "u": "Pay damages: State Resources -3. Remove 1 State Harm marker.",
 "s": "Legitimacy -1 per 2 State Harm markers on the map (round down, maximum -3). Europe +1.",
 "flavor": "From 1996 the European Court of Human Rights ruled against Turkey in cases of village burning, torture and disappearance. Turkey paid damages but abuses continued."
@@ -4648,10 +4814,11 @@
 "campaign": "C5",
 "type": "event",
 "mandatory": false,
-"date": "1998-01-14",
+"date": "1998",
 "origin": "existing",
 "orig": {
 "title": "Migration Commission Report (Jan 1998)",
+"date": "1998-01-14",
 "u": "Official count adopted: the State may pay Relief for up to 2 Reception markers at 1 Resource each.",
 "s": "Legitimacy -1 per 2 Displacement markers on the map (round down, maximum -3). Place 1 Reception marker in Western Cities.",
 "always": "",
@@ -4660,6 +4827,7 @@
 },
 "prop": {
 "title": "Parliamentary Migration Commission (1998)",
+"date": "1998",
 "u": "Official count adopted: the State may pay Relief for up to 2 Reception markers at 1 Resource each.",
 "s": "Legitimacy -1 per 2 Displacement markers on the map (round down, maximum -3). Place 1 Reception marker in Western Cities.",
 "flavor": "In 1998 a parliamentary commission reported on the mass migration from emptied villages. It recognized hundreds of thousands of displaced people, far below rights groups' estimates."
@@ -4711,6 +4879,7 @@
 "origin": "existing",
 "orig": {
 "title": "Third Unilateral Ceasefire (Sep 1998)",
+"date": "1998-09-01",
 "u": "Ceasefire not recognized: the State conducts a free Sweep in up to 2 spaces.",
 "s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. PKK Resources +2.",
 "always": "",
@@ -4719,6 +4888,7 @@
 },
 "prop": {
 "title": "Third Unilateral Ceasefire (Sep 1998)",
+"date": "1998-09-01",
 "u": "Ceasefire not recognized: the State conducts a free Sweep in up to 2 spaces.",
 "s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. PKK Resources +2.",
 "flavor": "On 1 September 1998 the PKK declared another unilateral ceasefire. Ankara dismissed it and increased pressure on Syria."
@@ -4764,6 +4934,7 @@
 "origin": "existing",
 "orig": {
 "title": "Washington Agreement (Sep 1998)",
+"date": "1998-09-17",
 "u": "The State conducts a free Diplomacy targeting KDP or PUK with +1.",
 "s": "Turkey not consulted: State Resources -2. PUK posture one step toward Host.",
 "always": "",
@@ -4772,6 +4943,7 @@
 },
 "prop": {
 "title": "Washington Agreement (Sep 1998)",
+"date": "1998-09-17",
 "u": "Sanctuary pledge: PUK posture one step toward Hostile. The State conducts a free Diplomacy targeting KDP or PUK with +1.",
 "s": "Pledge unenforced: State Resources -2. Move up to 2 Guerrillas between the KDP Zone and PUK Zone, free, Underground.",
 "flavor": "In September 1998 the KDP and PUK signed a US-brokered peace in Washington. They pledged to deny the PKK bases, but Ankara feared the deal pointed to a Kurdish federal state."
@@ -4823,6 +4995,7 @@
 "origin": "existing",
 "orig": {
 "title": "PKK Leader Leaves Syria (Oct 1998)",
+"date": "1998-10-09",
 "u": "If Syria is Restricted or Hostile: set Syria to Hostile and flip the Leadership to Abroad. Otherwise Syria posture one step toward Hostile.",
 "s": "Dispersal from Syria: move up to 3 Guerrillas from Syria-Bekaa to Mardin, Şanlıurfa or the KDP Zone, Underground. PKK Resources +2.",
 "always": "",
@@ -4831,6 +5004,7 @@
 },
 "prop": {
 "title": "PKK Leader Leaves Syria (Oct 1998)",
+"date": "1998-10-09",
 "u": "If Syria is Restricted or Hostile: set Syria to Hostile and flip the Leadership to Abroad. Otherwise Syria posture one step toward Hostile.",
 "s": "Dispersal from Syria: move up to 3 Guerrillas from Syria-Bekaa to Mardin, Şanlıurfa or the KDP Zone, Underground. PKK Resources +2.",
 "flavor": "In October 1998, facing Turkish troops on the border, Syria made Öcalan leave Damascus. He began a search for asylum in Europe."
@@ -4881,6 +5055,7 @@
 "origin": "existing",
 "orig": {
 "title": "Adana Minutes (Oct 1998)",
+"date": "1998-10-20",
 "u": "State Capability (Adana): while Syria is Hostile, Host Pressure may not target Syria. Remove all PKK Bases in Syria-Bekaa to Available now.",
 "s": "Slow implementation: if Syria is Hostile, move it to Restricted. PKK Resources +1.",
 "always": "",
@@ -4889,6 +5064,7 @@
 },
 "prop": {
 "title": "Adana Minutes (Oct 1998)",
+"date": "1998-10-20",
 "u": "State Capability (Adana): while Syria is Hostile, Host Pressure may not target Syria. Remove all PKK Bases in Syria-Bekaa to Available now.",
 "s": "Slow implementation: if Syria is Hostile, move it to Restricted. PKK Resources +1.",
 "flavor": "In the Adana Agreement of October 1998 Syria declared the PKK a terrorist group and promised to close its camps. The deal ended two decades of Syrian sanctuary."
@@ -4934,6 +5110,7 @@
 "origin": "existing",
 "orig": {
 "title": "Arrest in Rome (Nov 1998)",
+"date": "1998-11-12",
 "u": "If the Leadership is Abroad: the State conducts a free Diplomacy targeting the Europe track with +1.",
 "s": "Asylum campaign: Europe +1. The PKK conducts a free Rally on the Europe track.",
 "always": "",
@@ -4942,6 +5119,7 @@
 },
 "prop": {
 "title": "Arrest in Rome (Nov 1998)",
+"date": "1998-11-12",
 "u": "If the Leadership is Abroad: the State conducts a free Diplomacy targeting the Europe track with +1.",
 "s": "Asylum campaign: Europe +1. The PKK conducts a free Rally on the Europe track.",
 "flavor": "Öcalan was arrested in Rome in November 1998. Italy would not extradite him to a state with the death penalty, and Kurds rallied across Europe."
@@ -4987,6 +5165,7 @@
 "origin": "existing",
 "orig": {
 "title": "Capture (Feb 1999)",
+"date": "1999-02-15",
 "u": "If the Leadership is Present: Syria posture one step toward Hostile. Otherwise Legitimacy +1 and PKK Resources -3.",
 "s": "Protests in Europe and the southeast: Europe +1. Shift one space with a PKK Base and no Office one level toward Opposition.",
 "always": "If the Leadership is Abroad, apply Capture (8.1.5). If it is Present, nothing happens.",
@@ -4995,6 +5174,7 @@
 },
 "prop": {
 "title": "Capture (Feb 1999)",
+"date": "1999-02-15",
 "u": "If the Leadership is Present: Syria posture one step toward Hostile. Otherwise Legitimacy +1 and PKK Resources -3.",
 "s": "Protests in Europe and the southeast: Europe +1. Shift one space with a PKK Base and no Office one level toward Opposition.",
 "flavor": "On 15 February 1999 Turkish agents seized Öcalan in Nairobi and flew him to İmralı island. Protests erupted across Europe and the southeast."
@@ -5040,6 +5220,7 @@
 "origin": "existing",
 "orig": {
 "title": "HADEP Wins Local Offices (Apr 1999)",
+"date": "1999-04-18",
 "u": "Elections held on time: Legitimacy +1. If Legal Space is Prosecuted, set it to Open.",
 "s": "Non-player side: place 2 Offices in the line 4 order, up to the Office limit plus 1.",
 "always": "",
@@ -5048,6 +5229,7 @@
 },
 "prop": {
 "title": "HADEP Wins Local Offices (Apr 1999)",
+"date": "1999-04-18",
 "u": "Elections held on time: Legitimacy +1. If Legal Space is Prosecuted, set it to Open.",
 "s": "Non-player side: place 2 Offices in the line 4 order, up to the Office limit plus 1.",
 "flavor": "In April 1999 HADEP won Diyarbakır and dozens of other town halls. Kurdish politics gained a durable local base."
@@ -5093,6 +5275,7 @@
 "origin": "existing",
 "orig": {
 "title": "Return to Village Project (1999)",
+"date": "1999",
 "u": "Return event: the State may remove up to 2 Displacement markers for 3 Resources each (07, section 3.3; no Support, Harm stays). Legitimacy +1.",
 "s": "Return stays small: Legitimacy -1 if 3 or more Displacement markers are on the map.",
 "always": "",
@@ -5101,6 +5284,7 @@
 },
 "prop": {
 "title": "Return to Village Project (1999)",
+"date": "1999",
 "u": "Return event: the State may remove up to 2 Displacement markers for 3 Resources each (3.6.1; no Support shift; Harm stays). Legitimacy +1.",
 "s": "Return stays small: Legitimacy -1 if 3 or more Displacement markers are on the map.",
 "flavor": "In 1999 the government announced a project to return villagers to emptied villages. Few returned in the following years; funds and security guarantees were lacking."
@@ -5153,6 +5337,7 @@
 "origin": "existing",
 "orig": {
 "title": "Repentance Law (Aug 1999)",
+"date": "1999-08",
 "u": "Surrender offer: remove up to 3 Active Guerrillas from domestic spaces to Available. Legitimacy +1.",
 "s": "Few take the offer: PKK Resources +1. Flip all Guerrillas in up to 2 spaces Underground.",
 "always": "",
@@ -5161,6 +5346,7 @@
 },
 "prop": {
 "title": "Repentance Law (Aug 1999)",
+"date": "1999-08",
 "u": "Surrender offer: remove up to 3 Active Guerrillas from domestic spaces to Available. Legitimacy +1.",
 "s": "Few take the offer: PKK Resources +1. Flip all Guerrillas in up to 2 spaces Underground.",
 "flavor": "In August 1999 parliament passed a 'repentance' law offering lighter sentences to militants who surrendered. Few PKK fighters accepted."
@@ -5206,6 +5392,7 @@
 "origin": "existing",
 "orig": {
 "title": "Leader Calls for Withdrawal (Aug 1999)",
+"date": "1999-08",
 "u": "Withdrawal under pressure: the State conducts a free Assault in one space with Active Guerrillas.",
 "s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. Move up to 4 Guerrillas from domestic spaces to the KDP Zone or PUK Zone (posture permitting), Underground.",
 "always": "",
@@ -5214,6 +5401,7 @@
 },
 "prop": {
 "title": "Leader Calls for Withdrawal (Aug 1999)",
+"date": "1999-08",
 "u": "Withdrawal under pressure: the State conducts a free Assault in one space with Active Guerrillas.",
 "s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. Move up to 4 Guerrillas from domestic spaces to the KDP Zone or PUK Zone (posture permitting), Underground.",
 "flavor": "In August 1999 Öcalan called from prison for his fighters to stop and leave Turkey. Many withdrew to northern Iraq; some were killed on the way."
@@ -5259,6 +5447,7 @@
 "origin": "existing",
 "orig": {
 "title": "Propaganda",
+"date": "",
 "u": "",
 "s": "",
 "always": "",
@@ -5267,6 +5456,7 @@
 },
 "prop": {
 "title": "Propaganda",
+"date": "",
 "u": "",
 "s": "",
 "flavor": "1996-1999: Susurluk, regional isolation and the leader's capture end the decade."
@@ -5297,6 +5487,7 @@
 "origin": "existing",
 "orig": {
 "title": "ARGK Formed",
+"date": "1986-10",
 "u": "",
 "s": "",
 "always": "",
@@ -5305,6 +5496,7 @@
 },
 "prop": {
 "title": "ARGK Formed",
+"date": "1986-10",
 "u": "",
 "s": "",
 "flavor": "At its Third Congress in 1986 the PKK reorganized its fighters as the ARGK, the People's Liberation Army of Kurdistan. Recruitment and compulsory service in PKK areas followed."
@@ -5350,6 +5542,7 @@
 "origin": "existing",
 "orig": {
 "title": "Serhildan",
+"date": "",
 "u": "",
 "s": "",
 "always": "",
@@ -5358,6 +5551,7 @@
 },
 "prop": {
 "title": "Serhildan",
+"date": "",
 "u": "",
 "s": "",
 "flavor": "From 1990 funerals and Newroz gatherings in southeastern towns turned into mass protests, the serhildan. The PKK gained an urban base it had lacked."
@@ -5408,6 +5602,7 @@
 "origin": "existing",
 "orig": {
 "title": "Area Domination",
+"date": "",
 "u": "",
 "s": "",
 "always": "",
@@ -5416,6 +5611,7 @@
 },
 "prop": {
 "title": "Area Domination",
+"date": "",
 "u": "",
 "s": "",
 "flavor": "From 1993 the army shifted to holding ground: large sweeps, permanent posts and the evacuation of villages that could supply the PKK. Thousands of villages were emptied."
@@ -5467,6 +5663,7 @@
 "origin": "existing",
 "orig": {
 "title": "Coercive Diplomacy on Syria",
+"date": "",
 "u": "",
 "s": "",
 "always": "",
@@ -5475,6 +5672,7 @@
 },
 "prop": {
 "title": "Coercive Diplomacy on Syria",
+"date": "",
 "u": "",
 "s": "",
 "flavor": "In September 1998 Turkish commanders and President Demirel warned Syria that patience had run out. Troops massed on the border until Damascus gave way."

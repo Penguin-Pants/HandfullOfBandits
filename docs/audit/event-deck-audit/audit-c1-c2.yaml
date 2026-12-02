@@ -76,6 +76,7 @@
   defects: ["Title and date imply a single October 1985 order that sources do not support."]
   action: "Retitle and redate to a period. Keep the effects."
   rev:
+    date: "1985"
     title: "KDP Cools on the PKK (1985-1987)"
   changes: "Title and date only. The Always line already models a gradual cooling."
   flavor: "A 1983 protocol let the PKK train in KDP-held Iraqi Kurdistan. Turkish pressure on the KDP grew after 1985, and the protocol had collapsed by 1987."
@@ -177,6 +178,7 @@
   defects: ["Date unverified; the documented wave is spring 1985."]
   action: "Redate to spring 1985."
   rev:
+    date: "1985"
     title: "Spring Attack Wave (1985)"
   changes: "Date and title only."
   flavor: "In spring 1985 the PKK launched a new wave of raids on gendarmerie posts and village guards. The attacks ended official talk of isolated bandits."
@@ -195,6 +197,7 @@
   defects: ["Speaker and date unclear in the title."]
   action: "Retitle. Keep effects."
   rev:
+    date: "1985"
     title: "Ankara Calls It a Guerrilla War (1985)"
   changes: "Title only."
   flavor: "In 1985 Interior Minister Yıldırım Akbulut described the PKK campaign as a guerrilla war. The admission brought more troops and money to the southeast."
@@ -245,6 +248,7 @@
   defects: ["Shaded Syria shift contradicts the source.", "Unshaded Legitimacy gain from foreign condemnation is unexplained."]
   action: "Replace with the 1984 Turkey-Iraq hot pursuit protocol, which underpins the early hot pursuit option. Keep the ID."
   rev:
+    date: "1984"
     title: "Turkey-Iraq Hot Pursuit Accord (1984)"
     u: "Hot pursuit agreed: the State conducts a free Sweep with Cross-Border in the KDP Zone (4.2.2; early hot pursuit allows at most 3 Troops there)."
     s: "Neighbors protest the raids: State Resources -2. Europe +1."

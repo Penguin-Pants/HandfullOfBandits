@@ -206,7 +206,7 @@ function cardHTML(c,which,small){
   const stamp=!o&&c.st!=='pending'?`<span class="stamp" style="color:${stCol[c.st]}">${esc(c.st.toUpperCase())}</span>`:'';
   return `<article class="card ${small?'small':''}">
    <span class="lab ${o?'':'p'}">${o?'ORIGINAL':(c.origin==='existing'?'PROPOSED':'NEW')}</span>
-   <div class="top"><span>${esc(c.id)} · ${esc(c.campaign)} · ${esc(c.type)}${c.mandatory?' · structural':''}</span><span>${stamp||esc(c.date)}</span></div>
+   <div class="top"><span>${esc(c.id)} · ${esc(c.campaign)} · ${esc(c.type)}${c.mandatory?' · structural':''}</span><span>${stamp||esc(o?(c.orig.date||c.date):c.date)}</span></div>
    <h2>${esc(title||'(untitled)')}</h2>
    ${t.always?`<div class="always"><b>Always:</b> ${esc(t.always)}</div>`:''}
    ${body?`<div class="side">${esc(body)}</div>`:`
@@ -289,7 +289,7 @@ $('#aReset').onclick=()=>{const c=filtered.find(x=>x.id===cur);if(!c||c.origin==
   ask('Reset '+c.id+'?','Clears your status, edits and note for this card.',()=>write(c.id,null))};
 $('#aOk').onclick=()=>setStatus('approved');$('#aNo').onclick=()=>setStatus('rejected');$('#aEd').onclick=()=>openEditor(false);
 $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);$('#addBtn').onclick=()=>openEditor(true);
-let nt;$('#note').addEventListener('input',e=>{clearTimeout(nt);const id=cur,v=e.target.value;nt=setTimeout(()=>{if(id&&(ov[id]?.note||'')!==v)write(id,{...(ov[id]||{}),note:v})},700)});
+const nt={};$('#note').addEventListener('input',e=>{const id=cur,v=e.target.value;if(!id)return;clearTimeout(nt[id]);nt[id]=setTimeout(()=>{delete nt[id];if((ov[id]?.note||'')!==v)write(id,{...(ov[id]||{}),note:v})},700)});
 $('#list').addEventListener('click',e=>{const it=e.target.closest('.item');if(it){cur=it.dataset.id;renderList();renderCard()}});
 $('#list').addEventListener('keydown',e=>{if(e.key==='Enter'){const it=e.target.closest('.item');if(it){cur=it.dataset.id;renderList();renderCard()}}});
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{view=b.dataset.v;renderCard()});
@@ -308,7 +308,7 @@ window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&
 /* export */
 function exportData(){const all=merged();return JSON.stringify({exported:new Date().toISOString(),
   cards:all.map(c=>({id:c.id,campaign:c.campaign,type:c.type,date:c.date,status:c.st,note:c.note,audit:c.disp,origin:c.origin,
-   title:c.cur.title,always:c.cur.always||'',unshaded:c.cur.u||'',shaded:c.cur.s||'',flavor:c.cur.flavor||'',edited:!!c.edit}))},null,1)}
+   title:c.cur.title,always:c.cur.always||'',unshaded:c.cur.u||c.orig.pivotal||c.orig.propaganda||'',shaded:c.cur.s||'',flavor:c.cur.flavor||'',edited:!!c.edit}))},null,1)}
 $('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(exportData());setSave('Copied')}catch{setSave('Copy blocked')}};
 $('#expBtn').onclick=async()=>{try{const d=await window.claude?.use?.('downloads');if(!d){setSave('Download unavailable: use Copy');return}
   await d.save({filename:'deck-review.json',data:exportData()});setSave('Exported')}catch{setSave('Export declined')}};
@@ -323,6 +323,11 @@ function fallback(){local=true;try{ov=JSON.parse(localStorage.getItem('deckRevie
 (async()=>{let to=setTimeout(()=>{if(!db)fallback()},10000);
   try{db=await window.claude?.use?.('db')}catch{db=null}
   if(!db){clearTimeout(to);if(!local)fallback();return}
+  if(local){/* db arrived after the browser-only fallback: copy browser changes to shared storage, then switch */
+    const pend={...ov};local=false;$('#warn').innerHTML='';setSave('Syncing browser changes…');
+    try{for(const[id,o]of Object.entries(pend)){if(o)await db.collection('reviews').doc(id).set({...o,ts:Date.now()})}
+      try{localStorage.removeItem('deckReview')}catch{}}
+    catch(e){local=true;fallback();return}}
   db.collection('reviews').onSnapshot(s=>{clearTimeout(to);const o={};s.docs.forEach(d=>{o[d.id]=d.data()});ov=o;
     setSave(s.metadata.fromCache?'Syncing…':'Saved');apply()},e=>{clearTimeout(to);setSave('Storage error: '+(e&&e.code||''));});
 })();

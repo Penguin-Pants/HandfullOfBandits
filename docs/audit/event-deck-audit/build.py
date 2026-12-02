@@ -97,6 +97,7 @@ def build():
             "score": weighted(a["scores"]) if "scores" in a else None,
             "final": {
                 "title": rev.get("title", c["title"]),
+                "date": str(rev.get("date", c.get("date") or "")),
                 "u": rev.get("u", t.get("u", "")),
                 "s": rev.get("s", t.get("s", "")),
                 "flavor": a.get("flavor", ""),
@@ -176,7 +177,7 @@ def write_reviews(rows, refs):
         if rev:
             lines.append("**Proposed revision**")
             lines.append("")
-            for k, label in (("title", "Title"), ("u", "Unshaded"), ("s", "Shaded")):
+            for k, label in (("title", "Title"), ("date", "Date"), ("u", "Unshaded"), ("s", "Shaded")):
                 if rev.get(k):
                     lines.append(f"- {label}: {rev[k]}")
             lines += ["", f"**Why.** {a.get('changes', '')}", ""]
@@ -255,7 +256,7 @@ def write_app_data(rows, new_cards, refs):
         a = r["audit"]
         cards.append({
             "id": r["id"], "campaign": r["campaign"], "type": r["type"], "mandatory": r["mandatory"],
-            "date": r["date"], "origin": "existing", "orig": {"title": r["title"], **r["orig"]},
+            "date": r["final"]["date"], "origin": "existing", "orig": {"title": r["title"], "date": r["date"], **r["orig"]},
             "prop": r["final"], "disp": a["disp"], "conf": a["conf"], "cat": a["cat"], "score": r["score"],
             "scores": a.get("scores"), "hist": a["hist"], "mech": a["mech"], "strat": a["strat"],
             "defects": a.get("defects", []), "action": a["action"], "changes": a.get("changes", ""),
