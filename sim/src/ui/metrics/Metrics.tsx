@@ -28,8 +28,8 @@ export function Metrics({ api }: { readonly api: Api }) {
   }
 
   return (
-    <div className="screen metrics" aria-label="Metrics review">
-      <h2>Metrics review</h2>
+    <div className="screen metrics coin-theme" aria-label="Metrics review">
+      <h1 className="coin-title">Metrics review</h1>
       <p className="muted">One row per Propaganda round. Columns follow the research 12 s4 logging sheet items 6 to 12, 14 and 15. Item 13 (decision changed by Legal Space or Offices) needs the Propaganda prompt, which is not built.</p>
       <div className="row" aria-label="Sessions">
         {sessions.map((s) => (

@@ -28,6 +28,16 @@ describe("App menu bar", () => {
     expect(screen.getAllByText("A Handful of Bandits")).toHaveLength(2);
   });
 
+  it("themes the Review and Metrics screens with a COIN heading", async () => {
+    render(<App api={mockApi()} />);
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Game" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Feedback review" }));
+    expect(screen.getByRole("heading", { name: "Feedback review" }).closest(".coin-theme")).not.toBeNull();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Game" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Metrics review" }));
+    expect(screen.getByRole("heading", { name: "Metrics review" }).closest(".coin-theme")).not.toBeNull();
+  });
+
   it("F opens Feedback review, but not while typing in a field", async () => {
     render(<App api={mockApi()} />);
     const field = document.createElement("input");

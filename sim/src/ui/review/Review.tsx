@@ -69,7 +69,8 @@ export function Review({ api, onOpenState }: ReviewProps) {
   const all = rows.length > 0 && rows.every((r) => selected.has(r.annotationId));
 
   return (
-    <div className="screen" aria-label="Feedback review">
+    <div className="screen coin-theme" aria-label="Feedback review">
+      <h1 className="coin-title">Feedback review</h1>
       <div className="row">
         {[...FILTERS, "q"].map((f) => (
           <label key={f}>
