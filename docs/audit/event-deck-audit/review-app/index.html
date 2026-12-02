@@ -334,7 +334,7 @@ async function syncTo(h,entries){/* newer browser entry wins; stops if the handl
   for(const[id,o]of Object.entries(entries)){if(!o)continue;if(db!==h)return false;
     const r=await h.collection('reviews').doc(id).get();if(db!==h)return false;
     const rts=((r.data()||{}).ts||0);
-    if(o.tomb){if(r.exists&&(o.ts||0)>rts)await h.collection('reviews').doc(id).set({tomb:true,ts:o.ts})}
+    if(o.tomb){if(!r.exists||(o.ts||0)>rts)await h.collection('reviews').doc(id).set({tomb:true,ts:o.ts})}
     else if(!r.exists||(o.ts||0)>rts)await h.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}
   return db===h}
 function clearSaved(raw){try{if(localStorage.getItem('deckReview')===raw)localStorage.removeItem('deckReview')}catch{}}
