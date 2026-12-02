@@ -18,4 +18,4 @@ Run `make rulebook` from the repository root (`make print` also rebuilds the car
 - `rulebook-layout.tex` and `rulebook-tables.lua`: typography, A4 layout and column tables.
 - `build-rulebook.py`: reusable local build entrypoint.
 
-The shared cover illustration is `game-packages/kurdish-coin/0.1.0/map/atlas-terrain.png`. No game rule is derived from it. See `review.md` for content and print validation.
+The shared cover illustration is `game-packages/kurdish-coin/0.1.0/map/atlas-terrain.jpg`. No game rule is derived from it. See `review.md` for content and print validation.

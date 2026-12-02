@@ -8,7 +8,7 @@
   "docs/rules/rulebook-layout.tex",
   "docs/rules/rulebook-tables.lua",
   "game-packages/kurdish-coin/0.1.0/manifest.yaml",
-  "game-packages/kurdish-coin/0.1.0/map/atlas-terrain.png",
+  "game-packages/kurdish-coin/0.1.0/map/atlas-terrain.jpg",
   "game-packages/kurdish-coin/0.1.0/cards/c1.yaml",
   "game-packages/kurdish-coin/0.1.0/cards/c2.yaml",
   "game-packages/kurdish-coin/0.1.0/cards/c3.yaml",
@@ -16,6 +16,6 @@
   "game-packages/kurdish-coin/0.1.0/cards/c5.yaml",
   "game-packages/kurdish-coin/0.1.0/cards/pivotal.yaml"
  ],
- "sha256": "0eb0119d7537d7afd1cfce3c685e2bc572c5aac13d0bfba397b2392a371686b4",
- "output_sha256": "9856eea5f3f2fa3a9d9575b8ce160faf0a471fdb343c8f7c926a4f113543e669"
+ "sha256": "922776376990a5e46d48474cc5d45679098eaf20e7f640521e5424c61a597aa6",
+ "output_sha256": "51abe622f1eeb918828e1b5746ee54d404cf92e85166fa094771d2fa9618aaf2"
 }

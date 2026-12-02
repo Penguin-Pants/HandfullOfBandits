@@ -437,7 +437,7 @@ describe("approved atlas board", () => {
     expect(container.querySelector("[data-geography='country-borders']")).not.toBeNull();
     expect(container.querySelector("[data-geography='lake-van']")?.getAttribute("d")?.length).toBeGreaterThan(1000);
     expect(container.querySelectorAll(".map-river")).toHaveLength(0);
-    expect(screen.getByRole("button", { name: "Diyarbakır City (Amed)" }).querySelector("image")?.getAttribute("href")).toBe("/diyarbakir-city.png");
+    expect(screen.getByRole("button", { name: "Diyarbakır City (Amed)" }).querySelector("image")?.getAttribute("href")).toBe("/diyarbakir-city.webp");
     expect(screen.getByRole("button", { name: "Diyarbakır hinterland" })).toBeTruthy();
   });
 
@@ -574,7 +574,7 @@ it.each([0, 3, 5])("shows Europe value %s without a playable hit area", value =>
 describe("city art and small spaces (DD-22)", () => {
   it("draws each City with its own illustration", () => {
     render(<Board view={view} selected={[]} onSelect={vi.fn()} />);
-    for (const [name, href] of [["Diyarbakır City (Amed)", "/diyarbakir-city.png"], ["Van City", "/van-city.webp"], ["Batman City", "/batman-city.webp"]] as const)
+    for (const [name, href] of [["Diyarbakır City (Amed)", "/diyarbakir-city.webp"], ["Van City", "/van-city.webp"], ["Batman City", "/batman-city.webp"]] as const)
       expect(screen.getByRole("button", { name }).querySelector("image")?.getAttribute("href"), name).toBe(href);
   });
 

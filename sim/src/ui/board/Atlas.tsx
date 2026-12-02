@@ -137,7 +137,7 @@ export function edgePath(area: AtlasSpace): string {
 
 /** City illustrations, drawn inside the city circle. */
 export const CITY_ART: Readonly<Record<string, string>> = {
-  "diyarbakir-city": "/diyarbakir-city.png",
+  "diyarbakir-city": "/diyarbakir-city.webp",
   "van-city": "/van-city.webp",
   "batman-city": "/batman-city.webp",
 };

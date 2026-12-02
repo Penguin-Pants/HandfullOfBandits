@@ -69,7 +69,7 @@ describe("print drift (docs/printdata.py)", () => {
     expect(createHash("sha256").update(readFileSync(join(root, pdf))).digest("hex"), `${pdf} is not the PDF that the stamp records. ${REBUILD}`).toBe(stamp.output_sha256);
     for (const file of ["c1", "c2", "c3", "c4", "c5", "pivotal"]) expect(stamp.inputs).toContain(`game-packages/kurdish-coin/0.1.0/cards/${file}.yaml`);
     expect(stamp.inputs).toContain("docs/rules/prototype-rules.md");
-    if (pdf.includes("rules")) expect(stamp.inputs).toContain("game-packages/kurdish-coin/0.1.0/map/atlas-terrain.png");
+    if (pdf.includes("rules")) expect(stamp.inputs).toContain("game-packages/kurdish-coin/0.1.0/map/atlas-terrain.jpg");
     const hash = createHash("sha256");
     for (const name of stamp.inputs) hash.update(Buffer.concat([Buffer.from(`${name}\n`), bytes(name), Buffer.from("\n")]));
     expect(hash.digest("hex"), REBUILD).toBe(stamp.sha256);

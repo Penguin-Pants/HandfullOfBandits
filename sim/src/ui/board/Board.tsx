@@ -141,7 +141,7 @@ function Space({ space, cell, atlas, selected, neighbor, changed, removed, eligi
           {atlas.circle !== undefined && <>
             <defs><clipPath id={`clip-city-${space.id}`}><circle cx={atlas.circle[0]} cy={atlas.circle[1]} r={atlas.circle[2]} /></clipPath></defs>
             <circle cx={atlas.circle[0]} cy={atlas.circle[1]} r={atlas.circle[2]} fill="var(--inset-paper)" />
-            <image href={CITY_ART[space.id] ?? "/diyarbakir-city.png"} x={atlas.circle[0] - atlas.circle[2]} y={atlas.circle[1] - atlas.circle[2]} width={atlas.circle[2] * 2} height={atlas.circle[2] * 2} opacity={.4} clipPath={`url(#clip-city-${space.id})`} pointerEvents="none" />
+            <image href={CITY_ART[space.id] ?? "/diyarbakir-city.webp"} x={atlas.circle[0] - atlas.circle[2]} y={atlas.circle[1] - atlas.circle[2]} width={atlas.circle[2] * 2} height={atlas.circle[2] * 2} opacity={.4} clipPath={`url(#clip-city-${space.id})`} pointerEvents="none" />
           </>}
           <path d={edgePath(atlas)} className="atlas-edge" fill="none" vectorEffect="non-scaling-stroke" strokeLinejoin="round" pointerEvents="none" />
           <path d={edgePath(atlas)} className={changedClass === undefined ? "atlas-outline" : `atlas-outline ${changedClass}`} fill="none" stroke={outline ?? "var(--space-outline)"} strokeWidth={outline === null ? 2.2 : 4} vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeDasharray={changed && !selected ? "8 5" : undefined} pointerEvents="none" />

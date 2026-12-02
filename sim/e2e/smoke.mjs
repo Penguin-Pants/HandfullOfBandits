@@ -102,7 +102,7 @@ try {
         if (b.x < r.x || b.x + b.width > r.x + r.width) outside.push(`counter text: ${text.textContent}`);
       }
     }
-    const art = {"diyarbakir-city": ["diyarbakir-rural", "/diyarbakir-city.png"], "van-city": ["van-rural", "/van-city.webp"], "batman-city": ["batman-rural", "/batman-city.webp"]};
+    const art = {"diyarbakir-city": ["diyarbakir-rural", "/diyarbakir-city.webp"], "van-city": ["van-rural", "/van-city.webp"], "batman-city": ["batman-rural", "/batman-city.webp"]};
     let citySeparated = true;
     let city = true;
     for (const [id, [hinterland, href]] of Object.entries(art)) {
