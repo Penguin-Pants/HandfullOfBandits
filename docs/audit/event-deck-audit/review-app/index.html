@@ -352,6 +352,7 @@ function clearSaved(raw){try{if(localStorage.getItem('deckReview')===raw)localSt
   if(local){/* storage arrived after the browser-only fallback */
     let raw=null;try{raw=localStorage.getItem('deckReview')}catch{}
     const pend={...ov};local=false;ready=false;$('#note').disabled=true;$('#warn').innerHTML='';setSave('Syncing browser changes…');
+    setTimeout(()=>{if(!ready&&!local&&db===h){dropDb();fallback()}},10000);
     let ok=false;try{ok=await syncTo(h,pend)}catch{}
     if(!ok){if(db===h)dropDb();if(!local){ready=false;fallback()}return}
     if(raw)clearSaved(raw)}
