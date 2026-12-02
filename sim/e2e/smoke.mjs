@@ -56,13 +56,9 @@ try {
   check(true, "Play: first card revealed without a click");
   check(await page.getByLabel('Status', {exact: true}).evaluate(el => el.closest('[role="menubar"]') !== null), "game status is in the menu bar");
   check(await page.getByLabel('Scores', {exact: true}).count() === 0, "repeated score summaries are removed");
-  await page.locator('.score-details summary').click();
-  const victoryFits = await page.locator('.status-victory-scroll').evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    return r.left >= 0 && r.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth;
-  });
-  check(victoryFits, "expanded victory track opens on screen without page scroll");
-  await page.locator('.score-details summary').click();
+  // DEC-94: the victory track is one summary line in the menu bar; the scale popover is removed.
+  const victory = await page.locator('.status-line .victory-summary').evaluate((el) => ({text: el.textContent, inside: el.getBoundingClientRect().right <= innerWidth, popover: document.querySelector('.status-line details') !== null}));
+  check(/^Victory track State \d+\/\d+ \| PKK \d+\/\d+$/.test(victory.text) && victory.inside && !victory.popover, "victory track is one on-screen summary line", victory);
   const artwork = await page.evaluate(async () => {
     const hrefs = [...document.querySelectorAll('[data-artwork="printed-board"] image')].map((el) => el.getAttribute("href") ?? "");
     const loaded = await Promise.all(hrefs.map(async (href) => {

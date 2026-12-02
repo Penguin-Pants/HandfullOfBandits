@@ -92,9 +92,6 @@ th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 4px 8p
 .legend-item { display: inline-flex; align-items: center; gap: 4px; }
 .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; box-sizing: border-box; }
 
-/* Victory track and forces */
-:root { --track-five: #ece8dc; }
-@media (prefers-color-scheme: dark) { :root { --track-five: #34322c; } }
 table.forces td, table.forces th { text-align: center; padding: 3px 6px; }
 table.forces td:first-child, table.forces th:first-child { text-align: left; }
 
@@ -207,23 +204,11 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .track-bar { position: relative; display: block; height: 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); overflow: hidden; }
 .track-fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
 @media (max-width: 1000px) { .map-body { flex-direction: column; } }
-/* Victory track (UC-8): readable numbered cells, labeled markers and flags */
-.victory-track { position: relative; display: grid; gap: 1px; margin: 22px 0; }
-.vt-cell { min-width: 0; overflow: hidden; font-size: 16px; font-weight: 600; text-align: center; line-height: 22px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
-.vt-cell.five { background: var(--track-five); color: var(--fg); }
-.vt-marker { position: absolute; top: -21px; transform: translateX(-50%); font-size: 16px; font-weight: 700; color: #fff; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
-.vt-marker.below { top: auto; bottom: -21px; }
-.vt-flag { position: absolute; top: 0; bottom: 0; width: 3px; transform: translateX(-50%); }
-.vt-flag-label { position: absolute; top: -20px; transform: translateX(-50%); font-size: 16px; font-weight: 700; white-space: nowrap; }
-.vt-flag-label.below { top: auto; bottom: -20px; }
-.vt-flag-label.end { transform: translateX(calc(-100% + 8px)); }
-.vt-flag-label.start { transform: translateX(-8px); }
 /* Eligibility track E4 (UC-8) */
 .elig-track { display: grid; gap: 4px; margin-bottom: 8px; }
 .elig-row { display: grid; grid-template-columns: 64px repeat(5, minmax(0, 1fr)); gap: 4px; }
 .elig-box.pointed { outline: 3px solid var(--changed); }
 .elig-effect { margin: 2px 0 0; padding: 4px 8px; border-left: 4px solid var(--changed); font-size:inherit; }
-@media (max-width: 1000px) { .vt-cell { font-size: 16px; } }
 /* Approved atlas board, DEC-60. Explicit light ink/paper keep counters legible in dark mode. */
 .atlas-area { cursor: pointer; }
 .country-border-halo { fill: none; stroke: #faf3df; stroke-width: 4.5; }
@@ -237,8 +222,6 @@ button { min-height:36px; border-radius:4px; }
 button:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline:3px solid #7ebacb; outline-offset:3px; }
 button:disabled, button[aria-disabled="true"] { opacity:.65; }
 h3 {font-size:16px;}
-.victory-track {margin:21px 0;}
-.vt-cell {font-size:16px;}
 .map-panel {padding:0; overflow:hidden; background:#ede4cf; color:#403b30; border-color:#95856c; gap:0;}
 .map-body {display:flex; flex:1; min-height:0; flex-direction:column; gap:0;}
 .map-viewport {position:relative; flex:1; min-height:0; min-width:0; display:flex;}
@@ -286,12 +269,6 @@ h3 {font-size:16px;}
 }
 @media (max-width:600px) { .map-window {overflow:auto;} .map-window .map {min-width:860px;} }
 /* Integrated review: protect map height and show action choices before supporting cards. */
-.score-details {font-size:16px; color:var(--muted);}
-.score-details summary {cursor:pointer; width:max-content; max-width:100%;}
-.score-details[open] {padding-top:4px;}
-.score-details .victory-track {color:var(--fg);}
-.vt-cell.five {background:#3c4443; color:#fff;}
-.vt-flag-label span {background:#f6efdf; padding:1px 4px; border-radius:3px;}
 .box-track text {font:600 11px system-ui,sans-serif; fill:var(--counter-text);}
 .track-row {position:relative; padding-right:18px;}
 .mode-political .force-layer, .mode-terrain .force-layer, .mode-terrain .political-layer, .mode-forces .political-layer {display:none;}
@@ -348,8 +325,6 @@ h3 {font-size:16px;}
 .political-track .mini-step.on::before {content:"\2713";}
 
 /* Session information shares the sidebar so the map starts at the top of the screen. */
-.status-victory-scroll {overflow-x:auto; width:100%; min-width:0;}
-.status-victory-scroll .victory-track {min-width:720px;}
 
 
 
@@ -369,7 +344,7 @@ h3 {font-size:16px;}
 .play-screen .side button {min-height:var(--play-action);}
 .play-screen .elig-box button {font-size:var(--play-text); padding:4px; overflow-wrap:normal;}
 .play-screen .hint, .play-screen .elig-box, .play-screen .phase-guide p,
-.play-screen .help-grid, .play-screen .legend, .play-screen .forces-group, .play-screen .score-details {font-size:var(--play-text);}
+.play-screen .help-grid, .play-screen .legend, .play-screen .forces-group {font-size:var(--play-text);}
 .play-screen h3, .play-screen .phase-guide h3 {font-size:var(--play-heading);}
 .next-task h2 {font-size:22px; line-height:1.2; margin:4px 0;}
 .eyebrow {font-size:16px; color:var(--accent); font-weight:650;}
@@ -456,7 +431,7 @@ body:has(.play-screen) .tip {font-size:16px;}
 /* Phase 3 board-first Play screen: printed player-aid cards on a dark table, wheel and drag navigation. */
 .play-screen {
   --table:#2a2622; --bg:#e7dcc0; --panel:#f3ead6; --fg:#2b241a; --muted:#5c513d; --line:#b9a985;
-  --accent:#315e73; --link:#315e73; --bad:#9b1c2e; --good:#2c6a33; --track-five:#e4d9bd;
+  --accent:#315e73; --link:#315e73; --bad:#9b1c2e; --good:#2c6a33;
   background:var(--table); color:var(--fg);
 }
 .play-screen .panel, .play-screen .forces-bar, .play-screen .space-inspector {background:var(--panel); border-color:var(--line); color:var(--fg);}
@@ -535,10 +510,7 @@ body:has(.play-screen) .tip {font-size:16px;}
 .menubar-title { font: 600 1rem Oswald, "Arial Narrow", Impact, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
 .status-line {display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:2px 14px; font-size:16px;}
 .status-line .chip.acting {background:#315e73; color:#fff; border:0; font-size:16px;}
-.status-line .score-details {position:relative; color:inherit; font-size:16px;}
-.status-line .score-details[open] {padding-top:0;}
-.status-line .score-details[open] > .status-victory-scroll {position:absolute; right:0; top:calc(100% + 6px); width:min(1100px,92vw); box-sizing:border-box; overflow-x:auto; padding:8px 12px; background:#fbf5e9; color:#2b241a; border:1px solid #7f765e; border-radius:6px; box-shadow:0 8px 24px #0006; z-index:20;}
-.status-victory-scroll .victory-track {min-width:1000px;}
+.status-line .victory-summary {white-space:nowrap;}
 .play-screen {display:flex; flex-direction:column; padding:0; gap:4px;}
 .play-screen > .play {flex:1; min-height:0; padding:0 4px 4px;}
 /* The 2 px ink rule uses the pixels the 45 px tiles save, so the strip keeps its height (47 s3). */
@@ -626,7 +598,7 @@ body:has(.play-screen) .tip {font-size:16px;}
 html:has(.coin-theme), html:has(.coin-play), body:has(.coin-theme), body:has(.coin-play) { background: #ece4cf; }
 .coin-theme, .coin-play {
   --cell: #f5f1e6; --cell-line: #b3ab9d; --abroad: #e9e6de; --inset: #e8e6df; --border: #4a4a44; --token-line: #00000055;
-  --track-five: #ece8dc; --good: #2e7d32; --changed: #f2a900;
+  --good: #2e7d32; --changed: #f2a900;
   --bg: #ece4cf; --fg: #1c1a16; --muted: #5d574a; --line: #1c1a16; --panel: #f6f0df; --accent: #8a5f1c; --bad: #a4202c;
   --brass: #a8782a; --ink: #1c1a16; --head: Oswald, "Arial Narrow", Impact, sans-serif; --serif: "Source Serif 4", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -784,11 +756,12 @@ html:has(.coin-theme), html:has(.coin-play), body:has(.coin-theme), body:has(.co
 .play-screen.coin-play .pivotal-offer > :not(header) { margin-inline: 12px; }
 .play-screen.coin-play .pivotal-offer { padding-bottom: 10px; }
 .play-screen.coin-play .active-cards ul { margin: 0; padding: 8px 12px 10px 28px; }
+/* Pivotal cards take a brass header with ink text, so they read apart from the face-up card (47 s6, owner 2026-12-02). */
+.play-screen.coin-play .pivotal-offer header { background: var(--brass); color: var(--ink); border-bottom-color: var(--ink); }
+.play-screen.coin-play .pivotal-offer header .muted, .play-screen.coin-play .pivotal-offer header h3 { color: var(--ink); }
+.play-screen.coin-play .pivotal-offer .card-id { background: var(--ink); color: #d9b45f; }
 /* Each side carries a bar in its owner's color. The side label and owner stay as text, so color is never the only cue. */
 .play-screen.coin-play .event-side { margin: 0; padding: 10px 12px; border-top: 0; border-left: 10px solid var(--muted); border-radius: 0; }
 .play-screen.coin-play .event-side[data-owner="state"] { border-left-color: var(--state); }
 .play-screen.coin-play .event-side[data-owner="pkk"] { border-left-color: var(--pkk); }
 .play-screen.coin-play .event-side em { font-family: var(--head); font-style: normal; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-
-/* Phase 3 of docs/prototype/47: the victory track disclosure takes the overlay frame. The scale itself is unchanged (47 s7). */
-.coin-play .status-line .score-details[open] > .status-victory-scroll { border: 3px solid var(--ink); border-radius: 0; background: var(--panel); color: var(--fg); box-shadow: 6px 6px 0 var(--ink); }

@@ -66,7 +66,7 @@ describe("Board", () => {
     expect(screen.queryByLabelText("Scores")).toBeNull();
     expect(screen.queryByLabelText("State score")).toBeNull();
     expect(screen.queryByLabelText("PKK score")).toBeNull();
-    expect(screen.getByLabelText("State score 21").textContent).toBe("State 21");
+    expect(screen.getByText("State 21/49")).toBeTruthy();
   });
 });
 
@@ -128,15 +128,11 @@ describe("change outline", () => {
 });
 
 describe("victory track and forces", () => {
-  it("places each faction marker at its score and flags its threshold", () => {
+  it("shows the victory track as one line with no scale popover (DEC-94)", () => {
     render(<StatusBar view={view} />);
-    expect(screen.getByLabelText("State score 21").textContent).toBe("State 21");
-    expect(screen.getByLabelText("Victory track").querySelectorAll(".vt-cell")).toHaveLength(51);
-    // A flag label near the end of the track is right-aligned so it stays on screen.
-    expect(screen.getByText("State wins at 49").parentElement?.classList.contains("end")).toBe(true);
-    expect(screen.getByText("PKK wins at 32").parentElement?.classList.contains("end")).toBe(false);
-    expect(screen.getByText("State wins at 49")).toBeTruthy();
-    expect(screen.getByText("PKK wins at 32")).toBeTruthy();
+    expect(document.querySelector(".victory-summary")?.textContent).toBe("Victory track State 21/49 | PKK 6/32");
+    expect(document.querySelector(".status-line details")).toBeNull();
+    expect(screen.queryByLabelText("Victory track scale")).toBeNull();
   });
 
   it("lists each piece type on the map, Available and out of play", () => {
@@ -356,24 +352,17 @@ describe("Resources and politics card (UC-7)", () => {
   });
 
   const scoreView = (scores: Record<string, number>, thresholds: Record<string, number>, phase = view.status.phase) => ({ ...view, status: { ...view.status, phase, scores, thresholds } });
-  const summary = (): string => document.querySelector(".score-details > summary")?.textContent ?? "";
+  const summary = (): string => document.querySelector(".victory-summary")?.textContent ?? "";
 
   it.each(["card", "propaganda"])("AC4.1: shows State X/Y and PKK X/Y in the closed Victory track summary (%s phase)", (phase) => {
     render(<StatusBar view={scoreView({ state: 12, pkk: 8 }, { state: 49, pkk: 32 }, phase)} />);
-    expect(summary()).toBe("Victory track · State 12/49 · PKK 8/32");
+    expect(summary()).toBe("Victory track State 12/49 | PKK 8/32");
     expect(screen.getByText("State 12/49")).toBeTruthy();
   });
 
   it("AC4.2: a missing threshold shows X/–, and a score above its threshold still shows", () => {
     render(<StatusBar view={scoreView({ state: 60, pkk: 8 }, { state: 49 })} />);
-    expect(summary()).toBe("Victory track · State 60/49 · PKK 8/–");
-  });
-
-  it("AC4.3: keeps the collapsible Victory track, closed by default", () => {
-    render(<StatusBar view={view} />);
-    const details = document.querySelector("details.score-details");
-    expect(details).not.toBeNull();
-    expect((details as HTMLDetailsElement).open).toBe(false);
+    expect(summary()).toBe("Victory track State 60/49 | PKK 8/–");
   });
 
   it("the status bar no longer repeats the tracks", () => {
