@@ -108,6 +108,8 @@ try {
   await menu(page,'View','Map only');await page.waitForTimeout(200);
   const only=await measure();
   check(only.noScroll&&only.ratio>=.85,'board covers 85% of the window in Map only '+label,only);
+  // DEC-91 draft (47 s3): the COIN track tiles keep the strip at 47 px or less, or the 1366 Map only ratio fails.
+  check(open.track>0&&open.track<=47&&only.track<=47,'track strip holds 47 px or less '+label,{open:open.track,only:only.track});
   await page.screenshot({path:join(shots,`board-first-${label}-maponly.png`)});
   await menu(page,'View','Map only');await showMapNavigation(page);await page.getByRole('button',{name:'Fit map'}).click();
   const board=page.getByRole('img',{name:'Board'}),zoom=page.getByLabel('Map zoom'),box=await board.boundingBox();
