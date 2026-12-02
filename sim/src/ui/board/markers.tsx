@@ -4,16 +4,16 @@ import type { BoardView, SpaceView } from "../api.ts";
 
 /** Short code and color per marker; unknown markers fall back to their first letters. */
 const CHIP: Readonly<Record<string, { code: string; fill: string; name: string }>> = {
-  coercion: { code: "C", fill: "#222", name: "Coercion (like Terror)" },
-  stateHarm: { code: "SH", fill: "#8e1b1b", name: "State Harm" },
-  pkkHarm: { code: "PH", fill: "#1b5e20", name: "PKK Harm" },
-  disputedHarm: { code: "DH", fill: "#6d4c41", name: "Disputed Harm" },
-  displacement: { code: "D", fill: "#5d4037", name: "Displacement" },
-  reception: { code: "R", fill: "#1565c0", name: "Reception" },
-  covert: { code: "?", fill: "#424242", name: "Covert (face down)" },
-  office: { code: "O", fill: "#6a1b9a", name: "Office" },
-  europeBan: { code: "EB", fill: "#37474f", name: "Europe Ban marker" },
-  leadership: { code: "L", fill: "#00695c", name: "Leadership" },
+  coercion: { code: "C", fill: "var(--chip-coercion)", name: "Coercion (like Terror)" },
+  stateHarm: { code: "SH", fill: "var(--chip-state-harm)", name: "State Harm" },
+  pkkHarm: { code: "PH", fill: "var(--chip-pkk-harm)", name: "PKK Harm" },
+  disputedHarm: { code: "DH", fill: "var(--chip-disputed-harm)", name: "Disputed Harm" },
+  displacement: { code: "D", fill: "var(--chip-displacement)", name: "Displacement" },
+  reception: { code: "R", fill: "var(--chip-reception)", name: "Reception" },
+  covert: { code: "?", fill: "var(--chip-covert)", name: "Covert (face down)" },
+  office: { code: "O", fill: "var(--chip-office)", name: "Office" },
+  europeBan: { code: "EB", fill: "var(--chip-europe-ban)", name: "Europe Ban marker" },
+  leadership: { code: "L", fill: "var(--chip-leadership)", name: "Leadership" },
 };
 
 /** The view with every hidden (face-down) marker removed: the hide toggle (08 s3.1 item 5, GAP-O01). */
@@ -22,7 +22,7 @@ export function withoutHidden(view: BoardView): BoardView {
 }
 
 export function chipOf(marker: string): { code: string; fill: string; name: string } {
-  return CHIP[marker] ?? { code: marker.slice(0, 2).toUpperCase(), fill: "#555", name: marker };
+  return CHIP[marker] ?? { code: marker.slice(0, 2).toUpperCase(), fill: "var(--chip-other)", name: marker };
 }
 
 const LEVEL: Readonly<Record<string, string>> = {
@@ -43,7 +43,7 @@ export function LevelMarker({ space, x, y }: { readonly space: SpaceView; readon
   return (
     <g aria-label={label}>
       <rect x={x - w / 2} y={y - 9} width={w} height={18} rx={2} fill={active ? fill : "var(--panel)"} stroke={fill} strokeWidth={2} />
-      <text x={x} y={y + 4} textAnchor="middle" className="level-marker" fill={active ? "#fff" : fill}>
+      <text x={x} y={y + 4} textAnchor="middle" className="level-marker" fill={active ? "var(--counter-on-color)" : fill}>
         {label}
       </text>
     </g>
@@ -61,7 +61,7 @@ export function MarkerChips({ markers, x, y }: { readonly markers: SpaceView["ma
         const side = m.side === "default" ? "" : ` ${m.side}`;
         return (
           <g key={`${m.marker}-${m.side}`} aria-label={`${chip.name}${side} ${String(m.count)}`}>
-            <circle cx={cx} cy={y} r={r} fill={chip.fill} stroke="#fff" strokeWidth={1.5} strokeDasharray={m.side === "old" ? "3 2" : undefined} />
+            <circle cx={cx} cy={y} r={r} fill={chip.fill} stroke="var(--counter-on-color)" strokeWidth={1.5} strokeDasharray={m.side === "old" ? "3 2" : undefined} />
             <text x={cx} y={y + 3.5} textAnchor="middle" className="chip-code">
               {chip.code}
             </text>

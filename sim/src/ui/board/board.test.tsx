@@ -453,6 +453,20 @@ describe("approved atlas board", () => {
     expect(rural?.querySelector("[aria-label='Neutral']")).not.toBeNull();
   });
 
+  it("takes every counter, chip and piece color from a token or the package faction color (47 s4)", () => {
+    const marked = boardView(kurdish.ruleset, kurdish.data, setMarkers(setMarkers(turnOf("pkk"), "sirnak", "coercion", 2), "hakkari", "office", 1));
+    const levels = { ...marked, spaces: marked.spaces.map(s => s.id === "sirnak" ? { ...s, level: 2, levelName: "activeSupport", control: "pkk" } : s.id === "hakkari" ? { ...s, level: -1, levelName: "passiveOpposition" } : s) };
+    const { container } = render(<Board view={levels} selected={[]} onSelect={vi.fn()} />);
+    const factionColors = new Set(levels.factions.map(f => f.color));
+    const paints = [...container.querySelectorAll("[data-info] [fill], [data-info] [stroke]")].flatMap(el => [el.getAttribute("fill"), el.getAttribute("stroke")]).filter((v): v is string => v !== null);
+    expect(paints.length).toBeGreaterThan(50);
+    expect(paints.filter(v => !v.startsWith("var(--") && v !== "none" && !factionColors.has(v))).toEqual([]);
+    const sirnak = container.querySelector("[data-info='sirnak'] [aria-label='Active Support'] .counter-face");
+    expect(sirnak?.getAttribute("fill")).toBe("var(--state)");
+    const hakkari = container.querySelector("[data-info='hakkari'] [aria-label='Passive Opposition'] .counter-face");
+    expect(hakkari?.getAttribute("fill")).toBe("var(--pkk-tint)");
+  });
+
   it("spaces two-line names wider than the 22 px label line box (about 25.3 units)", () => {
     const { container } = render(<Board view={view} selected={[]} onSelect={vi.fn()} />);
     for (const id of ["diyarbakir-rural", "western-cities"]) {
