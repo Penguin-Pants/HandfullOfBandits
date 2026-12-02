@@ -253,6 +253,7 @@ function renderPane(c){
 function setSave(t){$('#save').textContent=t}
 async function write(id,o){
   if(nt[id]){clearTimeout(nt[id].t);if(o!==null)o={...o,note:nt[id].v};delete nt[id]}
+  if(o&&o.tomb){o={...o};delete o.tomb}
   if(o===null&&local)ov[id]={tomb:true,ts:Date.now()};else if(o===null)delete ov[id];else ov[id]=o;apply();
   if(local){if(o)o.ts=Date.now();try{localStorage.setItem('deckReview',JSON.stringify(ov));setSave('Saved in this browser')}catch{setSave('Not saved')}return}
   if(!db){queued.add(id);setSave('Storage starting: change held');return}setSave('Saving…');
