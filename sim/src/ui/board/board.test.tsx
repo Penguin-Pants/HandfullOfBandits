@@ -467,6 +467,14 @@ describe("approved atlas board", () => {
     expect(hakkari?.getAttribute("fill")).toBe("var(--pkk-tint)");
   });
 
+  it("upper-cases Turkish names by Turkish rules and English words by English rules (DEC-91)", () => {
+    const { container } = render(<Board view={view} selected={[]} onSelect={vi.fn()} />);
+    const shown = [...container.querySelectorAll(".atlas-label")].map(t => t.textContent.toLocaleUpperCase(t.getAttribute("lang") ?? "und"));
+    for (const name of ["SİİRT", "BİTLİS", "HAKKARİ", "MARDİN", "DİYARBAKIR", "AĞRI-IĞDIR", "ŞIRNAK", "ŞANLIURFA", "ELAZIĞ", "TUNCELİ", "HINTERLAND", "IRAN", "WESTERN", "CITIES", "SYRIA-BEKAA"]) expect(shown).toContain(name);
+    expect(shown).not.toContain("İRAN");
+    expect(shown).not.toContain("HİNTERLAND");
+  });
+
   it("spaces two-line names wider than the 22 px label line box (about 25.3 units)", () => {
     const { container } = render(<Board view={view} selected={[]} onSelect={vi.fn()} />);
     for (const id of ["diyarbakir-rural", "western-cities"]) {
