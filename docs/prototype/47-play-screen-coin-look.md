@@ -19,7 +19,7 @@
 | 1 Map | Keep the terrain and sprites. Add upper-case name style only if the owner wants it (phase 4). Do not shrink names. |
 | 2 Pieces | Keep the painted-wood sprites. Record the decision, because DEC-29 still says flat SVG. |
 | 3 Cards | Build the ink-header card frame with owner-colored side bars (phase 2). |
-| 4 Tracks | Restyle the strip and the victory track in place. Do not add height (phase 3). |
+| 4 Tracks | Restyle the strip tiles in place. Do not add height. Do not restyle the victory track scale: it is crowded and not needed (phase 3). |
 | 5 Overlays | Ink title bar and a short action ID in History (phase 1). |
 | 6 Dark mode | Do not build. Update spec 08 so it matches DEC-87. |
 | 7 Risks | Strip height, label size and a 4-times-repeated cascade in `styles.css`. Details in section 9. |
@@ -81,7 +81,7 @@ Two State reds exist. The board and sprites use `#bd1f2c`. The COIN token `#c628
 
 1. **Spec drift.** DEC-29 and spec 08 s4.2 say flat SVG icons. The code draws painted-wood PNG sprites for State and PKK pieces (`PieceIcon.tsx`, 7 files in `sim/dist/ui/pieces`, 152 KB). Other factions keep the flat shape. No DEC records the sprites. Finding F3: draft DEC-89 in section 12.
 2. **Cubes and discs.** The sprites already are cubes (Troops, Police), a cylinder (Village Guards), discs (Bases) and an octagon (Guerrillas). This matches COIN practice.
-3. **Colour-blind safety.** WCAG luminance ratio of State `#bd1f2c` to PKK `#26734e` is 1.07, so lightness does not separate them. Four other cues do: piece shape, the letters T, P and G, the text plates "State" and "PKK", and the Support or Opposition words on counters. A crude deuteranopia filter (mockup 5) shows the map still reads. The filter is not a verified color model. A proper simulator run is open.
+3. **Colour-blind safety.** WCAG luminance ratio of State `#bd1f2c` to PKK `#26734e` is 1.07, so lightness does not separate them. Four other cues do: piece shape, the letters T, P and G, the text plates "State" and "PKK", and the Support or Opposition words on counters. No colour-blind simulation was run. A proper simulator check is open.
 4. **Option.** Darken the PKK green or lighten the State red to add a lightness gap. This touches the sprites and the faction colors in the package, so it needs an owner decision.
 
 **Recommendation.** Keep the sprites. Add ink-bordered flat SVG only if a new faction needs one. Run a proper colour-blind check before phase 4.
@@ -118,7 +118,7 @@ At 311 px a line holds about 34 characters. The longest side needs 7 lines. Keep
 **Proposal (mockup 2).**
 
 1. Ink frame and hard shadow on each tile. Oswald caps labels. IBM Plex Mono figures.
-2. Victory track: square cells with ink borders, brass fill on every fifth cell, square score markers with ink borders.
+2. Victory track: leave the scale as is. It draws 51 cells in about 1,100 px, so digits touch and flag labels collide, before and after any restyle. The closed summary (State 21/49, PKK 6/32) holds the same facts. Owner decision: keep the disclosure or remove it.
 3. Eligibility boxes: ink frame, cylinder in faction color, closed boxes hatched in ink instead of tan.
 
 **Constraint.** Strip height must stay at 47 px or less (section 3). Use `box-sizing`, `line-height` 1 and inset shadows. Do not add borders that add height.
@@ -191,7 +191,7 @@ Size: XS under 3 files, S 3 to 5, M 6 to 10, L more. No time estimates.
 |---|---|---|---|---|---|
 | 1 Overlays | Ink title bar, hard shadow, short History ID, dialog and notes frame | `styles.css`, `history/HistoryDrawer.tsx` | S | History test: button text `A2`, tooltip full ID | Low. Check "Help opens below the menu bar" |
 | 2 Card frame | Ink header, owner bars, Pivotal and Active cards | `event/EventPanel.tsx`, `pivotal/PivotalPanel.tsx`, `cards/ActiveCards.tsx`, `styles.css` | M | Owner attribute on each side. Long-card height test at 360 px | Medium. Side panel width and scroll at 1366 px |
-| 3 Track strip | Tile frames, victory cells, eligibility hatching | `status/TrackCard.tsx`, `status/StatusBar.tsx`, `status/ScoreTrack.tsx`, `faction/EligibilityTrack.tsx`, `styles.css` | M | Strip height assertion at 47 px or less | High. Map only ratio at 1366 px. Run after every edit |
+| 3 Track strip | Tile frames, eligibility hatching | `status/TrackCard.tsx`, `status/StatusBar.tsx`, `status/ScoreTrack.tsx`, `faction/EligibilityTrack.tsx`, `styles.css` | M | Strip height assertion at 47 px or less | High. Map only ratio at 1366 px. Run after every edit |
 | 4 Map names and tokens | Upper-case names, ink counters, hardcoded colors to tokens, merge repeated rules | `board/Atlas.tsx`, `board/markers.tsx`, `board/PieceIcon.tsx`, `styles.css` | M | Name collision test with upper case. Token assertion in place of hex checks | High. Overlap, containment, "readable names" and dense-state checks |
 | 5 Dark mode | Not recommended | n/a | L | n/a | n/a |
 
@@ -228,7 +228,7 @@ The log ends at DEC-88. The drafts below use the next free numbers. The owner ma
 | Spec 08 s1 item 7 and DEC-87 disagree on dark mode | F3 | Draft DEC-92 |
 | Two State reds (`#bd1f2c`, `#c62828`) | F3 | Pick one token in phase 4 |
 | 3.9 MB and 3.5 MB PNG files | F3 | Out of scope. Convert like the other city art |
-| Colour-blind result rests on a crude filter | Unverified risk | Run a real simulator before phase 4 |
+| Colour-blind check not done | Unverified risk | Run a real simulator before phase 4 |
 | Frame rate | Not measured | Measure only if a map filter is proposed |
 
 ## 14. Next step
