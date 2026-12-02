@@ -3,7 +3,8 @@ import type { PackageSummary } from "../api.ts";
 
 export function PackageCheck({ pkg, onBack }: { readonly pkg: PackageSummary; readonly onBack: () => void }) {
   return (
-    <div className="screen">
+    <div className="screen coin-theme">
+      <h1 className="coin-title">Package check</h1>
       <div className="row">
         <button type="button" onClick={onBack}>
           Back

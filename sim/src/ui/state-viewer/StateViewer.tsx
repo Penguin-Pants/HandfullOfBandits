@@ -33,7 +33,7 @@ export function StateViewer({ api, sessionId, before, after, onBack }: StateView
   }, [api, sessionId, hash, reload]);
   const detail = view?.spaces.find((s) => s.id === selected);
   return (
-    <div className="screen" aria-label="State viewer">
+    <div className="screen coin-theme" aria-label="State viewer">
       <div className="row">
         <button type="button" onClick={onBack}>
           Back

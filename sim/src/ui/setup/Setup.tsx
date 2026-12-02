@@ -176,7 +176,7 @@ export function Setup({ api, pkg, scenarioId, onBack }: SetupProps) {
     });
   };
 
-  if (setup === null) return <div className="screen"><p>Loading setup…</p>{message !== null && <p className="bad">{message.text}</p>}</div>;
+  if (setup === null) return <div className="screen coin-theme"><p>Loading setup…</p>{message !== null && <p className="bad">{message.text}</p>}</div>;
   const issues = check?.issues ?? [];
   const pieceIds = setup.pieces.map((p) => p.id);
   const at = (row: string): PackageIssue[] => issues.filter((i) => rowOf(i, pieceIds) === row);
@@ -189,7 +189,7 @@ export function Setup({ api, pkg, scenarioId, onBack }: SetupProps) {
   const errors = issues.filter((i) => i.level === "error").length;
 
   return (
-    <div className="screen">
+    <div className="screen coin-theme">
       <section className="panel" aria-label="Setup editor">
         <div className="row">
           <button type="button" onClick={onBack}>Back to Home</button>
