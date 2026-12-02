@@ -133,7 +133,7 @@ dialog::backdrop{background:rgba(10,15,12,.55)}
       <button type="button" id="next" aria-label="Next card">Next →</button>
     </div>
     <div class="kbd"><kbd>←</kbd><kbd>→</kbd> move · <kbd>A</kbd> approve · <kbd>E</kbd> edit · <kbd>R</kbd> reject · <kbd>O</kbd> original · <kbd>C</kbd> compare · <kbd>N</kbd> note</div>
-    <label class="note"><span class="kbd">Review note (saved with the card)</span><textarea id="note" placeholder="Why approve, reject or change this card"></textarea></label>
+    <label class="note"><span class="kbd">Review note (saved with the card)</span><textarea id="note" disabled placeholder="Why approve, reject or change this card"></textarea></label>
   </section>
   <aside>
     <div class="tabs" role="tablist">
@@ -166,7 +166,9 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CLS={hist:'Mandatory historical correction',mech:'Mandatory mechanical correction','hist-rec':'Recommended historical improvement','game-rec':'Recommended gameplay improvement',edit:'Optional editorial improvement',design:'Design change'};
 const CAMPS=['All','C1','C2','C3','C4','C5','Pivotal'];
-const queued=new Set(),nt={};let base=[],ov={},db=null,local=false,cur=null,view='prop',tab='logic',camp='All',filtered=[],pending=null;
+const queued=new Set(),nt={};let ready=false;
+function gate(){if(ready)return true;setSave('Loading saved reviews…');return false}
+function setReady(){if(ready)return;ready=true;$('#note').disabled=false}let base=[],ov={},db=null,local=false,cur=null,view='prop',tab='logic',camp='All',filtered=[],pending=null;
 const stCol={approved:'var(--ok)',edited:'var(--ed)',rejected:'var(--no)',deleted:'var(--del)'};
 
 function merged(){
@@ -260,10 +262,10 @@ async function write(id,o){
   try{ if(o===null)await db.collection('reviews').doc(id).delete(); else await db.collection('reviews').doc(id).set({...o,ts:Date.now()});setSave('Saved')}
   catch(e){setSave(e&&e.code==='invalid_argument'?'Read-only: you cannot save here':'Save failed: '+(e&&e.code||'error'))}
 }
-function setStatus(st){const c=filtered.find(x=>x.id===cur);if(!c)return;const o={...(ov[c.id]||{})};o.status=o.status===st&&st!=='edited'?'pending':st;write(c.id,o)}
+function setStatus(st){if(!gate())return;const c=filtered.find(x=>x.id===cur);if(!c)return;const o={...(ov[c.id]||{})};o.status=o.status===st&&st!=='edited'?'pending':st;write(c.id,o)}
 function move(d){if(!filtered.length)return;const i=filtered.findIndex(c=>c.id===cur);cur=filtered[(i+d+filtered.length)%filtered.length].id;renderList();renderCard()}
 /* editor */
-function openEditor(isNew){
+function openEditor(isNew){if(!gate())return;
   const f=$('#form'),c=filtered.find(x=>x.id===cur);
   $('#fTitle').textContent=isNew?'New card':'Edit '+(c?.id||'');
   if(isNew){const used=new Set([...base.map(b=>b.id),...Object.keys(ov)]);let n=110;while(used.has('DK-'+n))n++;
@@ -283,17 +285,17 @@ $('#form').flavor.addEventListener('input',wc);
 $('#fCancel').onclick=()=>$('#dlg').close();
 function ask(msg,sub,fn){$('#cMsg').textContent=msg;$('#cSub').textContent=sub;pending=fn;$('#confirm').showModal()}
 $('#cNo').onclick=()=>$('#confirm').close();$('#cYes').onclick=()=>{$('#confirm').close();pending&&pending()};
-$('#aDel').onclick=()=>{const c=filtered.find(x=>x.id===cur);if(!c)return;
+$('#aDel').onclick=()=>{if(!gate())return;const c=filtered.find(x=>x.id===cur);if(!c)return;
   if(c.origin==='added')ask('Delete '+c.id+'?','This card was added here. Deleting removes it for good.',()=>{move(1);write(c.id,null)});
   else if(c.st==='deleted')write(c.id,{...(ov[c.id]||{}),status:'pending'});
   else ask('Mark '+c.id+' for deletion?','The card stays in the list as a deletion proposal. Restore it any time.',()=>write(c.id,{...(ov[c.id]||{}),status:'deleted'}))};
-$('#aReset').onclick=()=>{const c=filtered.find(x=>x.id===cur);if(!c||c.origin==='added')return;
+$('#aReset').onclick=()=>{if(!gate())return;const c=filtered.find(x=>x.id===cur);if(!c||c.origin==='added')return;
   ask('Reset '+c.id+'?','Clears your status, edits and note for this card.',()=>write(c.id,null))};
 $('#aOk').onclick=()=>setStatus('approved');$('#aNo').onclick=()=>setStatus('rejected');$('#aEd').onclick=()=>openEditor(false);
 $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);$('#addBtn').onclick=()=>openEditor(true);
 function saveNote(id,v){delete nt[id];if((ov[id]?.note||'')!==v)write(id,{...(ov[id]||{}),note:v})}
 function flushNotes(){for(const[id,p]of Object.entries(nt)){clearTimeout(p.t);saveNote(id,p.v)}}
-$('#note').addEventListener('input',e=>{const id=cur,v=e.target.value;if(!id)return;if(nt[id])clearTimeout(nt[id].t);nt[id]={v,t:setTimeout(()=>saveNote(id,v),700)}});
+$('#note').addEventListener('input',e=>{const id=cur,v=e.target.value;if(!id)return;setSave('Note not saved yet');if(nt[id])clearTimeout(nt[id].t);nt[id]={v,t:setTimeout(()=>saveNote(id,v),700)}});
 $('#list').addEventListener('click',e=>{const it=e.target.closest('.item');if(it){cur=it.dataset.id;renderList();renderCard()}});
 $('#list').addEventListener('keydown',e=>{if(e.key==='Enter'){const it=e.target.closest('.item');if(it){cur=it.dataset.id;renderList();renderCard()}}});
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{view=b.dataset.v;renderCard()});
@@ -308,6 +310,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='a')setStatus('approved');else if(k==='r')setStatus('rejected');else if(k==='e'){e.preventDefault();openEditor(false)}
   else if(k==='o'){view=view==='orig'?'prop':'orig';renderCard()}else if(k==='c'){view=view==='both'?'prop':'both';renderCard()}
   else if(k==='n'){e.preventDefault();$('#note').focus()}else if(e.key==='/'){e.preventDefault();$('#q').focus()}});
+addEventListener('pagehide',flushNotes);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushNotes()});
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!==cur){cur=id;camp='All';renderCamps();apply()}});
 /* export */
 function exportData(){flushNotes();const all=merged();return JSON.stringify({exported:new Date().toISOString(),
@@ -322,7 +325,7 @@ cur=location.hash.slice(1)||null;
 fetch('cards.json').then(r=>r.json()).then(d=>{base=d;
   const ds=[...new Set(d.map(c=>c.disp))];$('#fDisp').innerHTML+=ds.map(x=>`<option>${esc(x)}</option>`).join('');apply()})
  .catch(()=>{$('#table').innerHTML='<p class="empty" style="color:#dfe6e1">The deck data could not load.</p>'});
-function fallback(){local=true;const mem={...ov};try{ov=JSON.parse(localStorage.getItem('deckReview')||'{}')}catch{ov={}}
+function fallback(){local=true;setReady();const mem={...ov};try{ov=JSON.parse(localStorage.getItem('deckReview')||'{}')}catch{ov={}}
   for(const id of queued){if(id in mem)ov[id]=mem[id];else delete ov[id]}queued.clear();try{localStorage.setItem('deckReview',JSON.stringify(ov))}catch{}
   $('#warn').innerHTML='<div class="warn">Shared storage is not available. Reviews save in this browser only; use Copy JSON to keep them.</div>';setSave('Browser only');apply()}
 (async()=>{let to=setTimeout(()=>{if(!db)fallback()},10000);
@@ -340,7 +343,7 @@ function fallback(){local=true;const mem={...ov};try{ov=JSON.parse(localStorage.
       if(o.tomb){if(r.exists&&(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).delete()}else if(!r.exists||(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}
       try{localStorage.removeItem('deckReview')}catch{}}
     catch(e){local=true;fallback();return}}
-  db.collection('reviews').onSnapshot(s=>{clearTimeout(to);const o={};s.docs.forEach(d=>{o[d.id]=d.data()});ov=o;
+  db.collection('reviews').onSnapshot(s=>{clearTimeout(to);const o={};s.docs.forEach(d=>{o[d.id]=d.data()});ov=o;if(!s.metadata.fromCache)setReady();
     setSave(s.metadata.fromCache?'Syncing…':'Saved');apply()},e=>{clearTimeout(to);setSave('Storage error: '+(e&&e.code||''));});
 })();
 }
