@@ -312,6 +312,15 @@ describe("Resources and politics card (UC-7)", () => {
     expect(screen.getByLabelText("Legitimacy").querySelector("summary")?.textContent).toBe("Legitimacy10");
   });
 
+  it("marks numeric values as figures and leaves word values as words (47 s7)", () => {
+    render(<TrackCard view={view} />);
+    expect(screen.getByLabelText("Legitimacy").querySelector("summary b")?.className).toBe("track-figure");
+    expect(screen.getByLabelText("State Resources").querySelector("summary b")?.className).toBe("track-figure");
+    const er = screen.getByRole("group", { name: "Emergency Rule" }).querySelector(".track-summary b");
+    expect(er?.textContent).toBe("Martial Law");
+    expect(er?.className).toBe("");
+  });
+
   it("lists the tracks that have no place on the map, none of the ones drawn on a map box", () => {
     render(<TrackCard view={view} />);
     const card = screen.getByLabelText("Resources and politics");
