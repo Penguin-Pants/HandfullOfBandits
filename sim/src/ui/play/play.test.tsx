@@ -343,3 +343,13 @@ describe("Play first card and Undo (UI simplification)", () => {
     expect(undo).not.toHaveBeenCalled();
   });
 });
+
+describe("Play theme", () => {
+  it("uses the COIN play theme and the COIN menu bar", async () => {
+    const session = vi.fn(() => Promise.resolve({ session: { name: "t", status: "active" } as SessionRow, head: head("S-A3", "DK-012", "state") }));
+    render(<Play api={mockApi({ session, legal: vi.fn(() => Promise.resolve(legalFor("state"))), history: played })} sessionId="S" />);
+    await screen.findByLabelText("Current card DK-012");
+    expect(document.querySelector(".play-screen")?.classList.contains("coin-play")).toBe(true);
+    expect(screen.getByRole("menubar").classList.contains("menubar-coin")).toBe(true);
+  });
+});

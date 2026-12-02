@@ -538,16 +538,17 @@ body:has(.play-screen) .tip {font-size:16px;}
 .menu [role="separator"] {border-top:1px solid #d8ccb2; margin:4px 0;}
 .menubar-status {margin-left:auto; min-width:0;}
 /* COIN-style menu bar for the non-Play screens (DEC-85). Play keeps the plain bar. */
-.menubar-coin { background: #1c1a16; color: #ece4cf; border-bottom: 4px solid #a8782a; min-height: 44px; padding: 0 1rem; }
-.menubar-coin .menubar-menu > button { font: 600 .9rem Oswald, "Arial Narrow", Impact, sans-serif; letter-spacing: .16em; text-transform: uppercase; border-radius: 0; min-height: 40px; }
+.menubar-coin { background: #1c1a16; color: #ece4cf; border-bottom: 4px solid #a8782a; min-height: 40px; padding: 0 1rem; }
+.menubar-coin .menubar-menu > button { font: 600 1rem Oswald, "Arial Narrow", Impact, sans-serif; letter-spacing: .16em; text-transform: uppercase; border-radius: 0; min-height: 36px; }
 .menubar-coin .menubar-menu > button[aria-expanded="true"], .menubar-coin .menubar-menu > button:hover { background: #a8782a; color: #14110b; }
 .menubar-coin .menu { top: 100%; background: #f6f0df; color: #1c1a16; border: 2px solid #1c1a16; border-radius: 0; box-shadow: 5px 5px 0 #1c1a16; }
 .menubar-coin .menu > button { font-family: "Source Serif 4", Georgia, serif; }
 .menubar-coin .menu > button:hover, .menubar-coin .menu > button:focus-visible { background: #ece4cf; box-shadow: inset 4px 0 0 #a8782a; }
-.menubar-coin .menu kbd { font: 500 .8rem "IBM Plex Mono", ui-monospace, monospace; color: #5d574a; }
+.menubar-coin .menu kbd { font: 500 1rem "IBM Plex Mono", ui-monospace, monospace; color: #5d574a; }
 .menubar-coin .menu [role="separator"] { border-top-color: #1c1a16; }
 .menubar-coin button:focus-visible { outline: 3px solid #d8b36a; outline-offset: -3px; }
-.menubar-title { font: 600 .85rem Oswald, "Arial Narrow", Impact, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.menubar-coin .status-line .chip.acting { background: #a8782a; color: #14110b; }
+.menubar-title { font: 600 1rem Oswald, "Arial Narrow", Impact, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
 .status-line {display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:2px 14px; font-size:16px;}
 .status-line .chip.acting {background:#315e73; color:#fff; border:0; font-size:16px;}
 .status-line .score-details {position:relative; color:inherit; font-size:16px;}
@@ -637,8 +638,10 @@ body:has(.play-screen) .tip {font-size:16px;}
 @font-face { font-family: "Source Serif 4"; font-weight: 700; font-display: swap; src: url("./home/fonts/source-serif-4-700.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("./home/fonts/ibm-plex-mono-500.woff2") format("woff2"); }
 /* Shared COIN theme: Campaign home, Review and Metrics (DEC-85, DEC-86). Add .coin-theme to a screen root to use it. */
-:root:has(.coin-theme), body:has(.coin-theme) { background: #ece4cf; }
-.coin-theme {
+html:has(.coin-theme), html:has(.coin-play), body:has(.coin-theme), body:has(.coin-play) { background: #ece4cf; }
+.coin-theme, .coin-play {
+  --cell: #f5f1e6; --cell-line: #b3ab9d; --abroad: #e9e6de; --inset: #e8e6df; --border: #4a4a44; --token-line: #00000055;
+  --track-five: #ece8dc; --good: #2e7d32; --changed: #f2a900;
   --bg: #ece4cf; --fg: #1c1a16; --muted: #5d574a; --line: #1c1a16; --panel: #f6f0df; --accent: #8a5f1c; --bad: #a4202c;
   --brass: #a8782a; --ink: #1c1a16; --head: Oswald, "Arial Narrow", Impact, sans-serif; --serif: "Source Serif 4", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -656,14 +659,21 @@ body:has(.play-screen) .tip {font-size:16px;}
 .coin-theme button:focus-visible, .coin-theme a:focus-visible, .coin-theme summary:focus-visible,
 .coin-theme select:focus-visible, .coin-theme input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .coin-theme summary { cursor: pointer; font-weight: 650; }
+.coin-play { --line: #9c927a; }
+.coin-play h2, .coin-play h3 { font-family: var(--head); text-transform: uppercase; letter-spacing: .1em; }
+.coin-play .panel { border: 2px solid var(--ink); border-radius: 0; }
+.coin-play button { border-radius: 0; border-color: var(--ink); font-family: var(--head); letter-spacing: .05em; text-transform: uppercase; }
+.coin-play button.primary, .coin-play button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.coin-play input, .coin-play select, .coin-play textarea { border-radius: 0; border-color: var(--ink); }
+.coin-theme .panel { border: 2px solid var(--ink); border-radius: 0; background: var(--panel); }
 .coin-title { border-bottom: 3px double var(--ink); padding-bottom: .4rem; }
 .coin-theme .row { gap: .6rem 1rem; }
 .coin-theme table { border: 2px solid var(--ink); background: var(--panel); }
-.coin-theme thead th { background: var(--ink); color: #ece4cf; font: 600 .8rem var(--head); letter-spacing: .12em; text-transform: uppercase; border-bottom: 0; }
+.coin-theme thead th { background: var(--ink); color: #ece4cf; font: 600 1rem var(--head); letter-spacing: .12em; text-transform: uppercase; border-bottom: 0; }
 .coin-theme thead tr + tr th { background: #3a362d; }
 .coin-theme th, .coin-theme td { border-bottom: 1px solid #1c1a1626; }
 .coin-theme tbody tr:nth-child(even) { background: #ece4cf80; }
-.coin-theme.metrics td { font: 500 .85rem var(--mono); }
+.coin-theme.metrics td { font: 500 1rem var(--mono); }
 .campaign-nav, .campaign-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .campaign-nav { gap: 0; border: 2px solid var(--ink); width: max-content; max-width: 100%; }
 .campaign-nav button { border: 0; border-right: 2px solid var(--ink); background: transparent; }
@@ -688,8 +698,8 @@ body:has(.play-screen) .tip {font-size:16px;}
 }
 .campaign-hero > div { display: grid; gap: .75rem; justify-items: start; max-width: min(38rem, 62%); }
 .campaign-hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: 1; }
-.campaign-kicker { font: 600 .9rem var(--head); letter-spacing: .3em; text-transform: uppercase; color: #d8b36a; }
-.campaign-strip { position: absolute; inset: 0 0 auto 0; display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; background: #0c1a1bcc; font: 500 .78rem var(--mono); letter-spacing: .05em; }
+.campaign-kicker { font: 600 1rem var(--head); letter-spacing: .3em; text-transform: uppercase; color: #d8b36a; }
+.campaign-strip { position: absolute; inset: 0 0 auto 0; display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; background: #0c1a1bcc; font: 500 1rem var(--mono); letter-spacing: .05em; }
 .campaign-strip li { padding: .5rem 1rem; border-right: 1px solid #ffffff33; }
 .fan-mark { max-width: 100%; height: auto; }
 .campaign-screen .campaign-primary { background: var(--brass); border-color: var(--brass); color: #14110b; font-weight: 700; }
@@ -702,10 +712,10 @@ body:has(.play-screen) .tip {font-size:16px;}
 .campaign-card-state h2 { background: #c62828; }
 .campaign-card-pkk h2 { background: #2e7d32; }
 .campaign-card > div { display: grid; gap: .5rem; padding: .9rem; justify-items: start; }
-.campaign-mono { font: 500 .85rem var(--mono); color: var(--muted); }
+.campaign-mono { font: 500 1rem var(--mono); color: var(--muted); }
 .campaign-scenarios { display: grid; gap: .7rem; }
 .campaign-scenarios > h2 { border-bottom: 3px double var(--ink); padding-bottom: .3rem; }
-.campaign-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; border-top: 3px solid var(--ink); padding-top: .7rem; font: 500 .8rem var(--mono); color: var(--muted); }
+.campaign-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; border-top: 3px solid var(--ink); padding-top: .7rem; font: 500 1rem var(--mono); color: var(--muted); }
 .campaign-panel, .campaign-fields { display: grid; align-content: start; gap: .65rem; min-width: 0; }
 .campaign-panel { padding: clamp(.85rem, 3vw, 1.5rem); border: 2px solid var(--ink); border-radius: 0; }
 .campaign-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; align-items: start; }
@@ -723,7 +733,7 @@ body:has(.play-screen) .tip {font-size:16px;}
 .campaign-records button { display: grid; gap: .15rem; }
 .campaign-records button[aria-pressed="true"] { background: #27494f; color: #fff; }
 .campaign-records button[aria-pressed="true"] span { color: #dae9e6; }
-.campaign-records span { color: var(--muted); font-size: .85rem; }
+.campaign-records span { color: var(--muted); font-size: 1rem; }
 .campaign-summary { margin: 0; display: grid; gap: .35rem; }
 .campaign-summary > div { display: grid; grid-template-columns: minmax(5rem, 13rem) minmax(0, 1fr); gap: .5rem; padding: .35rem 0; border-bottom: 1px solid var(--line); }
 .campaign-summary dd { margin: 0; overflow-wrap: anywhere; }

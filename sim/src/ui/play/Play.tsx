@@ -520,8 +520,8 @@ function SessionPlay({ api, sessionId, screens = [], onExit, onOpenState }: Play
   // the side panel with the game actions. Help, History and End session overlay. Map only (M)
   // hides the side panel and the forces.
   return (
-    <div className={`screen play-screen${mapOnly || reviewStep !== undefined ? " map-only" : ""}${reviewStep === undefined ? "" : " reviewing"}`}>
-      <MenuBar menus={menus} status={<StatusBar view={view} />} />
+    <div className={`screen play-screen coin-play${mapOnly || reviewStep !== undefined ? " map-only" : ""}${reviewStep === undefined ? "" : " reviewing"}`}>
+      <MenuBar theme="coin" menus={menus} status={<StatusBar view={view} />} />
       {fullscreen.message !== null && <p className="fullscreen-message" role="status">{fullscreen.message}</p>}
       {showHelp && (
         <div className="overlay">

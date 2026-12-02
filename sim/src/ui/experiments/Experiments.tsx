@@ -48,8 +48,8 @@ export function Experiments({ api, onOpen }: { readonly api: Api; readonly onOpe
   const games = detail === null ? [] : detail.games.filter((g) => !reviewOnly || g.review);
 
   return (
-    <div className="screen experiments" aria-label="Experiment reports">
-      <h2>Experiment reports</h2>
+    <div className="screen experiments coin-theme" aria-label="Experiment reports">
+      <h1 className="coin-title">Experiment reports</h1>
       {detail === null ? (
         <>
           <p className="muted">Runs under the experiment folder (HOB_EXPERIMENTS). Write a report with <code>sim experiment analyze &lt;run&gt;</code>.</p>
