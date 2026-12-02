@@ -19,6 +19,15 @@ describe("App menu bar", () => {
     expect(screen.queryByLabelText("Feedback review")).toBeNull();
   });
 
+  it("shows the app title and the COIN-style bar on non-Play screens", async () => {
+    render(<App api={mockApi()} />);
+    const bar = await screen.findByRole("menubar");
+    expect(bar.classList.contains("menubar-coin")).toBe(true);
+    expect(bar.textContent).toContain("A Handful of Bandits");
+    // The title lives in the bar only: Home has a single page heading with it.
+    expect(screen.getAllByText("A Handful of Bandits")).toHaveLength(2);
+  });
+
   it("F opens Feedback review, but not while typing in a field", async () => {
     render(<App api={mockApi()} />);
     const field = document.createElement("input");

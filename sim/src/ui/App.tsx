@@ -46,7 +46,7 @@ export function App({ api }: { readonly api: Api }) {
   ];
   return (
     <>
-      {screen.name !== "play" && <MenuBar menus={[{ label: "Game", items: screens }]} />}
+      {screen.name !== "play" && <MenuBar theme="coin" menus={[{ label: "Game", items: screens }]} status={<span className="menubar-title">A Handful of Bandits</span>} />}
       {screen.name === "home" && <Home key={homeVisit} api={api} {...(screen.view === undefined ? {} : { initialView: screen.view })} onOpen={(sessionId) => { setScreen({ name: "play", sessionId }); }} onCheck={(pkg) => { setScreen({ name: "check", pkg }); }} onSetup={(pkg, scenarioId) => { setScreen({ name: "setup", pkg, scenarioId }); }} />}
       {screen.name === "setup" && <Setup api={api} pkg={screen.pkg} scenarioId={screen.scenarioId} onBack={newGame} />}
       {screen.name === "check" && <PackageCheck pkg={screen.pkg} onBack={newGame} />}

@@ -20,7 +20,7 @@ export interface Menu {
 
 const ariaKeys = (shortcut: string): string => shortcut.replace(/^Ctrl\+/, "Control+");
 
-export function MenuBar({ menus, status }: { readonly menus: readonly Menu[]; readonly status?: ReactNode }) {
+export function MenuBar({ menus, status, theme }: { readonly menus: readonly Menu[]; readonly status?: ReactNode; readonly theme?: "coin" }) {
   const [open, setOpen] = useState<number | null>(null);
   const bar = useRef<HTMLDivElement>(null);
   const tops = useRef<(HTMLButtonElement | null)[]>([]);
@@ -89,7 +89,7 @@ export function MenuBar({ menus, status }: { readonly menus: readonly Menu[]; re
   };
 
   return (
-    <div ref={bar} className="menubar" role="menubar" aria-label="Menu bar">
+    <div ref={bar} className={theme === "coin" ? "menubar menubar-coin" : "menubar"} role="menubar" aria-label="Menu bar">
       {menus.map((menu, i) => (
         <div key={menu.label} className="menubar-menu">
           <button
