@@ -787,3 +787,20 @@ html:has(.coin-theme), html:has(.coin-play), body:has(.coin-theme), body:has(.co
 .coin-play .overlay h3 { border-bottom: 3px solid var(--brass); padding-bottom: 3px; }
 .coin-play .history-list > li { padding: 6px 0; border-bottom: 1px solid #1c1a1626; }
 .coin-play .history-id { font: 500 16px var(--mono); letter-spacing: 0; text-transform: none; background: #e4d8ba; border: 2px solid var(--ink); }
+
+/* Phase 2 of docs/prototype/47: COIN card frame for the current card, Pivotal window and Active cards (DEC-90 draft). */
+.play-screen.coin-play .card-face { padding: 0; border: 3px solid var(--ink); border-radius: 0; background: var(--panel); box-shadow: 4px 4px 0 var(--ink); }
+.play-screen.coin-play .card-face header { margin: 0; padding: 8px 12px 10px; background: var(--ink); color: var(--bg); border-bottom: 4px solid var(--brass); }
+.play-screen.coin-play .card-face header .muted { color: #d9c9a0; font-family: var(--head); text-transform: uppercase; letter-spacing: .12em; }
+.play-screen.coin-play .card-face header h3 { margin: 4px 0 0; color: #fff; }
+.play-screen.coin-play .card-face .card-id { padding: 0 7px; background: #d9b45f; color: var(--ink); font: 500 16px var(--mono); }
+.play-screen.coin-play .card-face > :not(header):not(.event-side):not(.pivotal-offer):not(ul) { margin-inline: 12px; }
+.play-screen.coin-play .card-face .card-prompt { margin-block: 10px 0; }
+.play-screen.coin-play .pivotal-offer > :not(header) { margin-inline: 12px; }
+.play-screen.coin-play .pivotal-offer { padding-bottom: 10px; }
+.play-screen.coin-play .active-cards ul { margin: 0; padding: 8px 12px 10px 28px; }
+/* Each side carries a bar in its owner's color. The side label and owner stay as text, so color is never the only cue. */
+.play-screen.coin-play .event-side { margin: 0; padding: 10px 12px; border-top: 0; border-left: 10px solid var(--muted); border-radius: 0; }
+.play-screen.coin-play .event-side[data-owner="state"] { border-left-color: var(--state); }
+.play-screen.coin-play .event-side[data-owner="pkk"] { border-left-color: var(--pkk); }
+.play-screen.coin-play .event-side em { font-family: var(--head); font-style: normal; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
