@@ -170,9 +170,9 @@ const queued=new Set(),nt={};let base=[],ov={},db=null,local=false,cur=null,view
 const stCol={approved:'var(--ok)',edited:'var(--ed)',rejected:'var(--no)',deleted:'var(--del)'};
 
 function merged(){
-  const out=base.map(b=>{const o=ov[b.id]||{};return{...b,st:o.status||'pending',note:o.note||'',edit:o.edit||null,
+  const out=base.map(b=>{const o=(ov[b.id]&&!ov[b.id].tomb)?ov[b.id]:{};return{...b,st:o.status||'pending',note:o.note||'',edit:o.edit||null,
     cur:{...b.prop,...(o.edit||{}),always:(o.edit&&'always' in o.edit)?o.edit.always:b.orig.always}}});
-  for(const[id,o]of Object.entries(ov)){ if(o.added&&!base.find(b=>b.id===id)){
+  for(const[id,o]of Object.entries(ov)){ if(o&&!o.tomb&&o.added&&!base.find(b=>b.id===id)){
     const e=o.edit||{};out.push({id,campaign:e.campaign||'C1',type:e.type||'event',date:e.date||'',origin:'added',orig:{title:'',u:'',s:''},
       prop:{},disp:'ADDED',conf:'',cat:'',score:null,hist:'Card added in the review app.',mech:'',strat:'',defects:[],action:'',refs:[],ru:'',rs:'',
       st:o.status||'pending',note:o.note||'',edit:e,cur:{title:e.title||id,u:e.u||'',s:e.s||'',flavor:e.flavor||'',always:e.always||''}})}}
@@ -253,7 +253,7 @@ function renderPane(c){
 function setSave(t){$('#save').textContent=t}
 async function write(id,o){
   if(nt[id]){clearTimeout(nt[id].t);if(o!==null)o={...o,note:nt[id].v};delete nt[id]}
-  if(o===null)delete ov[id];else ov[id]=o;apply();
+  if(o===null&&local)ov[id]={tomb:true,ts:Date.now()};else if(o===null)delete ov[id];else ov[id]=o;apply();
   if(local){if(o)o.ts=Date.now();try{localStorage.setItem('deckReview',JSON.stringify(ov));setSave('Saved in this browser')}catch{setSave('Not saved')}return}
   if(!db){queued.add(id);setSave('Storage starting: change held');return}setSave('Saving…');
   try{ if(o===null)await db.collection('reviews').doc(id).delete(); else await db.collection('reviews').doc(id).set({...o,ts:Date.now()});setSave('Saved')}
@@ -331,12 +331,12 @@ function fallback(){local=true;const mem={...ov};try{ov=JSON.parse(localStorage.
   if(!local){/* browser-only reviews from an earlier visit: copy the newer ones to shared storage */
     let saved={};try{saved=JSON.parse(localStorage.getItem('deckReview')||'{}')}catch{}
     let ok=true;for(const[id,o]of Object.entries(saved)){if(!o)continue;try{const r=await db.collection('reviews').doc(id).get();
-      if(!r.exists||(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}catch{ok=false}}
+      if(o.tomb){if(r.exists&&(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).delete()}else if(!r.exists||(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}catch{ok=false}}
     if(ok&&Object.keys(saved).length)try{localStorage.removeItem('deckReview')}catch{}}
   if(local){/* db arrived after the browser-only fallback: copy browser changes to shared storage, then switch */
     const pend={...ov};local=false;$('#warn').innerHTML='';setSave('Syncing browser changes…');
     try{for(const[id,o]of Object.entries(pend)){if(!o)continue;const r=await db.collection('reviews').doc(id).get();
-      if(!r.exists||(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}
+      if(o.tomb){if(r.exists&&(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).delete()}else if(!r.exists||(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}
       try{localStorage.removeItem('deckReview')}catch{}}
     catch(e){local=true;fallback();return}}
   db.collection('reviews').onSnapshot(s=>{clearTimeout(to);const o={};s.docs.forEach(d=>{o[d.id]=d.data()});ov=o;
