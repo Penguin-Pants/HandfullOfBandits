@@ -1,0 +1,41 @@
+/* PROTOTYPE ONLY: injected at run time to render the "after" mockups. Not repo code. */
+:root{--ink:#1c1a16;--brass:#a8782a;--parch:#ece4cf;--card:#f6f0df;--state:#bd1f2c;--pkk:#26734e}
+/* A. Card frame */
+section:has(> header[aria-label^="Current card"]){border:3px solid var(--ink)!important;padding:0!important;background:var(--card)!important;box-shadow:4px 4px 0 var(--ink)}
+header[aria-label^="Current card"]{background:var(--ink);color:var(--parch);padding:8px 12px 10px;border-bottom:4px solid var(--brass)}
+header[aria-label^="Current card"] .muted{color:#d9c9a0;font-family:Oswald;text-transform:uppercase;letter-spacing:.12em}
+header[aria-label^="Current card"] h3{color:#fff;margin:4px 0 0!important;font-size:22px;border:0!important;padding:0!important}
+header[aria-label^="Current card"] .card-id{font:500 16px "IBM Plex Mono";background:var(--brass);color:#fff;padding:0 7px}
+.event-side{margin:0!important;padding:10px 12px!important;border-top:0!important;border-left:10px solid #999;border-radius:0!important}
+.event-side.unshaded{border-left-color:var(--state);background:var(--card)}
+.event-side.shaded{border-left-color:var(--pkk);background:#e4d8ba!important}
+.event-side em{font-family:Oswald;font-style:normal;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+/* B. Track strip */
+.status-strip{background:#d9cba3!important;box-shadow:inset 0 -3px 0 var(--ink)}
+.track-card.expanded .track-summary{border:2px solid var(--ink)!important;border-radius:0!important;background:var(--card)!important;box-shadow:2px 2px 0 var(--ink)}
+.track-card.expanded .track-summary>span:not(.resource-faction){font:600 16px Oswald!important;text-transform:uppercase;letter-spacing:.12em;color:#5d574a}
+.track-summary b{font-family:"IBM Plex Mono"!important;font-weight:500;}
+.resource-faction{border-radius:0!important;border:2px solid var(--ink);font-family:Oswald;letter-spacing:.08em;text-transform:uppercase}
+.vt-cell{border-radius:0!important;border:1px solid var(--ink)!important;background:var(--card)!important;font-family:"IBM Plex Mono";color:var(--ink)!important}
+.vt-cell.five{background:var(--brass)!important;color:#fff!important}
+.vt-marker{border-radius:0!important;border:2px solid var(--ink);font-family:Oswald;letter-spacing:.06em;text-transform:uppercase}
+.vt-flag{outline:1px solid var(--ink)}
+.status-victory-scroll{background:#d9cba3;padding:6px 14px;box-shadow:inset 0 -3px 0 var(--ink)}
+/* C. Overlays */
+.overlay>section.panel{padding:0!important;border:3px solid var(--ink)!important;box-shadow:6px 6px 0 var(--ink)!important;background:var(--card)!important}
+.overlay>section.panel>.row:first-child{background:var(--ink);padding:8px 14px;margin:0}
+.overlay>section.panel>.row:first-child h2{color:var(--parch);margin:0}
+.overlay>section.panel>.row:first-child button{background:var(--parch)}
+.overlay>section.panel>:not(.row:first-child){margin-left:14px;margin-right:14px}
+.overlay h3{border-bottom:3px solid var(--brass);padding-bottom:3px;color:var(--ink)}
+.overlay ol>li button:first-child{font:500 16px "IBM Plex Mono";background:#e4d8ba;border:2px solid var(--ink)}
+.overlay ol>li{padding:6px 0;border-bottom:1px solid #1c1a1633}
+/* D. Map */
+.atlas-area{stroke:var(--ink);stroke-width:2.4px;vector-effect:non-scaling-stroke}
+.atlas-label{font-weight:700!important;letter-spacing:.06em!important;text-transform:uppercase;font-size:22px!important;stroke:#f6f0df!important;stroke-width:5px!important}
+.atlas-counter .counter-face{stroke:var(--ink);stroke-width:1.6px}
+.atlas-population rect{stroke:var(--ink)!important;stroke-width:1.6px!important}
+.track-card.expanded .track-summary{box-sizing:border-box;min-height:44px;padding-block:0!important;gap:0!important}
+.track-card.expanded .track-summary>span{line-height:1!important;font-size:16px!important}
+.track-summary b{line-height:1!important}
+.track-card.expanded .track-summary:has(.resource-faction){gap:8px!important}
