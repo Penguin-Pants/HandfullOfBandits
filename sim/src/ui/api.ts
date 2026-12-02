@@ -11,6 +11,7 @@ import type { ReviewRow } from "../server/review.ts";
 import type { Cell as MetricsCell, MetricsTable } from "../export/metrics.ts";
 import type { ActionRow } from "../store/repos/actions.ts";
 import type { LogEntryRow } from "../store/repos/log-entries.ts";
+import type { RulesBook } from "../server/rules-book.ts";
 import type { AnyCommand, CommandValidation, GameState, Question, RuleLookup, ValidationResult, Violation } from "../server/api-types.ts";
 import type { ActionForm, FormField } from "../server/forms.ts";
 import type { UiFocus } from "../annotate/types.ts";
@@ -22,6 +23,7 @@ export type { SetupBase, SetupChange, VariantCheck, VariantSummary };
 export type { HistoryEntry, MetricsCell, MetricsTable, ReviewRow, RuleLookup };
 export type { AnnotationRow, BoardView, CategoryRow, ForceView, Head, PackageSummary, PieceView, SessionRow, SpaceView };
 export type { BotReview, BotReviewStep };
+export type { RulesBook };
 
 /** One reviewed candidate of a bot decision (cli/seat.ts `ReviewedCandidate`). */
 export interface BotCandidate {
@@ -154,6 +156,8 @@ export const metricsQuery = (sessionIds: readonly string[]): string => (sessionI
 
 export const api = {
   packages: () => call<PackageSummary[]>("GET", "/packages"),
+  /** Rules text and faction pieces for the Rules screen (DEC-89). */
+  rulesBook: () => call<RulesBook>("GET", "/rules-book"),
   sessions: () => call<SessionRow[]>("GET", "/sessions"),
   clearGameLog: (id: string) => call<{ removed: number }>("DELETE", `/sessions/${encodeURIComponent(id)}/log`),
   deleteGame: (id: string) => call<{ deleted: boolean }>("DELETE", `/sessions/${encodeURIComponent(id)}`),

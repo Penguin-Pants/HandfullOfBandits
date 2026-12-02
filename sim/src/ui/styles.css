@@ -85,9 +85,9 @@ th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 4px 8p
 .map { width: 100%; height: auto; display: block; background: var(--abroad); border-radius: 8px; }
 .map-space { cursor: pointer; outline: none; }
 .map-space:hover path:first-of-type, .map-space:focus path:first-of-type { filter: brightness(0.96); }
-.map-label { font-size: 13px; font-weight: 700; fill: var(--fg); paint-order: stroke; stroke: var(--cell); stroke-width: 4px; }
-.map-count { font-size: 13px; font-weight: 700; fill: var(--fg); paint-order: stroke; stroke: var(--cell); stroke-width: 3px; }
-.map-marker { font-size: 11px; fill: var(--muted); }
+.map-label { font: 600 18px var(--label-font); letter-spacing: .1px; fill: var(--fg); paint-order: stroke; stroke: #f5eedce6; stroke-width: 4px; }
+.map-count { font-size: 18px; font-weight: 700; fill: var(--fg); paint-order: stroke; stroke: var(--cell); stroke-width: 4px; }
+.map-marker { font-size: 14px; fill: var(--muted); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 16px; padding: 8px 4px 0; }
 .legend-item { display: inline-flex; align-items: center; gap: 4px; }
 .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; box-sizing: border-box; }
@@ -106,8 +106,8 @@ table.forces td:first-child, table.forces th:first-child { text-align: left; }
 .elig-box.closed { background: repeating-linear-gradient(45deg, transparent 0 5px, var(--inset) 5px 10px); }
 .elig-cylinder { justify-self: center; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; }
 .level-marker { font-size: 11px; font-weight: 700; }
-.chip-code { font-size: 9px; font-weight: 700; fill: #fff; pointer-events: none; }
-.chip-count { font-size: 10px; font-weight: 700; fill: var(--fg); paint-order: stroke; stroke: var(--cell); stroke-width: 3px; }
+.chip-code { font-size: 12px; font-weight: 700; fill: var(--counter-on-color); pointer-events: none; }
+.chip-count { font-size: 13px; font-weight: 700; fill: var(--fg); paint-order: stroke; stroke: var(--cell); stroke-width: 3px; }
 .chip-side { font-size: 9px; fill: var(--muted); paint-order: stroke; stroke: var(--cell); stroke-width: 3px; }
 .phase-guide { border-left: 4px solid var(--accent); padding: 4px 10px; margin: 8px 0; }
 .phase-guide p { margin: 4px 0; font-size:inherit; }
@@ -156,11 +156,6 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .forces-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 4px 10px; }
 .forces-group { display: inline-flex; gap: 10px; align-items: center; font-size: 16px; flex-wrap: wrap; }
 .map-only .side[hidden] { display: none; }
-.map-label { font-size: 18px; stroke-width: 5px; }
-.map-count { font-size: 18px; stroke-width: 4px; }
-.map-marker { font-size: 14px; }
-.chip-code { font-size: 12px; }
-.chip-count { font-size: 13px; }
 .note-closed { position: fixed; right: 16px; bottom: 8px; display: flex; gap: 8px; align-items: center; z-index: 4; }
 @media (max-width: 1000px) {
 }
@@ -197,25 +192,21 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
   --token-line: #463b2855; --panel: #fbf7ef; --line: #b5a78f; --accent: #315e73;
 }
 .map { border: 1px solid #b6a589; border-radius: 3px; box-shadow: inset 0 0 0 3px #f6efdf; isolation: isolate; }
-.map-label { font-family: var(--label-font); font-weight: 600; letter-spacing: .1px; stroke-width: 4px; stroke: #f5eedce6; }
 .map-relief { mix-blend-mode: multiply; opacity: .4; }
 .map-relief.mountain { opacity: .2; }
 .map-lake { fill: var(--lake); stroke: var(--water); stroke-width: 1; }
-.box-track rect { fill: #f5eedf; stroke: #a99a80; }
-.box-track text { font-size: 11px; font-weight: 600; fill: var(--muted); }
 .box-track .on rect { fill: var(--accent); stroke: var(--accent); }
-.box-track .on text { fill: #fff; }
+.box-track .on text { fill: var(--counter-on-color); }
 /* The map and the card share a row: the card has its own column, so it never covers a space; on a
    wide screen the column takes only the empty side margin of the map. */
 .map-body { flex: 1; min-height: 0; display: flex; gap: 8px; }
 .map-body .map { flex: 1; min-width: 0; min-height: 0; height: 100%; }
-.track-card { flex: none; align-self: flex-start; max-height: 100%; overflow-y: auto; box-sizing: border-box; width: 240px; display: grid; gap: 6px; padding: 8px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 2px 10px #0003; }
 .track-row { display: grid; gap: 3px; font-size: 16px; }
 .track-row .mini-track { flex-wrap: wrap; }
 .track-row .mini-box { min-width: 12px; font-size: 16px; }
 .track-bar { position: relative; display: block; height: 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); overflow: hidden; }
 .track-fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
-@media (max-width: 1000px) { .map-body { flex-direction: column; } .track-card { width: auto; } }
+@media (max-width: 1000px) { .map-body { flex-direction: column; } }
 /* Victory track (UC-8): readable numbered cells, labeled markers and flags */
 .victory-track { position: relative; display: grid; gap: 1px; margin: 22px 0; }
 .vt-cell { min-width: 0; overflow: hidden; font-size: 16px; font-weight: 600; text-align: center; line-height: 22px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
@@ -234,12 +225,6 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .elig-effect { margin: 2px 0 0; padding: 4px 8px; border-left: 4px solid var(--changed); font-size:inherit; }
 @media (max-width: 1000px) { .vt-cell { font-size: 16px; } }
 /* Approved atlas board, DEC-60. Explicit light ink/paper keep counters legible in dark mode. */
-.atlas-label { fill: #403b30; stroke: #f5eedc; stroke-width: 2.2px; letter-spacing: 0; font-weight: 700; }
-.atlas-population rect { fill: #faf6e9; stroke: #756b59; stroke-width: .55; }
-.atlas-population text { fill: #403b30; font-family: Georgia, "Times New Roman", serif; }
-.atlas-counter text { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
-.atlas-counter .level-marker { font-weight: 600; }
-.atlas-stack .map-count { font-size: 12px; fill: #403b30; stroke: #f5eedc; stroke-width: 2px; paint-order: stroke; }
 .atlas-area { cursor: pointer; }
 .country-border-halo { fill: none; stroke: #faf3df; stroke-width: 4.5; }
 .country-border { fill: none; stroke: #526b78; stroke-width: 2.1; stroke-dasharray: 8 3 1.2 3; }
@@ -259,7 +244,6 @@ h3 {font-size:16px;}
 .map-viewport {position:relative; flex:1; min-height:0; min-width:0; display:flex;}
 .map-window {flex:1; min-height:0; min-width:0; display:flex; overflow:hidden;}
 .map-window .map {width:100%; height:100%; border:0; border-radius:0; background:#eee3c8;}
-.track-card {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; width:100%; max-height:150px; padding:8px 12px; border:0; border-radius:0; box-shadow:none; background:#e8dfcb; color:#403b30; flex:none; overflow:visible; align-self:stretch;}
 .track-row {font-size:16px; min-width:0; align-content:start;}
 .track-card .mini-track {display:none;}
 .track-card .track-bar {height:5px; background:#d3c7ac; border:0;}
@@ -282,11 +266,6 @@ h3 {font-size:16px;}
 .forces-group {font-size:16px;}
 .forces-group strong {background:#f8f2e5; padding:2px 5px; border-radius:3px;}
 .map-key {left:12px!important; bottom:34px!important; background:#fbf5e9; color:#403b30; max-width:80%; max-height:40%; overflow:auto;}
-.atlas-label {font:600 16px var(--label-font); fill:#342f25; stroke:#f5eedc; stroke-width:4px; paint-order:stroke;}
-.atlas-counter text {font:600 11px system-ui,sans-serif;}
-.atlas-population text {font:700 13px system-ui,sans-serif;}
-.atlas-political .level-marker {font:600 11.5px system-ui,sans-serif; stroke:#f5eedc; stroke-width:3px; paint-order:stroke;}
-.atlas-stack .map-count {font:700 14px system-ui,sans-serif; stroke-width:3px;}
 .atlas-stack .chip-code {font-size:10px;}
 .atlas-subtitle {font:600 12px system-ui,sans-serif; fill:#514735;}
 .atlas-overflow {font:600 12px system-ui,sans-serif; fill:#403b30; stroke:#f5eedc; stroke-width:3px; paint-order:stroke;}
@@ -302,7 +281,6 @@ h3 {font-size:16px;}
  .play-main {height:auto;}
  .map-window {min-height:580px;}
  .map-window .map {min-height:580px;}
- .track-card {grid-template-columns:repeat(3,minmax(0,1fr));}
  .space-inspector {max-height:240px;}
  .map-key {position:absolute;}
 }
@@ -314,19 +292,13 @@ h3 {font-size:16px;}
 .score-details .victory-track {color:var(--fg);}
 .vt-cell.five {background:#3c4443; color:#fff;}
 .vt-flag-label span {background:#f6efdf; padding:1px 4px; border-radius:3px;}
-.track-card {padding:6px 12px;}
-.atlas-counter text {font-family:system-ui,sans-serif;}
-.box-track rect {fill:#f5eedf; stroke:#8b7b5e;}
-.box-track text {font:600 11px system-ui,sans-serif; fill:#403b30;}
+.box-track text {font:600 11px system-ui,sans-serif; fill:var(--counter-text);}
 .track-row {position:relative; padding-right:18px;}
-.atlas-counter text {font-size:12px;}
-.atlas-political .level-marker {font-size:12px;}
 .mode-political .force-layer, .mode-terrain .force-layer, .mode-terrain .political-layer, .mode-forces .political-layer {display:none;}
 .elig-box button {overflow-wrap:normal; word-break:normal;}
 .elig-row {grid-template-columns:40px repeat(5,minmax(0,1fr));}
 /* Map layer filters and track labels. */
 .track-row {gap:0;}
-.track-card {padding:5px 10px;}
 .elig-row {grid-template-columns:50px repeat(5,minmax(0,1fr));}
 .elig-cylinder {white-space:nowrap; font-size:inherit; padding:2px 5px;}
 .mode-terrain .control-layer, .mode-forces .control-layer {display:none;}
@@ -334,54 +306,52 @@ h3 {font-size:16px;}
 .help strong[style*="color"], .forces-row h3[style*="color"] {background:#f6efdf; padding:2px 5px; border-radius:3px;}
 
 /* Approved on-map layout. Only the two remote spaces use the left column. */
-.atlas-label {font-size:22px;}
-.atlas-counter text {font-size:14px;}
-.atlas-population text {font-size:16px;}
-.atlas-political .level-marker {font-size:14px;}
 .atlas-subtitle {font:600 12px system-ui,sans-serif;letter-spacing:2px;fill:#6f6248;}
 .atlas-special {font:10px system-ui,sans-serif;letter-spacing:1px;fill:#5c6757;}
 .map-space.neighbor:not(.selected) .atlas-outline {stroke:#2b6b77;stroke-width:3;stroke-dasharray:7 4;}
 .map-space.selected .atlas-outline {stroke:#9a6a20;stroke-width:4;}
 
 /* Europe is a numeric track, separate from playable space frames and counters. */
-.europe-track line {stroke:#887456; stroke-width:2;}
-.europe-track circle {fill:#fff7e7; stroke:#887456; stroke-width:2;}
+.europe-track line {stroke:var(--map-line); stroke-width:2;}
+.europe-track circle {fill:var(--counter-paper); stroke:var(--map-line); stroke-width:2;}
 .europe-track-number {fill:#403b30; font:600 22px system-ui,sans-serif;}
 .europe-track [aria-current="true"] circle {fill:#315e73; stroke:#315e73;}
 .europe-track [aria-current="true"] .europe-track-number {fill:#fff; font-weight:700;}
 .europe-track-label {fill:#615640; font:600 13px system-ui,sans-serif; letter-spacing:2px;}
 .europe-track-current {fill:#315e73; font:italic 13px Georgia,serif;}
 
-.track-card.expanded {display:flex; flex-direction:column; gap:4px; max-height:none; padding:3px 10px;}
+/* The track card renders only in the Play status strip (TrackCard.tsx). */
+.track-card {display:flex; flex-direction:column; gap:4px; flex:1 1 auto; min-width:0; box-sizing:border-box; width:100%; padding:0; color:var(--fg); overflow:visible; align-self:stretch;}
 .track-summaries {display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px;}
 .track-card.expanded .track-row {padding:0; min-width:0; flex:1 1 110px;}
 .track-card.expanded [data-track="emergencyRule"] {flex-basis:160px;}
-.track-card.expanded .track-summary {display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; min-height:44px; box-sizing:border-box; padding:2px 8px; border:1px solid #c7b99e; border-radius:4px; background:#fff7e7; color:#332e24; font-size:16px; line-height:1.25;}
+/* COIN track tiles (47 s7, phase 3): ink frame and hard shadow, Oswald caps labels, mono figures.
+   Line height 1 keeps each tile at 45 px, so the strip holds its height (DEC-91 draft). */
+.track-card.expanded .track-summary {display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; min-height:44px; box-sizing:border-box; padding:2px 8px; border:2px solid var(--ink); border-radius:0; background:var(--panel); box-shadow:2px 2px 0 var(--ink); color:var(--fg); font-size:16px; line-height:1;}
 .track-card.expanded summary {cursor:pointer;}
 .track-summary b {font-size:20px; line-height:1; font-variant-numeric:tabular-nums;}
-.track-summary > span:not(.resource-faction) {overflow-wrap:normal;}
+.track-summary > span:not(.resource-faction) {overflow-wrap:normal; color:var(--muted); font-family:var(--head); font-weight:600; letter-spacing:.12em; text-transform:uppercase;}
+.track-summary b.track-figure {font-family:var(--mono); font-weight:500;}
 .track-card.expanded .resource-badge {flex:0 0 auto;}
 .track-card.expanded .resource-badge summary {flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; white-space:nowrap;}
-.resource-faction {padding:2px 8px; border-radius:3px; color:#fff; font-size:16px; font-weight:700;}
+.resource-faction {padding:2px 8px; border:2px solid var(--ink); border-radius:0; color:#fff; font-family:var(--head); font-size:16px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;}
 .track-card.expanded details[open] .mini-track {display:flex; gap:3px; margin-top:6px;}
-.track-card.expanded .mini-box {font-size:16px; line-height:22px; border-color:#c7b99e; color:#403b30; background:#fff7e7;}
-.track-card.expanded .mini-box.on {background:#315e73; color:#fff; border-color:#315e73;}
+.track-card.expanded .mini-box {font:500 16px/22px var(--mono); border-color:var(--ink); color:var(--fg); background:var(--panel);}
+.track-card.expanded .mini-box.on {background:var(--ink); color:var(--bg); border-color:var(--ink);}
 .track-card.expanded .track-bar {margin-top:6px;}
-.political-tracks {display:flex; flex-wrap:wrap; gap:8px; padding:4px; border:1px solid #c7b99e; border-radius:4px; background:#fff7e7;}
+.political-tracks {display:flex; flex-wrap:wrap; gap:8px; padding:4px; border:2px solid var(--ink); border-radius:0; background:var(--panel);}
 .political-track {flex:1 1 240px; min-width:0; display:grid; align-content:start; gap:4px; padding:0 4px;}
-.political-track > strong {font-size:16px; color:#332e24;}
+.political-track > strong {font:600 16px var(--head); letter-spacing:.12em; text-transform:uppercase; color:var(--fg);}
 .track-card.expanded .political-track .mini-track {display:flex; flex-wrap:wrap; gap:5px;}
-.political-track .mini-step {display:flex; align-items:center; justify-content:center; gap:5px; flex:1 1 auto; padding:4px 7px; min-height:28px; box-sizing:border-box; border:1px solid #c7b99e; border-radius:4px; background:#fffbf2; color:#403b30; font-size:16px; line-height:1.25; text-align:center;}
-.political-track .mini-step.on {background:#315e73; border-color:#315e73; color:#fff;}
+.political-track .mini-step {display:flex; align-items:center; justify-content:center; gap:5px; flex:1 1 auto; padding:4px 7px; min-height:28px; box-sizing:border-box; border:1px solid var(--ink); border-radius:0; background:var(--panel); color:var(--fg); font-size:16px; line-height:1.25; text-align:center;}
+.political-track .mini-step.on {background:var(--ink); border-color:var(--ink); color:var(--bg);}
 .political-track .mini-step.on::before {content:"\2713";}
 
 /* Session information shares the sidebar so the map starts at the top of the screen. */
 .status-victory-scroll {overflow-x:auto; width:100%; min-width:0;}
 .status-victory-scroll .victory-track {min-width:720px;}
 
-.atlas-stack .map-count {font-size:18px;}
 
-.atlas-stack .map-count {transform:translateY(4px);}
 
 /* Play typography and layout: compact spacing, readable text, independently hidden actions. */
 .play-screen {
@@ -406,6 +376,8 @@ h3 {font-size:16px;}
 .play-screen [aria-label="Event panel"] p {font-size:16px; line-height:1.45; margin:0 0 8px;}
 .play-screen .elig-row {grid-template-columns:repeat(5,minmax(0,1fr));}
 .play-screen .elig-cylinder {font-size:16px; padding:2px 4px;}
+/* A wooden cylinder in the faction color with an ink ring. The ring is a shadow, so the 24 px slot keeps its size. */
+.coin-play .elig-cylinder {box-shadow:0 0 0 2px var(--ink); font-family:var(--head); font-weight:600; letter-spacing:.06em; text-transform:uppercase;}
 .supporting-details > summary {cursor:pointer; font-weight:600; font-size:16px; overflow-wrap:anywhere;}
 .supporting-details[open] > summary {margin-bottom:8px;}
 .find-space {display:flex; flex-wrap:wrap; align-items:center; gap:5px; font-size:16px;}
@@ -447,26 +419,39 @@ body:has(.play-screen) .tip {font-size:16px;}
 /* Keyboard focus comes after the eligibility rules: a white casing and a dark line show on every terrain and tint. */
 .map-space:focus-visible .atlas-edge {stroke:#fff; stroke-opacity:.95; stroke-width:9;}
 .map-space:focus-visible .atlas-outline {stroke:#12323d; stroke-width:4.5; stroke-dasharray:none;}
-.atlas-label {fill:#231d14; stroke:#f6edd6; stroke-opacity:.92; stroke-width:4.5px; stroke-linejoin:round;}
-.atlas-subtitle {fill:#2f281c; stroke:#f6edd6; stroke-width:3px; paint-order:stroke;}
+/* Map and counter colors (47 s4, phase 4). The board stays light in every theme (DEC-60, DEC-87), so these sit on :root. */
+:root {
+  --map-ink:#231d14; --map-halo:#f6edd6; --map-line:#1c1a16; --counter-paper:#fbf8ee; --counter-text:#403b30;
+  --counter-neutral:#ede5d1; --counter-on-color:#fff; --counter-shadow:#1c140a; --piece-unknown:#444;
+  --state-tint:#f4d9d3; --pkk-tint:#d6e6d2; --state-deep:#7d1620; --pkk-deep:#1d4a2f;
+  --emblem-disc:#e5be52; --emblem-star:#bd1f2c; --piece-light-text:#3a1218; --flat-light-text:#332c20;
+  --space-wash:#fff6dd; --inset-paper:#f2e9d6; --space-outline:#f4ecd6;
+  --chip-coercion:#222; --chip-state-harm:#8e1b1b; --chip-pkk-harm:#1b5e20; --chip-disputed-harm:#6d4c41; --chip-displacement:#5d4037;
+  --chip-reception:#1565c0; --chip-covert:#424242; --chip-office:#6a1b9a; --chip-europe-ban:#37474f; --chip-leadership:#00695c; --chip-other:#555;
+}
+/* Map names hold 22 px: smaller names failed the readable-name checks (47 s3, DEC-91 draft).
+   Upper case with open tracking reads as a printed COIN map (47 s4 option B). */
+.atlas-label {font:700 22px var(--label-font); letter-spacing:.06em; text-transform:uppercase; fill:var(--map-ink); stroke:var(--map-halo); stroke-opacity:.92; stroke-width:4.5px; stroke-linejoin:round; paint-order:stroke;}
+.atlas-subtitle {fill:var(--map-ink); stroke:var(--map-halo); stroke-width:3px; paint-order:stroke;}
 .atlas-special {fill:#3d4638; stroke:#ecE6d6; stroke-width:2.5px; paint-order:stroke;}
 .country-name {fill:#4a4336; fill-opacity:.85; stroke:#efe9da; stroke-opacity:.8; stroke-width:3px; font:600 24px var(--label-font); letter-spacing:4px;}
 .country-border-halo {stroke:#f3ecd9; stroke-opacity:.85; stroke-width:6;}
 .country-border {stroke:#3f3a33; stroke-width:2.6; stroke-dasharray:11 4 2 4;}
 .map-lake {fill:#93a8ad; stroke:#5d747b; stroke-width:1.4;}
 .lake-label {fill:#2f4248; stroke:#c5d2d3; stroke-width:2.5px; paint-order:stroke; font-style:italic;}
-.counter-shadow, .chip-shadow {fill:#1c140a; fill-opacity:.45; stroke:none !important;}
-.atlas-counter .counter-face, .chip-face {stroke:#00000059; stroke-width:.8;}
-.atlas-population rect:not(.counter-shadow) {fill:#fbf8ee; stroke:#3c352a; stroke-width:.8;}
-.atlas-political .level-marker {stroke:#f6edd6; stroke-width:3.5px;}
-.atlas-stack .map-count {fill:#1f1a12; stroke:#f8f1dd; stroke-width:4px; stroke-linejoin:round;}
+.counter-shadow, .chip-shadow {fill:var(--counter-shadow); fill-opacity:.45; stroke:none !important;}
+/* Ink-ringed cardboard counters (47 s4 option B). */
+.atlas-counter .counter-face, .atlas-political .counter-face, .chip-face {stroke:var(--map-line); stroke-width:1.6;}
+.atlas-counter text {font:600 14px system-ui,sans-serif;}
+.atlas-population rect:not(.counter-shadow) {fill:var(--counter-paper); stroke:var(--map-line); stroke-width:1.6;}
+.atlas-population text {fill:var(--counter-text); font:700 16px system-ui,sans-serif;}
+.atlas-political .level-marker {font:600 14px system-ui,sans-serif; stroke:var(--map-halo); stroke-width:3.5px; paint-order:stroke;}
+.atlas-stack .map-count {font:700 18px system-ui,sans-serif; fill:var(--map-ink); stroke:var(--map-halo); stroke-width:4px; stroke-linejoin:round; paint-order:stroke; transform:translateY(4px);}
 .atlas-overflow {stroke-width:4px;}
 .piece-code {font:800 10px system-ui,sans-serif; letter-spacing:0;}
 .atlas-political .level-marker.on-counter {stroke:none;}
 .atlas-political .level-marker.neutral {font-style:italic;}
-.box-track rect {fill:#f7f1e0; stroke:#3c352a; stroke-width:.8;}
-.europe-track circle {fill:#f7f1e0; stroke:#3c352a;}
-.europe-track line {stroke:#3c352a;}
+.box-track rect {fill:var(--counter-paper); stroke:var(--map-line); stroke-width:.8;}
 
 /* Phase 3 board-first Play screen: printed player-aid cards on a dark table, wheel and drag navigation. */
 .play-screen {
@@ -474,19 +459,18 @@ body:has(.play-screen) .tip {font-size:16px;}
   --accent:#315e73; --link:#315e73; --bad:#9b1c2e; --good:#2c6a33; --track-five:#e4d9bd;
   background:var(--table); color:var(--fg);
 }
-.play-screen .panel, .play-screen .forces-bar, .play-screen .space-inspector, .play-screen .track-card {background:var(--panel); border-color:var(--line); color:var(--fg);}
+.play-screen .panel, .play-screen .forces-bar, .play-screen .space-inspector {background:var(--panel); border-color:var(--line); color:var(--fg);}
 .play-screen .panel {box-shadow:0 1px 3px #2b241a40;}
 .play-screen .side {box-sizing:border-box; padding:6px; background:#e9dfc6; border:1px solid var(--line); border-radius:6px; box-shadow:0 2px 8px #0008;}
 .play-screen .map-panel {box-shadow:0 2px 8px #0008; border-radius:6px;}
 .play-screen h2, .play-screen h3, .play-screen .supporting-details > summary {font-family:var(--label-font);}
 .play-screen .find-space {flex-wrap:nowrap; white-space:nowrap;}
-.play-screen .track-card {background:var(--panel); border-color:var(--line);}
 .map {touch-action:none;}
 .map-window {position:relative;}
 /* One summary row. The step scales and the numeric scales open from their own disclosures. */
 .track-scales {margin-left:auto; position:relative;}
-.track-scales > summary {cursor:pointer; min-height:44px; box-sizing:border-box; display:flex; align-items:center; padding:2px 10px; border:1px solid var(--line); border-radius:4px; background:#fff7e7;}
-.track-scales[open] > .political-tracks {position:absolute; right:0; top:100%; margin-top:4px; width:min(760px,90vw); z-index:8; background:var(--panel); box-shadow:0 4px 14px #2b241a66;}
+.track-scales > summary {cursor:pointer; min-height:44px; box-sizing:border-box; display:flex; align-items:center; padding:2px 10px; border:2px solid var(--ink); border-radius:0; background:var(--panel); box-shadow:2px 2px 0 var(--ink); font:600 16px var(--head); letter-spacing:.12em; text-transform:uppercase;}
+.track-scales[open] > .political-tracks {position:absolute; right:0; top:100%; margin-top:6px; width:min(760px,90vw); z-index:8; background:var(--panel); box-shadow:4px 4px 0 var(--ink);}
 .play-screen .find-space > span {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
 .play-screen .find-space select {max-width:150px;}
 
@@ -557,8 +541,8 @@ body:has(.play-screen) .tip {font-size:16px;}
 .status-victory-scroll .victory-track {min-width:1000px;}
 .play-screen {display:flex; flex-direction:column; padding:0; gap:4px;}
 .play-screen > .play {flex:1; min-height:0; padding:0 4px 4px;}
-.status-strip {display:flex; flex-wrap:nowrap; align-items:center; gap:4px 12px; padding:2px 8px; background:var(--panel); border-bottom:1px solid var(--line); color:var(--fg);}
-.status-strip .track-card.expanded {flex:1 1 auto; min-width:0; padding:0; background:transparent;}
+/* The 2 px ink rule uses the pixels the 45 px tiles save, so the strip keeps its height (47 s3). */
+.status-strip {display:flex; flex-wrap:nowrap; align-items:center; gap:4px 12px; padding:2px 8px; background:#d9cba3; border-bottom:2px solid var(--ink); color:var(--fg);}
 .status-strip .forces-bar {flex:none; margin-left:auto; padding:0; border:0; background:transparent; box-shadow:none;}
 .play-screen .forces-group {gap:8px; flex-wrap:nowrap; white-space:nowrap;}
 .forces-row {padding:0 4px;}
@@ -580,7 +564,8 @@ body:has(.play-screen) .tip {font-size:16px;}
 .elig-box {display:grid; grid-template-rows:auto 24px; gap:2px; padding:0; border:0; background:none;}
 .elig-box.closed {background:none;}
 .elig-box button {width:100%; min-height:48px; line-height:1.15;}
-.elig-box.closed button {background:repeating-linear-gradient(45deg, #f3ead6 0 5px, #e4d9bd 5px 10px); color:#7a6f5a;}
+/* Closed boxes are hatched in ink, as on a printed COIN sheet (47 s7). The text stays readable on the light stripes. */
+.elig-box.closed button {background:repeating-linear-gradient(45deg, var(--panel) 0 6px, #1c1a1633 6px 8px); color:var(--muted);}
 .elig-box.open-next button {box-shadow:inset 0 -7px 0 var(--next-color);}
 .elig-box.pointed {outline:none;}
 .elig-box.pointed button {outline:3px solid var(--changed); outline-offset:-1px;}
@@ -709,8 +694,8 @@ html:has(.coin-theme), html:has(.coin-play), body:has(.coin-theme), body:has(.co
 .campaign-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
 .campaign-card { display: grid; align-content: start; background: var(--panel); border: 2px solid var(--ink); }
 .campaign-card h2 { padding: .5rem .9rem; background: var(--ink); color: #fff; margin: 0; }
-.campaign-card-state h2 { background: #c62828; }
-.campaign-card-pkk h2 { background: #2e7d32; }
+.campaign-card-state h2 { background: var(--state); }
+.campaign-card-pkk h2 { background: var(--pkk); }
 .campaign-card > div { display: grid; gap: .5rem; padding: .9rem; justify-items: start; }
 .campaign-mono { font: 500 1rem var(--mono); color: var(--muted); }
 .campaign-scenarios { display: grid; gap: .7rem; }
@@ -750,3 +735,60 @@ html:has(.coin-theme), html:has(.coin-play), body:has(.coin-theme), body:has(.co
   .campaign-grid { grid-template-columns: minmax(0, 1fr); }
   .campaign-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Rules area (DEC-89). Text stays at 16 px or more. */
+.rules { max-width: 80rem; margin-inline: auto; }
+.rules code { font: 500 1rem var(--mono); }
+.rules-tab { padding: .5rem .9rem; border: 2px solid var(--ink); font: 600 1rem var(--head); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--ink); background: var(--panel); }
+.rules-tab[aria-current="page"] { background: var(--ink); color: #ece4cf; }
+.rules-layout { display: grid; grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.rules-toc { position: sticky; top: .5rem; max-height: calc(100vh - 1rem); overflow-y: auto; padding: .8rem; }
+.rules-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.rules-toc li { font-size: 1rem; }
+.rules-toc .rules-toc-top { margin-top: .5rem; font-weight: 700; }
+.rules-text { max-width: 52rem; font-size: 1.0625rem; line-height: 1.55; }
+.rules-text h2 { margin-top: 1.6rem; padding-bottom: .3rem; border-bottom: 3px double var(--ink); }
+.rules-text h3, .rules-text h4 { margin: 1.2rem 0 .3rem; font: 700 1.15rem var(--head); letter-spacing: .06em; text-transform: uppercase; }
+.rules-text p, .rules-text ul, .rules-text ol, .rules-text blockquote { margin: .6rem 0; }
+.rules-text blockquote { padding: .4rem .9rem; border-left: 4px solid var(--brass); background: var(--panel); }
+.rules-text :target, .rules-text :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.rules-num { color: var(--accent); }
+.rules-table { overflow-x: auto; margin: .6rem 0; }
+.rules-sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.2rem; align-items: start; }
+.rules-sheet { padding: 1rem; display: grid; gap: .6rem; }
+.rules-glossary { display: grid; gap: .8rem; margin: 0; }
+.rules-glossary dt { font: 700 1.1rem var(--head); letter-spacing: .06em; text-transform: uppercase; }
+.rules-glossary dd { margin: .1rem 0 0; font-size: 1.0625rem; }
+@media (max-width: 800px) { .rules-layout { grid-template-columns: 1fr; } .rules-toc { position: static; max-height: none; } }
+
+/* Phase 1 of docs/prototype/47: COIN frame for overlays and dialogs (DEC-90 draft). Ink title bar, hard shadow, brass rules. */
+.coin-play .overlay { border-radius: 0; box-shadow: 6px 6px 0 var(--ink); }
+.coin-play .overlay > .panel, .coin-play .overlay > [role="dialog"], .coin-play footer.panel { padding: 0 14px 14px; border: 3px solid var(--ink); border-radius: 0; background: var(--panel); }
+.coin-play footer.panel { padding-top: 10px; box-shadow: 6px 6px 0 var(--ink); }
+.coin-play .overlay-bar { margin: 0 -14px 12px; padding: 8px 14px; background: var(--ink); color: var(--bg); align-items: center; }
+.coin-play .overlay-bar h2 { margin: 0; color: var(--bg); }
+.coin-play .overlay-bar a { color: var(--bg); }
+.coin-play .overlay-bar button { background: var(--bg); color: var(--ink); }
+.coin-play .overlay h3 { border-bottom: 3px solid var(--brass); padding-bottom: 3px; }
+.coin-play .history-list > li { padding: 6px 0; border-bottom: 1px solid #1c1a1626; }
+.coin-play .history-id { font: 500 16px var(--mono); letter-spacing: 0; text-transform: none; background: #e4d8ba; border: 2px solid var(--ink); }
+
+/* Phase 2 of docs/prototype/47: COIN card frame for the current card, Pivotal window and Active cards (DEC-90 draft). */
+.play-screen.coin-play .card-face { padding: 0; border: 3px solid var(--ink); border-radius: 0; background: var(--panel); box-shadow: 4px 4px 0 var(--ink); }
+.play-screen.coin-play .card-face header { margin: 0; padding: 8px 12px 10px; background: var(--ink); color: var(--bg); border-bottom: 4px solid var(--brass); }
+.play-screen.coin-play .card-face header .muted { color: #d9c9a0; font-family: var(--head); text-transform: uppercase; letter-spacing: .12em; }
+.play-screen.coin-play .card-face header h3 { margin: 4px 0 0; color: #fff; }
+.play-screen.coin-play .card-face .card-id { padding: 0 7px; background: #d9b45f; color: var(--ink); font: 500 16px var(--mono); }
+.play-screen.coin-play .card-face > :not(header):not(.event-side):not(.pivotal-offer):not(ul) { margin-inline: 12px; }
+.play-screen.coin-play .card-face .card-prompt { margin-block: 10px 0; }
+.play-screen.coin-play .pivotal-offer > :not(header) { margin-inline: 12px; }
+.play-screen.coin-play .pivotal-offer { padding-bottom: 10px; }
+.play-screen.coin-play .active-cards ul { margin: 0; padding: 8px 12px 10px 28px; }
+/* Each side carries a bar in its owner's color. The side label and owner stay as text, so color is never the only cue. */
+.play-screen.coin-play .event-side { margin: 0; padding: 10px 12px; border-top: 0; border-left: 10px solid var(--muted); border-radius: 0; }
+.play-screen.coin-play .event-side[data-owner="state"] { border-left-color: var(--state); }
+.play-screen.coin-play .event-side[data-owner="pkk"] { border-left-color: var(--pkk); }
+.play-screen.coin-play .event-side em { font-family: var(--head); font-style: normal; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Phase 3 of docs/prototype/47: the victory track disclosure takes the overlay frame. The scale itself is unchanged (47 s7). */
+.coin-play .status-line .score-details[open] > .status-victory-scroll { border: 3px solid var(--ink); border-radius: 0; background: var(--panel); color: var(--fg); box-shadow: 6px 6px 0 var(--ink); }

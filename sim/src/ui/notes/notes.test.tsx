@@ -236,7 +236,15 @@ describe("HistoryDrawer", () => {
     expect(screen.getByText("PKK Resources rose by 1 (5 → 6).")).toBeTruthy();
     expect(screen.getByText(/PKK passed/)).toBeTruthy();
     expect(screen.getByText(/2 notes/)).toBeTruthy();
-    expect(screen.getByText("S-A2").closest("li")?.getAttribute("style")).toMatch(/line-through/);
+    expect(screen.getByText("A2").closest("li")?.getAttribute("style")).toMatch(/line-through/);
+  });
+
+  it("shows the short action ID and keeps the full ID in the tooltip", () => {
+    const action = { action_id: "01ABCDEF-A7", summary: "Pass by pkk", status: "committed", faction: "pkk", box: "pass", phase: "card" } as never;
+    render(<HistoryDrawer items={[{ action, entries: [], notes: 0 }]} view={boardView(kurdish.ruleset, kurdish.data, turnOf("pkk"))} />);
+    const button = screen.getByRole("button", { name: "Open action A7" });
+    expect(button.textContent).toBe("A7");
+    expect(button.getAttribute("title")).toBe("01ABCDEF-A7");
   });
 
   it("closes with its Close button", () => {

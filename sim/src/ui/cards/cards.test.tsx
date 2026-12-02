@@ -25,6 +25,14 @@ describe("current card", () => {
     expect(screen.queryByText(/Card presentation|cards left|Deck/)).toBeNull();
   });
 
+  it("marks each side with its owner so the frame can color the side bar", () => {
+    const { container } = render(panel(withCard(turnOf("pkk"), "DK-001")));
+    const sides = [...container.querySelectorAll(".event-side")];
+    expect(sides.map((s) => s.className.split(" ")[1])).toEqual(["unshaded", "shaded"]);
+    for (const s of sides) expect(["state", "pkk", "either"]).toContain(s.getAttribute("data-owner"));
+    expect(sides[0]?.getAttribute("data-owner")).toBe("state");
+  });
+
   it("shows no card before the first card is revealed", () => {
     const state = turnOf("pkk");
     const { container } = render(panel({ ...state, deck: { ...state.deck, currentCard: null } }));

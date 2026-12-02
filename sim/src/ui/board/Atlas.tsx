@@ -26,8 +26,8 @@ export function AtlasInfo({ space, view, layout, highlights = [] }: {readonly sp
     {control !== undefined && political !== undefined && population !== undefined && <>
       <g className="atlas-counter" aria-label={faction === undefined ? "No Control" : `${faction.name} Control`}>
         <rect x={control.x+1.5} y={control.y+2} width={control.width} height={control.height} rx={3} className="counter-shadow" />
-        <rect x={control.x} y={control.y} width={control.width} height={control.height} rx={3} fill={faction?.color ?? "#ede5d1"} className="counter-face" />
-        <text x={control.x+control.width/2} y={control.y+16} textAnchor="middle" fill={faction === undefined ? "#453d2b" : "#fff"}>{faction?.name ?? "No control"}</text>
+        <rect x={control.x} y={control.y} width={control.width} height={control.height} rx={3} fill={faction?.color ?? "var(--counter-neutral)"} className="counter-face" />
+        <text x={control.x+control.width/2} y={control.y+16} textAnchor="middle" fill={faction === undefined ? "var(--counter-text)" : "var(--counter-on-color)"}>{faction?.name ?? "No control"}</text>
       </g>
       <g className="atlas-population" aria-label={`Population ${String(space.pop)}`}>
         <rect x={population.x+1.5} y={population.y+2} width={population.width} height={population.height} rx={2} className="counter-shadow" />
@@ -37,7 +37,7 @@ export function AtlasInfo({ space, view, layout, highlights = [] }: {readonly sp
       <g className="atlas-political" aria-label={alignment ?? "No alignment scale"}>
         {level !== null && <title>{level} {Math.abs(space.level ?? 0)>1 ? "×2" : "×1"}</title>}
         {level !== null && <LevelCounter text={level.replace("Opposition","Opp.")} level={space.level ?? 0} x={political.x+political.width/2} y={political.y} />}
-        <text x={political.x+political.width/2} y={political.y+16} textAnchor="middle" className={level === null ? "level-marker neutral" : "level-marker on-counter"} fill={level === null ? "#3d362a" : Math.abs(space.level ?? 0)>1 ? "#fff" : (space.level ?? 0)>0 ? "#7d1620" : "#1d4a2f"}>{alignment?.replace("Opposition","Opp.")}</text>
+        <text x={political.x+political.width/2} y={political.y+16} textAnchor="middle" className={level === null ? "level-marker neutral" : "level-marker on-counter"} fill={level === null ? "var(--counter-text)" : Math.abs(space.level ?? 0)>1 ? "var(--counter-on-color)" : (space.level ?? 0)>0 ? "var(--state-deep)" : "var(--pkk-deep)"}>{alignment?.replace("Opposition","Opp.")}</text>
       </g>
     </>}
     {space.id === "iran" && <text x={p.x+p.width/2} y={p.y+44} textAnchor="middle" className="atlas-special">EVENTS ONLY</text>}
@@ -48,10 +48,10 @@ export function AtlasInfo({ space, view, layout, highlights = [] }: {readonly sp
 /** Cardboard Support or Opposition counter behind the level text: solid when Active, pale when Passive. */
 function LevelCounter({text, level, x, y}: {readonly text:string; readonly level:number; readonly x:number; readonly y:number}) {
   const width = text.length*7.4+14;
-  const tint = level > 0 ? "#bd1f2c" : "#26734e";
+  const tint = level > 0 ? "var(--state)" : "var(--pkk)";
   return <g aria-hidden="true">
     <rect x={x-width/2+1.5} y={y+2} width={width} height={21} rx={3} className="counter-shadow" />
-    <rect x={x-width/2} y={y} width={width} height={21} rx={3} className="counter-face" fill={Math.abs(level) > 1 ? tint : level > 0 ? "#f4d9d3" : "#d6e6d2"} />
+    <rect x={x-width/2} y={y} width={width} height={21} rx={3} className="counter-face" fill={Math.abs(level) > 1 ? tint : level > 0 ? "var(--state-tint)" : "var(--pkk-tint)"} />
   </g>;
 }
 
@@ -76,7 +76,7 @@ function Stack({space, view, layout, highlights}: {readonly space:SpaceView; rea
     {space.pieces.map((piece,i) => {
       const group = spread.groups[i];
       return group === undefined ? null : <g key={`${piece.piece}-${piece.face}`} aria-label={`${piece.piece} ${piece.face} ${String(piece.count)}`}>
-        {group.at.map((at,n) => <PieceIcon key={n} piece={piece} color={view.factions.find(f=>f.id === piece.faction)?.color ?? "#444"} x={at.x} y={at.y} size={SPRITE} bare highlighted={highlights.includes(`${piece.piece}:${piece.face}`)} />)}
+        {group.at.map((at,n) => <PieceIcon key={n} piece={piece} color={view.factions.find(f=>f.id === piece.faction)?.color ?? "var(--piece-unknown)"} x={at.x} y={at.y} size={SPRITE} bare highlighted={highlights.includes(`${piece.piece}:${piece.face}`)} />)}
         {group.count !== null && <text x={group.count.x} y={group.count.y} className="map-count">{group.count.text}</text>}
       </g>;
     })}
@@ -96,7 +96,7 @@ function Stack({space, view, layout, highlights}: {readonly space:SpaceView; rea
   const pieces = space.pieces.slice(0,shown);
   const markers = space.markers.slice(0,shown-pieces.length);
   return <g className="atlas-stack">
-    {pieces.map((piece,i) => <PieceIcon key={`${piece.piece}-${piece.face}`} piece={piece} color={view.factions.find(f=>f.id === piece.faction)?.color ?? "#444"} x={positions[i]?.x ?? x} y={positions[i]?.y ?? y} size={SPRITE} highlighted={highlights.includes(`${piece.piece}:${piece.face}`)} />)}
+    {pieces.map((piece,i) => <PieceIcon key={`${piece.piece}-${piece.face}`} piece={piece} color={view.factions.find(f=>f.id === piece.faction)?.color ?? "var(--piece-unknown)"} x={positions[i]?.x ?? x} y={positions[i]?.y ?? y} size={SPRITE} highlighted={highlights.includes(`${piece.piece}:${piece.face}`)} />)}
     {markers.map((m,i) => {
       const at = positions[pieces.length+i] ?? {x,y};
       return <MarkerChip key={`${m.marker}-${m.side}`} marker={m} x={at.x} y={at.y} countX={16} />;

@@ -6,8 +6,8 @@ export function ActiveCards({ view }: { readonly view: BoardView }) {
   const modifiers = view.status.modifiers ?? [];
   if (modifiers.length === 0) return null;
   return (
-    <section className="panel" aria-label="Active cards">
-      <h3>Active cards</h3>
+    <section className="panel card-face active-cards" aria-label="Active cards">
+      <header><h3>Active cards</h3></header>
       <ul>{modifiers.map((m) => <li key={m.id}>{m.title}: {m.duration === "untilReset" ? "until Reset" : "for the rest of the game"}</li>)}</ul>
     </section>
   );

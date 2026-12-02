@@ -27,6 +27,9 @@ try {
  const ready=()=>page.getByRole('heading',{name:/(First|Second) Eligible$/}).first().waitFor();
  await page.goto(base);await page.getByRole('button',{name:'New game',exact:true}).click();await page.getByRole('button',{name:'Start game',exact:true}).click();
  await ready();
+ // 47 s4 phase 4: the overlap and containment checks below must measure the upper-case 22 px names.
+ const names=await page.evaluate(()=>[...document.querySelectorAll('.atlas-label')].map(t=>{const c=getComputedStyle(t);return `${c.textTransform} ${c.fontSize}`;}));
+ check(names.length>0&&names.every(n=>n==='uppercase 22px'),'map names render in upper case at 22 px',[...new Set(names)]);
  const geometry=await page.evaluate(()=>{
   const svg=document.querySelector('[aria-label="Board"]'),outside=[],collisions=[];
   for(const info of svg.querySelectorAll('[data-info]:not([data-callout])')) {
@@ -108,6 +111,8 @@ try {
   await menu(page,'View','Map only');await page.waitForTimeout(200);
   const only=await measure();
   check(only.noScroll&&only.ratio>=.85,'board covers 85% of the window in Map only '+label,only);
+  // DEC-91 draft (47 s3): the COIN track tiles keep the strip at 47 px or less, or the 1366 Map only ratio fails.
+  check(open.track>0&&open.track<=47&&only.track<=47,'track strip holds 47 px or less '+label,{open:open.track,only:only.track});
   await page.screenshot({path:join(shots,`board-first-${label}-maponly.png`)});
   await menu(page,'View','Map only');await showMapNavigation(page);await page.getByRole('button',{name:'Fit map'}).click();
   const board=page.getByRole('img',{name:'Board'}),zoom=page.getByLabel('Map zoom'),box=await board.boundingBox();
@@ -190,6 +195,7 @@ try {
    s.markers=Array.from({length:9},(_,i)=>({marker:`stress${i}`,side:'old',count:i+1,hidden:false}));s.pieces=s.pieces.map(p=>({...p,count:12}));s.level=-2;s.levelName='activeOpposition';s.control='pkk';
   }
   if(json.head?.view && stressMode==='empty')for(const s of json.head.view.spaces){s.pieces=[];s.markers=[];s.control=null;}
+  if(json.head?.view && stressMode==='longcard'){const c=json.head.view.status.card;if(c)for(const k of ['unshaded','shaded'])if(c[k])c[k].text='Place up to 6 Guerrillas in Hakkari, Şırnak or Siirt. Shift up to 3 spaces with PKK pieces and no Office one level toward Opposition. The State conducts a free Sweep in up to 3 Mountain spaces, then Assault in those spaces. Legitimacy -2.';}
   if(json.head?.view && stressMode==='legacy')json.head.view.spaces.find(s=>s.id==='hakkari').x-=20;
   await route.fulfill({response,json});
  });
@@ -201,6 +207,13 @@ try {
  await ready();
  check(await page.locator('.atlas-stack').count()===0,'empty spaces retain labels without phantom forces');
  await page.screenshot({path:join(shots,'empty-state.png')});
+ const before=page.viewportSize();await page.setViewportSize({width:1366,height:768});
+ stressMode='longcard';await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).first().click();
+ await ready();
+ const card=await page.evaluate(()=>{const c=document.querySelector('.card-face[aria-label="Event panel"]'),s=document.querySelector('aside.side');return {cardW:c.getBoundingClientRect().width,sideW:s.getBoundingClientRect().width,overflow:c.scrollWidth-c.clientWidth,sideOverflow:s.scrollWidth-s.clientWidth,lines:[...c.querySelectorAll('.event-side')].map(e=>e.getBoundingClientRect().height)};});
+ check(card.overflow<=0&&card.sideOverflow<=0&&card.cardW<=card.sideW&&card.cardW>=280,'longest card text stays inside the card frame at 1366',card);
+ await page.screenshot({path:join(shots,'long-card-1366.png')});
+ await page.setViewportSize(before);
  stressMode='legacy';await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).first().click();
  await ready();
  check(await page.locator('.atlas-area').count()===0,'older coordinate snapshots use schematic fallback');
@@ -212,6 +225,27 @@ try {
  await showMapNavigation(page);
  await page.getByLabel('Find space').selectOption('europe');
  check(await page.getByRole('meter',{name:'Europe track'}).getAttribute('aria-valuemin')==='0'&&await page.getByRole('meter',{name:'Europe track'}).getAttribute('aria-valuemax')==='5','Europe scale remains readable in legacy layouts');
+
+ // Rules area (DEC-89): all three views read at 16 px or more, deep links land on their section and the glossary links to rules.
+ {
+  const rules=await browser.newPage({viewport:{width:1366,height:768}});
+  await rules.goto(base+'/#rule-3-3-1');
+  await rules.getByRole('navigation',{name:'Contents'}).waitFor();
+  check(await rules.evaluate(()=>document.activeElement?.id==='rule-3-3-1'),'Rules deep link focuses its section');
+  await rules.screenshot({path:join(shots,'rules-text.png')});
+  const small=()=>rules.evaluate(()=>{const out=[];for(const el of document.querySelectorAll('body *')){if(el.getClientRects().length===0||![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()!==''))continue;if(parseFloat(getComputedStyle(el).fontSize)<16)out.push(el.className||el.tagName);}return [...new Set(out)];});
+  check((await small()).length===0,'Rules text is 16 px or more',await small());
+  await rules.getByRole('link',{name:'Faction sheets'}).click();await rules.getByRole('heading',{name:'State',exact:true}).waitFor();
+  await rules.screenshot({path:join(shots,'rules-factions.png')});
+  check((await small()).length===0,'Faction sheets are 16 px or more',await small());
+  await rules.getByRole('link',{name:'Glossary'}).click();await rules.getByText('Underground',{exact:true}).waitFor();
+  await rules.screenshot({path:join(shots,'rules-glossary.png')});
+  check((await small()).length===0,'Glossary is 16 px or more',await small());
+  await rules.getByRole('link',{name:'Rule 1.2'}).first().click();
+  await rules.waitForFunction(()=>document.location.hash.startsWith('#rule-')&&document.activeElement?.id===document.location.hash.slice(1));
+  check(true,'Glossary term links to a rule section');
+  await rules.close();
+ }
  await mapNavigationChecks({browser,base,shots,check});
  await nativeChecks({chromium,base,shots,check});
  check(errors.length===0,'no browser runtime errors',errors);

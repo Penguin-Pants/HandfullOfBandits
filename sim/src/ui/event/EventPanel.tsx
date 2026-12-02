@@ -27,7 +27,7 @@ export function CardFace({ view }: { readonly view: BoardView }) {
       <CardHeader card={card} />
       {(["unshaded", "shaded"] as const).map((side) => {
         const s = card[side];
-        return s === null ? null : <div key={side} className={`event-side ${side}`}>{sideText(side, s)}</div>;
+        return s === null ? null : <div key={side} className={`event-side ${side}`} data-owner={s.owner ?? "either"}>{sideText(side, s)}</div>;
       })}
     </section>
   );
@@ -64,7 +64,7 @@ export function EventPanel({ onTargets, api, sessionId, view, faction, eventOpen
         const s = card[side];
         if (s === null) return null;
         return (
-          <div key={side} className={`event-side ${side}`}>
+          <div key={side} className={`event-side ${side}`} data-owner={s.owner ?? "either"}>
             {sideText(side, s)}
             <button type="button" disabled={!eventOpen || !card.encoded} title={!card.encoded ? "Not encoded." : eventOpen ? "" : "The Event box is not open."} onClick={() => void run(side, [])}>
               Execute {side}

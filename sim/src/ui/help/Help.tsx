@@ -19,7 +19,7 @@ export const KEYS: readonly (readonly [string, string])[] = [
 ];
 
 /** Goal of each faction (research 09 s1): what its score counts and how to raise it. */
-const GOALS: Readonly<Record<string, { readonly score: string; readonly how: string }>> = {
+export const GOALS: Readonly<Record<string, { readonly score: string; readonly how: string }>> = {
   state: {
     score: "Total Support + Legitimacy. Total Support = Pop of each domestic space at Passive Support, plus 2 × Pop at Active Support.",
     how: "Shift spaces toward Support with Civic Action (Train) and keep Legitimacy high. Find Guerrillas with Sweep and Garrison, then remove them with Assault.",
@@ -86,8 +86,9 @@ export interface HelpProps {
 export function Help({ onClose, view, forms = [] }: HelpProps) {
   return (
     <section className="panel help" aria-label="Help">
-      <div className="row" style={{ justifyContent: "space-between" }}>
+      <div className="row overlay-bar" style={{ justifyContent: "space-between" }}>
         <h2>How to play</h2>
+        <a href="/#rules" target="_blank" rel="noopener">Read the full rules (new tab)</a>
         <button type="button" onClick={onClose}>
           Close (?)
         </button>

@@ -53,7 +53,8 @@ export function TrackCard({ view }: { readonly view: BoardView }) {
       const faction = view.factions.find(f => t.id === `resources.${f.id}`);
       const content = <>
           <span className={faction ? "resource-faction" : undefined} style={faction ? { backgroundColor: faction.color } : undefined}>{faction && <FactionMark faction={faction.id} />}{faction?.name ?? t.display}</span>
-          <b>{typeof t.value === "number" ? t.value : words(t.value)}</b>
+          {/* Figures take the COIN mono face; word values keep the serif (47 s7, phase 3). */}
+          {typeof t.value === "number" ? <b className="track-figure">{t.value}</b> : <b>{words(t.value)}</b>}
           {faction && <span>Resources</span>}
       </>;
       if (t.steps !== undefined) return <div key={t.id} className="track-row" data-track={t.id} role="group" aria-label={t.display}>

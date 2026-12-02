@@ -23,6 +23,7 @@ const never = (): Promise<never> => Promise.reject(new Error("not mocked"));
 export function mockApi(overrides: Partial<Api> = {}): Api {
   return {
     packages: () => Promise.resolve([okPackage]),
+    rulesBook: never,
     sessions: () => Promise.resolve([]),
     createSession: never,
     clearGameLog: never,

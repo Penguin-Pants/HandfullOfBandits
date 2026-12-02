@@ -33,12 +33,14 @@ export function PivotalPanel({ view, onCommit, api, sessionId, forms, plan, disp
   if (pending === null || view.status.phase !== "pivotal") return null;
   const offers = pending.answers.flatMap((a) => (typeof a === "object" && a !== null && !Array.isArray(a) && "card" in a && typeof a.card === "string" ? [{ card: a.card, maxPlace: "maxPlace" in a && typeof a.maxPlace === "number" ? a.maxPlace : 0 }] : []));
   const total = Object.values(placements).reduce((a, n) => a + n, 0);
-  return <section className="panel" aria-label="Pivotal window">
-    <p>{pending.prompt}</p>
+  return <section className="panel card-face" aria-label="Pivotal window">
+    <p className="card-prompt">{pending.prompt}</p>
     {offers.map(({ card, maxPlace }) => {
       const info = CARDS[card] ?? { title: card, guide: "" };
-      return <div key={card}>
-        <h3>{info.title}</h3>
+      return <div key={card} className="pivotal-offer" aria-label={`Pivotal card ${card}`} role="group">
+        <header><span className="card-id">{card}</span> <span className="muted">pivotal</span>
+          <h3>{info.title}</h3>
+        </header>
         {card === ARGK ? <>
           <p>Place up to {maxPlace} Guerrillas at PKK Bases. {info.guide}</p>
           {view.spaces.filter(s => s.pieces.some(p => p.piece === "pkkBase" && p.count > 0)).map(s => <div key={s.id}><Stepper label={s.name} value={String(placements[s.id] ?? 0)} max={maxPlace - total + (placements[s.id] ?? 0)} onChange={value => {setPlacements({...placements, [s.id]: Number(value)});}} /></div>)}

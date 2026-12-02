@@ -6,6 +6,7 @@ export function EndSession({ onEnd, onCancel }: { readonly onEnd: (debrief: stri
   const [text, setText] = useState("");
   return (
     <div role="dialog" aria-label="End session" className="panel">
+      <div className="overlay-bar"><h2>End session</h2></div>
       <p>End this session? Add an overall comment (debrief) if you want.</p>
       <textarea aria-label="Debrief" rows={4} style={{ width: "100%" }} value={text} onChange={(e) => { setText(e.target.value); }} />
       <div className="row">
