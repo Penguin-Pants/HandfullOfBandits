@@ -190,6 +190,7 @@ try {
    s.markers=Array.from({length:9},(_,i)=>({marker:`stress${i}`,side:'old',count:i+1,hidden:false}));s.pieces=s.pieces.map(p=>({...p,count:12}));s.level=-2;s.levelName='activeOpposition';s.control='pkk';
   }
   if(json.head?.view && stressMode==='empty')for(const s of json.head.view.spaces){s.pieces=[];s.markers=[];s.control=null;}
+  if(json.head?.view && stressMode==='longcard'){const c=json.head.view.status.card;if(c)for(const k of ['unshaded','shaded'])if(c[k])c[k].text='Place up to 6 Guerrillas in Hakkari, Şırnak or Siirt. Shift up to 3 spaces with PKK pieces and no Office one level toward Opposition. The State conducts a free Sweep in up to 3 Mountain spaces, then Assault in those spaces. Legitimacy -2.';}
   if(json.head?.view && stressMode==='legacy')json.head.view.spaces.find(s=>s.id==='hakkari').x-=20;
   await route.fulfill({response,json});
  });
@@ -201,6 +202,13 @@ try {
  await ready();
  check(await page.locator('.atlas-stack').count()===0,'empty spaces retain labels without phantom forces');
  await page.screenshot({path:join(shots,'empty-state.png')});
+ const before=page.viewportSize();await page.setViewportSize({width:1366,height:768});
+ stressMode='longcard';await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).first().click();
+ await ready();
+ const card=await page.evaluate(()=>{const c=document.querySelector('.card-face[aria-label="Event panel"]'),s=document.querySelector('aside.side');return {cardW:c.getBoundingClientRect().width,sideW:s.getBoundingClientRect().width,overflow:c.scrollWidth-c.clientWidth,sideOverflow:s.scrollWidth-s.clientWidth,lines:[...c.querySelectorAll('.event-side')].map(e=>e.getBoundingClientRect().height)};});
+ check(card.overflow<=0&&card.sideOverflow<=0&&card.cardW<=card.sideW&&card.cardW>=280,'longest card text stays inside the card frame at 1366',card);
+ await page.screenshot({path:join(shots,'long-card-1366.png')});
+ await page.setViewportSize(before);
  stressMode='legacy';await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).first().click();
  await ready();
  check(await page.locator('.atlas-area').count()===0,'older coordinate snapshots use schematic fallback');
