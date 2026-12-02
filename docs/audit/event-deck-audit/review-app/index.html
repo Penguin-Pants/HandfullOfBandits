@@ -222,7 +222,7 @@ function renderCard(){
   if(location.hash!=='#'+c.id)try{history.replaceState(null,'','#'+c.id)}catch{}
   const noOrig=c.origin!=='existing';
   T.innerHTML=view==='both'&&!noOrig?cardHTML(c,'orig',1)+cardHTML(c,'prop',1):cardHTML(c,view==='orig'&&!noOrig?'orig':'prop');
-  if(document.activeElement!==$('#note'))$('#note').value=c.note;
+  if(document.activeElement!==$('#note'))$('#note').value=nt[c.id]?nt[c.id].v:c.note;
   $('#aDel').textContent=c.st==='deleted'?'Restore':'Delete';
   renderPane(c);
 }
@@ -252,7 +252,8 @@ function renderPane(c){
 /* persistence */
 function setSave(t){$('#save').textContent=t}
 async function write(id,o){
-  if(o===null){if(nt[id]){clearTimeout(nt[id].t);delete nt[id]}delete ov[id]}else ov[id]=o;apply();
+  if(nt[id]){clearTimeout(nt[id].t);if(o!==null)o={...o,note:nt[id].v};delete nt[id]}
+  if(o===null)delete ov[id];else ov[id]=o;apply();
   if(local){if(o)o.ts=Date.now();try{localStorage.setItem('deckReview',JSON.stringify(ov));setSave('Saved in this browser')}catch{setSave('Not saved')}return}
   if(!db){queued.add(id);setSave('Storage starting: change held');return}setSave('Saving…');
   try{ if(o===null)await db.collection('reviews').doc(id).delete(); else await db.collection('reviews').doc(id).set({...o,ts:Date.now()});setSave('Saved')}
@@ -334,7 +335,8 @@ function fallback(){local=true;const mem={...ov};try{ov=JSON.parse(localStorage.
     if(ok&&Object.keys(saved).length)try{localStorage.removeItem('deckReview')}catch{}}
   if(local){/* db arrived after the browser-only fallback: copy browser changes to shared storage, then switch */
     const pend={...ov};local=false;$('#warn').innerHTML='';setSave('Syncing browser changes…');
-    try{for(const[id,o]of Object.entries(pend)){if(o)await db.collection('reviews').doc(id).set({...o,ts:Date.now()})}
+    try{for(const[id,o]of Object.entries(pend)){if(!o)continue;const r=await db.collection('reviews').doc(id).get();
+      if(!r.exists||(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}
       try{localStorage.removeItem('deckReview')}catch{}}
     catch(e){local=true;fallback();return}}
   db.collection('reviews').onSnapshot(s=>{clearTimeout(to);const o={};s.docs.forEach(d=>{o[d.id]=d.data()});ov=o;
