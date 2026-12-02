@@ -259,7 +259,7 @@ async function write(id,o){
   if(o===null&&local)ov[id]={tomb:true,ts:Date.now()};else if(o===null)delete ov[id];else ov[id]=o;apply();
   if(local){if(o)o.ts=Date.now();try{localStorage.setItem('deckReview',JSON.stringify(ov));setSave('Saved in this browser')}catch{setSave('Not saved')}return}
   if(!db){queued.add(id);setSave('Storage starting: change held');return}setSave('Saving…');
-  try{ if(o===null)await db.collection('reviews').doc(id).delete(); else await db.collection('reviews').doc(id).set({...o,ts:Date.now()});setSave('Saved')}
+  try{ if(o===null)await db.collection('reviews').doc(id).set({tomb:true,ts:Date.now()}); else await db.collection('reviews').doc(id).set({...o,ts:Date.now()});setSave('Saved')}
   catch(e){setSave(e&&e.code==='invalid_argument'?'Read-only: you cannot save here':'Save failed: '+(e&&e.code||'error'))}
 }
 function setStatus(st){if(!gate())return;const c=filtered.find(x=>x.id===cur);if(!c)return;const o={...(ov[c.id]||{})};o.status=o.status===st&&st!=='edited'?'pending':st;write(c.id,o)}
@@ -334,7 +334,7 @@ async function syncTo(h,entries){/* newer browser entry wins; stops if the handl
   for(const[id,o]of Object.entries(entries)){if(!o)continue;if(db!==h)return false;
     const r=await h.collection('reviews').doc(id).get();if(db!==h)return false;
     const rts=((r.data()||{}).ts||0);
-    if(o.tomb){if(r.exists&&(o.ts||0)>rts)await h.collection('reviews').doc(id).delete()}
+    if(o.tomb){if(r.exists&&(o.ts||0)>rts)await h.collection('reviews').doc(id).set({tomb:true,ts:o.ts})}
     else if(!r.exists||(o.ts||0)>rts)await h.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}
   return db===h}
 function clearSaved(raw){try{if(localStorage.getItem('deckReview')===raw)localStorage.removeItem('deckReview')}catch{}}
@@ -342,7 +342,7 @@ function clearSaved(raw){try{if(localStorage.getItem('deckReview')===raw)localSt
   try{db=await window.claude?.use?.('db')}catch{db=null}
   if(!db){clearTimeout(to);if(!local)fallback();return}
   const h=db;
-  for(const id of [...queued]){const o=ov[id];try{if(o)await h.collection('reviews').doc(id).set({...o,ts:Date.now()});else await h.collection('reviews').doc(id).delete();queued.delete(id)}catch{}}
+  for(const id of [...queued]){const o=ov[id];try{if(o)await h.collection('reviews').doc(id).set({...o,ts:Date.now()});else await h.collection('reviews').doc(id).set({tomb:true,ts:Date.now()});queued.delete(id)}catch{}}
   if(db!==h)return;
   if(!local){/* browser-only reviews from an earlier visit */
     let raw=null,saved={};try{raw=localStorage.getItem('deckReview');saved=JSON.parse(raw||'{}')}catch{}
