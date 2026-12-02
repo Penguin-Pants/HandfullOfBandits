@@ -15,4 +15,4 @@ Both photos come from Wikimedia Commons under CC BY-SA 4.0. The converted images
 
 Source: https://commons.wikimedia.org/wiki/File:Van_Kalesi_Erek_Dağına_karşı.jpg and https://commons.wikimedia.org/wiki/File:Batman_city.jpg
 
-`Diyarbakır City` art is the existing `game-packages/kurdish-coin/0.1.0/map/diyarbakir-city.png` (generated illustration).
+`Diyarbakır City` art is the existing `game-packages/kurdish-coin/0.1.0/map/diyarbakir-city.webp` (generated illustration).

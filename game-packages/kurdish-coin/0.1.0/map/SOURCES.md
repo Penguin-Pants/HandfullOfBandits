@@ -18,7 +18,7 @@ The curve network was sampled and polygonized into shared faces before label fit
 
 ## Artwork and labels
 
-`atlas-terrain.png` is the previously approved generated terrain illustration. `diyarbakir-city.png` is a generated sepia city illustration, not a historical photograph. Its prompt requested the basalt walls, old town and Ulu Cami of Diyarbakir, without text or game elements. It is rendered at 30% opacity inside the circular city space. Names, population, pieces, Control, Support/Opposition and markers are rendered separately from both images.
+`atlas-terrain.jpg` is the previously approved generated terrain illustration, cropped to the 178 × 80 mm rulebook cover box (its only use) and saved as JPEG on 2 December 2026. `diyarbakir-city.webp` is a generated sepia city illustration, not a historical photograph. Its prompt requested the basalt walls, old town and Ulu Cami of Diyarbakir, without text or game elements. It is rendered at 30% opacity inside the circular city space. Names, population, pieces, Control, Support/Opposition and markers are rendered separately from both images.
 
 The approved UI names are `Diyarbakir` and `Diyarbakir hinterland`. The server applies these presentation names to Kurdish views, including saved sessions. Stored package names remain unchanged for replay and hash compatibility. The earlier printed draft and rulebook remain historical artifacts with their existing names.
 
@@ -42,7 +42,7 @@ The atlas in `sim/src/ui/board/atlas-data.ts` was redrawn from the 81 Natural Ea
 
 Turkish provinces outside the playable area are drawn as faded terrain marked "OUT OF PLAY". Syria-Bekaa, KDP Zone, PUK Zone and Iran are schematic clips of the Natural Earth country polygons that share their frontier edge for edge.
 
-The Van City and Batman City illustrations (`van-city.webp`, `batman-city.webp`) are sepia etching conversions of two Wikimedia Commons photos under CC BY-SA 4.0 and carry the same license: "Van Kalesi Erek Dağına karşı.jpg" by SezerBaydar and "Batman city.jpg" by Sohaip saad khalil. `diyarbakir-city.png` is unchanged. City art opacity is 40 percent.
+The Van City and Batman City illustrations (`van-city.webp`, `batman-city.webp`) are sepia etching conversions of two Wikimedia Commons photos under CC BY-SA 4.0 and carry the same license: "Van Kalesi Erek Dağına karşı.jpg" by SezerBaydar and "Batman city.jpg" by Sohaip saad khalil. `diyarbakir-city.webp` is the same illustration converted to WebP on 2 December 2026; its corners outside the clipped city circle are flattened to one color. City art opacity is 40 percent.
 
 Names are the package names (the DEC-60 presentation override of `Diyarbakir` is removed).
 
