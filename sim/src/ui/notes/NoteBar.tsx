@@ -129,6 +129,7 @@ export function NoteBar({ categories, anchor, focus, onSave, onReport, handle }:
   const dialog = prompt === null ? null : (
     <div className="overlay">
       <div role="dialog" aria-label="Prompt for Claude Code" className="panel">
+        <div className="overlay-bar"><h2>Prompt for Claude Code</h2></div>
         <textarea readOnly aria-label="Prompt" rows={16} style={{ width: "100%" }} value={prompt.prompt} />
         <div className="row">
           <button type="button" onClick={() => { navigator.clipboard.writeText(prompt.prompt).then(() => { setCopied("Copied."); }, () => { setCopied("Copy failed. Select the text and copy it."); }); }}>Copy</button>

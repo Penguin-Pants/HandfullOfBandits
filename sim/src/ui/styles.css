@@ -775,3 +775,15 @@ html:has(.coin-theme), html:has(.coin-play), body:has(.coin-theme), body:has(.co
 .rules-glossary dt { font: 700 1.1rem var(--head); letter-spacing: .06em; text-transform: uppercase; }
 .rules-glossary dd { margin: .1rem 0 0; font-size: 1.0625rem; }
 @media (max-width: 800px) { .rules-layout { grid-template-columns: 1fr; } .rules-toc { position: static; max-height: none; } }
+
+/* Phase 1 of docs/prototype/47: COIN frame for overlays and dialogs (DEC-90 draft). Ink title bar, hard shadow, brass rules. */
+.coin-play .overlay { border-radius: 0; box-shadow: 6px 6px 0 var(--ink); }
+.coin-play .overlay > .panel, .coin-play .overlay > [role="dialog"], .coin-play footer.panel { padding: 0 14px 14px; border: 3px solid var(--ink); border-radius: 0; background: var(--panel); }
+.coin-play footer.panel { padding-top: 10px; box-shadow: 6px 6px 0 var(--ink); }
+.coin-play .overlay-bar { margin: 0 -14px 12px; padding: 8px 14px; background: var(--ink); color: var(--bg); align-items: center; }
+.coin-play .overlay-bar h2 { margin: 0; color: var(--bg); }
+.coin-play .overlay-bar a { color: var(--bg); }
+.coin-play .overlay-bar button { background: var(--bg); color: var(--ink); }
+.coin-play .overlay h3 { border-bottom: 3px solid var(--brass); padding-bottom: 3px; }
+.coin-play .history-list > li { padding: 6px 0; border-bottom: 1px solid #1c1a1626; }
+.coin-play .history-id { font: 500 16px var(--mono); letter-spacing: 0; text-transform: none; background: #e4d8ba; border: 2px solid var(--ink); }
