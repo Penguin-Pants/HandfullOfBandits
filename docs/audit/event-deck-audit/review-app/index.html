@@ -348,6 +348,7 @@ function clearSaved(raw){try{if(localStorage.getItem('deckReview')===raw)localSt
     let raw=null,saved={};try{raw=localStorage.getItem('deckReview');saved=JSON.parse(raw||'{}')}catch{}
     let ok=false;try{ok=await syncTo(h,saved)}catch{}
     if(db!==h)return;
+    if(!ok&&raw){dropDb();fallback();setSave('Could not sync browser reviews: saved in this browser');return}
     if(ok&&raw)clearSaved(raw)}
   if(local){/* storage arrived after the browser-only fallback */
     let raw=null;try{raw=localStorage.getItem('deckReview')}catch{}
