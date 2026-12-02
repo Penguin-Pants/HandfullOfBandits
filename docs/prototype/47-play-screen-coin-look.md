@@ -2,6 +2,8 @@
 
 **Status** Analysis only. No product code, generated file or managed file changed. The owner picks the phases.
 
+**Build status** 2026-12-02: phases 3 and 4 built in PR #179 (track strip) and PR #180 (map names and tokens, stacked on #179). Final checks on phase 4: `make check` ok, `make test` 1997 of 1997, `make ux` 113 of 113, `make e2e` 52 of 52. Map only at 1366 px is 0.8531 (0.8518 before phase 3).
+
 **Date** 2026-12-02. **Basis** `main` at `cb43212`, Node 24.22.3, Chromium 1243 (Playwright).
 
 **Mockups** [47-play-screen-mockups.html](47-play-screen-mockups.html). Images are in `47-assets/`. The stylesheet that made every "after" image is `47-assets/prototype.css`.
