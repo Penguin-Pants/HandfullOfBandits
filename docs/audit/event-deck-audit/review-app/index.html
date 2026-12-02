@@ -166,7 +166,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CLS={hist:'Mandatory historical correction',mech:'Mandatory mechanical correction','hist-rec':'Recommended historical improvement','game-rec':'Recommended gameplay improvement',edit:'Optional editorial improvement',design:'Design change'};
 const CAMPS=['All','C1','C2','C3','C4','C5','Pivotal'];
-let base=[],ov={},db=null,local=false,cur=null,view='prop',tab='logic',camp='All',filtered=[],pending=null;
+const queued=new Set();let base=[],ov={},db=null,local=false,cur=null,view='prop',tab='logic',camp='All',filtered=[],pending=null;
 const stCol={approved:'var(--ok)',edited:'var(--ed)',rejected:'var(--no)',deleted:'var(--del)'};
 
 function merged(){
@@ -254,7 +254,7 @@ function setSave(t){$('#save').textContent=t}
 async function write(id,o){
   if(o===null)delete ov[id];else ov[id]=o;apply();
   if(local){try{localStorage.setItem('deckReview',JSON.stringify(ov));setSave('Saved in this browser')}catch{setSave('Not saved')}return}
-  if(!db)return;setSave('Saving…');
+  if(!db){queued.add(id);setSave('Storage starting: change held');return}setSave('Saving…');
   try{ if(o===null)await db.collection('reviews').doc(id).delete(); else await db.collection('reviews').doc(id).set({...o,ts:Date.now()});setSave('Saved')}
   catch(e){setSave(e&&e.code==='invalid_argument'?'Read-only: you cannot save here':'Save failed: '+(e&&e.code||'error'))}
 }
@@ -318,11 +318,13 @@ cur=location.hash.slice(1)||null;
 fetch('cards.json').then(r=>r.json()).then(d=>{base=d;
   const ds=[...new Set(d.map(c=>c.disp))];$('#fDisp').innerHTML+=ds.map(x=>`<option>${esc(x)}</option>`).join('');apply()})
  .catch(()=>{$('#table').innerHTML='<p class="empty" style="color:#dfe6e1">The deck data could not load.</p>'});
-function fallback(){local=true;try{ov=JSON.parse(localStorage.getItem('deckReview')||'{}')}catch{ov={}}
+function fallback(){local=true;const mem={...ov};try{ov=JSON.parse(localStorage.getItem('deckReview')||'{}')}catch{ov={}}
+  for(const id of queued){if(id in mem)ov[id]=mem[id];else delete ov[id]}queued.clear();try{localStorage.setItem('deckReview',JSON.stringify(ov))}catch{}
   $('#warn').innerHTML='<div class="warn">Shared storage is not available. Reviews save in this browser only; use Copy JSON to keep them.</div>';setSave('Browser only');apply()}
 (async()=>{let to=setTimeout(()=>{if(!db)fallback()},10000);
   try{db=await window.claude?.use?.('db')}catch{db=null}
   if(!db){clearTimeout(to);if(!local)fallback();return}
+  for(const id of [...queued]){const o=ov[id];try{if(o)await db.collection('reviews').doc(id).set({...o,ts:Date.now()});else await db.collection('reviews').doc(id).delete();queued.delete(id)}catch{}}
   if(local){/* db arrived after the browser-only fallback: copy browser changes to shared storage, then switch */
     const pend={...ov};local=false;$('#warn').innerHTML='';setSave('Syncing browser changes…');
     try{for(const[id,o]of Object.entries(pend)){if(o)await db.collection('reviews').doc(id).set({...o,ts:Date.now()})}

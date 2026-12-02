@@ -199,20 +199,20 @@ def write_revised_deck(rows, new_cards):
     for r in rows:
         if r["campaign"] != camp:
             camp = r["campaign"]
-            lines += [f"## {camp}", "", "| ID | Status | Title | Unshaded | Shaded | Flavor |", "|:--|:--|:--|:--|:--|:--|"]
+            lines += [f"## {camp}", "", "| ID | Status | Title | Always | Unshaded | Shaded | Flavor |", "|:--|:--|:--|:--|:--|:--|:--|"]
             for n in new_cards:
                 if n["campaign"] == camp:
                     lines.append("| " + " | ".join(md_escape(x) for x in [
-                        n["id"], f"new ({n['priority']})", n["title"], n["u"], n["s"], n["flavor"]]) + " |")
+                        n["id"], f"new ({n['priority']})", n["title"], "", n["u"], n["s"], n["flavor"]]) + " |")
         a = r["audit"]
         status = {"KEEP": "retained", "EDIT": "revised", "REDESIGN": "revised", "REPLACE": "replaced",
                   "MERGE": "merged", "REMOVE": "removed", "RESEARCH REQUIRED": "removed-pending"}[a["disp"]]
         f = r["final"]
         if a["disp"] in out_of_pool:
-            lines.append(f"| {r['id']} | {status} | {md_escape(r['title'])} | {md_escape(a['action'])} | | |")
+            lines.append(f"| {r['id']} | {status} | {md_escape(r['title'])} | | {md_escape(a['action'])} | | |")
             continue
         u = f["u"] or (r["orig"].get("pivotal") or r["orig"].get("propaganda") or "")
-        lines.append("| " + " | ".join(md_escape(x) for x in [r["id"], status, f["title"], u, f["s"], f["flavor"]]) + " |")
+        lines.append("| " + " | ".join(md_escape(x) for x in [r["id"], status, f["title"], r["orig"].get("always", ""), u, f["s"], f["flavor"]]) + " |")
     lines += ["", "## Change log", "", "| ID | Disposition | Change | Rationale |", "|:--|:--|:--|:--|"]
     for r in rows:
         a = r["audit"]
