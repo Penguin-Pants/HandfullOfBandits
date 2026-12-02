@@ -1,0 +1,577 @@
+# Event deck audit, Campaigns C1 and C2. Original card text is read from the game package at build time.
+# scores: [historical accuracy, historical-mechanical fidelity, significance, mechanical validity, strategic value, editorial]
+# rev: proposed revision. Absent fields keep the original. All revisions are proposals, not approved.
+# class: hist = mandatory historical correction; mech = mandatory mechanical correction; hist-rec, game-rec, edit, design.
+- id: DK-001
+  cat: Military
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "The PKK attacked gendarmerie and police posts in Eruh (Siirt) and Şemdinli (Hakkari) on 15 August 1984. Name, date and places are correct."
+  mech: "Both sides use existing primitives. Placement targets match the attacked provinces."
+  strat: "Strong opening card. Shaded seeds Guerrillas where the PKK began; unshaded reinforces the same spaces."
+  defects: ["No flavor text."]
+  action: "Keep the effects. Add flavor text."
+  flavor: "On 15 August 1984 PKK units raided state posts in Eruh and Şemdinli. Prime Minister Özal first dismissed the attackers as a few bandits; the raids opened a fifteen-year war."
+  ru: "Martial-law commanders reinforced the two attacked districts. +2 Resources is the emergency allocation."
+  rs: "The raids showed the PKK could hold ground in two provinces. Guerrillas and a local Opposition shift represent the armed-propaganda effect."
+  refs: [R-1984, R-MARCUS, R-MCDOWALL]
+- id: DK-002
+  cat: Military
+  conf: Low
+  scores: [2, 3, 2, 5, 3, 3]
+  disp: RESEARCH REQUIRED
+  class: hist
+  hist: "A raid on a Siirt police station on 17 August 1984 appears only in a tertiary source. A Milliyet column gives 17 August as the date of the first attack, which may be a misdated Eruh raid. No independent account found."
+  mech: "Valid. The free Attack with Ambush works with the placed Guerrilla and the starting Police."
+  strat: "Duplicates DK-001 in subject and location. Two cards for one week of August 1984 overweight the opening."
+  defects: ["Central event unverified.", "Overlaps DK-001."]
+  action: "Check Cumhuriyet or Milliyet archives for 17-20 August 1984. If unconfirmed, REMOVE. The C1 pool then holds 14 cards, still above the 12-card pile."
+  flavor: "Days after Eruh and Şemdinli, a further raid reportedly struck a police post in Siirt. Ankara still treated the attacks as banditry rather than an organized insurgency."
+  ru: "Police alert in the province after a second raid."
+  rs: "A follow-up strike shows the attacks were not a one-off."
+  uncertain: "Date, place and existence of a separate 17 August raid."
+  refs: [R-1984]
+- id: DK-003
+  cat: Military
+  conf: High
+  scores: [5, 4, 5, 5, 5, 3]
+  disp: KEEP
+  hist: "Law 3175 of 26 March 1985 amended Article 74 of the Village Law and created the temporary village guard system. Correct."
+  mech: "Always line and both sides are valid. The shaded Mountain fallback avoids a dead effect when no Guard is on the map."
+  strat: "Structural. Opens Guards and Strike Collaborators."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "Law 3175 (March 1985) let the state arm and pay Kurdish villagers as temporary village guards. The system grew to tens of thousands and made villages choose a side."
+  ru: "Fast local recruitment where the state already held ground."
+  rs: "Guard salaries and the pressure on villages to enlist cost the state money and pushed some villages toward the PKK."
+  refs: [R-MCDOWALL, R-KIRWIN, R-JONGERDEN]
+- id: DK-004
+  cat: PKK organization
+  conf: High
+  scores: [4, 4, 4, 4, 4, 3]
+  disp: EDIT
+  class: game-rec
+  hist: "The ERNK (National Liberation Front of Kurdistan) was founded in March 1985 as the PKK's political and urban front. Correct."
+  mech: "Unshaded names Diyarbakır City and Western Cities, which hold no Guerrillas at setup. The fallback makes it work, but the removal choice is usually dead."
+  strat: "Capability is a meaningful PKK city lever."
+  defects: ["Unshaded removal option rarely has a target."]
+  action: "Widen the removal to any City."
+  rev:
+    u: "Front network exposed: remove 1 Guerrilla from any City, or PKK Resources -2 (State choice)."
+  changes: "Any City replaces two named Cities so the removal option can matter."
+  flavor: "In March 1985 the PKK created the ERNK, a political front to organize supporters in towns, cities and the diaspora. It gave the armed movement a civilian network."
+  ru: "Police penetration of the new front network."
+  rs: "The front lets the PKK agitate in cities without a base."
+  refs: [R-MARCUS, R-GUNTER90]
+- id: DK-005
+  cat: International
+  conf: Medium
+  scores: [3, 4, 5, 5, 4, 3]
+  disp: EDIT
+  class: hist
+  hist: "The 1983 KDP-PKK protocol let the PKK use bases in Iraqi Kurdistan. Relations worsened from 1985 and the protocol ended by 1987; some accounts put the full break in 1988. October 1985 as a single break date is not supported."
+  mech: "Always line Host to Tolerant is a graded deterioration, which fits the evidence better than a break."
+  strat: "Structural. Correct direction."
+  defects: ["Title and date imply a single October 1985 order that sources do not support."]
+  action: "Retitle and redate to a period. Keep the effects."
+  rev:
+    date: "1985"
+    title: "KDP Cools on the PKK (1985-1987)"
+  changes: "Title and date only. The Always line already models a gradual cooling."
+  flavor: "A 1983 protocol let the PKK train in KDP-held Iraqi Kurdistan. Turkish pressure on the KDP grew after 1985, and the protocol had collapsed by 1987."
+  ru: "KDP pushes the PKK further away under Turkish pressure."
+  rs: "The PKK shifts fighters toward PUK areas and the border."
+  uncertain: "Exact end date (1985, 1987 or 1988)."
+  refs: [R-MARCUS, R-GUNTER90]
+- id: DK-006
+  cat: Military
+  conf: Medium
+  scores: [4, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Several tribal chiefs (for example the Jirki and Bucak) brought their followers into the guard system and used it in local feuds. Well documented as a trend."
+  mech: "Valid. Guard Abuse in C1 often finds no Harm marker, so the shaded side mostly reduces to its shift."
+  strat: "Good asymmetric card."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "Tribal chiefs enrolled whole retinues as village guards, gaining state pay and weapons. Some used them against rivals and civilians, a pattern later documented by rights groups."
+  ru: "Chiefs bring men without a police presence."
+  rs: "Armed retinues abuse villagers and push them toward Opposition."
+  refs: [R-MCDOWALL, R-JONGERDEN]
+- id: DK-007
+  cat: PKK organization
+  conf: Low
+  scores: [2, 3, 2, 5, 3, 3]
+  disp: RESEARCH REQUIRED
+  class: hist
+  hist: "No source found for a distinct ERNK action campaign from June to November 1985. The subject overlaps DK-004."
+  mech: "Valid Momentum."
+  strat: "Duplicates the ERNK theme of DK-004."
+  defects: ["Central event unverified.", "Overlaps DK-004."]
+  action: "Verify the campaign. If unverified, MERGE its Momentum idea into DK-004 or remove."
+  flavor: "Through 1985 the new ERNK front tried to build support committees in southeastern towns. Police raids answered with mass detentions."
+  ru: "Police raids on front committees."
+  rs: "Front committees spread agitation for one Campaign."
+  uncertain: "Existence and dates of the campaign."
+  refs: [R-PACKAGE]
+- id: DK-008
+  cat: Diaspora
+  conf: High
+  scores: [4, 2, 3, 5, 2, 3]
+  disp: REDESIGN
+  class: hist
+  hist: "Former PKK member Çetin Güngör was shot dead in Stockholm in November 1985. The PKK was accused; it denied responsibility but approved such killings (van Bruinessen 1988). Correct subject."
+  mech: "Valid, but the shaded side pays the PKK +1 Resource for a killing it is accused of, which breaks the project's own harm rule (08 s7.2 items 2 and 3)."
+  strat: "Both sides lower Europe, so the choice is only about 2 Resources."
+  defects: ["Shaded rewards the accused faction.", "No block-only side on a T2 card."]
+  action: "Make the shaded side block-only."
+  rev:
+    u: "Swedish police pursue PKK networks: Europe -1. PKK Resources -2."
+    s: "Block only: Europe -1. No other effect."
+  changes: "Unshaded gains a larger PKK cost to reflect the police response. Shaded becomes block-only."
+  flavor: "In November 1985 a former PKK member who had broken with the leadership was shot dead in Stockholm. The killing put PKK networks in Europe under police scrutiny."
+  ru: "Police pressure on diaspora networks cuts funds and reputation."
+  rs: "Block only: the PKK may take the card to deny the State the extra cost."
+  refs: [R-VANB88, R-MARCUS]
+- id: DK-009
+  cat: International
+  conf: Medium
+  scores: [4, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "The PKK ran a training academy in the Syrian-controlled Bekaa valley from the mid-1980s (the Mahsum Korkmaz Academy). Correct in substance."
+  mech: "Valid. Diplomacy against Syria in C1 has -1, so the +1 nets zero."
+  strat: "Ties PKK growth to Syrian posture, as historically."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "With Syrian tolerance, the PKK trained recruits in the Lebanese Bekaa valley from the mid-1980s. The camp made Damascus the movement's main external lifeline."
+  ru: "Turkey raises the camp with Damascus."
+  rs: "Training expands recruitment while Syria stays open."
+  refs: [R-MARCUS, R-OLSON]
+- id: DK-010
+  cat: PKK organization
+  conf: Low
+  scores: [2, 3, 3, 5, 3, 2]
+  disp: EDIT
+  class: hist
+  hist: "The PKK fought rival Kurdish organizations and hostile tribes (for example the Bucak) and was accused of killing rivals in the 1980s. The title names no specific 1986 event; research 08 names the TSK, which is unconfirmed."
+  mech: "Valid."
+  strat: "Reasonable."
+  defects: ["Vague title with a single-year date.", "Specific 1986 group unconfirmed."]
+  action: "Retitle to the documented period trend. Keep effects."
+  rev:
+    title: "PKK Fights Rival Kurdish Groups (1984-1987)"
+  changes: "Title and period only."
+  flavor: "The PKK used force against rival Kurdish organizations and hostile tribes to become the dominant armed Kurdish movement in Turkey. Its rivals accused it of assassinations."
+  ru: "Rivals hold recruits in contested mountain districts."
+  rs: "Rivals collapse and the PKK absorbs their recruits."
+  uncertain: "Which groups and which year."
+  refs: [R-VANB88, R-MARCUS]
+- id: DK-011
+  cat: Military
+  conf: Medium
+  scores: [3, 4, 3, 5, 4, 3]
+  disp: EDIT
+  class: hist
+  hist: "A documented wave of PKK attacks came in spring 1985 and led Interior Minister Akbulut to speak of a guerrilla war (van Bruinessen 1988). No source found for a March 1986 offensive."
+  mech: "Valid Momentum."
+  strat: "Good PKK tempo card."
+  defects: ["Date unverified; the documented wave is spring 1985."]
+  action: "Redate to spring 1985."
+  rev:
+    date: "1985"
+    title: "Spring Attack Wave (1985)"
+  changes: "Date and title only."
+  flavor: "In spring 1985 the PKK launched a new wave of raids on gendarmerie posts and village guards. The attacks ended official talk of isolated bandits."
+  ru: "Patrols sweep the mountain districts."
+  rs: "Coordinated raids let the PKK strike several posts at once."
+  refs: [R-VANB88]
+- id: DK-012
+  cat: Political
+  conf: Medium
+  scores: [4, 4, 4, 5, 4, 3]
+  disp: EDIT
+  class: edit
+  hist: "After the spring 1985 attacks, Interior Minister Yıldırım Akbulut spoke of a guerrilla war rather than bandits (van Bruinessen 1988). The May date is not confirmed."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["Speaker and date unclear in the title."]
+  action: "Retitle. Keep effects."
+  rev:
+    date: "1985"
+    title: "Ankara Calls It a Guerrilla War (1985)"
+  changes: "Title only."
+  flavor: "In 1985 Interior Minister Yıldırım Akbulut described the PKK campaign as a guerrilla war. The admission brought more troops and money to the southeast."
+  ru: "A war budget and reinforcements."
+  rs: "Official recognition of the conflict raises its profile abroad."
+  refs: [R-VANB88]
+- id: DK-013
+  cat: Military
+  conf: Medium
+  scores: [4, 3, 4, 2, 4, 2]
+  disp: EDIT
+  class: mech
+  hist: "On 12 August 1986 a PKK attack near Uludere (Hakkari) killed twelve soldiers. Turkish aircraft struck PKK positions in northern Iraq on 15 August 1986."
+  mech: "Defect: a free Assault alone cannot remove Underground Guerrillas (3.2.4, 3.5), and KDP starts with Underground Guerrillas only, so the unshaded side usually removes nothing. Card text cites research section '06, section 3.2' instead of a rule section."
+  strat: "Unshaded is effectively dead in most games."
+  defects: ["Free Assault without Sweep is a no-op against Underground Guerrillas.", "Stale research cross-reference in card text."]
+  action: "Make it a free Sweep then a free Assault, as DK-041 does. Cite rule 4.2.2."
+  rev:
+    u: "Hot pursuit raid: the State conducts a free Sweep with Cross-Border in the KDP Zone (4.2.2; early hot pursuit allows at most 3 Troops there), then a free Assault there."
+  changes: "Adds the Sweep so the Assault can remove pieces. Replaces the research reference with a rule reference."
+  flavor: "After a PKK ambush near Uludere killed twelve soldiers in August 1986, Turkish aircraft and troops struck PKK camps across the Iraqi border. Iran and Libya condemned the raid."
+  ru: "Cross-border pursuit against the camps."
+  rs: "Camps rebuild quickly while the host tolerates them."
+  refs: [R-1986RAID, R-CSM86]
+- id: DK-014
+  cat: Population
+  conf: High
+  scores: [5, 3, 3, 5, 3, 3]
+  disp: KEEP
+  hist: "The Human Rights Association (IHD) was founded in Ankara in July 1986. Correct."
+  mech: "Valid, weak."
+  strat: "Low impact, appropriate for the subject."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "Lawyers, writers and former prisoners founded the Human Rights Association in July 1986. Its branches in the southeast became the main civilian record of abuses by all sides."
+  ru: "A tolerated civil society organization supports state legitimacy."
+  rs: "Systematic documentation reaches European audiences."
+  refs: [R-MCDOWALL]
+- id: DK-100
+  cat: International
+  conf: Medium
+  scores: [3, 1, 2, 4, 3, 3]
+  disp: REPLACE
+  class: hist
+  hist: "Iran and Libya condemned the August 1986 raid. Syria did not react openly (CSM, 2 Sep 1986). The shaded Syria posture shift therefore has no basis. The subject is minor."
+  mech: "Valid but the effects do not follow from the subject."
+  strat: "Low."
+  defects: ["Shaded Syria shift contradicts the source.", "Unshaded Legitimacy gain from foreign condemnation is unexplained."]
+  action: "Replace with the 1984 Turkey-Iraq hot pursuit protocol, which underpins the early hot pursuit option. Keep the ID."
+  rev:
+    date: "1984"
+    title: "Turkey-Iraq Hot Pursuit Accord (1984)"
+    u: "Hot pursuit agreed: the State conducts a free Sweep with Cross-Border in the KDP Zone (4.2.2; early hot pursuit allows at most 3 Troops there)."
+    s: "Neighbors protest the raids: State Resources -2. Europe +1."
+  changes: "New subject. The neighbors' protest survives as the shaded consequence."
+  flavor: "In 1984 Baghdad, at war with Iran, let Turkish forces pursue Kurdish fighters up to five kilometres into Iraq. The accord lapsed in 1988; Iran and Libya condemned the raids it allowed."
+  ru: "Iraqi consent opens the border zone to Turkish pursuit."
+  rs: "Regional protest costs Turkey trade and goodwill."
+  uncertain: "Signing month (October or December 1984) and the notice terms. Verify against a primary source before print."
+  refs: [R-WINEP-HOTPURSUIT, R-CSM86, R-GUNTER90]
+- id: DK-015
+  cat: PKK organization
+  conf: Medium
+  scores: [4, 4, 5, 5, 5, 3]
+  disp: KEEP
+  hist: "The PKK's Third Congress (October 1986) replaced the HRK with the ARGK as its army."
+  mech: "Valid Pivotal (5.3)."
+  strat: "Strong, gated by a board condition."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "At its Third Congress in 1986 the PKK reorganized its fighters as the ARGK, the People's Liberation Army of Kurdistan. Recruitment and compulsory service in PKK areas followed."
+  ru: "Not applicable: Pivotal."
+  rs: "Not applicable: Pivotal."
+  refs: [R-MARCUS]
+- id: DK-017
+  cat: Military
+  conf: High
+  scores: [4, 4, 4, 4, 4, 3]
+  hist: "Turkish aircraft struck PKK camps in northern Iraq on 4 March 1987."
+  mech: "Valid. Direct removal avoids the DK-013 defect. Rule 3.5 lets an Event remove Underground Guerrillas only when its text says so; the text does not say so, although the engine removes either state."
+  strat: "Good."
+  defects: ["Removal of Underground Guerrillas is implied, not stated (3.5)."]
+  action: "Keep the effects. Add 'Underground or Active' to the text. Add flavor text."
+  disp: EDIT
+  class: edit
+  rev:
+    u: "Remove 1 Guerrilla, Underground or Active, from the KDP Zone, or 1 PKK Base there if no Guerrilla remains. Place a Disputed Harm marker in the KDP Zone if it has none."
+  changes: "States the override that rule 3.5 requires."
+  flavor: "On 4 March 1987 Turkish jets bombed camps in northern Iraq after PKK raids. Civilian casualties were reported and disputed."
+  ru: "Air strike on camps; Disputed Harm for reported civilian deaths."
+  rs: "Fighters disperse to the PUK zone and the border."
+  refs: [R-GUNTER90, R-MARCUS]
+- id: DK-018
+  cat: Population
+  conf: Medium
+  scores: [3, 3, 4, 5, 4, 3]
+  disp: EDIT
+  class: hist
+  hist: "On 20 June 1987, 30 people, including 16 children, were killed in Pınarcık (Ömerli, Mardin), a village-guard village. Mainstream accounts and Marcus attribute it to the PKK; a PKK publication reportedly praised it. A JİTEM claim is unverified. A Disputed marker understates the weight of evidence."
+  mech: "Valid."
+  strat: "The 'pay 2 to remove a PKK Harm' shaded side rewards the faction most sources hold responsible."
+  defects: ["Attribution weaker than the evidence.", "Shaded side benefits the likely perpetrator."]
+  action: "Owner decision: use PKK Harm with a block-only shaded side, as DK-030 does. Record the dispute in the companion."
+  rev:
+    u: "Place a PKK Harm marker in Mardin. Place up to 2 Village Guards there (needs Law 3175). Europe -1."
+    s: "Block only: place a PKK Harm marker in Mardin. No other effect."
+  changes: "Disputed Harm becomes PKK Harm. Shaded becomes block-only. Reverses the DD-15.4 treatment: needs a DEC entry."
+  flavor: "On 20 June 1987 gunmen killed 30 people, half of them children, in the village-guard village of Pınarcık in Mardin. Most accounts attribute the massacre to the PKK."
+  ru: "Revulsion strengthens guard recruitment and costs the PKK abroad."
+  rs: "Block only."
+  uncertain: "Attribution is contested by some PKK-aligned sources; toll varies by source."
+  refs: [R-PINARCIK, R-MARCUS]
+- id: DK-019
+  cat: International
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "Prime Minister Özal's July 1987 visit to Damascus produced a security protocol. Syria did not act on it in practice."
+  mech: "Valid."
+  strat: "Structural. Shaded 'paper limits' fits Syrian non-compliance."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In July 1987 Özal visited Damascus and signed a security protocol in which Syria promised to curb anti-Turkish groups. The PKK kept its Syrian and Bekaa bases."
+  ru: "Turkey presses Syria using the protocol."
+  rs: "The protocol stays on paper."
+  refs: [R-WINEP-SYRIA, R-OLSON]
+- id: DK-020
+  cat: Political
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "A state of emergency (OHAL) under a regional governor replaced martial law in the southeastern provinces from 19 July 1987."
+  mech: "Valid."
+  strat: "Structural."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In July 1987 a civilian state of emergency replaced martial law in the southeast. A regional 'super-governor' coordinated security forces across eight, later more, provinces."
+  ru: "The regional governor coordinates operations."
+  rs: "Emergency powers draw scrutiny at home and abroad."
+  refs: [R-MCDOWALL, R-OHAL]
+- id: DK-021
+  cat: PKK organization
+  conf: Unverified
+  scores: [1, 2, 2, 5, 2, 3]
+  disp: RESEARCH REQUIRED
+  class: hist
+  hist: "No source found for attacks on rival Newroz gatherings in March 1987, in Turkey or Europe. MERIP 1988 documents PKK clashes with rivals in general."
+  mech: "Valid."
+  strat: "Low. Near-duplicate of DK-010."
+  defects: ["Central event unverified.", "Overlaps DK-010."]
+  action: "Verify. If unverified, REMOVE. DK-101 can fill the C2 slot."
+  flavor: "Newroz gatherings were contested ground between Kurdish organizations in the 1980s. Clashes at rival celebrations were reported, with blame disputed."
+  ru: "Disputed violence blamed on the PKK."
+  rs: "Block only."
+  uncertain: "Whole event."
+  refs: [R-VANB88]
+- id: DK-022
+  cat: Military
+  conf: Low
+  scores: [2, 3, 3, 5, 4, 3]
+  disp: RESEARCH REQUIRED
+  class: hist
+  hist: "No source found for a 'special strike force' planned in July 1987. Air-mobile capability grew mainly in the early 1990s (helicopter acquisitions and gendarmerie commando units)."
+  mech: "Valid Capability."
+  strat: "A strong State Capability early in the game on weak evidence."
+  defects: ["Central event unverified.", "Capability may be anachronistic in C2."]
+  action: "Verify. If unverified, retitle to the helicopter and commando build-up and move to C3."
+  flavor: "Turkey expanded helicopter-borne commando forces for the southeast as the war grew. Air mobility let small units reach mountain districts quickly."
+  ru: "Air-mobile units move more Troops."
+  rs: "Procurement stalls and costs money."
+  uncertain: "Unit name and date."
+  refs: [R-PACKAGE]
+- id: DK-023
+  cat: International
+  conf: High
+  scores: [5, 3, 4, 5, 3, 3]
+  disp: KEEP
+  hist: "The final Anfal campaign struck Badinan in late August 1988 after the Iran-Iraq ceasefire, with chemical attacks. Tens of thousands fled to Turkey."
+  mech: "Valid."
+  strat: "Low choice tension, acceptable for a context card."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In August 1988 Iraqi forces launched the final Anfal offensive in Badinan, using chemical weapons. Turkey closed and reinforced the border as refugees fled north."
+  ru: "Border reinforcement."
+  rs: "World attention to the Kurds raises the Europe track."
+  refs: [R-MCDOWALL]
+- id: DK-024
+  cat: Population
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Turkey admitted roughly 60,000 Iraqi Kurdish refugees in late August and September 1988 and housed them in camps, including near Diyarbakır."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "Turkey admitted tens of thousands of Iraqi Kurds fleeing Anfal in 1988. They stayed for years in camps near Diyarbakır, Mardin and Muş."
+  ru: "Humanitarian admission costs money and earns standing."
+  rs: "Overcrowded camps strain receiving cities."
+  refs: [R-MCDOWALL, R-KIRWIN]
+- id: DK-025
+  cat: Population
+  conf: Medium
+  scores: [4, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "The PKK attacked village schools and killed teachers it saw as agents of assimilation in the late 1980s. The specific November 1988 date is not confirmed."
+  mech: "Valid block-only pattern."
+  strat: "Good."
+  defects: ["Single date unconfirmed."]
+  action: "Keep. Use a period date (1987-1989) on the card."
+  flavor: "The PKK burned village schools and killed teachers in the late 1980s, calling them agents of assimilation. Many schools in the region closed."
+  ru: "PKK Harm and a diaspora cost."
+  rs: "Block only."
+  refs: [R-MCDOWALL, R-MARCUS]
+- id: DK-026
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "In the local elections of 26 March 1989 the SHP won many southeastern municipalities, including Diyarbakır."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In March 1989 the social democratic SHP swept southeastern town halls with Kurdish candidates. Local politics became a channel for Kurdish demands."
+  ru: "Elections renew institutions."
+  rs: "Kurdish voters register opposition through the ballot."
+  refs: [R-WATTS]
+- id: DK-027
+  cat: Military
+  conf: Low
+  scores: [2, 3, 3, 5, 4, 3]
+  disp: RESEARCH REQUIRED
+  class: hist
+  hist: "No source found for a doubling of regional forces in 1989. Force levels rose through the period, but the figure is unconfirmed."
+  mech: "Valid."
+  strat: "Good tempo card."
+  defects: ["Central claim unverified."]
+  action: "Verify. If unverified, retitle to a documented reinforcement or remove."
+  flavor: "As attacks spread, Ankara sent more gendarmerie and army units to the southeast. Reinforcement brought more patrols and more clashes."
+  ru: "Reinforcement and a sweep."
+  rs: "More targets and a faster tempo of attacks."
+  uncertain: "Scale and date."
+  refs: [R-PACKAGE]
+- id: DK-028
+  cat: Diaspora
+  conf: High
+  scores: [5, 4, 4, 5, 3, 3]
+  disp: KEEP
+  hist: "The Kurdish Institute of Paris held an international conference on the Kurds on 14-15 October 1989. SHP deputies attended."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In October 1989 the Kurdish Institute of Paris hosted an international conference on the Kurds, with Danielle Mitterrand's support. Several Turkish deputies attended."
+  ru: "Ankara protests diplomatically."
+  rs: "Diaspora mobilization grows."
+  refs: [R-WATTS, R-MCDOWALL]
+- id: DK-029
+  cat: Political
+  conf: High
+  scores: [5, 3, 4, 4, 3, 3]
+  disp: KEEP
+  hist: "The SHP expelled seven Kurdish deputies for attending the Paris conference. They founded HEP in June 1990."
+  mech: "Valid. The unshaded condition (State Control and Police) may often fail; acceptable."
+  strat: "Moderate."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "The SHP expelled seven Kurdish deputies after the Paris conference. The expulsions led directly to the first pro-Kurdish legal party, HEP, in 1990."
+  ru: "Party discipline steadies loyal constituencies."
+  rs: "The expelled deputies speak abroad and at home."
+  refs: [R-WATTS]
+- id: DK-030
+  cat: Population
+  conf: Medium
+  scores: [4, 4, 4, 5, 4, 2]
+  disp: EDIT
+  class: edit
+  hist: "On 24 November 1989 attackers killed 28 villagers, many from guard families, in İkiyaka (Yüksekova, Hakkari). Sources attribute it to the PKK. The card title misspells the village as İkikaya."
+  mech: "Valid block-only pattern."
+  strat: "Good."
+  defects: ["Village name misspelled."]
+  action: "Correct the title."
+  rev:
+    title: "İkiyaka Village Killings (Nov 1989)"
+  changes: "Spelling."
+  flavor: "On 24 November 1989 PKK fighters killed 28 people, including children, in İkiyaka village near Yüksekova. Many victims belonged to village-guard families."
+  ru: "PKK Harm; guards recruited in reaction."
+  rs: "Block only."
+  uncertain: "Only Turkish press retrospectives found; no court record."
+  refs: [R-IKIYAKA]
+- id: DK-031
+  cat: Military
+  conf: Unverified
+  scores: [1, 3, 2, 5, 3, 3]
+  disp: RESEARCH REQUIRED
+  class: hist
+  hist: "No source found for Çukurca villagers refusing guard duty in 1989. Refusal of guard duty and resulting evacuations are documented elsewhere in the region in the 1990s."
+  mech: "Valid."
+  strat: "Useful non-violent guard-strain card."
+  defects: ["Central event unverified."]
+  action: "Verify. If unverified, retitle to the documented regional pattern (refusals of guard duty, 1990s) and move to C4."
+  flavor: "Villages that refused to join the guard system faced pressure from the state; villages that joined faced PKK attack. Some returned their weapons."
+  ru: "Prosecutions keep guards in place."
+  rs: "Guards hand back weapons."
+  uncertain: "Whole event."
+  refs: [R-HRW94]
+- id: DK-032
+  cat: Political
+  conf: Medium
+  scores: [4, 3, 3, 5, 3, 3]
+  disp: EDIT
+  class: hist-rec
+  hist: "Helsinki Watch reports a September 1989 Özal decree requiring immediate lawyer access for detainees, and that access was almost never granted."
+  mech: "Valid."
+  strat: "Low."
+  defects: ["Unshaded +2 Legitimacy overstates a reform that was not applied."]
+  action: "Reduce unshaded to +1."
+  rev:
+    title: "Lawyer Access Decree (Sep 1989)"
+    u: "Custody reform on paper: Legitimacy +1."
+  changes: "Smaller gain to match weak implementation."
+  flavor: "A September 1989 decree promised detainees immediate access to a lawyer. Human rights groups reported that police and gendarmes rarely allowed it."
+  ru: "A reform on paper earns limited credit."
+  rs: "Lawyers are barred in practice and Europe notices."
+  refs: [R-HW1992]
+- id: DK-033
+  cat: Population
+  conf: Medium
+  scores: [4, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Torture and deaths in custody in the southeast were reported by Amnesty International and Helsinki Watch in 1988-1990."
+  mech: "Valid block-only pattern."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "Amnesty International and Helsinki Watch reported systematic torture and deaths in custody in the southeast at the end of the 1980s. The reports fed European criticism of Turkey."
+  ru: "Block only."
+  rs: "State Harm, Legitimacy loss and an Opposition shift."
+  refs: [R-HW1990, R-MCDOWALL]
+- id: DK-034
+  cat: Political
+  conf: Low
+  scores: [2, 3, 3, 5, 3, 3]
+  disp: MERGE
+  class: hist
+  hist: "The regional governor's power to exile people came with Decree 413 in April 1990 (Helsinki Watch). No source found for exiles of local party members in September 1989."
+  mech: "Valid."
+  strat: "Duplicates DK-036."
+  defects: ["Probable anachronism.", "Overlaps DK-036."]
+  action: "Merge into DK-036 (KHK 413). Use the C2 slot for DK-101."
+  flavor: "Not used: merged into DK-036."
+  ru: "Merged."
+  rs: "Merged."
+  refs: [R-HW1990]
+- id: DK-016
+  cat: Propaganda
+  conf: High
+  disp: KEEP
+  hist: "Propaganda card."
+  mech: "Valid."
+  strat: "Structural."
+  defects: []
+  action: "Keep. Optional flavor."
+  flavor: "1984-1986: the PKK's war begins. Ankara's martial-law regime responds with troops and village guards."
+  refs: []
+- id: DK-035
+  cat: Propaganda
+  conf: High
+  disp: KEEP
+  hist: "Propaganda card."
+  mech: "Valid."
+  strat: "Structural."
+  defects: []
+  action: "Keep. Optional flavor."
+  flavor: "1987-1989: emergency rule, the village guards and attacks on villages widen the war."
+  refs: []

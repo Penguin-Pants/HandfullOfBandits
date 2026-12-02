@@ -1,0 +1,62 @@
+{
+ "cards": 99,
+ "disp": {
+  "KEEP": 63,
+  "RESEARCH REQUIRED": 7,
+  "EDIT": 25,
+  "REDESIGN": 2,
+  "REPLACE": 1,
+  "MERGE": 1
+ },
+ "conf": {
+  "High": 68,
+  "Low": 6,
+  "Medium": 22,
+  "Unverified": 3
+ },
+ "cat": {
+  "Military": 16,
+  "PKK organization": 7,
+  "International": 15,
+  "Diaspora": 5,
+  "Political": 28,
+  "Population": 22,
+  "Economic": 1
+ },
+ "by_campaign": {
+  "C1": {
+   "KEEP": 6,
+   "RESEARCH REQUIRED": 2,
+   "EDIT": 6,
+   "REDESIGN": 1,
+   "REPLACE": 1
+  },
+  "C2": {
+   "EDIT": 4,
+   "KEEP": 10,
+   "RESEARCH REQUIRED": 4,
+   "MERGE": 1
+  },
+  "C3": {
+   "EDIT": 4,
+   "KEEP": 13,
+   "RESEARCH REQUIRED": 1
+  },
+  "C4": {
+   "EDIT": 6,
+   "KEEP": 15
+  },
+  "C5": {
+   "KEEP": 15,
+   "EDIT": 5,
+   "REDESIGN": 1
+  },
+  "Pivotal": {
+   "KEEP": 4
+  }
+ },
+ "mean_score": 80.8,
+ "min_score": 46,
+ "max_score": 94,
+ "new": 9
+}

@@ -1,0 +1,165 @@
+# Reference list for the event deck audit (2026-12-02).
+# check: how this audit used the source.
+#   web-checked: the page was found and its relevant passage was read through a search tool in this audit.
+#   standard-reference: a recognised scholarly or legal work cited from general knowledge; not re-read in this audit; no page numbers checked.
+# Page numbers are not given unless checked. Do not add one without reading the page.
+- id: R-MARCUS
+  cite: "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007."
+  check: standard-reference
+- id: R-MCDOWALL
+  cite: "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004."
+  check: standard-reference
+- id: R-GUNTER90
+  cite: "Michael M. Gunter, The Kurds in Turkey: A Political Dilemma. Westview Press, 1990."
+  check: standard-reference
+- id: R-KIRWIN
+  cite: "Kemal Kirişci and Gareth M. Winrow, The Kurdish Question and Turkey: An Example of a Trans-State Ethnic Conflict. Frank Cass, 1997."
+  check: standard-reference
+- id: R-BARKEY
+  cite: "Henri J. Barkey and Graham E. Fuller, Turkey's Kurdish Question. Rowman & Littlefield, 1998."
+  check: standard-reference
+- id: R-JONGERDEN
+  cite: "Joost Jongerden, The Settlement Issue in Turkey and the Kurds. Brill, 2007."
+  check: standard-reference
+- id: R-WATTS
+  cite: "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010."
+  check: standard-reference
+- id: R-OLSON
+  cite: "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001."
+  check: standard-reference
+- id: R-VANB88
+  cite: "Martin van Bruinessen, Between Guerrilla War and Political Murder: The Workers' Party of Kurdistan. MERIP Middle East Report 153, July-August 1988."
+  url: https://merip.org/1988/07/between-guerrilla-warfare-and-political-murder/
+  check: web-checked
+  note: "Supports the spring 1985 attack wave, Interior Minister Akbulut's 'guerrilla war' wording, PKK violence against rivals and the killings of former members in Europe."
+- id: R-VANB99
+  cite: "Martin van Bruinessen, Turkey's Death Squads. MERIP Middle East Report, 1999."
+  url: https://merip.org/1999/06/turkeys-death-squads/
+  check: web-checked
+- id: R-CSM86
+  cite: "Christian Science Monitor, 'Turkey squeezed by neighbors in fight against Kurdish rebels', 2 September 1986."
+  url: https://www.csmonitor.com/1986/0902/otur-f.html
+  check: web-checked
+  note: "Iran and Libya condemned the August 1986 raid; Syria did not react openly."
+- id: R-CSM85
+  cite: "Christian Science Monitor, 'Turkish government tackles problem of Kurdish insurgency', 30 October 1985."
+  url: https://www.csmonitor.com/1985/1030/okurd.html
+  check: web-checked
+- id: R-HW1992
+  cite: "Human Rights Watch World Report 1992: Turkey."
+  url: https://www.refworld.org/docid/467fca574f.html
+  check: web-checked
+  note: "States that Özal issued a decree in September 1989 requiring immediate lawyer access, and that access was almost never granted."
+- id: R-HW1990
+  cite: "Helsinki Watch, World Report 1990: Turkey (Decree 413)."
+  url: https://www.hrw.org/reports/1990/WR90/HELSINKI.BOU-04.htm
+  check: web-checked
+  note: "Decree 413 (April 1990) gave the regional governor powers to censor the press and exile 'troublemakers'."
+- id: R-HRW94
+  cite: "Helsinki Watch, Forced Displacement of Ethnic Kurds from Southeastern Turkey, October 1994."
+  url: https://hrw.org/reports/TURKEY94O.PDF
+  check: web-checked
+- id: R-HRWWR95
+  cite: "Human Rights Watch World Report 1995: Turkey."
+  url: https://www.refworld.org/node/92892
+  check: web-checked
+  note: "22 January 1994 PKK raid on two villages in Mardin province: four village guards, six children and nine women killed."
+- id: R-HRW-HIZB
+  cite: "Human Rights Watch, What Is Turkey's Hizbullah? Backgrounder, 16 February 2000."
+  url: https://www.hrw.org/report/2000/02/16/what-turkeys-hizbullah/human-rights-watch-backgrounder
+  check: web-checked
+- id: R-HRW-RETURN
+  cite: "Human Rights Watch, Displaced and Disregarded: Turkey's Failing Village Return Program, October 2002."
+  url: https://www.hrw.org/reports/2002/turkey/Turkey1002-07.htm
+  check: web-checked
+- id: R-HRW-SUSURLUK
+  cite: "Human Rights Watch, Turkey report 1999 (Susurluk section)."
+  url: https://www.hrw.org/reports/1999/turkey/turkey993-05.htm
+  check: web-checked
+- id: R-ELKATMIS
+  cite: "Susurluk parliamentary investigation commission (chair Mehmet Elkatmış), report published April 1997."
+  url: https://en.wikipedia.org/wiki/Mehmet_Elkatm%C4%B1%C5%9F
+  check: web-checked
+  note: "Tertiary source for the date. Confirm against the TBMM record."
+- id: R-BPB93
+  cite: "Bundeszentrale für politische Bildung, Deutschland-Chronik, 26 November 1993."
+  url: https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/132447/26-november-1993/
+  check: web-checked
+  note: "Ban order dated 22 November 1993; announced and published 26 November 1993."
+- id: R-MERIP-US94
+  cite: "MERIP, 'Clinton, Ankara and Kurdish Human Rights', July 1994."
+  url: https://merip.org/1994/07/clinton-ankara-and-kurdish-human-rights
+  check: web-checked
+- id: R-CR-1994
+  cite: "US Congressional Record: FY1995 foreign aid act withheld 10 percent of direct loans to Turkey over human rights and Cyprus."
+  url: https://www.govinfo.gov/link/crec/141/S/4200
+  check: web-checked
+- id: R-WINEP-SYRIA
+  cite: "Washington Institute for Near East Policy analysis of Syrian non-compliance with the 1987, 1992, 1993 and 1994 security undertakings."
+  url: https://www.washingtoninstitute.org/pdf/view/10284/en
+  check: web-checked
+  note: "Read through a search summary only: the April 1992 camp 'closure' was a relocation within the Bekaa."
+- id: R-MEDTV
+  cite: "European Audiovisual Observatory (IRIS Merlin), UK: ITC revokes the MED TV licence, 1999."
+  url: https://merlin.obs.coe.int/article/1423
+  check: web-checked
+- id: R-NATION-WATER
+  cite: "The Nation, 'Turkey's Other Weapon Against the Kurds: Water'."
+  url: https://www.thenation.com/article/archive/turkey-syria-iraq-kurds/
+  check: web-checked
+  note: "January 1990 Euphrates closure to fill the Atatürk reservoir and its linkage with Syrian support for the PKK. Linkage is interpretive."
+- id: R-PINARCIK
+  cite: "Pınarcık massacre (20 June 1987) summary, with Marcus (2007) on attribution and the Serxwebûn statement."
+  url: https://en.wikipedia.org/wiki/P%C4%B1narc%C4%B1k_massacre
+  check: web-checked
+  note: "Tertiary. Mainstream accounts attribute the attack to the PKK; a JİTEM claim is unverified."
+- id: R-IKIYAKA
+  cite: "Habertürk, '31 yıldır dinmeyen acı: İkiyaka katliamı' (2020), and İstiklal (2024): 24 November 1989, İkiyaka village, Yüksekova, Hakkari, 28 civilians killed."
+  url: https://www.haberturk.com/31-yildir-dinmeyen-aci-ikiyaka-katliami-2879782
+  check: web-checked
+  note: "Turkish press retrospectives only. No court or commission record found."
+- id: R-1984
+  cite: "1984 PKK attacks (Eruh and Şemdinli, 15 August 1984)."
+  url: https://en.wikipedia.org/wiki/1984_PKK_attacks
+  check: web-checked
+  note: "Tertiary. The 17 August Siirt police-station raid appears here only."
+- id: R-1986RAID
+  cite: "August 1986 Turkish incursion into northern Iraq (15 August 1986, after the 12 August Uludere attack)."
+  url: https://en.wikipedia.org/wiki/August_1986_Turkish_incursion_into_northern_Iraq
+  check: web-checked
+- id: R-SAKIK
+  cite: "Amnesty International, Turkey urgent action on Şemdin Sakık, April 1998 (AI Index EUR 44/19/98)."
+  url: https://www.amnesty.org/ar/wp-content/uploads/2021/06/eur440191998en.pdf
+  check: web-checked
+- id: R-RETURN-ICISLERI
+  cite: "T.C. İçişleri Bakanlığı, Köye Dönüş ve Rehabilitasyon Projesi genelgesi (2009)."
+  url: https://www.icisleri.gov.tr/kurumlar/icisleri.gov.tr/IcSite/illeridaresi/Mevzuat/Genelgeler/5412%20say%C4%B1l%C4%B1%20KDRP%20Genelgesi.pdf
+  check: web-checked
+- id: R-TESEV
+  cite: "TESEV, report of the IDP working group (cites the 1998 TBMM research commission on migration)."
+  url: https://research.sabanciuniv.edu/876/1/TESEV_UYE_Grubu_Raporu.pdf
+  check: web-checked
+- id: R-OHAL
+  cite: "OHAL region (province-by-province narrowing 1994-2002)."
+  url: https://en.wikipedia.org/wiki/OHAL_region
+  check: web-checked
+  note: "Tertiary. Mardin downgraded 1996; Batman, Bingöl and Bitlis 1997. Confirm in the Resmî Gazete."
+- id: R-ECHR
+  cite: "ECtHR judgments: Akdivar and Others v. Turkey (16 Sep 1996); Aksoy v. Turkey (18 Dec 1996); Selçuk and Asker v. Turkey (24 Apr 1998)."
+  check: standard-reference
+- id: R-ECHR-PETITION
+  cite: "ECtHR, Loizidou v. Turkey (preliminary objections), 23 March 1995: Turkey deposited its Article 25 declaration on 28 January 1987."
+  url: https://www.refworld.org/jurisprudence/caselaw/echr/1995/en/96885
+  check: web-checked
+- id: R-PACKAGE
+  cite: "Project research: research/research-final/package-b-coin-design/08-event-deck.md and data/prototype-deck.csv. Source IDs (S-, E-) point to registry files that are not in this repository."
+  check: project
+- id: R-WINEP-HOTPURSUIT
+  cite: "Washington Institute for Near East Policy paper: the Turkey-Iraq agreement permitting hot pursuit up to five kilometres expired in 1988."
+  url: https://www.washingtoninstitute.org/pdf/view/7677/en
+  check: web-checked
+  note: "Read through a search summary only. Signing month (October or December 1984) unconfirmed."
+- id: R-MFA-1998
+  cite: "Joint declaration by Turkey, the US and the UK on the KDP-PUK agreement, 10 November 1998: commitment to deny sanctuary to the PKK."
+  url: https://www.mfa.gov.tr/joint-declaration-by-turkey_-the-us-and-the-united-kingdom-regarding-the-agreement-reached-by-kdp-and-puk-november-10_-1998.en.mfa
+  check: web-checked

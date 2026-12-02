@@ -1,0 +1,6113 @@
+[
+{
+"id": "DK-001",
+"campaign": "C1",
+"type": "event",
+"mandatory": false,
+"date": "1984-08-15",
+"origin": "existing",
+"orig": {
+"title": "Eruh and Şemdinli (15 Aug 1984)",
+"date": "1984-08-15",
+"u": "Martial law reinforcement: place 2 Troops from Available in Hakkari or Siirt. State Resources +2.",
+"s": "Opening raids: place 2 Underground Guerrillas in Hakkari and 1 in Siirt. Shift Siirt one level toward Opposition.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Eruh and Şemdinli (15 Aug 1984)",
+"date": "1984-08-15",
+"u": "Martial law reinforcement: place 2 Troops from Available in Hakkari or Siirt. State Resources +2.",
+"s": "Opening raids: place 2 Underground Guerrillas in Hakkari and 1 in Siirt. Shift Siirt one level toward Opposition.",
+"flavor": "On 15 August 1984 PKK units raided state posts in Eruh and Şemdinli. Prime Minister Özal first dismissed the attackers as a few bandits; the raids opened a fifteen-year war."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Military",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "The PKK attacked gendarmerie and police posts in Eruh (Siirt) and Şemdinli (Hakkari) on 15 August 1984. Name, date and places are correct.",
+"mech": "Both sides use existing primitives. Placement targets match the attacked provinces.",
+"strat": "Strong opening card. Shaded seeds Guerrillas where the PKK began; unshaded reinforces the same spaces.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep the effects. Add flavor text.",
+"changes": "",
+"ru": "Martial-law commanders reinforced the two attacked districts. +2 Resources is the emergency allocation.",
+"rs": "The raids showed the PKK could hold ground in two provinces. Guerrillas and a local Opposition shift represent the armed-propaganda effect.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-1984",
+"cite": "1984 PKK attacks (Eruh and Şemdinli, 15 August 1984).",
+"url": "https://en.wikipedia.org/wiki/1984_PKK_attacks",
+"check": "web-checked",
+"note": "Tertiary. The 17 August Siirt police-station raid appears here only."
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+},
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-002",
+"campaign": "C1",
+"type": "event",
+"mandatory": false,
+"date": "1984-08-17",
+"origin": "existing",
+"orig": {
+"title": "Raid in Siirt (17 Aug 1984)",
+"date": "1984-08-17",
+"u": "Police alert: the State conducts a free Garrison. Its Activation must be in Siirt.",
+"s": "Second strike: place 1 Underground Guerrilla in Siirt, then the PKK conducts a free Attack in Siirt with Ambush.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Raid in Siirt (17 Aug 1984)",
+"date": "1984-08-17",
+"u": "Police alert: the State conducts a free Garrison. Its Activation must be in Siirt.",
+"s": "Second strike: place 1 Underground Guerrilla in Siirt, then the PKK conducts a free Attack in Siirt with Ambush.",
+"flavor": "Days after Eruh and Şemdinli, a further raid reportedly struck a police post in Siirt. Ankara still treated the attacks as banditry rather than an organized insurgency."
+},
+"disp": "RESEARCH REQUIRED",
+"conf": "Low",
+"cat": "Military",
+"score": 58,
+"scores": [
+2,
+3,
+2,
+5,
+3,
+3
+],
+"hist": "A raid on a Siirt police station on 17 August 1984 appears only in a tertiary source. A Milliyet column gives 17 August as the date of the first attack, which may be a misdated Eruh raid. No independent account found.",
+"mech": "Valid. The free Attack with Ambush works with the placed Guerrilla and the starting Police.",
+"strat": "Duplicates DK-001 in subject and location. Two cards for one week of August 1984 overweight the opening.",
+"defects": [
+"Central event unverified.",
+"Overlaps DK-001."
+],
+"action": "Check Cumhuriyet or Milliyet archives for 17-20 August 1984. If unconfirmed, REMOVE. The C1 pool then holds 14 cards, still above the 12-card pile.",
+"changes": "",
+"ru": "Police alert in the province after a second raid.",
+"rs": "A follow-up strike shows the attacks were not a one-off.",
+"uncertain": "Date, place and existence of a separate 17 August raid.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-1984",
+"cite": "1984 PKK attacks (Eruh and Şemdinli, 15 August 1984).",
+"url": "https://en.wikipedia.org/wiki/1984_PKK_attacks",
+"check": "web-checked",
+"note": "Tertiary. The 17 August Siirt police-station raid appears here only."
+}
+]
+},
+{
+"id": "DK-003",
+"campaign": "C1",
+"type": "event",
+"mandatory": true,
+"date": "1985-03-26",
+"origin": "existing",
+"orig": {
+"title": "Law 3175 (Mar 1985)",
+"date": "1985-03-26",
+"u": "Guard recruitment: place up to 2 Village Guards in each of up to 2 Mountain or Plain spaces with State Control and Police.",
+"s": "Recruitment under pressure and pay: State Resources -3. Shift one space with a Village Guard and no PKK Harm marker, or one Mountain space with State Control, one level toward Opposition.",
+"always": "Move all 16 Guards from Out of Play to Available. Set the Law in effect.",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Law 3175 (Mar 1985)",
+"date": "1985-03-26",
+"u": "Guard recruitment: place up to 2 Village Guards in each of up to 2 Mountain or Plain spaces with State Control and Police.",
+"s": "Recruitment under pressure and pay: State Resources -3. Shift one space with a Village Guard and no PKK Harm marker, or one Mountain space with State Control, one level toward Opposition.",
+"flavor": "Law 3175 (March 1985) let the state arm and pay Kurdish villagers as temporary village guards. The system grew to tens of thousands and made villages choose a side."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Military",
+"score": 91,
+"scores": [
+5,
+4,
+5,
+5,
+5,
+3
+],
+"hist": "Law 3175 of 26 March 1985 amended Article 74 of the Village Law and created the temporary village guard system. Correct.",
+"mech": "Always line and both sides are valid. The shaded Mountain fallback avoids a dead effect when no Guard is on the map.",
+"strat": "Structural. Opens Guards and Strike Collaborators.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Fast local recruitment where the state already held ground.",
+"rs": "Guard salaries and the pressure on villages to enlist cost the state money and pushed some villages toward the PKK.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-KIRWIN",
+"cite": "Kemal Kirişci and Gareth M. Winrow, The Kurdish Question and Turkey: An Example of a Trans-State Ethnic Conflict. Frank Cass, 1997.",
+"check": "standard-reference"
+},
+{
+"id": "R-JONGERDEN",
+"cite": "Joost Jongerden, The Settlement Issue in Turkey and the Kurds. Brill, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-004",
+"campaign": "C1",
+"type": "capability",
+"mandatory": false,
+"date": "1985-03-21",
+"origin": "existing",
+"orig": {
+"title": "ERNK Founded (Mar 1985)",
+"date": "1985-03-21",
+"u": "Front network exposed: remove 1 Guerrilla from Diyarbakır City or Western Cities, or PKK Resources -2 (State choice).",
+"s": "PKK Capability (ERNK): Agitate in a Rally may select a City with a PKK Guerrilla even without a PKK Base or PKK Control.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "ERNK Founded (Mar 1985)",
+"date": "1985-03-21",
+"u": "Front network exposed: remove 1 Guerrilla from any City, or PKK Resources -2 (State choice).",
+"s": "PKK Capability (ERNK): Agitate in a Rally may select a City with a PKK Guerrilla even without a PKK Base or PKK Control.",
+"flavor": "In March 1985 the PKK created the ERNK, a political front to organize supporters in towns, cities and the diaspora. It gave the armed movement a civilian network."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "PKK organization",
+"score": 78,
+"scores": [
+4,
+4,
+4,
+4,
+4,
+3
+],
+"hist": "The ERNK (National Liberation Front of Kurdistan) was founded in March 1985 as the PKK's political and urban front. Correct.",
+"mech": "Unshaded names Diyarbakır City and Western Cities, which hold no Guerrillas at setup. The fallback makes it work, but the removal choice is usually dead.",
+"strat": "Capability is a meaningful PKK city lever.",
+"defects": [
+"Unshaded removal option rarely has a target."
+],
+"action": "Widen the removal to any City.",
+"changes": "Any City replaces two named Cities so the removal option can matter.",
+"ru": "Police penetration of the new front network.",
+"rs": "The front lets the PKK agitate in cities without a base.",
+"uncertain": "",
+"cls": "game-rec",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+},
+{
+"id": "R-GUNTER90",
+"cite": "Michael M. Gunter, The Kurds in Turkey: A Political Dilemma. Westview Press, 1990.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-005",
+"campaign": "C1",
+"type": "event",
+"mandatory": true,
+"date": "1985",
+"origin": "existing",
+"orig": {
+"title": "KDP Orders PKK Out (Oct 1985)",
+"date": "1985-10",
+"u": "KDP posture one more step toward Hostile.",
+"s": "Guests stay: the PKK moves up to 3 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground, free, or places 2 Underground Guerrillas in the PUK Zone. PKK Resources +1.",
+"always": "If KDP is Host, set it to Tolerant. The date of the KDP break is disputed (1985, 1987 or 1988). October 1985 is a design assumption. Evidence: Low.",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "KDP Cools on the PKK (1985-1987)",
+"date": "1985",
+"u": "KDP posture one more step toward Hostile.",
+"s": "Guests stay: the PKK moves up to 3 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground, free, or places 2 Underground Guerrillas in the PUK Zone. PKK Resources +1.",
+"flavor": "A 1983 protocol let the PKK train in KDP-held Iraqi Kurdistan. Turkish pressure on the KDP grew after 1985, and the protocol had collapsed by 1987."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "International",
+"score": 79,
+"scores": [
+3,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "The 1983 KDP-PKK protocol let the PKK use bases in Iraqi Kurdistan. Relations worsened from 1985 and the protocol ended by 1987; some accounts put the full break in 1988. October 1985 as a single break date is not supported.",
+"mech": "Always line Host to Tolerant is a graded deterioration, which fits the evidence better than a break.",
+"strat": "Structural. Correct direction.",
+"defects": [
+"Title and date imply a single October 1985 order that sources do not support."
+],
+"action": "Retitle and redate to a period. Keep the effects.",
+"changes": "Title and date only. The Always line already models a gradual cooling.",
+"ru": "KDP pushes the PKK further away under Turkish pressure.",
+"rs": "The PKK shifts fighters toward PUK areas and the border.",
+"uncertain": "Exact end date (1985, 1987 or 1988).",
+"cls": "hist",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+},
+{
+"id": "R-GUNTER90",
+"cite": "Michael M. Gunter, The Kurds in Turkey: A Political Dilemma. Westview Press, 1990.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-006",
+"campaign": "C1",
+"type": "capability",
+"mandatory": false,
+"date": "1985",
+"origin": "existing",
+"orig": {
+"title": "Chiefs Enter the Guard System (1985)",
+"date": "1985",
+"u": "State Capability (Tribal Allies): Train may place Village Guards in a Mountain or Plain space with State Control even without Police. Needs Law 3175.",
+"s": "Armed retinues: apply Guard Abuse (07, section 4.7). Then shift one space with a Village Guard one level toward Opposition.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Chiefs Enter the Guard System (1985)",
+"date": "1985",
+"u": "State Capability (Tribal Allies): Train may place Village Guards in a Mountain or Plain space with State Control even without Police. Needs Law 3175.",
+"s": "Armed retinues: apply Guard Abuse (07, section 4.7). Then shift one space with a Village Guard one level toward Opposition.",
+"flavor": "Tribal chiefs enrolled whole retinues as village guards, gaining state pay and weapons. Some used them against rivals and civilians, a pattern later documented by rights groups."
+},
+"disp": "KEEP",
+"conf": "Medium",
+"cat": "Military",
+"score": 81,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Several tribal chiefs (for example the Jirki and Bucak) brought their followers into the guard system and used it in local feuds. Well documented as a trend.",
+"mech": "Valid. Guard Abuse in C1 often finds no Harm marker, so the shaded side mostly reduces to its shift.",
+"strat": "Good asymmetric card.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Chiefs bring men without a police presence.",
+"rs": "Armed retinues abuse villagers and push them toward Opposition.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-JONGERDEN",
+"cite": "Joost Jongerden, The Settlement Issue in Turkey and the Kurds. Brill, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-007",
+"campaign": "C1",
+"type": "momentum",
+"mandatory": false,
+"date": "1985-06",
+"origin": "existing",
+"orig": {
+"title": "ERNK Action Campaign (Jun-Nov 1985)",
+"date": "1985-06",
+"u": "Police raids: the State conducts a free Garrison. Place 1 Police in Diyarbakır City.",
+"s": "PKK Momentum: until the next Reset, each Rally may Agitate in one extra space (normal cost).",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "ERNK Action Campaign (Jun-Nov 1985)",
+"date": "1985-06",
+"u": "Police raids: the State conducts a free Garrison. Place 1 Police in Diyarbakır City.",
+"s": "PKK Momentum: until the next Reset, each Rally may Agitate in one extra space (normal cost).",
+"flavor": "Through 1985 the new ERNK front tried to build support committees in southeastern towns. Police raids answered with mass detentions."
+},
+"disp": "RESEARCH REQUIRED",
+"conf": "Low",
+"cat": "PKK organization",
+"score": 58,
+"scores": [
+2,
+3,
+2,
+5,
+3,
+3
+],
+"hist": "No source found for a distinct ERNK action campaign from June to November 1985. The subject overlaps DK-004.",
+"mech": "Valid Momentum.",
+"strat": "Duplicates the ERNK theme of DK-004.",
+"defects": [
+"Central event unverified.",
+"Overlaps DK-004."
+],
+"action": "Verify the campaign. If unverified, MERGE its Momentum idea into DK-004 or remove.",
+"changes": "",
+"ru": "Police raids on front committees.",
+"rs": "Front committees spread agitation for one Campaign.",
+"uncertain": "Existence and dates of the campaign.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-PACKAGE",
+"cite": "Project research: research/research-final/package-b-coin-design/08-event-deck.md and data/prototype-deck.csv. Source IDs (S-, E-) point to registry files that are not in this repository.",
+"check": "project"
+}
+]
+},
+{
+"id": "DK-008",
+"campaign": "C1",
+"type": "event",
+"mandatory": false,
+"date": "1985-11-02",
+"origin": "existing",
+"orig": {
+"title": "Former Member Killed Abroad (Nov 1985)",
+"date": "1985-11-02",
+"u": "Europe -1. PKK Resources -1.",
+"s": "Damage control: Europe -1. PKK Resources +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Former Member Killed Abroad (Nov 1985)",
+"date": "1985-11-02",
+"u": "Swedish police pursue PKK networks: Europe -1. PKK Resources -2.",
+"s": "Block only: Europe -1. No other effect.",
+"flavor": "In November 1985 a former PKK member who had broken with the leadership was shot dead in Stockholm. The killing put PKK networks in Europe under police scrutiny."
+},
+"disp": "REDESIGN",
+"conf": "High",
+"cat": "Diaspora",
+"score": 64,
+"scores": [
+4,
+2,
+3,
+5,
+2,
+3
+],
+"hist": "Former PKK member Çetin Güngör was shot dead in Stockholm in November 1985. The PKK was accused; it denied responsibility but approved such killings (van Bruinessen 1988). Correct subject.",
+"mech": "Valid, but the shaded side pays the PKK +1 Resource for a killing it is accused of, which breaks the project's own harm rule (08 s7.2 items 2 and 3).",
+"strat": "Both sides lower Europe, so the choice is only about 2 Resources.",
+"defects": [
+"Shaded rewards the accused faction.",
+"No block-only side on a T2 card."
+],
+"action": "Make the shaded side block-only.",
+"changes": "Unshaded gains a larger PKK cost to reflect the police response. Shaded becomes block-only.",
+"ru": "Police pressure on diaspora networks cuts funds and reputation.",
+"rs": "Block only: the PKK may take the card to deny the State the extra cost.",
+"uncertain": "",
+"cls": "hist",
+"refs": [
+{
+"id": "R-VANB88",
+"cite": "Martin van Bruinessen, Between Guerrilla War and Political Murder: The Workers' Party of Kurdistan. MERIP Middle East Report 153, July-August 1988.",
+"url": "https://merip.org/1988/07/between-guerrilla-warfare-and-political-murder/",
+"check": "web-checked",
+"note": "Supports the spring 1985 attack wave, Interior Minister Akbulut's 'guerrilla war' wording, PKK violence against rivals and the killings of former members in Europe."
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-009",
+"campaign": "C1",
+"type": "capability",
+"mandatory": false,
+"date": "1986",
+"origin": "existing",
+"orig": {
+"title": "Bekaa Training Academy (1986)",
+"date": "1986",
+"u": "Camp watched: the State conducts a free Diplomacy targeting Syria with +1.",
+"s": "PKK Capability (Academy): while Syria is Host or Tolerant, a Rally in Syria-Bekaa places up to 2 extra Guerrillas there.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Bekaa Training Academy (1986)",
+"date": "1986",
+"u": "Camp watched: the State conducts a free Diplomacy targeting Syria with +1.",
+"s": "PKK Capability (Academy): while Syria is Host or Tolerant, a Rally in Syria-Bekaa places up to 2 extra Guerrillas there.",
+"flavor": "With Syrian tolerance, the PKK trained recruits in the Lebanese Bekaa valley from the mid-1980s. The camp made Damascus the movement's main external lifeline."
+},
+"disp": "KEEP",
+"conf": "Medium",
+"cat": "International",
+"score": 81,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "The PKK ran a training academy in the Syrian-controlled Bekaa valley from the mid-1980s (the Mahsum Korkmaz Academy). Correct in substance.",
+"mech": "Valid. Diplomacy against Syria in C1 has -1, so the +1 nets zero.",
+"strat": "Ties PKK growth to Syrian posture, as historically.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Turkey raises the camp with Damascus.",
+"rs": "Training expands recruitment while Syria stays open.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+},
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-010",
+"campaign": "C1",
+"type": "momentum",
+"mandatory": false,
+"date": "1986",
+"origin": "existing",
+"orig": {
+"title": "Rival Kurdish Groups (1986)",
+"date": "1986",
+"u": "Recruits divided: PKK Resources -2. State Momentum: until the next Reset, a PKK Rally in a Mountain space places 1 fewer Guerrilla (minimum 1).",
+"s": "Rivals do not field a force: PKK Resources +2. Place 1 Underground Guerrilla in Van hinterland or Ağrı-Iğdır.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "PKK Fights Rival Kurdish Groups (1984-1987)",
+"date": "1986",
+"u": "Recruits divided: PKK Resources -2. State Momentum: until the next Reset, a PKK Rally in a Mountain space places 1 fewer Guerrilla (minimum 1).",
+"s": "Rivals do not field a force: PKK Resources +2. Place 1 Underground Guerrilla in Van hinterland or Ağrı-Iğdır.",
+"flavor": "The PKK used force against rival Kurdish organizations and hostile tribes to become the dominant armed Kurdish movement in Turkey. Its rivals accused it of assassinations."
+},
+"disp": "EDIT",
+"conf": "Low",
+"cat": "PKK organization",
+"score": 59,
+"scores": [
+2,
+3,
+3,
+5,
+3,
+2
+],
+"hist": "The PKK fought rival Kurdish organizations and hostile tribes (for example the Bucak) and was accused of killing rivals in the 1980s. The title names no specific 1986 event; research 08 names the TSK, which is unconfirmed.",
+"mech": "Valid.",
+"strat": "Reasonable.",
+"defects": [
+"Vague title with a single-year date.",
+"Specific 1986 group unconfirmed."
+],
+"action": "Retitle to the documented period trend. Keep effects.",
+"changes": "Title and period only.",
+"ru": "Rivals hold recruits in contested mountain districts.",
+"rs": "Rivals collapse and the PKK absorbs their recruits.",
+"uncertain": "Which groups and which year.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-VANB88",
+"cite": "Martin van Bruinessen, Between Guerrilla War and Political Murder: The Workers' Party of Kurdistan. MERIP Middle East Report 153, July-August 1988.",
+"url": "https://merip.org/1988/07/between-guerrilla-warfare-and-political-murder/",
+"check": "web-checked",
+"note": "Supports the spring 1985 attack wave, Interior Minister Akbulut's 'guerrilla war' wording, PKK violence against rivals and the killings of former members in Europe."
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-011",
+"campaign": "C1",
+"type": "momentum",
+"mandatory": false,
+"date": "1985",
+"origin": "existing",
+"orig": {
+"title": "PKK Spring Offensive (Mar 1986)",
+"date": "1986-03",
+"u": "Patrol security: the State conducts a free Sweep in up to 2 Mountain spaces.",
+"s": "PKK Momentum: until the next Reset, Ambush may select up to 3 Attack spaces.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Spring Attack Wave (1985)",
+"date": "1985",
+"u": "Patrol security: the State conducts a free Sweep in up to 2 Mountain spaces.",
+"s": "PKK Momentum: until the next Reset, Ambush may select up to 3 Attack spaces.",
+"flavor": "In spring 1985 the PKK launched a new wave of raids on gendarmerie posts and village guards. The attacks ended official talk of isolated bandits."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "Military",
+"score": 73,
+"scores": [
+3,
+4,
+3,
+5,
+4,
+3
+],
+"hist": "A documented wave of PKK attacks came in spring 1985 and led Interior Minister Akbulut to speak of a guerrilla war (van Bruinessen 1988). No source found for a March 1986 offensive.",
+"mech": "Valid Momentum.",
+"strat": "Good PKK tempo card.",
+"defects": [
+"Date unverified; the documented wave is spring 1985."
+],
+"action": "Redate to spring 1985.",
+"changes": "Date and title only.",
+"ru": "Patrols sweep the mountain districts.",
+"rs": "Coordinated raids let the PKK strike several posts at once.",
+"uncertain": "",
+"cls": "hist",
+"refs": [
+{
+"id": "R-VANB88",
+"cite": "Martin van Bruinessen, Between Guerrilla War and Political Murder: The Workers' Party of Kurdistan. MERIP Middle East Report 153, July-August 1988.",
+"url": "https://merip.org/1988/07/between-guerrilla-warfare-and-political-murder/",
+"check": "web-checked",
+"note": "Supports the spring 1985 attack wave, Interior Minister Akbulut's 'guerrilla war' wording, PKK violence against rivals and the killings of former members in Europe."
+}
+]
+},
+{
+"id": "DK-012",
+"campaign": "C1",
+"type": "event",
+"mandatory": false,
+"date": "1985",
+"origin": "existing",
+"orig": {
+"title": "Ankara Names a Guerrilla War (May 1985)",
+"date": "1985-05-24",
+"u": "War budget: State Resources +4. Place 2 Troops from Available in any Mountain spaces.",
+"s": "Recognition of the conflict: Europe +1. PKK Resources +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Ankara Calls It a Guerrilla War (1985)",
+"date": "1985",
+"u": "War budget: State Resources +4. Place 2 Troops from Available in any Mountain spaces.",
+"s": "Recognition of the conflict: Europe +1. PKK Resources +1.",
+"flavor": "In 1985 Interior Minister Yıldırım Akbulut described the PKK campaign as a guerrilla war. The admission brought more troops and money to the southeast."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "Political",
+"score": 81,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "After the spring 1985 attacks, Interior Minister Yıldırım Akbulut spoke of a guerrilla war rather than bandits (van Bruinessen 1988). The May date is not confirmed.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"Speaker and date unclear in the title."
+],
+"action": "Retitle. Keep effects.",
+"changes": "Title only.",
+"ru": "A war budget and reinforcements.",
+"rs": "Official recognition of the conflict raises its profile abroad.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-VANB88",
+"cite": "Martin van Bruinessen, Between Guerrilla War and Political Murder: The Workers' Party of Kurdistan. MERIP Middle East Report 153, July-August 1988.",
+"url": "https://merip.org/1988/07/between-guerrilla-warfare-and-political-murder/",
+"check": "web-checked",
+"note": "Supports the spring 1985 attack wave, Interior Minister Akbulut's 'guerrilla war' wording, PKK violence against rivals and the killings of former members in Europe."
+}
+]
+},
+{
+"id": "DK-013",
+"campaign": "C1",
+"type": "event",
+"mandatory": false,
+"date": "1986-08-12",
+"origin": "existing",
+"orig": {
+"title": "Border Attack and Air Raid into Northern Iraq (Aug 1986)",
+"date": "1986-08-12",
+"u": "Hot pursuit raid: the State conducts a free Assault with Cross-Border in the KDP Zone (06, section 3.2, hot pursuit: at most 3 Troops). No extra Resources.",
+"s": "Camps rebuilt after the raid: the PKK places up to 2 Underground Guerrillas in the KDP Zone if its posture is Host or Tolerant. PKK Resources +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Border Attack and Air Raid into Northern Iraq (Aug 1986)",
+"date": "1986-08-12",
+"u": "Hot pursuit raid: the State conducts a free Sweep with Cross-Border in the KDP Zone (4.2.2; early hot pursuit allows at most 3 Troops there), then a free Assault there.",
+"s": "Camps rebuilt after the raid: the PKK places up to 2 Underground Guerrillas in the KDP Zone if its posture is Host or Tolerant. PKK Resources +1.",
+"flavor": "After a PKK ambush near Uludere killed twelve soldiers in August 1986, Turkish aircraft and troops struck PKK camps across the Iraqi border. Iran and Libya condemned the raid."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "Military",
+"score": 65,
+"scores": [
+4,
+3,
+4,
+2,
+4,
+2
+],
+"hist": "On 12 August 1986 a PKK attack near Uludere (Hakkari) killed twelve soldiers. Turkish aircraft struck PKK positions in northern Iraq on 15 August 1986.",
+"mech": "Defect: a free Assault alone cannot remove Underground Guerrillas (3.2.4, 3.5), and KDP starts with Underground Guerrillas only, so the unshaded side usually removes nothing. Card text cites research section '06, section 3.2' instead of a rule section.",
+"strat": "Unshaded is effectively dead in most games.",
+"defects": [
+"Free Assault without Sweep is a no-op against Underground Guerrillas.",
+"Stale research cross-reference in card text."
+],
+"action": "Make it a free Sweep then a free Assault, as DK-041 does. Cite rule 4.2.2.",
+"changes": "Adds the Sweep so the Assault can remove pieces. Replaces the research reference with a rule reference.",
+"ru": "Cross-border pursuit against the camps.",
+"rs": "Camps rebuild quickly while the host tolerates them.",
+"uncertain": "",
+"cls": "mech",
+"refs": [
+{
+"id": "R-1986RAID",
+"cite": "August 1986 Turkish incursion into northern Iraq (15 August 1986, after the 12 August Uludere attack).",
+"url": "https://en.wikipedia.org/wiki/August_1986_Turkish_incursion_into_northern_Iraq",
+"check": "web-checked"
+},
+{
+"id": "R-CSM86",
+"cite": "Christian Science Monitor, 'Turkey squeezed by neighbors in fight against Kurdish rebels', 2 September 1986.",
+"url": "https://www.csmonitor.com/1986/0902/otur-f.html",
+"check": "web-checked",
+"note": "Iran and Libya condemned the August 1986 raid; Syria did not react openly."
+}
+]
+},
+{
+"id": "DK-014",
+"campaign": "C1",
+"type": "event",
+"mandatory": false,
+"date": "1986-07-17",
+"origin": "existing",
+"orig": {
+"title": "Human Rights Association Founded (Jul 1986)",
+"date": "1986-07-17",
+"u": "Tolerated civil society: Legitimacy +1.",
+"s": "Documentation begins: Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Human Rights Association Founded (Jul 1986)",
+"date": "1986-07-17",
+"u": "Tolerated civil society: Legitimacy +1.",
+"s": "Documentation begins: Europe +1.",
+"flavor": "Lawyers, writers and former prisoners founded the Human Rights Association in July 1986. Its branches in the southeast became the main civilian record of abuses by all sides."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 76,
+"scores": [
+5,
+3,
+3,
+5,
+3,
+3
+],
+"hist": "The Human Rights Association (IHD) was founded in Ankara in July 1986. Correct.",
+"mech": "Valid, weak.",
+"strat": "Low impact, appropriate for the subject.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "A tolerated civil society organization supports state legitimacy.",
+"rs": "Systematic documentation reaches European audiences.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-016",
+"campaign": "C1",
+"type": "propaganda",
+"mandatory": false,
+"date": "",
+"origin": "existing",
+"orig": {
+"title": "Propaganda",
+"date": "",
+"u": "",
+"s": "",
+"always": "",
+"pivotal": "",
+"propaganda": "Conduct a Propaganda round (6.0). No player Event choice."
+},
+"prop": {
+"title": "Propaganda",
+"date": "",
+"u": "",
+"s": "",
+"flavor": "1984-1986: the PKK's war begins. Ankara's martial-law regime responds with troops and village guards."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Propaganda",
+"score": null,
+"scores": null,
+"hist": "Propaganda card.",
+"mech": "Valid.",
+"strat": "Structural.",
+"defects": [],
+"action": "Keep. Optional flavor.",
+"changes": "",
+"ru": "",
+"rs": "",
+"uncertain": "",
+"cls": "",
+"refs": []
+},
+{
+"id": "DK-100",
+"campaign": "C1",
+"type": "event",
+"mandatory": false,
+"date": "1984",
+"origin": "existing",
+"orig": {
+"title": "Neighbors Condemn the Raid (Sep 1986)",
+"date": "1986-09",
+"u": "Ankara names the raid a reprisal for the loss of its soldiers: Legitimacy +1. State Resources +1.",
+"s": "Iran and Libya condemn the raid: shift Syria posture one step toward Host, or Europe +1 if Syria is already Host. PKK Resources +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Turkey-Iraq Hot Pursuit Accord (1984)",
+"date": "1984",
+"u": "Hot pursuit agreed: the State conducts a free Sweep with Cross-Border in the KDP Zone (4.2.2; early hot pursuit allows at most 3 Troops there).",
+"s": "Neighbors protest the raids: State Resources -2. Europe +1.",
+"flavor": "In 1984 Baghdad, at war with Iran, let Turkish forces pursue Kurdish fighters up to five kilometres into Iraq. The accord lapsed in 1988; Iran and Libya condemned the raids it allowed."
+},
+"disp": "REPLACE",
+"conf": "Medium",
+"cat": "International",
+"score": 50,
+"scores": [
+3,
+1,
+2,
+4,
+3,
+3
+],
+"hist": "Iran and Libya condemned the August 1986 raid. Syria did not react openly (CSM, 2 Sep 1986). The shaded Syria posture shift therefore has no basis. The subject is minor.",
+"mech": "Valid but the effects do not follow from the subject.",
+"strat": "Low.",
+"defects": [
+"Shaded Syria shift contradicts the source.",
+"Unshaded Legitimacy gain from foreign condemnation is unexplained."
+],
+"action": "Replace with the 1984 Turkey-Iraq hot pursuit protocol, which underpins the early hot pursuit option. Keep the ID.",
+"changes": "New subject. The neighbors' protest survives as the shaded consequence.",
+"ru": "Iraqi consent opens the border zone to Turkish pursuit.",
+"rs": "Regional protest costs Turkey trade and goodwill.",
+"uncertain": "Signing month (October or December 1984) and the notice terms. Verify against a primary source before print.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-WINEP-HOTPURSUIT",
+"cite": "Washington Institute for Near East Policy paper: the Turkey-Iraq agreement permitting hot pursuit up to five kilometres expired in 1988.",
+"url": "https://www.washingtoninstitute.org/pdf/view/7677/en",
+"check": "web-checked",
+"note": "Read through a search summary only. Signing month (October or December 1984) unconfirmed."
+},
+{
+"id": "R-CSM86",
+"cite": "Christian Science Monitor, 'Turkey squeezed by neighbors in fight against Kurdish rebels', 2 September 1986.",
+"url": "https://www.csmonitor.com/1986/0902/otur-f.html",
+"check": "web-checked",
+"note": "Iran and Libya condemned the August 1986 raid; Syria did not react openly."
+},
+{
+"id": "R-GUNTER90",
+"cite": "Michael M. Gunter, The Kurds in Turkey: A Political Dilemma. Westview Press, 1990.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-017",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1987-03-04",
+"origin": "existing",
+"orig": {
+"title": "Air Raids on Camps in Iraq (Mar 1987)",
+"date": "1987-03-04",
+"u": "Remove 1 Guerrilla from the KDP Zone, or 1 PKK Base there if no Guerrilla remains. Place a Disputed Harm marker in the KDP Zone if it has none.",
+"s": "Camps disperse: move up to 3 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Air Raids on Camps in Iraq (Mar 1987)",
+"date": "1987-03-04",
+"u": "Remove 1 Guerrilla, Underground or Active, from the KDP Zone, or 1 PKK Base there if no Guerrilla remains. Place a Disputed Harm marker in the KDP Zone if it has none.",
+"s": "Camps disperse: move up to 3 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground.",
+"flavor": "On 4 March 1987 Turkish jets bombed camps in northern Iraq after PKK raids. Civilian casualties were reported and disputed."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "Military",
+"score": 78,
+"scores": [
+4,
+4,
+4,
+4,
+4,
+3
+],
+"hist": "Turkish aircraft struck PKK camps in northern Iraq on 4 March 1987.",
+"mech": "Valid. Direct removal avoids the DK-013 defect. Rule 3.5 lets an Event remove Underground Guerrillas only when its text says so; the text does not say so, although the engine removes either state.",
+"strat": "Good.",
+"defects": [
+"Removal of Underground Guerrillas is implied, not stated (3.5)."
+],
+"action": "Keep the effects. Add 'Underground or Active' to the text. Add flavor text.",
+"changes": "States the override that rule 3.5 requires.",
+"ru": "Air strike on camps; Disputed Harm for reported civilian deaths.",
+"rs": "Fighters disperse to the PUK zone and the border.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-GUNTER90",
+"cite": "Michael M. Gunter, The Kurds in Turkey: A Political Dilemma. Westview Press, 1990.",
+"check": "standard-reference"
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-018",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1987-06-20",
+"origin": "existing",
+"orig": {
+"title": "Killings at Pınarcık (Jun 1987)",
+"date": "1987-06-20",
+"u": "Place a Disputed Harm marker in Mardin. Place up to 2 Village Guards there (needs Law 3175). Europe -1.",
+"s": "Place a Disputed Harm marker in Mardin. The PKK may pay 2 Resources to remove 1 PKK Harm marker anywhere.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Killings at Pınarcık (Jun 1987)",
+"date": "1987-06-20",
+"u": "Place a PKK Harm marker in Mardin. Place up to 2 Village Guards there (needs Law 3175). Europe -1.",
+"s": "Block only: place a PKK Harm marker in Mardin. No other effect.",
+"flavor": "On 20 June 1987 gunmen killed 30 people, half of them children, in the village-guard village of Pınarcık in Mardin. Most accounts attribute the massacre to the PKK."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "Population",
+"score": 71,
+"scores": [
+3,
+3,
+4,
+5,
+4,
+3
+],
+"hist": "On 20 June 1987, 30 people, including 16 children, were killed in Pınarcık (Ömerli, Mardin), a village-guard village. Mainstream accounts and Marcus attribute it to the PKK; a PKK publication reportedly praised it. A JİTEM claim is unverified. A Disputed marker understates the weight of evidence.",
+"mech": "Valid.",
+"strat": "The 'pay 2 to remove a PKK Harm' shaded side rewards the faction most sources hold responsible.",
+"defects": [
+"Attribution weaker than the evidence.",
+"Shaded side benefits the likely perpetrator."
+],
+"action": "Owner decision: use PKK Harm with a block-only shaded side, as DK-030 does. Record the dispute in the companion.",
+"changes": "Disputed Harm becomes PKK Harm. Shaded becomes block-only. Reverses the DD-15.4 treatment: needs a DEC entry.",
+"ru": "Revulsion strengthens guard recruitment and costs the PKK abroad.",
+"rs": "Block only.",
+"uncertain": "Attribution is contested by some PKK-aligned sources; toll varies by source.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-PINARCIK",
+"cite": "Pınarcık massacre (20 June 1987) summary, with Marcus (2007) on attribution and the Serxwebûn statement.",
+"url": "https://en.wikipedia.org/wiki/P%C4%B1narc%C4%B1k_massacre",
+"check": "web-checked",
+"note": "Tertiary. Mainstream accounts attribute the attack to the PKK; a JİTEM claim is unverified."
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-019",
+"campaign": "C2",
+"type": "event",
+"mandatory": true,
+"date": "1987-07",
+"origin": "existing",
+"orig": {
+"title": "Syria Security Protocol (Jul 1987)",
+"date": "1987-07",
+"u": "The State conducts a free Diplomacy targeting Syria with +1.",
+"s": "Paper limits: Syria posture one step toward Host. The PKK conducts a free Rally in Syria-Bekaa.",
+"always": "If Syria is Host, set it to Tolerant.",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Syria Security Protocol (Jul 1987)",
+"date": "1987-07",
+"u": "The State conducts a free Diplomacy targeting Syria with +1.",
+"s": "Paper limits: Syria posture one step toward Host. The PKK conducts a free Rally in Syria-Bekaa.",
+"flavor": "In July 1987 Özal visited Damascus and signed a security protocol in which Syria promised to curb anti-Turkish groups. The PKK kept its Syrian and Bekaa bases."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "International",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "Prime Minister Özal's July 1987 visit to Damascus produced a security protocol. Syria did not act on it in practice.",
+"mech": "Valid.",
+"strat": "Structural. Shaded 'paper limits' fits Syrian non-compliance.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Turkey presses Syria using the protocol.",
+"rs": "The protocol stays on paper.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WINEP-SYRIA",
+"cite": "Washington Institute for Near East Policy analysis of Syrian non-compliance with the 1987, 1992, 1993 and 1994 security undertakings.",
+"url": "https://www.washingtoninstitute.org/pdf/view/10284/en",
+"check": "web-checked",
+"note": "Read through a search summary only: the April 1992 camp 'closure' was a relocation within the Bekaa."
+},
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-020",
+"campaign": "C2",
+"type": "event",
+"mandatory": true,
+"date": "1987-07-19",
+"origin": "existing",
+"orig": {
+"title": "OHAL (Jul 1987)",
+"date": "1987-07-19",
+"u": "Regional governor: the State conducts a free Garrison, then a free Sweep in one space.",
+"s": "Emergency rule draws scrutiny: Legitimacy -1. Europe +1.",
+"always": "If Emergency Rule is Martial Law, set it to OHAL.",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "OHAL (Jul 1987)",
+"date": "1987-07-19",
+"u": "Regional governor: the State conducts a free Garrison, then a free Sweep in one space.",
+"s": "Emergency rule draws scrutiny: Legitimacy -1. Europe +1.",
+"flavor": "In July 1987 a civilian state of emergency replaced martial law in the southeast. A regional 'super-governor' coordinated security forces across eight, later more, provinces."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "A state of emergency (OHAL) under a regional governor replaced martial law in the southeastern provinces from 19 July 1987.",
+"mech": "Valid.",
+"strat": "Structural.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "The regional governor coordinates operations.",
+"rs": "Emergency powers draw scrutiny at home and abroad.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-OHAL",
+"cite": "OHAL region (province-by-province narrowing 1994-2002).",
+"url": "https://en.wikipedia.org/wiki/OHAL_region",
+"check": "web-checked",
+"note": "Tertiary. Mardin downgraded 1996; Batman, Bingöl and Bitlis 1997. Confirm in the Resmî Gazete."
+}
+]
+},
+{
+"id": "DK-021",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1987-03",
+"origin": "existing",
+"orig": {
+"title": "Attacks on Rival Newroz Gatherings (Mar 1987)",
+"date": "1987-03",
+"u": "Place a Disputed Harm marker in Şırnak or Mardin (State choice). Europe -1.",
+"s": "Block only: place a Disputed Harm marker in Şırnak or Mardin (PKK choice). No other effect.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Attacks on Rival Newroz Gatherings (Mar 1987)",
+"date": "1987-03",
+"u": "Place a Disputed Harm marker in Şırnak or Mardin (State choice). Europe -1.",
+"s": "Block only: place a Disputed Harm marker in Şırnak or Mardin (PKK choice). No other effect.",
+"flavor": "Newroz gatherings were contested ground between Kurdish organizations in the 1980s. Clashes at rival celebrations were reported, with blame disputed."
+},
+"disp": "RESEARCH REQUIRED",
+"conf": "Unverified",
+"cat": "PKK organization",
+"score": 46,
+"scores": [
+1,
+2,
+2,
+5,
+2,
+3
+],
+"hist": "No source found for attacks on rival Newroz gatherings in March 1987, in Turkey or Europe. MERIP 1988 documents PKK clashes with rivals in general.",
+"mech": "Valid.",
+"strat": "Low. Near-duplicate of DK-010.",
+"defects": [
+"Central event unverified.",
+"Overlaps DK-010."
+],
+"action": "Verify. If unverified, REMOVE. DK-101 can fill the C2 slot.",
+"changes": "",
+"ru": "Disputed violence blamed on the PKK.",
+"rs": "Block only.",
+"uncertain": "Whole event.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-VANB88",
+"cite": "Martin van Bruinessen, Between Guerrilla War and Political Murder: The Workers' Party of Kurdistan. MERIP Middle East Report 153, July-August 1988.",
+"url": "https://merip.org/1988/07/between-guerrilla-warfare-and-political-murder/",
+"check": "web-checked",
+"note": "Supports the spring 1985 attack wave, Interior Minister Akbulut's 'guerrilla war' wording, PKK violence against rivals and the killings of former members in Europe."
+}
+]
+},
+{
+"id": "DK-022",
+"campaign": "C2",
+"type": "capability",
+"mandatory": false,
+"date": "1987-07",
+"origin": "existing",
+"orig": {
+"title": "Special Strike Force Planned (Jul 1987)",
+"date": "1987-07",
+"u": "State Capability (Strike Force): Air Mobility may move up to 6 Troops among up to 4 spaces.",
+"s": "Plan stalls: State Resources -3. PKK Resources +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Special Strike Force Planned (Jul 1987)",
+"date": "1987-07",
+"u": "State Capability (Strike Force): Air Mobility may move up to 6 Troops among up to 4 spaces.",
+"s": "Plan stalls: State Resources -3. PKK Resources +1.",
+"flavor": "Turkey expanded helicopter-borne commando forces for the southeast as the war grew. Air mobility let small units reach mountain districts quickly."
+},
+"disp": "RESEARCH REQUIRED",
+"conf": "Low",
+"cat": "Military",
+"score": 63,
+"scores": [
+2,
+3,
+3,
+5,
+4,
+3
+],
+"hist": "No source found for a 'special strike force' planned in July 1987. Air-mobile capability grew mainly in the early 1990s (helicopter acquisitions and gendarmerie commando units).",
+"mech": "Valid Capability.",
+"strat": "A strong State Capability early in the game on weak evidence.",
+"defects": [
+"Central event unverified.",
+"Capability may be anachronistic in C2."
+],
+"action": "Verify. If unverified, retitle to the helicopter and commando build-up and move to C3.",
+"changes": "",
+"ru": "Air-mobile units move more Troops.",
+"rs": "Procurement stalls and costs money.",
+"uncertain": "Unit name and date.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-PACKAGE",
+"cite": "Project research: research/research-final/package-b-coin-design/08-event-deck.md and data/prototype-deck.csv. Source IDs (S-, E-) point to registry files that are not in this repository.",
+"check": "project"
+}
+]
+},
+{
+"id": "DK-023",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1988-08-25",
+"origin": "existing",
+"orig": {
+"title": "Final Anfal in Badinan (Aug 1988)",
+"date": "1988-08-25",
+"u": "Border sealed: place 2 Troops in Hakkari and 1 in Şırnak.",
+"s": "World attention to Kurds: Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Final Anfal in Badinan (Aug 1988)",
+"date": "1988-08-25",
+"u": "Border sealed: place 2 Troops in Hakkari and 1 in Şırnak.",
+"s": "World attention to Kurds: Europe +1.",
+"flavor": "In August 1988 Iraqi forces launched the final Anfal offensive in Badinan, using chemical weapons. Turkey closed and reinforced the border as refugees fled north."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "International",
+"score": 79,
+"scores": [
+5,
+3,
+4,
+5,
+3,
+3
+],
+"hist": "The final Anfal campaign struck Badinan in late August 1988 after the Iran-Iraq ceasefire, with chemical attacks. Tens of thousands fled to Turkey.",
+"mech": "Valid.",
+"strat": "Low choice tension, acceptable for a context card.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Border reinforcement.",
+"rs": "World attention to the Kurds raises the Europe track.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-024",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1988-09",
+"origin": "existing",
+"orig": {
+"title": "Iraqi Kurdish Refugees Admitted (Aug-Sep 1988)",
+"date": "1988-09",
+"u": "Humanitarian opening: Legitimacy +2. State Resources -2.",
+"s": "Camps under strain: place 1 Reception marker in Diyarbakır City. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Iraqi Kurdish Refugees Admitted (Aug-Sep 1988)",
+"date": "1988-09",
+"u": "Humanitarian opening: Legitimacy +2. State Resources -2.",
+"s": "Camps under strain: place 1 Reception marker in Diyarbakır City. Europe +1.",
+"flavor": "Turkey admitted tens of thousands of Iraqi Kurds fleeing Anfal in 1988. They stayed for years in camps near Diyarbakır, Mardin and Muş."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Turkey admitted roughly 60,000 Iraqi Kurdish refugees in late August and September 1988 and housed them in camps, including near Diyarbakır.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Humanitarian admission costs money and earns standing.",
+"rs": "Overcrowded camps strain receiving cities.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-KIRWIN",
+"cite": "Kemal Kirişci and Gareth M. Winrow, The Kurdish Question and Turkey: An Example of a Trans-State Ethnic Conflict. Frank Cass, 1997.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-025",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1988-11",
+"origin": "existing",
+"orig": {
+"title": "Attacks on Village Schools (Nov 1988)",
+"date": "1988-11",
+"u": "Place a PKK Harm marker in Mardin, Elazığ or Bingöl-Tunceli (State choice). Europe -1.",
+"s": "Block only: place a PKK Harm marker in one of those spaces (PKK choice). No other effect.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Attacks on Village Schools (Nov 1988)",
+"date": "1988-11",
+"u": "Place a PKK Harm marker in Mardin, Elazığ or Bingöl-Tunceli (State choice). Europe -1.",
+"s": "Block only: place a PKK Harm marker in one of those spaces (PKK choice). No other effect.",
+"flavor": "The PKK burned village schools and killed teachers in the late 1980s, calling them agents of assimilation. Many schools in the region closed."
+},
+"disp": "KEEP",
+"conf": "Medium",
+"cat": "Population",
+"score": 81,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "The PKK attacked village schools and killed teachers it saw as agents of assimilation in the late 1980s. The specific November 1988 date is not confirmed.",
+"mech": "Valid block-only pattern.",
+"strat": "Good.",
+"defects": [
+"Single date unconfirmed."
+],
+"action": "Keep. Use a period date (1987-1989) on the card.",
+"changes": "",
+"ru": "PKK Harm and a diaspora cost.",
+"rs": "Block only.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-026",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1989-03-26",
+"origin": "existing",
+"orig": {
+"title": "Local Elections (Mar 1989)",
+"date": "1989-03-26",
+"u": "Institutions renewed: Legitimacy +2.",
+"s": "Opposition mayors in the southeast: shift Diyarbakır City or Mardin one level toward Opposition.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Local Elections (Mar 1989)",
+"date": "1989-03-26",
+"u": "Institutions renewed: Legitimacy +2.",
+"s": "Opposition mayors in the southeast: shift Diyarbakır City or Mardin one level toward Opposition.",
+"flavor": "In March 1989 the social democratic SHP swept southeastern town halls with Kurdish candidates. Local politics became a channel for Kurdish demands."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "In the local elections of 26 March 1989 the SHP won many southeastern municipalities, including Diyarbakır.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Elections renew institutions.",
+"rs": "Kurdish voters register opposition through the ballot.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-027",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1989-08",
+"origin": "existing",
+"orig": {
+"title": "Regional Force Doubled (1989)",
+"date": "1989-08",
+"u": "Place up to 4 Troops from Available in Şırnak and Hakkari. The State conducts a free Sweep in Şırnak.",
+"s": "Rising tempo: the PKK conducts a free Attack in one space with an Underground Guerrilla and Troops. State Resources -2.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Regional Force Doubled (1989)",
+"date": "1989-08",
+"u": "Place up to 4 Troops from Available in Şırnak and Hakkari. The State conducts a free Sweep in Şırnak.",
+"s": "Rising tempo: the PKK conducts a free Attack in one space with an Underground Guerrilla and Troops. State Resources -2.",
+"flavor": "As attacks spread, Ankara sent more gendarmerie and army units to the southeast. Reinforcement brought more patrols and more clashes."
+},
+"disp": "RESEARCH REQUIRED",
+"conf": "Low",
+"cat": "Military",
+"score": 63,
+"scores": [
+2,
+3,
+3,
+5,
+4,
+3
+],
+"hist": "No source found for a doubling of regional forces in 1989. Force levels rose through the period, but the figure is unconfirmed.",
+"mech": "Valid.",
+"strat": "Good tempo card.",
+"defects": [
+"Central claim unverified."
+],
+"action": "Verify. If unverified, retitle to a documented reinforcement or remove.",
+"changes": "",
+"ru": "Reinforcement and a sweep.",
+"rs": "More targets and a faster tempo of attacks.",
+"uncertain": "Scale and date.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-PACKAGE",
+"cite": "Project research: research/research-final/package-b-coin-design/08-event-deck.md and data/prototype-deck.csv. Source IDs (S-, E-) point to registry files that are not in this repository.",
+"check": "project"
+}
+]
+},
+{
+"id": "DK-028",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1989-10-14",
+"origin": "existing",
+"orig": {
+"title": "Paris Kurdish Conference (Oct 1989)",
+"date": "1989-10-14",
+"u": "Diplomatic protest: the State conducts a free Diplomacy targeting the Europe track.",
+"s": "Europe +1. The PKK conducts a free Rally on the Europe track.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Paris Kurdish Conference (Oct 1989)",
+"date": "1989-10-14",
+"u": "Diplomatic protest: the State conducts a free Diplomacy targeting the Europe track.",
+"s": "Europe +1. The PKK conducts a free Rally on the Europe track.",
+"flavor": "In October 1989 the Kurdish Institute of Paris hosted an international conference on the Kurds, with Danielle Mitterrand's support. Several Turkish deputies attended."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Diaspora",
+"score": 84,
+"scores": [
+5,
+4,
+4,
+5,
+3,
+3
+],
+"hist": "The Kurdish Institute of Paris held an international conference on the Kurds on 14-15 October 1989. SHP deputies attended.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Ankara protests diplomatically.",
+"rs": "Diaspora mobilization grows.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+},
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-029",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1989-11",
+"origin": "existing",
+"orig": {
+"title": "SHP Expels Kurdish Deputies (Nov 1989)",
+"date": "1989-11",
+"u": "Party discipline holds: shift Şanlıurfa or Adıyaman one level toward Support if it has State Control and Police.",
+"s": "Expelled deputies speak abroad: Europe +1. Shift Diyarbakır City one level toward Opposition.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "SHP Expels Kurdish Deputies (Nov 1989)",
+"date": "1989-11",
+"u": "Party discipline holds: shift Şanlıurfa or Adıyaman one level toward Support if it has State Control and Police.",
+"s": "Expelled deputies speak abroad: Europe +1. Shift Diyarbakır City one level toward Opposition.",
+"flavor": "The SHP expelled seven Kurdish deputies after the Paris conference. The expulsions led directly to the first pro-Kurdish legal party, HEP, in 1990."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 76,
+"scores": [
+5,
+3,
+4,
+4,
+3,
+3
+],
+"hist": "The SHP expelled seven Kurdish deputies for attending the Paris conference. They founded HEP in June 1990.",
+"mech": "Valid. The unshaded condition (State Control and Police) may often fail; acceptable.",
+"strat": "Moderate.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Party discipline steadies loyal constituencies.",
+"rs": "The expelled deputies speak abroad and at home.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-030",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1989-11-24",
+"origin": "existing",
+"orig": {
+"title": "İkikaya Village Killings (Nov 1989)",
+"date": "1989-11-24",
+"u": "Place a PKK Harm marker in Hakkari. Europe -1. Place 1 Village Guard in Hakkari (needs Law 3175).",
+"s": "Block only: place a PKK Harm marker in Hakkari. No other effect.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "İkiyaka Village Killings (Nov 1989)",
+"date": "1989-11-24",
+"u": "Place a PKK Harm marker in Hakkari. Europe -1. Place 1 Village Guard in Hakkari (needs Law 3175).",
+"s": "Block only: place a PKK Harm marker in Hakkari. No other effect.",
+"flavor": "On 24 November 1989 PKK fighters killed 28 people, including children, in İkiyaka village near Yüksekova. Many victims belonged to village-guard families."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "Population",
+"score": 79,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+2
+],
+"hist": "On 24 November 1989 attackers killed 28 villagers, many from guard families, in İkiyaka (Yüksekova, Hakkari). Sources attribute it to the PKK. The card title misspells the village as İkikaya.",
+"mech": "Valid block-only pattern.",
+"strat": "Good.",
+"defects": [
+"Village name misspelled."
+],
+"action": "Correct the title.",
+"changes": "Spelling.",
+"ru": "PKK Harm; guards recruited in reaction.",
+"rs": "Block only.",
+"uncertain": "Only Turkish press retrospectives found; no court record.",
+"cls": "edit",
+"refs": [
+{
+"id": "R-IKIYAKA",
+"cite": "Habertürk, '31 yıldır dinmeyen acı: İkiyaka katliamı' (2020), and İstiklal (2024): 24 November 1989, İkiyaka village, Yüksekova, Hakkari, 28 civilians killed.",
+"url": "https://www.haberturk.com/31-yildir-dinmeyen-aci-ikiyaka-katliami-2879782",
+"check": "web-checked",
+"note": "Turkish press retrospectives only. No court or commission record found."
+}
+]
+},
+{
+"id": "DK-031",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1989-12-22",
+"origin": "existing",
+"orig": {
+"title": "Çukurca Villagers Refuse Guard Duty (1989)",
+"date": "1989-12-22",
+"u": "Prosecutions hold the line: place 1 Police and 1 Village Guard in Hakkari.",
+"s": "Guards hand back weapons: remove up to 2 Village Guards from Hakkari or Şırnak to Available. No Harm marker. State Resources -1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Çukurca Villagers Refuse Guard Duty (1989)",
+"date": "1989-12-22",
+"u": "Prosecutions hold the line: place 1 Police and 1 Village Guard in Hakkari.",
+"s": "Guards hand back weapons: remove up to 2 Village Guards from Hakkari or Şırnak to Available. No Harm marker. State Resources -1.",
+"flavor": "Villages that refused to join the guard system faced pressure from the state; villages that joined faced PKK attack. Some returned their weapons."
+},
+"disp": "RESEARCH REQUIRED",
+"conf": "Unverified",
+"cat": "Military",
+"score": 53,
+"scores": [
+1,
+3,
+2,
+5,
+3,
+3
+],
+"hist": "No source found for Çukurca villagers refusing guard duty in 1989. Refusal of guard duty and resulting evacuations are documented elsewhere in the region in the 1990s.",
+"mech": "Valid.",
+"strat": "Useful non-violent guard-strain card.",
+"defects": [
+"Central event unverified."
+],
+"action": "Verify. If unverified, retitle to the documented regional pattern (refusals of guard duty, 1990s) and move to C4.",
+"changes": "",
+"ru": "Prosecutions keep guards in place.",
+"rs": "Guards hand back weapons.",
+"uncertain": "Whole event.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-HRW94",
+"cite": "Helsinki Watch, Forced Displacement of Ethnic Kurds from Southeastern Turkey, October 1994.",
+"url": "https://hrw.org/reports/TURKEY94O.PDF",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-032",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1989-09-26",
+"origin": "existing",
+"orig": {
+"title": "Lawyer Access Decree (Sep 1989)",
+"date": "1989-09-26",
+"u": "Custody reform: Legitimacy +2.",
+"s": "Lawyers barred again: Legitimacy -1. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Lawyer Access Decree (Sep 1989)",
+"date": "1989-09-26",
+"u": "Custody reform on paper: Legitimacy +1.",
+"s": "Lawyers barred again: Legitimacy -1. Europe +1.",
+"flavor": "A September 1989 decree promised detainees immediate access to a lawyer. Human rights groups reported that police and gendarmes rarely allowed it."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "Political",
+"score": 71,
+"scores": [
+4,
+3,
+3,
+5,
+3,
+3
+],
+"hist": "Helsinki Watch reports a September 1989 Özal decree requiring immediate lawyer access for detainees, and that access was almost never granted.",
+"mech": "Valid.",
+"strat": "Low.",
+"defects": [
+"Unshaded +2 Legitimacy overstates a reform that was not applied."
+],
+"action": "Reduce unshaded to +1.",
+"changes": "Smaller gain to match weak implementation.",
+"ru": "A reform on paper earns limited credit.",
+"rs": "Lawyers are barred in practice and Europe notices.",
+"uncertain": "",
+"cls": "hist-rec",
+"refs": [
+{
+"id": "R-HW1992",
+"cite": "Human Rights Watch World Report 1992: Turkey.",
+"url": "https://www.refworld.org/docid/467fca574f.html",
+"check": "web-checked",
+"note": "States that Özal issued a decree in September 1989 requiring immediate lawyer access, and that access was almost never granted."
+}
+]
+},
+{
+"id": "DK-033",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1989",
+"origin": "existing",
+"orig": {
+"title": "Abuse and Killings in Custody Reported (1989)",
+"date": "1989",
+"u": "Block only: place a State Harm marker in Mardin or Hakkari (State choice). No other effect.",
+"s": "Place a State Harm marker in Mardin or Hakkari (PKK choice). Legitimacy -1. Shift that space one level toward Opposition.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Abuse and Killings in Custody Reported (1989)",
+"date": "1989",
+"u": "Block only: place a State Harm marker in Mardin or Hakkari (State choice). No other effect.",
+"s": "Place a State Harm marker in Mardin or Hakkari (PKK choice). Legitimacy -1. Shift that space one level toward Opposition.",
+"flavor": "Amnesty International and Helsinki Watch reported systematic torture and deaths in custody in the southeast at the end of the 1980s. The reports fed European criticism of Turkey."
+},
+"disp": "KEEP",
+"conf": "Medium",
+"cat": "Population",
+"score": 81,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Torture and deaths in custody in the southeast were reported by Amnesty International and Helsinki Watch in 1988-1990.",
+"mech": "Valid block-only pattern.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Block only.",
+"rs": "State Harm, Legitimacy loss and an Opposition shift.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-HW1990",
+"cite": "Helsinki Watch, World Report 1990: Turkey (Decree 413).",
+"url": "https://www.hrw.org/reports/1990/WR90/HELSINKI.BOU-04.htm",
+"check": "web-checked",
+"note": "Decree 413 (April 1990) gave the regional governor powers to censor the press and exile 'troublemakers'."
+},
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-034",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1989-09",
+"origin": "existing",
+"orig": {
+"title": "Governors Exile Local Party Members (Sep 1989)",
+"date": "1989-09",
+"u": "Emergency powers: the State conducts a free Garrison with Activation in Şırnak or Bingöl-Tunceli.",
+"s": "Banishment without trial: Legitimacy -1. Shift Şırnak one level toward Opposition.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Governors Exile Local Party Members (Sep 1989)",
+"date": "1989-09",
+"u": "Emergency powers: the State conducts a free Garrison with Activation in Şırnak or Bingöl-Tunceli.",
+"s": "Banishment without trial: Legitimacy -1. Shift Şırnak one level toward Opposition.",
+"flavor": "Not used: merged into DK-036."
+},
+"disp": "MERGE",
+"conf": "Low",
+"cat": "Political",
+"score": 61,
+"scores": [
+2,
+3,
+3,
+5,
+3,
+3
+],
+"hist": "The regional governor's power to exile people came with Decree 413 in April 1990 (Helsinki Watch). No source found for exiles of local party members in September 1989.",
+"mech": "Valid.",
+"strat": "Duplicates DK-036.",
+"defects": [
+"Probable anachronism.",
+"Overlaps DK-036."
+],
+"action": "Merge into DK-036 (KHK 413). Use the C2 slot for DK-101.",
+"changes": "",
+"ru": "Merged.",
+"rs": "Merged.",
+"uncertain": "",
+"cls": "hist",
+"refs": [
+{
+"id": "R-HW1990",
+"cite": "Helsinki Watch, World Report 1990: Turkey (Decree 413).",
+"url": "https://www.hrw.org/reports/1990/WR90/HELSINKI.BOU-04.htm",
+"check": "web-checked",
+"note": "Decree 413 (April 1990) gave the regional governor powers to censor the press and exile 'troublemakers'."
+}
+]
+},
+{
+"id": "DK-035",
+"campaign": "C2",
+"type": "propaganda",
+"mandatory": false,
+"date": "",
+"origin": "existing",
+"orig": {
+"title": "Propaganda",
+"date": "",
+"u": "",
+"s": "",
+"always": "",
+"pivotal": "",
+"propaganda": "Conduct a Propaganda round (6.0). No player Event choice."
+},
+"prop": {
+"title": "Propaganda",
+"date": "",
+"u": "",
+"s": "",
+"flavor": "1987-1989: emergency rule, the village guards and attacks on villages widen the war."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Propaganda",
+"score": null,
+"scores": null,
+"hist": "Propaganda card.",
+"mech": "Valid.",
+"strat": "Structural.",
+"defects": [],
+"action": "Keep. Optional flavor.",
+"changes": "",
+"ru": "",
+"rs": "",
+"uncertain": "",
+"cls": "",
+"refs": []
+},
+{
+"id": "DK-036",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1990-04-09",
+"origin": "existing",
+"orig": {
+"title": "OHAL Powers (KHK 413, Apr 1990)",
+"date": "1990-04-09",
+"u": "If Emergency Rule is OHAL, set it to OHAL Extended Powers. Village Clearance is now available (DD-07.2; 07, section 8.2).",
+"s": "Press curbs: Legitimacy -2. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "OHAL Powers (KHK 413, Apr 1990)",
+"date": "1990-04-09",
+"u": "If Emergency Rule is OHAL, set it to OHAL Extended Powers.",
+"s": "Press curbs and internal exile: Legitimacy -2. Europe +1.",
+"flavor": "Decree 413 of April 1990 let the regional governor censor the press, ban strikes and exile people he judged a threat. Critics called it a censorship and exile decree."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "Political",
+"score": 87,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+2
+],
+"hist": "Decree 413 (April 1990) gave the OHAL regional governor powers to censor the press, exile people from the region and transfer officials. Correct.",
+"mech": "Valid. Card text cites 'DD-07.2; 07, section 8.2', research references a player cannot use.",
+"strat": "Strong and appropriate.",
+"defects": [
+"Stale research references in card text.",
+"Exile power, the subject of DK-034, belongs here."
+],
+"action": "Remove references. Absorb DK-034 into the shaded side.",
+"changes": "Removes research references; merges DK-034.",
+"ru": "Extended emergency powers.",
+"rs": "Censorship and exile damage legitimacy at home and abroad.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-HW1990",
+"cite": "Helsinki Watch, World Report 1990: Turkey (Decree 413).",
+"url": "https://www.hrw.org/reports/1990/WR90/HELSINKI.BOU-04.htm",
+"check": "web-checked",
+"note": "Decree 413 (April 1990) gave the regional governor powers to censor the press and exile 'troublemakers'."
+},
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-037",
+"campaign": "C3",
+"type": "event",
+"mandatory": true,
+"date": "1990-06-07",
+"origin": "existing",
+"orig": {
+"title": "HEP Founded (Jun 1990)",
+"date": "1990-06-07",
+"u": "The State may place the Closure Case marker now if none is on the track (07, section 6.3).",
+"s": "Political opening: shift one space with a PKK Base and no Office one level toward Opposition.",
+"always": "Set Legal Space to Open. Then run Legal Politics lines 3 and 4 twice (8.5). Lines 5 and 6 do not run. HEP Founded: Legal Space to Open. Offices placed by procedure lines 3 and 4 (twice).",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "HEP Founded (Jun 1990)",
+"date": "1990-06-07",
+"u": "The State may place the Closure Case marker now if none is on the track (8.5).",
+"s": "Political opening: shift one space with a PKK Base and no Office one level toward Opposition.",
+"flavor": "In June 1990 expelled SHP deputies founded the People's Labor Party (HEP). It opened a legal channel for Kurdish politics and faced prosecution from its first year."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "Political",
+"score": 87,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+2
+],
+"hist": "HEP, the first pro-Kurdish legal party, was founded on 7 June 1990 by deputies expelled from the SHP.",
+"mech": "Valid. The Always line is printed twice in different words; card text cites '07, section 6.3'.",
+"strat": "Structural.",
+"defects": [
+"Duplicated Always text.",
+"Stale research reference."
+],
+"action": "Print the Always line once. Cite 8.5.",
+"changes": "Editorial only.",
+"ru": "Prosecutors move early against the party.",
+"rs": "Legal politics lets the PKK's constituency organize openly.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-038",
+"campaign": "C3",
+"type": "momentum",
+"mandatory": false,
+"date": "1990-12-15",
+"origin": "existing",
+"orig": {
+"title": "KHK 430 (Dec 1990)",
+"date": "1990-12-15",
+"u": "State Momentum: until the next Reset, Sweep costs 1 Resource per space at any Emergency Rule step. The State conducts a free Garrison.",
+"s": "Near-immunity for governors draws scrutiny: Legitimacy -2.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "KHK 430 (Dec 1990)",
+"date": "1990-12-15",
+"u": "State Momentum: until the next Reset, Sweep costs 1 Resource per space at any Emergency Rule step. The State conducts a free Garrison.",
+"s": "Near-immunity for governors draws scrutiny: Legitimacy -2.",
+"flavor": "Decree 430 of December 1990 widened emergency powers and barred lawsuits against officials for acts under them. Rights groups called it a grant of impunity."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Decree 430 (December 1990) extended the governor's powers and shielded officials from legal liability for emergency acts.",
+"mech": "Valid Momentum.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Cheaper sweeps under wider powers.",
+"rs": "Near-immunity for officials costs legitimacy.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-HW1990",
+"cite": "Helsinki Watch, World Report 1990: Turkey (Decree 413).",
+"url": "https://www.hrw.org/reports/1990/WR90/HELSINKI.BOU-04.htm",
+"check": "web-checked",
+"note": "Decree 413 (April 1990) gave the regional governor powers to censor the press and exile 'troublemakers'."
+},
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-039",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1991-04-12",
+"origin": "existing",
+"orig": {
+"title": "Law 3713 (Apr 1991)",
+"date": "1991-04-12",
+"u": "Language ban lifted: Legitimacy +2. Shift one City with State Control and Police one level toward Support.",
+"s": "Article 8 prosecutions: Legitimacy -1. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Law 3713 (Apr 1991)",
+"date": "1991-04-12",
+"u": "Language ban lifted: Legitimacy +2. Shift one City with State Control and Police one level toward Support.",
+"s": "Article 8 prosecutions: Legitimacy -1. Europe +1.",
+"flavor": "The April 1991 Anti-Terror Law lifted the ban on spoken Kurdish. Its Article 8 also made 'separatist propaganda' a crime, which jailed hundreds of writers and politicians."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 94,
+"scores": [
+5,
+5,
+5,
+5,
+4,
+3
+],
+"hist": "The Anti-Terror Law 3713 (12 April 1991) repealed Law 2932, which had banned Kurdish speech and music, and created the 'separatist propaganda' offence of Article 8.",
+"mech": "Valid.",
+"strat": "Model card: two consequences of one law.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Language ban lifted.",
+"rs": "Article 8 prosecutions.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-KIRWIN",
+"cite": "Kemal Kirişci and Gareth M. Winrow, The Kurdish Question and Turkey: An Example of a Trans-State Ethnic Conflict. Frank Cass, 1997.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-040",
+"campaign": "C3",
+"type": "event",
+"mandatory": true,
+"date": "1991-04-06",
+"origin": "existing",
+"orig": {
+"title": "Northern Iraq Vacuum (Apr 1991)",
+"date": "1991-04-06",
+"u": "Coalition presence: the State conducts a free Sweep in the KDP Zone through Cross-Border (access rules apply).",
+"s": "Power vacuum: place 2 Guerrillas and 1 PKK Base in the KDP Zone or PUK Zone (posture permitting).",
+"always": "Set the Vacuum in effect for the rest of the game. A Tolerant KDP or PUK then allows Cross-Border (4.2.2) and PKK Bases in its box (8.1.2).",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Northern Iraq Vacuum (Apr 1991)",
+"date": "1991-04-06",
+"u": "Coalition presence: the State conducts a free Sweep in the KDP Zone through Cross-Border (access rules apply).",
+"s": "Power vacuum: place 2 Guerrillas and 1 PKK Base in the KDP Zone or PUK Zone (posture permitting).",
+"flavor": "After the 1991 Gulf War, a Kurdish uprising and Allied protection ended Baghdad's control of northern Iraq. The PKK moved camps into the vacuum; Turkey gained room to strike them."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "International",
+"score": 84,
+"scores": [
+4,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "After the 1991 uprising and Operation Provide Comfort, Iraqi authority withdrew from much of northern Iraq, leaving a vacuum the PKK exploited.",
+"mech": "Valid structural card.",
+"strat": "Structural.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Coalition presence gives Turkey access.",
+"rs": "Power vacuum lets the PKK build camps.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-041",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1991-08-05",
+"origin": "existing",
+"orig": {
+"title": "Operation in Northern Iraq (Aug 1991)",
+"date": "1991-08-05",
+"u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border (access and Disputed Harm rules apply).",
+"s": "Criticism of the operation: Legitimacy -1. Move up to 3 Guerrillas from the KDP Zone to the PUK Zone, Underground.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Operation in Northern Iraq (Aug 1991)",
+"date": "1991-08-05",
+"u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border (access and Disputed Harm rules apply).",
+"s": "Criticism of the operation: Legitimacy -1. Move up to 3 Guerrillas from the KDP Zone to the PUK Zone, Underground.",
+"flavor": "In August 1991 Turkish aircraft and troops hit PKK camps across the Iraqi border after an attack on a border post. It was the first large operation into the post-war vacuum."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Military",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Turkey struck PKK camps in northern Iraq by air and ground in August 1991 after a deadly attack on a border post.",
+"mech": "Valid (Sweep then Assault).",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Cross-border operation.",
+"rs": "Criticism abroad and dispersal of fighters.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+},
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-042",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1991-10-20",
+"origin": "existing",
+"orig": {
+"title": "Election Brings HEP Deputies to Parliament (Oct 1991)",
+"date": "1991-10-20",
+"u": "Deputies enter parliament: Legitimacy +1. If Legal Space is Open, run Legal Politics line 4 once.",
+"s": "Votes in the southeast: shift Mardin, Batman or Diyarbakır hinterland one level toward Opposition if it has no Office.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Election Brings HEP Deputies to Parliament (Oct 1991)",
+"date": "1991-10-20",
+"u": "Deputies enter parliament: Legitimacy +1. If Legal Space is Open, run Legal Politics line 4 once.",
+"s": "Votes in the southeast: shift Mardin, Batman or Diyarbakır hinterland one level toward Opposition if it has no Office.",
+"flavor": "In October 1991 HEP candidates won seats on the SHP list. At the swearing-in, Leyla Zana added a sentence in Kurdish, provoking uproar in parliament."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "In the 20 October 1991 elections HEP candidates entered parliament on the SHP list. Leyla Zana's Kurdish words at the oath caused a crisis.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Deputies inside parliament strengthen institutions.",
+"rs": "The vote shows Kurdish opposition in the southeast.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-043",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1992-03-21",
+"origin": "existing",
+"orig": {
+"title": "Newroz Killings (Mar 1992)",
+"date": "1992-03-21",
+"u": "Block only: place a State Harm marker in Mardin and in Şırnak. No other effect.",
+"s": "Place a State Harm marker in Mardin and in Şırnak. Legitimacy -1. Europe +1. Shift Mardin one level toward Opposition.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Newroz Killings (Mar 1992)",
+"date": "1992-03-21",
+"u": "Block only: place a State Harm marker in Mardin and in Şırnak. No other effect.",
+"s": "Place a State Harm marker in Mardin and in Şırnak. Legitimacy -1. Europe +1. Shift Mardin one level toward Opposition.",
+"flavor": "At Newroz in March 1992 security forces opened fire on crowds in Cizre, Nusaybin and Şırnak. Dozens died, and the killings deepened the urban uprising (serhildan)."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "Security forces fired on Newroz crowds in Cizre (Şırnak), Nusaybin (Mardin) and Şırnak on 21-22 March 1992; dozens were killed.",
+"mech": "Valid block-only pattern.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Block only.",
+"rs": "State Harm, Legitimacy loss and a shift toward Opposition.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-044",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1992-04",
+"origin": "existing",
+"orig": {
+"title": "Turkey-Syria Accord (1992)",
+"date": "1992-04",
+"u": "Bekaa camp closed: Syria posture one step toward Hostile. Remove 1 PKK Base from Syria-Bekaa if 2 or more are there.",
+"s": "Leader stays: move up to 2 Guerrillas from Syria-Bekaa to Mardin or Şanlıurfa, free. State Resources -2.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Turkey-Syria Accord (Apr 1992)",
+"date": "1992-04",
+"u": "Bekaa camp closed: remove 1 PKK Base from Syria-Bekaa if 2 or more are there. Otherwise Syria posture one step toward Hostile.",
+"s": "Leader stays: move up to 2 Guerrillas from Syria-Bekaa to Mardin or Şanlıurfa, free. State Resources -2.",
+"flavor": "In April 1992 Syria signed a new security protocol and announced the closure of a PKK camp in the Bekaa. The camp moved elsewhere in the valley within months."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "International",
+"score": 76,
+"scores": [
+4,
+3,
+4,
+5,
+4,
+3
+],
+"hist": "In April 1992 a Turkish delegation signed a security protocol in Damascus. Syria announced a camp closure, but the PKK camp was relocated within the Bekaa and Syria did not comply.",
+"mech": "Valid.",
+"strat": "Unshaded both shifts Syria toward Hostile and removes a Base, which overstates the outcome.",
+"defects": [
+"Posture shift overstates Syrian compliance."
+],
+"action": "Keep the Base removal; shift posture only as a fallback.",
+"changes": "Either the Base or the posture, not both.",
+"ru": "A camp closes, at least on paper.",
+"rs": "The leader stays and fighters move to the border.",
+"uncertain": "",
+"cls": "hist-rec",
+"refs": [
+{
+"id": "R-WINEP-SYRIA",
+"cite": "Washington Institute for Near East Policy analysis of Syrian non-compliance with the 1987, 1992, 1993 and 1994 security undertakings.",
+"url": "https://www.washingtoninstitute.org/pdf/view/10284/en",
+"check": "web-checked",
+"note": "Read through a search summary only: the April 1992 camp 'closure' was a relocation within the Bekaa."
+},
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-045",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1992-08-18",
+"origin": "existing",
+"orig": {
+"title": "Şırnak Town Battle (Aug 1992)",
+"date": "1992-08-18",
+"u": "Block only: place a State Harm marker in Şırnak and 1 Reception marker in Diyarbakır City. No other effect.",
+"s": "Place a State Harm marker in Şırnak and 1 Reception marker in Diyarbakır City. Legitimacy -1. Shift Diyarbakır City one level toward Opposition.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Şırnak Town Battle (Aug 1992)",
+"date": "1992-08-18",
+"u": "Block only: place a State Harm marker in Şırnak and 1 Reception marker in Diyarbakır City. No other effect.",
+"s": "Place a State Harm marker in Şırnak and 1 Reception marker in Diyarbakır City. Legitimacy -1. Shift Diyarbakır City one level toward Opposition.",
+"flavor": "In August 1992 fighting in Şırnak left much of the town burned and damaged. Officials blamed a PKK attack; residents and rights groups blamed the security forces."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "On 18-20 August 1992 security forces heavily damaged Şırnak town after a reported PKK attack; much of the population fled.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Block only.",
+"rs": "State Harm, refugees in Diyarbakır and an Opposition shift.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-HRW94",
+"cite": "Helsinki Watch, Forced Displacement of Ethnic Kurds from Southeastern Turkey, October 1994.",
+"url": "https://hrw.org/reports/TURKEY94O.PDF",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-047",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1992-10-12",
+"origin": "existing",
+"orig": {
+"title": "Large Operation with KDP Help (Oct-Nov 1992)",
+"date": "1992-10-12",
+"u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border. If KDP is Hostile or Aligned with Turkey, ignore the Mountain modifier.",
+"s": "Fighters slip away: move up to 4 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground. State Resources -3.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Large Operation with KDP Help (Oct-Nov 1992)",
+"date": "1992-10-12",
+"u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border. If KDP is Hostile or Aligned with Turkey, ignore the Mountain modifier.",
+"s": "Fighters slip away: move up to 4 Guerrillas from the KDP Zone to the PUK Zone or Hakkari, Underground. State Resources -3.",
+"flavor": "In autumn 1992 Iraqi Kurdish parties turned on the PKK while Turkish troops attacked its camps from the north. Thousands of PKK fighters surrendered to the PUK."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Military",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "In October-November 1992 KDP and PUK forces fought the PKK in northern Iraq while Turkish forces attacked from the north.",
+"mech": "Valid.",
+"strat": "Good. DK-046 remains out of the package, so the chain has no partner.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Joint pressure on the camps.",
+"rs": "Fighters slip away to the PUK zone.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-048",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1992-11-10",
+"origin": "existing",
+"orig": {
+"title": "Houses Burned at Kelekçi (Nov 1992)",
+"date": "1992-11-10",
+"u": "Block only: place a State Harm marker in Diyarbakır hinterland. No other effect.",
+"s": "Place a State Harm marker in Diyarbakır hinterland. Legitimacy -1. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Houses Burned at Kelekçi (Nov 1992)",
+"date": "1992-11-10",
+"u": "Block only: place a State Harm marker in Diyarbakır hinterland. No other effect.",
+"s": "Place a State Harm marker in Diyarbakır hinterland. Legitimacy -1. Europe +1.",
+"flavor": "In November 1992 houses in Kelekçi village near Diyarbakır were burned. In 1996 the European Court of Human Rights held Turkey responsible in Akdivar and Others."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Houses in Kelekçi village (Dicle, Diyarbakır) were burned in November 1992. The ECtHR (Akdivar and Others, 1996) found Turkey responsible.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Block only.",
+"rs": "State Harm and European attention.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-ECHR",
+"cite": "ECtHR judgments: Akdivar and Others v. Turkey (16 Sep 1996); Aksoy v. Turkey (18 Dec 1996); Selçuk and Asker v. Turkey (24 Apr 1998).",
+"check": "standard-reference"
+},
+{
+"id": "R-HRW94",
+"cite": "Helsinki Watch, Forced Displacement of Ethnic Kurds from Southeastern Turkey, October 1994.",
+"url": "https://hrw.org/reports/TURKEY94O.PDF",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-049",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1992",
+"origin": "existing",
+"orig": {
+"title": "Journalists and Press Staff Killed (1992)",
+"date": "1992",
+"u": "Block only: place a Disputed Harm marker in Diyarbakır City. No other effect.",
+"s": "Place a Disputed Harm marker in Diyarbakır City. Reveal 1 Covert marker at random. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Journalists and Press Staff Killed (1992)",
+"date": "1992",
+"u": "Block only: place a Disputed Harm marker in Diyarbakır City. No other effect.",
+"s": "Place a Disputed Harm marker in Diyarbakır City. Reveal 1 Covert marker at random. Europe +1.",
+"flavor": "In 1992 gunmen killed journalists, distributors and the veteran writer Musa Anter. Most cases were never solved, and suspicion fell on state-linked groups."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Journalists and distributors of pro-Kurdish papers, including the writer Musa Anter (September 1992), were killed in 1992. Perpetrators were mostly unidentified.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Block only.",
+"rs": "Disputed Harm, a covert reveal and European attention.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-VANB99",
+"cite": "Martin van Bruinessen, Turkey's Death Squads. MERIP Middle East Report, 1999.",
+"url": "https://merip.org/1999/06/turkeys-death-squads/",
+"check": "web-checked"
+},
+{
+"id": "R-HRW-HIZB",
+"cite": "Human Rights Watch, What Is Turkey's Hizbullah? Backgrounder, 16 February 2000.",
+"url": "https://www.hrw.org/report/2000/02/16/what-turkeys-hizbullah/human-rights-watch-backgrounder",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-050",
+"campaign": "C3",
+"type": "momentum",
+"mandatory": false,
+"date": "1992-05-30",
+"origin": "existing",
+"orig": {
+"title": "Özgür Gündem Begins Publication (May 1992)",
+"date": "1992-05-30",
+"u": "Press prosecutions: State Momentum: until the next Reset, Agitation in Diyarbakır City costs 1 more per step.",
+"s": "Reporting raises the cost of harm: Europe +1. PKK Momentum: until the next Reset, each revealed Covert marker costs Legitimacy 1 more.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Özgür Gündem Begins Publication (May 1992)",
+"date": "1992-05-30",
+"u": "Press prosecutions: State Momentum: until the next Reset, Agitation in Diyarbakır City costs 1 more per step.",
+"s": "Reporting raises the cost of harm: Europe +1. PKK Momentum: until the next Reset, each revealed Covert marker costs Legitimacy 1 more.",
+"flavor": "The daily Özgür Gündem began publishing in May 1992. Prosecutors seized issues and its staff were killed or jailed, but it gave the conflict a Kurdish-perspective press."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Özgür Gündem began publication on 30 May 1992. It faced prosecutions, attacks on staff and a 1994 bombing.",
+"mech": "Valid Momentum.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Prosecutions raise the cost of urban agitation.",
+"rs": "Reporting raises the cost of covert violence.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-HRW94",
+"cite": "Helsinki Watch, Forced Displacement of Ethnic Kurds from Southeastern Turkey, October 1994.",
+"url": "https://hrw.org/reports/TURKEY94O.PDF",
+"check": "web-checked"
+},
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-051",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1992-07-03",
+"origin": "existing",
+"orig": {
+"title": "Prosecutor Files to Close HEP (Jul 1992)",
+"date": "1992-07-03",
+"u": "Place the Closure Case marker now if none is on the track. Legal Space to Prosecuted.",
+"s": "The case draws attention abroad: Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Prosecutor Files to Close HEP (Jul 1992)",
+"date": "1992-07-03",
+"u": "Place the Closure Case marker now if none is on the track. Legal Space to Prosecuted.",
+"s": "The case draws attention abroad: Europe +1.",
+"flavor": "In July 1992 the chief prosecutor asked the Constitutional Court to close HEP for separatism. The case set a pattern repeated against each successor party."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "The chief prosecutor filed to close HEP on 3 July 1992.",
+"mech": "Valid (DEC-72).",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Closure case filed.",
+"rs": "The case draws attention abroad.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-052",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1992-11-01",
+"origin": "existing",
+"orig": {
+"title": "Attack on Boğazköy Gendarme Station (Nov 1992)",
+"date": "1992-11-01",
+"u": "Reinforcement: place 2 Police and 1 Troop in Diyarbakır hinterland.",
+"s": "The PKK conducts a free Attack with Ambush in Diyarbakır hinterland or an adjacent space with an Underground Guerrilla.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Attack on Boğazköy Gendarme Station (Nov 1992)",
+"date": "1992-11-01",
+"u": "Reinforcement: place 2 Police and 1 Troop in Diyarbakır hinterland.",
+"s": "The PKK conducts a free Attack with Ambush in Diyarbakır hinterland or an adjacent space with an Underground Guerrilla.",
+"flavor": "In 1992 the PKK attacked gendarmerie posts with large units, aiming to hold ground. The army answered with reinforcements and village operations."
+},
+"disp": "RESEARCH REQUIRED",
+"conf": "Unverified",
+"cat": "Military",
+"score": 55,
+"scores": [
+1,
+3,
+2,
+5,
+4,
+3
+],
+"hist": "No source found for an attack on a Boğazköy gendarme station in November 1992. Two villages of that name exist (Şemdinli and Dicle). Large PKK raids on posts in 1992 are documented generally.",
+"mech": "Valid.",
+"strat": "Good tempo card.",
+"defects": [
+"Central event unverified."
+],
+"action": "Verify. If unverified, retitle to a documented 1992 raid on a gendarmerie post.",
+"changes": "",
+"ru": "Reinforcement after an attack.",
+"rs": "A large raid on a post.",
+"uncertain": "Whole event.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-PACKAGE",
+"cite": "Project research: research/research-final/package-b-coin-design/08-event-deck.md and data/prototype-deck.csv. Source IDs (S-, E-) point to registry files that are not in this repository.",
+"check": "project"
+}
+]
+},
+{
+"id": "DK-053",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1992",
+"origin": "existing",
+"orig": {
+"title": "Unattributed Killings in the Southeast (1992)",
+"date": "1992",
+"u": "Apply 07, section 10.1: remove 1 Office or 1 Guerrilla, in that priority, from the highest-Pop eligible space among Şırnak, Mardin, Diyarbakır City and Diyarbakır hinterland. Place a Disputed Harm marker there.",
+"s": "Apply 07, section 10.1 as unshaded. Then Europe +1 (calls for an inquiry).",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Unattributed Killings in the Southeast (1992)",
+"date": "1992",
+"u": "Apply 5.6: remove 1 Office or 1 Guerrilla from the highest-Pop eligible space among Şırnak, Mardin, Diyarbakır City and Diyarbakır hinterland. Place a Disputed Harm marker there.",
+"s": "Apply 5.6 as unshaded. Then Europe +1 (calls for an inquiry).",
+"flavor": "In the early 1990s hundreds of Kurdish activists, journalists and suspected PKK supporters were shot by 'unknown perpetrators'. Kurdish Hizbullah carried out many killings; state links were alleged."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "Population",
+"score": 82,
+"scores": [
+4,
+4,
+5,
+5,
+4,
+2
+],
+"hist": "Hundreds of 'unknown perpetrator' killings struck Kurdish activists, journalists and suspected PKK supporters in 1991-1994, many in Batman and Diyarbakır. Kurdish Hizbullah carried out many; links to state units were alleged and partly documented.",
+"mech": "Valid fixed procedure. Card text cites '07, section 10.1' instead of rule 5.6.",
+"strat": "Good.",
+"defects": [
+"Stale research reference."
+],
+"action": "Cite rule 5.6.",
+"changes": "Rule reference only.",
+"ru": "Fixed procedure.",
+"rs": "Fixed procedure plus calls for an inquiry.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-HRW-HIZB",
+"cite": "Human Rights Watch, What Is Turkey's Hizbullah? Backgrounder, 16 February 2000.",
+"url": "https://www.hrw.org/report/2000/02/16/what-turkeys-hizbullah/human-rights-watch-backgrounder",
+"check": "web-checked"
+},
+{
+"id": "R-VANB99",
+"cite": "Martin van Bruinessen, Turkey's Death Squads. MERIP Middle East Report, 1999.",
+"url": "https://merip.org/1999/06/turkeys-death-squads/",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-055",
+"campaign": "C3",
+"type": "propaganda",
+"mandatory": false,
+"date": "",
+"origin": "existing",
+"orig": {
+"title": "Propaganda",
+"date": "",
+"u": "",
+"s": "",
+"always": "",
+"pivotal": "",
+"propaganda": "Conduct a Propaganda round (6.0). No player Event choice."
+},
+"prop": {
+"title": "Propaganda",
+"date": "",
+"u": "",
+"s": "",
+"flavor": "1990-1992: serhildan, legal Kurdish politics and the post-Gulf War vacuum transform the conflict."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Propaganda",
+"score": null,
+"scores": null,
+"hist": "Propaganda card.",
+"mech": "Valid.",
+"strat": "Structural.",
+"defects": [],
+"action": "Keep. Optional flavor.",
+"changes": "",
+"ru": "",
+"rs": "",
+"uncertain": "",
+"cls": "",
+"refs": []
+},
+{
+"id": "DK-056",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993-03-17",
+"origin": "existing",
+"orig": {
+"title": "PKK Unilateral Ceasefire (Mar 1993)",
+"date": "1993-03-17",
+"u": "Ceasefire not recognized: State Resources +3. The State conducts a free Garrison.",
+"s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1 (07, section 7.1). Shift up to 2 spaces with PKK pieces and no Office one level toward Opposition.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "PKK Unilateral Ceasefire (Mar 1993)",
+"date": "1993-03-17",
+"u": "Ceasefire not recognized: State Resources +3. The State conducts a free Garrison.",
+"s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1 (8.6). Shift up to 2 spaces with PKK pieces and no Office one level toward Opposition.",
+"flavor": "In March 1993, with Jalal Talabani mediating, Öcalan announced a unilateral ceasefire in Lebanon. President Özal was reported open to a political approach."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "Political",
+"score": 87,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+2
+],
+"hist": "Öcalan announced a unilateral ceasefire at Bar Elias on 17 March 1993, effective 20 March.",
+"mech": "Valid. Card text cites '07, section 7.1' instead of 8.6.",
+"strat": "Good.",
+"defects": [
+"Stale research reference."
+],
+"action": "Cite rule 8.6.",
+"changes": "Rule reference only.",
+"ru": "Ankara refuses to recognize the ceasefire.",
+"rs": "Declared ceasefire wins sympathy.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+},
+{
+"id": "R-BARKEY",
+"cite": "Henri J. Barkey and Graham E. Fuller, Turkey's Kurdish Question. Rowman & Littlefield, 1998.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-057",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993-04-16",
+"origin": "existing",
+"orig": {
+"title": "Ceasefire Extended at Bar Elias (Apr 1993)",
+"date": "1993-04-16",
+"u": "If Ceasefire is Declared, the State may accept now: Ceasefire to Reciprocal Restraint and Legitimacy +1. Otherwise no effect.",
+"s": "If Ceasefire is None, set it to Declared. PUK posture one step toward Host. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Ceasefire Extended at Bar Elias (Apr 1993)",
+"date": "1993-04-16",
+"u": "If Ceasefire is Declared, the State may accept now: Ceasefire to Reciprocal Restraint and Legitimacy +1. Otherwise no effect.",
+"s": "If Ceasefire is None, set it to Declared. PUK posture one step toward Host. Europe +1.",
+"flavor": "In April 1993 Öcalan extended the ceasefire without a time limit. Kurdish politicians urged Ankara to respond."
+},
+"disp": "KEEP",
+"conf": "Medium",
+"cat": "Political",
+"score": 81,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "On 16 April 1993 Öcalan extended the ceasefire indefinitely.",
+"mech": "Valid (DEC-73).",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "The State may accept restraint.",
+"rs": "Ceasefire declared, PUK goodwill, European attention.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-058",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993-04-17",
+"origin": "existing",
+"orig": {
+"title": "President Özal Dies (Apr 1993)",
+"date": "1993-04-17",
+"u": "Spoiler: if Ceasefire is Declared or Reciprocal Restraint, set it to None with no Restraint Broken marker. State Resources +2.",
+"s": "Uncertainty in Ankara: State Resources -3. PKK Resources +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "President Özal Dies (Apr 1993)",
+"date": "1993-04-17",
+"u": "Security line prevails: if Ceasefire is Declared or Reciprocal Restraint, set it to None with no Restraint Broken marker. State Resources +2.",
+"s": "Uncertainty in Ankara: State Resources -3. PKK Resources +1.",
+"flavor": "President Turgut Özal died of a heart attack in April 1993. With him went the strongest advocate in Ankara of a political approach to the Kurdish question."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "Political",
+"score": 81,
+"scores": [
+5,
+3,
+4,
+5,
+4,
+3
+],
+"hist": "President Özal died on 17 April 1993. Many accounts see his death as removing the main advocate of a political approach; a security-first line under Demirel and Çiller followed.",
+"mech": "Valid.",
+"strat": "Unshaded 'Spoiler' labels a natural death as sabotage.",
+"defects": [
+"Side title implies sabotage."
+],
+"action": "Rename the unshaded side. Keep effects.",
+"changes": "Side title only.",
+"ru": "Hard-line policy takes over and the budget follows.",
+"rs": "Uncertainty in Ankara.",
+"uncertain": "",
+"cls": "hist-rec",
+"refs": [
+{
+"id": "R-BARKEY",
+"cite": "Henri J. Barkey and Graham E. Fuller, Turkey's Kurdish Question. Rowman & Littlefield, 1998.",
+"check": "standard-reference"
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-059",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993-05-24",
+"origin": "existing",
+"orig": {
+"title": "Bingöl Road Killings (May 1993)",
+"date": "1993-05-24",
+"u": "Place a PKK Harm marker in Bingöl-Tunceli. Ceasefire to None; place the PKK Restraint Broken marker. Europe -1.",
+"s": "Block only: place a PKK Harm marker in Bingöl-Tunceli. Ceasefire to None. No other effect.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Bingöl Road Killings (May 1993)",
+"date": "1993-05-24",
+"u": "Place a PKK Harm marker in Bingöl-Tunceli. Ceasefire to None; place the PKK Restraint Broken marker. Europe -1.",
+"s": "Block only: place a PKK Harm marker in Bingöl-Tunceli. Ceasefire to None. No other effect.",
+"flavor": "On 24 May 1993 PKK fighters stopped a bus on the Bingöl-Elazığ road and killed 33 unarmed conscripts. The killings ended the ceasefire."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "On 24 May 1993 PKK fighters stopped buses near Bingöl and killed 33 unarmed off-duty conscripts and several civilians. The ceasefire collapsed.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "PKK Harm, ceasefire ends with a PKK breach.",
+"rs": "Block only, ceasefire still ends.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+},
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-060",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993-07-14",
+"origin": "existing",
+"orig": {
+"title": "Constitutional Court Dissolves HEP (Jul 1993)",
+"date": "1993-07-14",
+"u": "If a Closure Case marker is on the track, resolve Legal Politics line 1 now (ban).",
+"s": "The ban draws protest: Europe +1. Shift Diyarbakır City one level toward Opposition if it has no Office.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Constitutional Court Dissolves HEP (Jul 1993)",
+"date": "1993-07-14",
+"u": "If a Closure Case marker is on the track, resolve Legal Politics line 1 now (ban).",
+"s": "The ban draws protest: Europe +1. Shift Diyarbakır City one level toward Opposition if it has no Office.",
+"flavor": "In July 1993 the Constitutional Court closed HEP for separatism. Its deputies had already formed a successor, DEP."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "The Constitutional Court dissolved HEP on 14 July 1993.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "The ban resolves.",
+"rs": "The ban draws protest.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-061",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993-06-24",
+"origin": "existing",
+"orig": {
+"title": "PKK Attacks on Turkish Offices in Europe (Jun 1993)",
+"date": "1993-06-24",
+"u": "Europe -2. Legitimacy +1.",
+"s": "Diaspora networks raise funds: PKK Resources +2. Europe -1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "PKK Attacks on Turkish Offices in Europe (Jun 1993)",
+"date": "1993-06-24",
+"u": "Europe -2. Legitimacy +1.",
+"s": "Diaspora networks raise funds: PKK Resources +2. Europe -1.",
+"flavor": "On 24 June 1993 PKK supporters attacked Turkish diplomatic and business offices in dozens of European cities. The attacks hardened European governments against the PKK."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Diaspora",
+"score": 79,
+"scores": [
+5,
+3,
+4,
+5,
+3,
+3
+],
+"hist": "On 24 June 1993 PKK supporters attacked Turkish consulates, banks and offices in dozens of European cities; a second wave followed in November.",
+"mech": "Valid.",
+"strat": "Shaded pays Resources on the attack card. The Europe -1 offsets it; acceptable as diaspora fund-raising.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Watch the shaded side in playtest.",
+"changes": "",
+"ru": "European backlash.",
+"rs": "Diaspora mobilization raises funds but costs sympathy.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-BPB93",
+"cite": "Bundeszentrale für politische Bildung, Deutschland-Chronik, 26 November 1993.",
+"url": "https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/132447/26-november-1993/",
+"check": "web-checked",
+"note": "Ban order dated 22 November 1993; announced and published 26 November 1993."
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-062",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993-09-04",
+"origin": "existing",
+"orig": {
+"title": "Deputy Shot Dead in Batman (Sep 1993)",
+"date": "1993-09-04",
+"u": "Place a Disputed Harm marker in Batman City. A prosecution opens: Legitimacy +1.",
+"s": "Place a Disputed Harm marker in Batman City. Reveal 1 Covert marker at random. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Deputy Shot Dead in Batman (Sep 1993)",
+"date": "1993-09-04",
+"u": "Place a Disputed Harm marker in Batman City. A prosecution opens: Legitimacy +1.",
+"s": "Place a Disputed Harm marker in Batman City. Reveal 1 Covert marker at random. Europe +1.",
+"flavor": "In September 1993 DEP deputy Mehmet Sincar was shot dead in Batman while investigating killings there. Suspects named by police were later acquitted."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "DEP deputy Mehmet Sincar was shot dead in Batman on 4 September 1993. Suspects linked to Hizbullah were acquitted.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "A prosecution opens.",
+"rs": "Disputed Harm and a covert reveal.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-HRW-HIZB",
+"cite": "Human Rights Watch, What Is Turkey's Hizbullah? Backgrounder, 16 February 2000.",
+"url": "https://www.hrw.org/report/2000/02/16/what-turkeys-hizbullah/human-rights-watch-backgrounder",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-063",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993-10-22",
+"origin": "existing",
+"orig": {
+"title": "Destruction in Lice (Oct 1993)",
+"date": "1993-10-22",
+"u": "Block only: place a State Harm marker in Diyarbakır hinterland and 1 Reception marker in Diyarbakır City. No other effect.",
+"s": "Place a State Harm marker in Diyarbakır hinterland and 1 Reception marker in Diyarbakır City. Legitimacy -1. Shift Diyarbakır City one level toward Opposition.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Destruction in Lice (Oct 1993)",
+"date": "1993-10-22",
+"u": "Block only: place a State Harm marker in Diyarbakır hinterland and 1 Reception marker in Diyarbakır City. No other effect.",
+"s": "Place a State Harm marker in Diyarbakır hinterland and 1 Reception marker in Diyarbakır City. Legitimacy -1. Shift Diyarbakır City one level toward Opposition.",
+"flavor": "In October 1993 the regional gendarmerie commander was shot in Lice. In the following days much of the town burned and many residents fled to Diyarbakır."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "After the killing of gendarmerie commander Bahtiyar Aydın in Lice on 22 October 1993, much of the town was destroyed.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Block only.",
+"rs": "State Harm, refugees and an Opposition shift in Diyarbakır.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-HRW94",
+"cite": "Helsinki Watch, Forced Displacement of Ethnic Kurds from Southeastern Turkey, October 1994.",
+"url": "https://hrw.org/reports/TURKEY94O.PDF",
+"check": "web-checked"
+},
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-064",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993-11-22",
+"origin": "existing",
+"orig": {
+"title": "Germany Bans PKK and ERNK (Nov 1993)",
+"date": "1993-11-22",
+"u": "Place the Europe Ban marker on the Europe track (04, section 3.6). If Europe is above 3, set it to 3. PKK Resources -2.",
+"s": "Protests across Europe: Europe +1. Do not place the Europe Ban marker.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Germany Bans PKK and ERNK (Nov 1993)",
+"date": "1993-11-22",
+"u": "Place the Europe Ban marker (1.7). If Europe is above 3, set it to 3. PKK Resources -2.",
+"s": "Protests across Europe: Europe +1. Do not place the Europe Ban marker.",
+"flavor": "In November 1993 Germany banned the PKK and its front ERNK after attacks on Turkish targets. Germany held Europe's largest Kurdish community."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "Diaspora",
+"score": 87,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+2
+],
+"hist": "Germany banned the PKK and ERNK by an order dated 22 November 1993, announced 26 November. France acted against PKK structures in the same period.",
+"mech": "Valid. Card text cites '04, section 3.6' instead of 1.7.",
+"strat": "Strong; appropriate.",
+"defects": [
+"Stale research reference."
+],
+"action": "Cite rule 1.7. Note both dates in the companion.",
+"changes": "Rule reference only.",
+"ru": "The ban caps diaspora leverage.",
+"rs": "Protests across Europe.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-BPB93",
+"cite": "Bundeszentrale für politische Bildung, Deutschland-Chronik, 26 November 1993.",
+"url": "https://www.bpb.de/themen/zeit-kulturgeschichte/deutschland-chronik/132447/26-november-1993/",
+"check": "web-checked",
+"note": "Ban order dated 22 November 1993; announced and published 26 November 1993."
+}
+]
+},
+{
+"id": "DK-065",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993-05-07",
+"origin": "existing",
+"orig": {
+"title": "DEP Founded (May 1993)",
+"date": "1993-05-07",
+"u": "The State may place the Closure Case marker if none is on the track.",
+"s": "Non-player side: if Legal Space is Banned, resolve Legal Politics line 2 now. Otherwise place 1 Office in the line 4 order.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "DEP Founded (May 1993)",
+"date": "1993-05-07",
+"u": "The State may place the Closure Case marker if none is on the track.",
+"s": "Non-player side: if Legal Space is Banned, resolve Legal Politics line 2 now. Otherwise place 1 Office in the line 4 order.",
+"flavor": "Expecting HEP's closure, its deputies founded the Democracy Party (DEP) in May 1993. The party carried on in parliament until its own ban."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "DEP was founded in May 1993 as HEP's successor.",
+"mech": "Valid (DEC-71).",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "A closure case may follow.",
+"rs": "Non-player Office placement.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-066",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1994-03-02",
+"origin": "existing",
+"orig": {
+"title": "Parliament Lifts DEP Immunity (Mar 1994)",
+"date": "1994-03-02",
+"u": "Remove 2 Offices. Legitimacy -1.",
+"s": "Arrests of deputies draw protest: Legitimacy -2. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Parliament Lifts DEP Immunity (Mar 1994)",
+"date": "1994-03-02",
+"u": "Remove 2 Offices. Legitimacy -1.",
+"s": "Arrests of deputies draw protest: Legitimacy -2. Europe +1.",
+"flavor": "In March 1994 parliament lifted the immunity of DEP deputies. Police arrested Leyla Zana and others outside the building; they were later sentenced to 15 years."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Parliament lifted the immunity of DEP deputies on 2-3 March 1994; several were arrested at the parliament gates.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Offices removed at a legitimacy cost.",
+"rs": "Arrests draw protest.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-067",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1994-05-11",
+"origin": "existing",
+"orig": {
+"title": "HADEP Founded (May 1994)",
+"date": "1994-05-11",
+"u": "Legal Space to Prosecuted if it is Open.",
+"s": "Non-player side: if Legal Space is Banned, resolve Legal Politics line 2 now without the minus 1. Otherwise place 1 Office in the line 4 order.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "HADEP Founded (May 1994)",
+"date": "1994-05-11",
+"u": "Legal Space to Prosecuted if it is Open.",
+"s": "Non-player side: if Legal Space is Banned, resolve Legal Politics line 2 now without the minus 1. Otherwise place 1 Office in the line 4 order.",
+"flavor": "In May 1994 activists founded the People's Democracy Party (HADEP) as DEP faced closure. HADEP became the main pro-Kurdish party for the rest of the decade."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "HADEP was founded on 11 May 1994.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Prosecution pressure.",
+"rs": "Non-player Office placement.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-068",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1994-06-16",
+"origin": "existing",
+"orig": {
+"title": "Constitutional Court Dissolves DEP (Jun 1994)",
+"date": "1994-06-16",
+"u": "If a Closure Case marker is on the track, resolve Legal Politics line 1 now. Otherwise place the Closure Case marker.",
+"s": "Deputies leave for Europe: Europe +1. Legitimacy -1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Constitutional Court Dissolves DEP (Jun 1994)",
+"date": "1994-06-16",
+"u": "If a Closure Case marker is on the track, resolve Legal Politics line 1 now. Otherwise place the Closure Case marker.",
+"s": "Deputies leave for Europe: Europe +1. Legitimacy -1.",
+"flavor": "In June 1994 the Constitutional Court dissolved DEP. Six deputies went to Europe, where some later joined the Kurdistan Parliament in Exile."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "The Constitutional Court dissolved DEP on 16 June 1994.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Ban or filing.",
+"rs": "Deputies leave for Europe.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-069",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1994-10",
+"origin": "existing",
+"orig": {
+"title": "HRW Forced-Displacement Report (Oct 1994)",
+"date": "1994-10",
+"u": "Official denial: if fewer than 2 Displacement markers are on the map, Legitimacy +1; otherwise Legitimacy -1.",
+"s": "Legitimacy -1 per 2 Displacement markers on the map (round down, maximum -3). Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "HRW Forced-Displacement Report (Oct 1994)",
+"date": "1994-10",
+"u": "Official denial: if fewer than 2 Displacement markers are on the map, Legitimacy +1; otherwise Legitimacy -1.",
+"s": "Legitimacy -1 per 2 Displacement markers on the map (round down, maximum -3). Europe +1.",
+"flavor": "In October 1994 Helsinki Watch documented the forced evacuation and burning of Kurdish villages by security forces. Ankara denied a policy of displacement."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Helsinki Watch published 'Forced Displacement of Ethnic Kurds from Southeastern Turkey' in October 1994.",
+"mech": "Valid.",
+"strat": "Good scaling with Displacement.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Official denial pays only while displacement is small.",
+"rs": "Each pair of Displacement markers costs legitimacy.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-HRW94",
+"cite": "Helsinki Watch, Forced Displacement of Ethnic Kurds from Southeastern Turkey, October 1994.",
+"url": "https://hrw.org/reports/TURKEY94O.PDF",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-070",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1994-05",
+"origin": "existing",
+"orig": {
+"title": "KDP-PUK Civil War (May 1994)",
+"date": "1994-05",
+"u": "KDP seeks Turkish help: KDP posture one step toward Aligned with Turkey.",
+"s": "Vacuum widens: place 2 Guerrillas in the PUK Zone and 1 PKK Base in the KDP Zone or PUK Zone (posture permitting).",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "KDP-PUK Civil War (May 1994)",
+"date": "1994-05",
+"u": "KDP seeks Turkish help: KDP posture one step toward Aligned with Turkey.",
+"s": "Vacuum widens: place 2 Guerrillas in the PUK Zone and 1 PKK Base in the KDP Zone or PUK Zone (posture permitting).",
+"flavor": "In May 1994 the two main Iraqi Kurdish parties went to war with each other. The KDP turned to Ankara, and the PKK moved into the gaps."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "International",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Fighting between the KDP and PUK broke out in May 1994. The KDP later sought Turkish support; the PKK exploited the disorder.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "KDP leans toward Turkey.",
+"rs": "The vacuum widens for PKK camps.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+},
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-071",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1995-03-20",
+"origin": "existing",
+"orig": {
+"title": "Operation Steel (Mar-May 1995)",
+"date": "1995-03-20",
+"u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border, moving up to 10 Troops from Hakkari or Şırnak (access and Disputed Harm rules apply).",
+"s": "Fighters disperse and return: move up to 4 Guerrillas from the KDP Zone to Hakkari or Şırnak, Underground. Legitimacy -1. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Operation Steel (Mar-May 1995)",
+"date": "1995-03-20",
+"u": "The State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border, moving up to 10 Troops from Hakkari or Şırnak (access and Disputed Harm rules apply).",
+"s": "Fighters disperse and return: move up to 4 Guerrillas from the KDP Zone to Hakkari or Şırnak, Underground. Legitimacy -1. Europe +1.",
+"flavor": "In March 1995 some 35,000 Turkish troops crossed into northern Iraq in Operation Steel. Many PKK fighters slipped away before the six-week operation ended."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Military",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "Operation Steel (20 March - early May 1995) sent about 35,000 Turkish troops into northern Iraq.",
+"mech": "Valid; text explicitly overrides the 6-Troop lift.",
+"strat": "Strong and appropriate.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Large cross-border offensive.",
+"rs": "Fighters disperse and return; criticism abroad.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-072",
+"campaign": "C4",
+"type": "momentum",
+"mandatory": false,
+"date": "1995-03",
+"origin": "existing",
+"orig": {
+"title": "EU-Turkey Customs Union (Mar 1995)",
+"date": "1995-03-06",
+"u": "Legitimacy +2. State Resources +3.",
+"s": "European conditions: Europe +1. PKK Momentum: until the next Reset, Village Clearance costs Legitimacy 1 more.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "EU-Turkey Customs Union (Mar-Dec 1995)",
+"date": "1995-03",
+"u": "Legitimacy +2. State Resources +3.",
+"s": "European conditions: Europe +1. PKK Momentum: until the next Reset, Village Clearance costs Legitimacy 1 more.",
+"flavor": "Turkey and the EU agreed a customs union in March 1995. The European Parliament made its assent depend on human rights reforms, and Turkey amended Article 8."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "Economic",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "The EU-Turkey Customs Union was agreed on 6 March 1995; the European Parliament gave assent in December 1995 after Turkey amended Article 8 and its constitution.",
+"mech": "Valid Momentum (DEC-74).",
+"strat": "Good.",
+"defects": [
+"Date covers only the signing."
+],
+"action": "Date the card Mar-Dec 1995.",
+"changes": "Date only.",
+"ru": "Trade and recognition.",
+"rs": "European conditions raise the cost of village clearance.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-KIRWIN",
+"cite": "Kemal Kirişci and Gareth M. Winrow, The Kurdish Question and Turkey: An Example of a Trans-State Ethnic Conflict. Frank Cass, 1997.",
+"check": "standard-reference"
+},
+{
+"id": "R-BARKEY",
+"cite": "Henri J. Barkey and Graham E. Fuller, Turkey's Kurdish Question. Rowman & Littlefield, 1998.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-073",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1995-12-15",
+"origin": "existing",
+"orig": {
+"title": "Second Unilateral Ceasefire (Dec 1995)",
+"date": "1995-12-15",
+"u": "Ceasefire not recognized: the State conducts a free Sweep in one Mountain space. State Resources +2.",
+"s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. PKK Resources +2.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Second Unilateral Ceasefire (Dec 1995)",
+"date": "1995-12-15",
+"u": "Ceasefire not recognized: the State conducts a free Sweep in one Mountain space. State Resources +2.",
+"s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. PKK Resources +2.",
+"flavor": "In December 1995, before Turkish elections, the PKK declared a second unilateral ceasefire. The army continued operations."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "The PKK declared a second unilateral ceasefire on 15 December 1995.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Ceasefire not recognized.",
+"rs": "Ceasefire declared.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-074",
+"campaign": "C4",
+"type": "momentum",
+"mandatory": false,
+"date": "1994",
+"origin": "existing",
+"orig": {
+"title": "US Lending Conditions (1994)",
+"date": "1994",
+"u": "Aid flows: State Resources +4.",
+"s": "Conditions attached: Legitimacy -1. PKK Momentum: until the next Reset, each Village Clearance also costs 2 State Resources.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "US Congress Conditions Aid (1994-1995)",
+"date": "1994",
+"u": "Aid flows: State Resources +4.",
+"s": "Conditions attached: Legitimacy -1. PKK Momentum: until the next Reset, each Village Clearance also costs 2 State Resources.",
+"flavor": "In 1994 the US Congress withheld part of Turkey's aid over human rights and Cyprus, and asked how US weapons were used in the southeast. Ankara rejected conditions."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "International",
+"score": 78,
+"scores": [
+4,
+4,
+3,
+5,
+4,
+3
+],
+"hist": "The US FY1995 foreign aid act withheld 10 percent of direct loans to Turkey over human rights and Cyprus; a 1995 State Department report addressed the use of US arms.",
+"mech": "Valid Momentum.",
+"strat": "Good.",
+"defects": [
+"Title vague."
+],
+"action": "Retitle.",
+"changes": "Title only.",
+"ru": "Aid flows regardless.",
+"rs": "Conditions raise the cost of harsh methods.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-CR-1994",
+"cite": "US Congressional Record: FY1995 foreign aid act withheld 10 percent of direct loans to Turkey over human rights and Cyprus.",
+"url": "https://www.govinfo.gov/link/crec/141/S/4200",
+"check": "web-checked"
+},
+{
+"id": "R-MERIP-US94",
+"cite": "MERIP, 'Clinton, Ankara and Kurdish Human Rights', July 1994.",
+"url": "https://merip.org/1994/07/clinton-ankara-and-kurdish-human-rights",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-075",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1994-01-22",
+"origin": "existing",
+"orig": {
+"title": "Raid on Two Guard Villages (Jan 1994)",
+"date": "1994-01-22",
+"u": "Place a PKK Harm marker in one space with a Village Guard (State choice). Europe -1. Place 1 Village Guard there.",
+"s": "Block only: place a PKK Harm marker in one space with a Village Guard (PKK choice). No other effect.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Raid on Two Guard Villages in Mardin (Jan 1994)",
+"date": "1994-01-22",
+"u": "Place a PKK Harm marker in Mardin. Europe -1. Place 1 Village Guard there (needs Law 3175).",
+"s": "Block only: place a PKK Harm marker in Mardin. No other effect.",
+"flavor": "On 22 January 1994 PKK fighters raided two village-guard villages in Mardin, killing guards, women and children. Such raids were meant to stop villages joining the guards."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "Population",
+"score": 76,
+"scores": [
+4,
+3,
+4,
+5,
+4,
+3
+],
+"hist": "On 22 January 1994 the PKK raided two villages in Mardin province and killed four village guards, six children and nine women (HRW World Report 1995).",
+"mech": "Valid, but the card lets the executor place the marker in any Guard space, detaching it from Mardin.",
+"strat": "Good.",
+"defects": [
+"Location not tied to Mardin."
+],
+"action": "Fix the location to Mardin.",
+"changes": "Fixed location.",
+"ru": "PKK Harm and a guard recruited in reaction.",
+"rs": "Block only.",
+"uncertain": "",
+"cls": "hist",
+"refs": [
+{
+"id": "R-HRWWR95",
+"cite": "Human Rights Watch World Report 1995: Turkey.",
+"url": "https://www.refworld.org/node/92892",
+"check": "web-checked",
+"note": "22 January 1994 PKK raid on two villages in Mardin province: four village guards, six children and nine women killed."
+}
+]
+},
+{
+"id": "DK-077",
+"campaign": "C4",
+"type": "propaganda",
+"mandatory": false,
+"date": "",
+"origin": "existing",
+"orig": {
+"title": "Propaganda",
+"date": "",
+"u": "",
+"s": "",
+"always": "",
+"pivotal": "",
+"propaganda": "Conduct a Propaganda round (6.0). No player Event choice."
+},
+"prop": {
+"title": "Propaganda",
+"date": "",
+"u": "",
+"s": "",
+"flavor": "1993-1995: the ceasefire collapses, villages are emptied and the war reaches its height."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Propaganda",
+"score": null,
+"scores": null,
+"hist": "Propaganda card.",
+"mech": "Valid.",
+"strat": "Structural.",
+"defects": [],
+"action": "Keep. Optional flavor.",
+"changes": "",
+"ru": "",
+"rs": "",
+"uncertain": "",
+"cls": "",
+"refs": []
+},
+{
+"id": "DK-078",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1996-06-30",
+"origin": "existing",
+"orig": {
+"title": "Suicide Attacks (Jun-Oct 1996)",
+"date": "1996-06-30",
+"u": "Place a PKK Harm marker in Bingöl-Tunceli. Europe -1. The State conducts a free Garrison.",
+"s": "Block only: place a PKK Harm marker in Bingöl-Tunceli. No other effect.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Suicide Attacks (Jun-Oct 1996)",
+"date": "1996-06-30",
+"u": "Place a PKK Harm marker in Bingöl-Tunceli. Europe -1. The State conducts a free Garrison.",
+"s": "Block only: place a PKK Harm marker in Bingöl-Tunceli. No other effect.",
+"flavor": "On 30 June 1996 a PKK militant blew herself up at a military ceremony in Tunceli. Several suicide attacks followed that year."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "A PKK suicide bombing in Tunceli on 30 June 1996 was the first of several in 1996.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "PKK Harm and a security response.",
+"rs": "Block only.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-079",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1996-11-03",
+"origin": "existing",
+"orig": {
+"title": "Susurluk Car Crash (Nov 1996)",
+"date": "1996-11-03",
+"u": "Contained inquiry: reveal 1 Covert marker at random. A minister resigns: Legitimacy +1.",
+"s": "Reveal up to 2 Covert markers at random (07, section 10.2). Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Susurluk Car Crash (Nov 1996)",
+"date": "1996-11-03",
+"u": "Contained inquiry: reveal 1 Covert marker at random. A minister resigns: Legitimacy +1.",
+"s": "Reveal up to 2 Covert markers at random (5.6). Europe +1.",
+"flavor": "In November 1996 a crash near Susurluk killed a police chief and a fugitive gunman in the same car as a village-guard leader and MP. It exposed links between state, militia and crime."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "Political",
+"score": 87,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+2
+],
+"hist": "A car crash at Susurluk on 3 November 1996 killed a police chief and a wanted ultranationalist and injured a pro-government Kurdish tribal leader and MP.",
+"mech": "Valid. Card text cites '07, section 10.2'.",
+"strat": "Good.",
+"defects": [
+"Stale research reference."
+],
+"action": "Cite rule 5.6.",
+"changes": "Rule reference only.",
+"ru": "A contained inquiry.",
+"rs": "Covert links exposed.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-HRW-SUSURLUK",
+"cite": "Human Rights Watch, Turkey report 1999 (Susurluk section).",
+"url": "https://www.hrw.org/reports/1999/turkey/turkey993-05.htm",
+"check": "web-checked"
+},
+{
+"id": "R-VANB99",
+"cite": "Martin van Bruinessen, Turkey's Death Squads. MERIP Middle East Report, 1999.",
+"url": "https://merip.org/1999/06/turkeys-death-squads/",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-080",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1997-04",
+"origin": "existing",
+"orig": {
+"title": "Susurluk Commission Report (May 1997)",
+"date": "1997-05-16",
+"u": "The State may pay 1 Resource to remove 1 State Harm marker. Then dissent notes limit the report: reveal 1 Covert marker at random.",
+"s": "Reveal up to 2 Covert markers at random. Then apply Guard Abuse (07, section 4.7).",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Susurluk Commission Report (Apr 1997)",
+"date": "1997-04",
+"u": "The State may pay 1 Resource to remove 1 State Harm marker. Then dissent notes limit the report: reveal 1 Covert marker at random.",
+"s": "Reveal up to 2 Covert markers at random. Then apply Guard Abuse (5.5).",
+"flavor": "In April 1997 a parliamentary commission reported on Susurluk, complaining it was denied documents. A January 1998 Prime Ministry report admitted state-linked killings."
+},
+"disp": "EDIT",
+"conf": "High",
+"cat": "Political",
+"score": 79,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+2
+],
+"hist": "The parliamentary Susurluk commission (chair Mehmet Elkatmış) published its report in April 1997, not May. The Prime Ministry inspection report followed in January 1998.",
+"mech": "Valid. Card text cites '07, section 4.7'.",
+"strat": "Good.",
+"defects": [
+"Date error.",
+"Stale research reference."
+],
+"action": "Correct the date. Cite rule 5.5.",
+"changes": "Date and rule reference.",
+"ru": "Limited redress; a dissenting note reveals one marker.",
+"rs": "Revelations and guard abuses.",
+"uncertain": "",
+"cls": "hist",
+"refs": [
+{
+"id": "R-ELKATMIS",
+"cite": "Susurluk parliamentary investigation commission (chair Mehmet Elkatmış), report published April 1997.",
+"url": "https://en.wikipedia.org/wiki/Mehmet_Elkatm%C4%B1%C5%9F",
+"check": "web-checked",
+"note": "Tertiary source for the date. Confirm against the TBMM record."
+},
+{
+"id": "R-HRW-SUSURLUK",
+"cite": "Human Rights Watch, Turkey report 1999 (Susurluk section).",
+"url": "https://www.hrw.org/reports/1999/turkey/turkey993-05.htm",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-081",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1997",
+"origin": "existing",
+"orig": {
+"title": "Emergency Rule Narrowed (1996-1998)",
+"date": "1997",
+"u": "Province relief: Legitimacy +1. The State may move Emergency Rule one step toward Normalizing now.",
+"s": "Emergency rule renewed elsewhere: Legitimacy -1. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Emergency Rule Narrowed (1996-1998)",
+"date": "1997",
+"u": "Province relief: Legitimacy +1. The State may move Emergency Rule one step toward Normalizing now.",
+"s": "Emergency rule renewed elsewhere: Legitimacy -1. Europe +1.",
+"flavor": "From the mid-1990s Ankara removed provinces from emergency rule one by one, starting with Mardin in 1996 and Batman, Bingöl and Bitlis in 1997. Others stayed until 2002."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "Political",
+"score": 81,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "OHAL was narrowed province by province: Mardin was downgraded in 1996 and Batman, Bingöl and Bitlis in 1997.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"Flavor should name the provinces; dates need the Resmî Gazete check."
+],
+"action": "Keep effects. Add specific flavor.",
+"changes": "",
+"ru": "Province relief.",
+"rs": "Emergency rule renewed elsewhere.",
+"uncertain": "Exact decree dates.",
+"cls": "edit",
+"refs": [
+{
+"id": "R-OHAL",
+"cite": "OHAL region (province-by-province narrowing 1994-2002).",
+"url": "https://en.wikipedia.org/wiki/OHAL_region",
+"check": "web-checked",
+"note": "Tertiary. Mardin downgraded 1996; Batman, Bingöl and Bitlis 1997. Confirm in the Resmî Gazete."
+}
+]
+},
+{
+"id": "DK-082",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1997-05-12",
+"origin": "existing",
+"orig": {
+"title": "Operation Hammer (May-Jul 1997)",
+"date": "1997-05-12",
+"u": "With KDP help: the State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border. If KDP is Hostile, ignore the Mountain modifier and move KDP one step toward Aligned with Turkey.",
+"s": "Fighters shift to the PUK Zone: move up to 4 Guerrillas from the KDP Zone to the PUK Zone, Underground. State Resources -2.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Operation Hammer (May-Jul 1997)",
+"date": "1997-05-12",
+"u": "With KDP help: the State conducts a free Sweep and a free Assault in the KDP Zone through Cross-Border. If KDP is Hostile, ignore the Mountain modifier and move KDP one step toward Aligned with Turkey.",
+"s": "Fighters shift to the PUK Zone: move up to 4 Guerrillas from the KDP Zone to the PUK Zone, Underground. State Resources -2.",
+"flavor": "In May 1997 Turkish forces launched Operation Hammer in northern Iraq, fighting alongside the KDP. The PKK shifted toward PUK-held areas."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Military",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Operation Hammer (May-July 1997) sent Turkish troops into northern Iraq with KDP cooperation.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Joint operation with the KDP.",
+"rs": "Fighters shift to the PUK zone.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-083",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1997-10-08",
+"origin": "existing",
+"orig": {
+"title": "US Designates the PKK (Oct 1997)",
+"date": "1997-10-08",
+"u": "Europe -1. PKK Resources -2.",
+"s": "Networks adapt: the PKK conducts a free Rally on the Europe track.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "US Designates the PKK (Oct 1997)",
+"date": "1997-10-08",
+"u": "Europe -1. PKK Resources -2.",
+"s": "Networks adapt: the PKK conducts a free Rally on the Europe track.",
+"flavor": "In October 1997 the United States listed the PKK as a foreign terrorist organization. Fund-raising and diplomacy abroad became harder."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "International",
+"score": 84,
+"scores": [
+5,
+4,
+4,
+5,
+3,
+3
+],
+"hist": "The US designated the PKK a Foreign Terrorist Organization on 8 October 1997.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Designation squeezes funds.",
+"rs": "Networks adapt.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-084",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1996-10-23",
+"origin": "existing",
+"orig": {
+"title": "Ankara Process in Northern Iraq (1996-1997)",
+"date": "1996-10-23",
+"u": "Move KDP posture or PUK posture one step toward Hostile, or from Hostile to Aligned with Turkey.",
+"s": "Calm in northern Iraq: move up to 3 Guerrillas between the KDP Zone and PUK Zone, free. Place 1 PKK Base in one of them (posture permitting).",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Ankara Process in Northern Iraq (1996-1997)",
+"date": "1996-10-23",
+"u": "Move KDP posture or PUK posture one step toward Hostile, or from Hostile to Aligned with Turkey.",
+"s": "Calm in northern Iraq: move up to 3 Guerrillas between the KDP Zone and PUK Zone, free. Place 1 PKK Base in one of them (posture permitting).",
+"flavor": "From October 1996 Turkey hosted talks between the KDP and PUK, aiming to secure the border and isolate the PKK. A fragile calm followed."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "International",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Turkey hosted KDP-PUK talks in Ankara from October 1996.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "A host moves toward Turkey.",
+"rs": "Calm lets the PKK reposition.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-085",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1996-06",
+"origin": "existing",
+"orig": {
+"title": "HADEP Congress Flag Case (1996-1997)",
+"date": "1996-06",
+"u": "Place the Closure Case marker if none is on the track. Legal Space to Prosecuted.",
+"s": "Convictions draw protest: Legitimacy -1. Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "HADEP Congress Flag Case (1996-1997)",
+"date": "1996-06",
+"u": "Place the Closure Case marker if none is on the track. Legal Space to Prosecuted.",
+"s": "Convictions draw protest: Legitimacy -1. Europe +1.",
+"flavor": "At HADEP's June 1996 congress a masked man lowered the Turkish flag. The party's leaders were jailed and a closure case followed."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "At HADEP's June 1996 congress the Turkish flag was lowered; party leaders were arrested and convicted.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Closure case filed.",
+"rs": "Convictions draw protest.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-086",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1998-04-24",
+"origin": "existing",
+"orig": {
+"title": "Strasbourg Judgments (1997-1998)",
+"date": "1998-04-24",
+"u": "Pay damages: State Resources -3. Remove 1 State Harm marker.",
+"s": "Legitimacy -1 per 2 State Harm markers on the map (round down, maximum -3). Europe +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Strasbourg Judgments (1997-1998)",
+"date": "1998-04-24",
+"u": "Pay damages: State Resources -3. Remove 1 State Harm marker.",
+"s": "Legitimacy -1 per 2 State Harm markers on the map (round down, maximum -3). Europe +1.",
+"flavor": "From 1996 the European Court of Human Rights ruled against Turkey in cases of village burning, torture and disappearance. Turkey paid damages but abuses continued."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Population",
+"score": 94,
+"scores": [
+5,
+5,
+5,
+5,
+4,
+3
+],
+"hist": "The ECtHR found Turkey responsible for village destruction and torture in Akdivar (1996), Aksoy (1996) and Selçuk and Asker (1998).",
+"mech": "Valid.",
+"strat": "Model card.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Pay damages and redress.",
+"rs": "Judgments cost legitimacy per State Harm.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-ECHR",
+"cite": "ECtHR judgments: Akdivar and Others v. Turkey (16 Sep 1996); Aksoy v. Turkey (18 Dec 1996); Selçuk and Asker v. Turkey (24 Apr 1998).",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-087",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1998",
+"origin": "existing",
+"orig": {
+"title": "Migration Commission Report (Jan 1998)",
+"date": "1998-01-14",
+"u": "Official count adopted: the State may pay Relief for up to 2 Reception markers at 1 Resource each.",
+"s": "Legitimacy -1 per 2 Displacement markers on the map (round down, maximum -3). Place 1 Reception marker in Western Cities.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Parliamentary Migration Commission (1998)",
+"date": "1998",
+"u": "Official count adopted: the State may pay Relief for up to 2 Reception markers at 1 Resource each.",
+"s": "Legitimacy -1 per 2 Displacement markers on the map (round down, maximum -3). Place 1 Reception marker in Western Cities.",
+"flavor": "In 1998 a parliamentary commission reported on the mass migration from emptied villages. It recognized hundreds of thousands of displaced people, far below rights groups' estimates."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "Population",
+"score": 81,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "A parliamentary research commission on migration from the east and southeast reported in 1998.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"Exact report date unconfirmed."
+],
+"action": "Keep effects. Use 1998 as the date.",
+"changes": "Title and date.",
+"ru": "Official count and relief.",
+"rs": "Displacement costs legitimacy; Western cities strain.",
+"uncertain": "Report month.",
+"cls": "edit",
+"refs": [
+{
+"id": "R-TESEV",
+"cite": "TESEV, report of the IDP working group (cites the 1998 TBMM research commission on migration).",
+"url": "https://research.sabanciuniv.edu/876/1/TESEV_UYE_Grubu_Raporu.pdf",
+"check": "web-checked"
+},
+{
+"id": "R-JONGERDEN",
+"cite": "Joost Jongerden, The Settlement Issue in Turkey and the Kurds. Brill, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-088",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1998-09-01",
+"origin": "existing",
+"orig": {
+"title": "Third Unilateral Ceasefire (Sep 1998)",
+"date": "1998-09-01",
+"u": "Ceasefire not recognized: the State conducts a free Sweep in up to 2 spaces.",
+"s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. PKK Resources +2.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Third Unilateral Ceasefire (Sep 1998)",
+"date": "1998-09-01",
+"u": "Ceasefire not recognized: the State conducts a free Sweep in up to 2 spaces.",
+"s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. PKK Resources +2.",
+"flavor": "On 1 September 1998 the PKK declared another unilateral ceasefire. Ankara dismissed it and increased pressure on Syria."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "The PKK declared a third unilateral ceasefire on 1 September 1998.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Ceasefire not recognized.",
+"rs": "Ceasefire declared.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-089",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1998-09-17",
+"origin": "existing",
+"orig": {
+"title": "Washington Agreement (Sep 1998)",
+"date": "1998-09-17",
+"u": "The State conducts a free Diplomacy targeting KDP or PUK with +1.",
+"s": "Turkey not consulted: State Resources -2. PUK posture one step toward Host.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Washington Agreement (Sep 1998)",
+"date": "1998-09-17",
+"u": "Sanctuary pledge: PUK posture one step toward Hostile. The State conducts a free Diplomacy targeting KDP or PUK with +1.",
+"s": "Pledge unenforced: State Resources -2. Move up to 2 Guerrillas between the KDP Zone and PUK Zone, free, Underground.",
+"flavor": "In September 1998 the KDP and PUK signed a US-brokered peace in Washington. They pledged to deny the PKK bases, but Ankara feared the deal pointed to a Kurdish federal state."
+},
+"disp": "REDESIGN",
+"conf": "High",
+"cat": "International",
+"score": 74,
+"scores": [
+5,
+2,
+4,
+5,
+3,
+3
+],
+"hist": "The Washington Agreement (17 September 1998) between the KDP and PUK included pledges to deny the PKK bases. Shaded 'PUK toward Host' runs against the text of the agreement.",
+"mech": "Valid.",
+"strat": "Shaded contradicts the event.",
+"defects": [
+"Shaded side contradicts the agreement."
+],
+"action": "Redesign: unshaded closes PUK space; shaded shows non-enforcement.",
+"changes": "Both sides rewritten to follow the agreement's PKK clause.",
+"ru": "The pledge closes PUK space.",
+"rs": "Enforcement lags and fighters move.",
+"uncertain": "The explicit deny-sanctuary wording is confirmed in the November 1998 joint declaration; the September text itself was not read.",
+"cls": "hist",
+"refs": [
+{
+"id": "R-MFA-1998",
+"cite": "Joint declaration by Turkey, the US and the UK on the KDP-PUK agreement, 10 November 1998: commitment to deny sanctuary to the PKK.",
+"url": "https://www.mfa.gov.tr/joint-declaration-by-turkey_-the-us-and-the-united-kingdom-regarding-the-agreement-reached-by-kdp-and-puk-november-10_-1998.en.mfa",
+"check": "web-checked"
+},
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-090",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1998-10-09",
+"origin": "existing",
+"orig": {
+"title": "PKK Leader Leaves Syria (Oct 1998)",
+"date": "1998-10-09",
+"u": "If Syria is Restricted or Hostile: set Syria to Hostile and flip the Leadership to Abroad. Otherwise Syria posture one step toward Hostile.",
+"s": "Dispersal from Syria: move up to 3 Guerrillas from Syria-Bekaa to Mardin, Şanlıurfa or the KDP Zone, Underground. PKK Resources +2.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "PKK Leader Leaves Syria (Oct 1998)",
+"date": "1998-10-09",
+"u": "If Syria is Restricted or Hostile: set Syria to Hostile and flip the Leadership to Abroad. Otherwise Syria posture one step toward Hostile.",
+"s": "Dispersal from Syria: move up to 3 Guerrillas from Syria-Bekaa to Mardin, Şanlıurfa or the KDP Zone, Underground. PKK Resources +2.",
+"flavor": "In October 1998, facing Turkish troops on the border, Syria made Öcalan leave Damascus. He began a search for asylum in Europe."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "International",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "Under Turkish military threat, Syria made Öcalan leave on 9 October 1998.",
+"mech": "Valid. Overlaps the DK-098 Pivotal (research 08 s12 test 5).",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Syria turns.",
+"rs": "Fighters disperse from Syria.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-091",
+"campaign": "C5",
+"type": "capability",
+"mandatory": false,
+"date": "1998-10-20",
+"origin": "existing",
+"orig": {
+"title": "Adana Minutes (Oct 1998)",
+"date": "1998-10-20",
+"u": "State Capability (Adana): while Syria is Hostile, Host Pressure may not target Syria. Remove all PKK Bases in Syria-Bekaa to Available now.",
+"s": "Slow implementation: if Syria is Hostile, move it to Restricted. PKK Resources +1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Adana Minutes (Oct 1998)",
+"date": "1998-10-20",
+"u": "State Capability (Adana): while Syria is Hostile, Host Pressure may not target Syria. Remove all PKK Bases in Syria-Bekaa to Available now.",
+"s": "Slow implementation: if Syria is Hostile, move it to Restricted. PKK Resources +1.",
+"flavor": "In the Adana Agreement of October 1998 Syria declared the PKK a terrorist group and promised to close its camps. The deal ended two decades of Syrian sanctuary."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "International",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "The Adana Agreement (20 October 1998) committed Syria to end support for the PKK.",
+"mech": "Valid.",
+"strat": "Shaded reverses Syria to Restricted: a plausible alternative, strong.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Watch the shaded reversal in playtest.",
+"changes": "",
+"ru": "Syria closes its camps.",
+"rs": "Slow implementation.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-092",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1998-11-12",
+"origin": "existing",
+"orig": {
+"title": "Arrest in Rome (Nov 1998)",
+"date": "1998-11-12",
+"u": "If the Leadership is Abroad: the State conducts a free Diplomacy targeting the Europe track with +1.",
+"s": "Asylum campaign: Europe +1. The PKK conducts a free Rally on the Europe track.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Arrest in Rome (Nov 1998)",
+"date": "1998-11-12",
+"u": "If the Leadership is Abroad: the State conducts a free Diplomacy targeting the Europe track with +1.",
+"s": "Asylum campaign: Europe +1. The PKK conducts a free Rally on the Europe track.",
+"flavor": "Öcalan was arrested in Rome in November 1998. Italy would not extradite him to a state with the death penalty, and Kurds rallied across Europe."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Diaspora",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "Öcalan was arrested in Rome on 12 November 1998; Italy refused extradition and he left in January 1999.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Diplomatic pressure on Europe.",
+"rs": "Asylum campaign.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-093",
+"campaign": "C5",
+"type": "event",
+"mandatory": true,
+"date": "1999-02-15",
+"origin": "existing",
+"orig": {
+"title": "Capture (Feb 1999)",
+"date": "1999-02-15",
+"u": "If the Leadership is Present: Syria posture one step toward Hostile. Otherwise Legitimacy +1 and PKK Resources -3.",
+"s": "Protests in Europe and the southeast: Europe +1. Shift one space with a PKK Base and no Office one level toward Opposition.",
+"always": "If the Leadership is Abroad, apply Capture (8.1.5). If it is Present, nothing happens.",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Capture (Feb 1999)",
+"date": "1999-02-15",
+"u": "If the Leadership is Present: Syria posture one step toward Hostile. Otherwise Legitimacy +1 and PKK Resources -3.",
+"s": "Protests in Europe and the southeast: Europe +1. Shift one space with a PKK Base and no Office one level toward Opposition.",
+"flavor": "On 15 February 1999 Turkish agents seized Öcalan in Nairobi and flew him to İmralı island. Protests erupted across Europe and the southeast."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "PKK organization",
+"score": 89,
+"scores": [
+5,
+4,
+5,
+5,
+4,
+3
+],
+"hist": "Turkish agents seized Öcalan in Nairobi on 15 February 1999.",
+"mech": "Valid structural card.",
+"strat": "Structural.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Capture or pressure on Syria.",
+"rs": "Protests.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-094",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1999-04-18",
+"origin": "existing",
+"orig": {
+"title": "HADEP Wins Local Offices (Apr 1999)",
+"date": "1999-04-18",
+"u": "Elections held on time: Legitimacy +1. If Legal Space is Prosecuted, set it to Open.",
+"s": "Non-player side: place 2 Offices in the line 4 order, up to the Office limit plus 1.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "HADEP Wins Local Offices (Apr 1999)",
+"date": "1999-04-18",
+"u": "Elections held on time: Legitimacy +1. If Legal Space is Prosecuted, set it to Open.",
+"s": "Non-player side: place 2 Offices in the line 4 order, up to the Office limit plus 1.",
+"flavor": "In April 1999 HADEP won Diyarbakır and dozens of other town halls. Kurdish politics gained a durable local base."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "HADEP won 37 municipalities, including Diyarbakır, in the 18 April 1999 local elections.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Elections on time.",
+"rs": "Non-player Office placement.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-WATTS",
+"cite": "Nicole F. Watts, Activists in Office: Kurdish Politics and Protest in Turkey. University of Washington Press, 2010.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-095",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1999",
+"origin": "existing",
+"orig": {
+"title": "Return to Village Project (1999)",
+"date": "1999",
+"u": "Return event: the State may remove up to 2 Displacement markers for 3 Resources each (07, section 3.3; no Support, Harm stays). Legitimacy +1.",
+"s": "Return stays small: Legitimacy -1 if 3 or more Displacement markers are on the map.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Return to Village Project (1999)",
+"date": "1999",
+"u": "Return event: the State may remove up to 2 Displacement markers for 3 Resources each (3.6.1; no Support shift; Harm stays). Legitimacy +1.",
+"s": "Return stays small: Legitimacy -1 if 3 or more Displacement markers are on the map.",
+"flavor": "In 1999 the government announced a project to return villagers to emptied villages. Few returned in the following years; funds and security guarantees were lacking."
+},
+"disp": "EDIT",
+"conf": "Medium",
+"cat": "Population",
+"score": 79,
+"scores": [
+4,
+4,
+4,
+5,
+4,
+2
+],
+"hist": "The Return to Village and Rehabilitation Project was announced in 1999. HRW (2002) judged it badly underfunded.",
+"mech": "Valid. Card text cites '07, section 3.3'.",
+"strat": "Good.",
+"defects": [
+"Stale research reference."
+],
+"action": "Cite rule 3.6.1.",
+"changes": "Rule reference only.",
+"ru": "Return removes displacement at a price.",
+"rs": "Return stays small.",
+"uncertain": "",
+"cls": "edit",
+"refs": [
+{
+"id": "R-HRW-RETURN",
+"cite": "Human Rights Watch, Displaced and Disregarded: Turkey's Failing Village Return Program, October 2002.",
+"url": "https://www.hrw.org/reports/2002/turkey/Turkey1002-07.htm",
+"check": "web-checked"
+},
+{
+"id": "R-RETURN-ICISLERI",
+"cite": "T.C. İçişleri Bakanlığı, Köye Dönüş ve Rehabilitasyon Projesi genelgesi (2009).",
+"url": "https://www.icisleri.gov.tr/kurumlar/icisleri.gov.tr/IcSite/illeridaresi/Mevzuat/Genelgeler/5412%20say%C4%B1l%C4%B1%20KDRP%20Genelgesi.pdf",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-096",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1999-08",
+"origin": "existing",
+"orig": {
+"title": "Repentance Law (Aug 1999)",
+"date": "1999-08",
+"u": "Surrender offer: remove up to 3 Active Guerrillas from domestic spaces to Available. Legitimacy +1.",
+"s": "Few take the offer: PKK Resources +1. Flip all Guerrillas in up to 2 spaces Underground.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Repentance Law (Aug 1999)",
+"date": "1999-08",
+"u": "Surrender offer: remove up to 3 Active Guerrillas from domestic spaces to Available. Legitimacy +1.",
+"s": "Few take the offer: PKK Resources +1. Flip all Guerrillas in up to 2 spaces Underground.",
+"flavor": "In August 1999 parliament passed a 'repentance' law offering lighter sentences to militants who surrendered. Few PKK fighters accepted."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Political",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "The Repentance Law (Law 4459, August 1999) offered reduced sentences to PKK members who surrendered; uptake was small.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Surrenders.",
+"rs": "Few take the offer.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-097",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1999-08",
+"origin": "existing",
+"orig": {
+"title": "Leader Calls for Withdrawal (Aug 1999)",
+"date": "1999-08",
+"u": "Withdrawal under pressure: the State conducts a free Assault in one space with Active Guerrillas.",
+"s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. Move up to 4 Guerrillas from domestic spaces to the KDP Zone or PUK Zone (posture permitting), Underground.",
+"always": "",
+"pivotal": "",
+"propaganda": ""
+},
+"prop": {
+"title": "Leader Calls for Withdrawal (Aug 1999)",
+"date": "1999-08",
+"u": "Withdrawal under pressure: the State conducts a free Assault in one space with Active Guerrillas.",
+"s": "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1. Move up to 4 Guerrillas from domestic spaces to the KDP Zone or PUK Zone (posture permitting), Underground.",
+"flavor": "In August 1999 Öcalan called from prison for his fighters to stop and leave Turkey. Many withdrew to northern Iraq; some were killed on the way."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "PKK organization",
+"score": 86,
+"scores": [
+5,
+4,
+4,
+5,
+4,
+3
+],
+"hist": "On 2 August 1999 Öcalan called from prison for a ceasefire and withdrawal; the PKK announced withdrawal from Turkey from 1 September.",
+"mech": "Valid.",
+"strat": "Good.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Withdrawing fighters exposed.",
+"rs": "Ceasefire and withdrawal.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-099",
+"campaign": "C5",
+"type": "propaganda",
+"mandatory": false,
+"date": "",
+"origin": "existing",
+"orig": {
+"title": "Propaganda",
+"date": "",
+"u": "",
+"s": "",
+"always": "",
+"pivotal": "",
+"propaganda": "Conduct a Propaganda round (6.0). No player Event choice."
+},
+"prop": {
+"title": "Propaganda",
+"date": "",
+"u": "",
+"s": "",
+"flavor": "1996-1999: Susurluk, regional isolation and the leader's capture end the decade."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "Propaganda",
+"score": null,
+"scores": null,
+"hist": "Propaganda card.",
+"mech": "Valid.",
+"strat": "Structural.",
+"defects": [],
+"action": "Keep. Optional flavor.",
+"changes": "",
+"ru": "",
+"rs": "",
+"uncertain": "",
+"cls": "",
+"refs": []
+},
+{
+"id": "DK-015",
+"campaign": "Pivotal",
+"type": "pivotal",
+"mandatory": false,
+"date": "1986-10",
+"origin": "existing",
+"orig": {
+"title": "ARGK Formed",
+"date": "1986-10",
+"u": "",
+"s": "",
+"always": "",
+"pivotal": "Earliest C1. Condition: At least eight Guerrillas and two PKK Bases in domestic spaces. Place up to four Available Guerrillas among spaces with PKK Bases. Then flip all Guerrillas Underground in every space with a PKK Base, including spaces receiving no placement. Gain three PKK Resources.",
+"propaganda": ""
+},
+"prop": {
+"title": "ARGK Formed",
+"date": "1986-10",
+"u": "",
+"s": "",
+"flavor": "At its Third Congress in 1986 the PKK reorganized its fighters as the ARGK, the People's Liberation Army of Kurdistan. Recruitment and compulsory service in PKK areas followed."
+},
+"disp": "KEEP",
+"conf": "Medium",
+"cat": "PKK organization",
+"score": 86,
+"scores": [
+4,
+4,
+5,
+5,
+5,
+3
+],
+"hist": "The PKK's Third Congress (October 1986) replaced the HRK with the ARGK as its army.",
+"mech": "Valid Pivotal (5.3).",
+"strat": "Strong, gated by a board condition.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Not applicable: Pivotal.",
+"rs": "Not applicable: Pivotal.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-054",
+"campaign": "Pivotal",
+"type": "pivotal",
+"mandatory": false,
+"date": "",
+"origin": "existing",
+"orig": {
+"title": "Serhildan",
+"date": "",
+"u": "",
+"s": "",
+"always": "",
+"pivotal": "Earliest C3. Condition: Total Opposition 14 or more, and Mardin, Batman, Şırnak or Siirt at Passive or Active Opposition. Shift up to three domestic spaces that hold a PKK piece and no Office one level toward Opposition. Diyarbakır City may be one. Europe +1 (the Ban cap applies). The normal shift rule applies: a PKK Harm or Coercion marker blocks a shift toward Opposition.",
+"propaganda": ""
+},
+"prop": {
+"title": "Serhildan",
+"date": "",
+"u": "",
+"s": "",
+"flavor": "From 1990 funerals and Newroz gatherings in southeastern towns turned into mass protests, the serhildan. The PKK gained an urban base it had lacked."
+},
+"disp": "KEEP",
+"conf": "Medium",
+"cat": "Population",
+"score": 86,
+"scores": [
+4,
+4,
+5,
+5,
+5,
+3
+],
+"hist": "Mass urban protests (serhildan) spread from 1990 in Nusaybin, Cizre and other towns.",
+"mech": "Valid Pivotal.",
+"strat": "Strong, gated.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Not applicable: Pivotal.",
+"rs": "Not applicable: Pivotal.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+},
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-076",
+"campaign": "Pivotal",
+"type": "pivotal",
+"mandatory": false,
+"date": "",
+"origin": "existing",
+"orig": {
+"title": "Area Domination",
+"date": "",
+"u": "",
+"s": "",
+"always": "",
+"pivotal": "Earliest C4. Condition: Emergency Rule is OHAL Extended Powers and Total Opposition is 12 or more. Make a free Sweep in up to three Mountain spaces. Village Clearance may follow the Sweep in one of those spaces, at normal cost and with all four of its conditions (4.2.4). Then make a free Assault in the spaces that the Sweep selected. Under a ceasefire (8.6) the Assault and Village Clearance count as State actions, with the breach warning.",
+"propaganda": ""
+},
+"prop": {
+"title": "Area Domination",
+"date": "",
+"u": "",
+"s": "",
+"flavor": "From 1993 the army shifted to holding ground: large sweeps, permanent posts and the evacuation of villages that could supply the PKK. Thousands of villages were emptied."
+},
+"disp": "KEEP",
+"conf": "Medium",
+"cat": "Military",
+"score": 86,
+"scores": [
+4,
+4,
+5,
+5,
+5,
+3
+],
+"hist": "From 1993 the army adopted 'area domination', with mass village evacuations and operations in Tunceli and elsewhere.",
+"mech": "Valid Pivotal.",
+"strat": "Strong, gated.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Not applicable: Pivotal.",
+"rs": "Not applicable: Pivotal.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-JONGERDEN",
+"cite": "Joost Jongerden, The Settlement Issue in Turkey and the Kurds. Brill, 2007.",
+"check": "standard-reference"
+},
+{
+"id": "R-HRW94",
+"cite": "Helsinki Watch, Forced Displacement of Ethnic Kurds from Southeastern Turkey, October 1994.",
+"url": "https://hrw.org/reports/TURKEY94O.PDF",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-098",
+"campaign": "Pivotal",
+"type": "pivotal",
+"mandatory": false,
+"date": "",
+"origin": "existing",
+"orig": {
+"title": "Coercive Diplomacy on Syria",
+"date": "",
+"u": "",
+"s": "",
+"always": "",
+"pivotal": "Earliest C5. Condition: Syria is Tolerant or Restricted and Legitimacy is 5 or more. Move Syria to Hostile with the normal Hostile entry: Guerrillas in Syria-Bekaa Activate and the Leadership goes Abroad (8.1). PKK pieces there stay but earn no income.",
+"propaganda": ""
+},
+"prop": {
+"title": "Coercive Diplomacy on Syria",
+"date": "",
+"u": "",
+"s": "",
+"flavor": "In September 1998 Turkish commanders and President Demirel warned Syria that patience had run out. Troops massed on the border until Damascus gave way."
+},
+"disp": "KEEP",
+"conf": "High",
+"cat": "International",
+"score": 91,
+"scores": [
+5,
+4,
+5,
+5,
+5,
+3
+],
+"hist": "In September-October 1998 Turkish leaders threatened Syria with force unless it expelled the PKK.",
+"mech": "Valid Pivotal.",
+"strat": "Strong, gated.",
+"defects": [
+"No flavor text."
+],
+"action": "Keep. Add flavor text.",
+"changes": "",
+"ru": "Not applicable: Pivotal.",
+"rs": "Not applicable: Pivotal.",
+"uncertain": "",
+"cls": "",
+"refs": [
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-101",
+"campaign": "C2",
+"type": "event",
+"mandatory": false,
+"date": "1987-01-28",
+"origin": "proposed",
+"orig": {
+"title": "Right of Individual Petition (Jan 1987)",
+"u": "",
+"s": ""
+},
+"prop": {
+"title": "Right of Individual Petition (Jan 1987)",
+"u": "Turkey courts Europe: Legitimacy +1. Europe -1.",
+"s": "Petitions reach Strasbourg: Europe +1. If 2 or more State Harm markers are on the map, Legitimacy -1.",
+"flavor": "In January 1987 Turkey let individuals petition the European Commission of Human Rights. A decade later Kurdish villagers used that right to win landmark cases against the state."
+},
+"disp": "NEW (essential)",
+"conf": "High",
+"cat": "Legal",
+"score": null,
+"scores": null,
+"hist": "The petition right is the legal precondition for DK-086 Strasbourg Judgments and for the European human rights pressure that the Europe track abstracts. Turkey accepted it while preparing its April 1987 EC membership application.",
+"mech": "Effect primitives: existing.",
+"strat": "Low to moderate. Gives the State a rare Europe reduction in C2 and links State Harm to later legal costs.",
+"defects": [],
+"action": "Approve, edit or reject.",
+"changes": "",
+"ru": "Turkey gains standing in Europe; diaspora criticism loses force for a time.",
+"rs": "Lawyers start the Strasbourg route; existing State Harm becomes costly.",
+"uncertain": "Date confirmed (28 January 1987). The 1987 right covered the Commission; Court jurisdiction followed in 1990.",
+"cls": "",
+"refs": [
+{
+"id": "R-ECHR-PETITION",
+"cite": "ECtHR, Loizidou v. Turkey (preliminary objections), 23 March 1995: Turkey deposited its Article 25 declaration on 28 January 1987.",
+"url": "https://www.refworld.org/jurisprudence/caselaw/echr/1995/en/96885",
+"check": "web-checked"
+},
+{
+"id": "R-KIRWIN",
+"cite": "Kemal Kirişci and Gareth M. Winrow, The Kurdish Question and Turkey: An Example of a Trans-State Ethnic Conflict. Frank Cass, 1997.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-102",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1990-01",
+"origin": "proposed",
+"orig": {
+"title": "Euphrates Waters Halted (Jan 1990)",
+"u": "",
+"s": ""
+},
+"prop": {
+"title": "Euphrates Waters Halted (Jan 1990)",
+"u": "Water leverage: the State conducts a free Diplomacy targeting Syria with +1.",
+"s": "Damascus retaliates: Syria posture one step toward Host. PKK Resources +1.",
+"flavor": "In January 1990 Turkey stopped the Euphrates for a month to fill the Atatürk Dam. Syria protested, and Turkish officials linked water to Syria's support for the PKK."
+},
+"disp": "NEW (essential)",
+"conf": "Medium",
+"cat": "International",
+"score": null,
+"scores": null,
+"hist": "Water and the PKK were the two linked issues in Turkish-Syrian relations through the 1990s. The deck has no card on the Southeastern Anatolia Project (GAP) or the water dispute.",
+"mech": "Effect primitives: existing.",
+"strat": "Moderate. Adds a Syria posture swing in C3, where the Syria track has only DK-044.",
+"defects": [],
+"action": "Approve, edit or reject.",
+"changes": "",
+"ru": "Water gives Ankara leverage over Damascus.",
+"rs": "Syria answers pressure by keeping the PKK card in play.",
+"uncertain": "The water-PKK linkage is interpretive (medium confidence). Wording must not claim an explicit trade.",
+"cls": "",
+"refs": [
+{
+"id": "R-NATION-WATER",
+"cite": "The Nation, 'Turkey's Other Weapon Against the Kurds: Water'.",
+"url": "https://www.thenation.com/article/archive/turkey-syria-iraq-kurds/",
+"check": "web-checked",
+"note": "January 1990 Euphrates closure to fill the Atatürk reservoir and its linkage with Syrian support for the PKK. Linkage is interpretive."
+},
+{
+"id": "R-OLSON",
+"cite": "Robert Olson, Turkey's Relations with Iran, Syria, Israel, and Russia, 1991-2000. Mazda, 2001.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-103",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1995-03",
+"origin": "proposed",
+"orig": {
+"title": "MED-TV Begins Broadcasting (1995)",
+"u": "",
+"s": ""
+},
+"prop": {
+"title": "MED-TV Begins Broadcasting (1995)",
+"u": "Ankara presses the regulators: Europe -1. PKK Resources -1.",
+"s": "Kurdish-language television: Europe +1. Shift one City with a PKK Guerrilla and no Office one level toward Opposition.",
+"flavor": "From 1995 MED-TV broadcast in Kurdish by satellite from Europe under a British licence. Turkey called it a PKK channel; the regulator revoked its licence in 1999."
+},
+"disp": "NEW (essential)",
+"conf": "High",
+"cat": "Diaspora",
+"score": null,
+"scores": null,
+"hist": "Media and diaspora politics are underrepresented. Satellite television reached Kurdish homes in Turkey despite the broadcast ban and was a major diaspora asset.",
+"mech": "Effect primitives: existing.",
+"strat": "Moderate. One of few shaded sides that shifts a City.",
+"defects": [],
+"action": "Approve, edit or reject.",
+"changes": "",
+"ru": "Turkish pressure on European regulators costs the channel money and reach.",
+"rs": "Kurdish-language broadcasts reach city audiences.",
+"uncertain": "Avoid stating PKK ownership as fact; the link was alleged and contested.",
+"cls": "",
+"refs": [
+{
+"id": "R-MEDTV",
+"cite": "European Audiovisual Observatory (IRIS Merlin), UK: ITC revokes the MED TV licence, 1999.",
+"url": "https://merlin.obs.coe.int/article/1423",
+"check": "web-checked"
+}
+]
+},
+{
+"id": "DK-104",
+"campaign": "C5",
+"type": "event",
+"mandatory": false,
+"date": "1998-04",
+"origin": "proposed",
+"orig": {
+"title": "Commander Defects and Is Seized (Apr 1998)",
+"u": "",
+"s": ""
+},
+"prop": {
+"title": "Commander Defects and Is Seized (Apr 1998)",
+"u": "Commander's testimony: the State conducts a free Sweep in up to 2 spaces, then a free Assault in one of them.",
+"s": "Discipline restored: flip all Guerrillas Underground in up to 2 spaces with a PKK Base. Europe -1.",
+"flavor": "Senior commander Şemdin Sakık broke with Öcalan in March 1998 and fled to the KDP. Turkish commandos seized him in northern Iraq in April; his testimony aided later operations."
+},
+"disp": "NEW (essential)",
+"conf": "High",
+"cat": "PKK organization",
+"score": null,
+"scores": null,
+"hist": "The deck has no card on internal PKK splits, purges or defections, which shaped the movement in the late 1990s.",
+"mech": "Effect primitives: existing.",
+"strat": "Moderate. State tempo card with a PKK recovery option.",
+"defects": [],
+"action": "Approve, edit or reject.",
+"changes": "",
+"ru": "Intelligence from the defector guides operations.",
+"rs": "The leadership tightens control; the purge damages its image abroad.",
+"uncertain": "Free Sweep then Assault in one space needs the same pairing as DK-041.",
+"cls": "",
+"refs": [
+{
+"id": "R-SAKIK",
+"cite": "Amnesty International, Turkey urgent action on Şemdin Sakık, April 1998 (AI Index EUR 44/19/98).",
+"url": "https://www.amnesty.org/ar/wp-content/uploads/2021/06/eur440191998en.pdf",
+"check": "web-checked"
+},
+{
+"id": "R-MARCUS",
+"cite": "Aliza Marcus, Blood and Belief: The PKK and the Kurdish Fight for Independence. New York University Press, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-105",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1995-05-27",
+"origin": "proposed",
+"orig": {
+"title": "Saturday Mothers Begin Vigils (May 1995)",
+"u": "",
+"s": ""
+},
+"prop": {
+"title": "Saturday Mothers Begin Vigils (May 1995)",
+"u": "Official silence: if no Covert marker is on the map, Legitimacy +1.",
+"s": "The disappeared are named: reveal 1 Covert marker at random. Europe +1.",
+"flavor": "From May 1995 relatives of people who disappeared in custody gathered every Saturday in Istanbul's Galatasaray Square. Police later broke up the vigils."
+},
+"disp": "NEW (optional)",
+"conf": "High",
+"cat": "Population",
+"score": null,
+"scores": null,
+"hist": "Disappearances are a major documented dimension of the war and give the Covert system a civilian-led reveal.",
+"mech": "Effect primitives: existing.",
+"strat": "Low to moderate.",
+"defects": [],
+"action": "Approve, edit or reject.",
+"changes": "",
+"ru": "Without exposed cases, the state contains the issue.",
+"rs": "Families' vigils expose covert killings.",
+"uncertain": "Was a reserve candidate (K-060) in research 08.",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-106",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1994-10",
+"origin": "proposed",
+"orig": {
+"title": "Villages Emptied in Tunceli (Oct 1994)",
+"u": "",
+"s": ""
+},
+"prop": {
+"title": "Villages Emptied in Tunceli (Oct 1994)",
+"u": "Block only: place a State Harm marker and a New Displacement marker in Bingöl-Tunceli. No other effect.",
+"s": "Place a State Harm marker and a New Displacement marker in Bingöl-Tunceli. Place 1 Reception marker in Western Cities. Legitimacy -1.",
+"flavor": "In autumn 1994 security forces burned and evacuated dozens of villages in Tunceli. Rights groups documented the operation as part of a wider policy of forced displacement."
+},
+"disp": "NEW (optional)",
+"conf": "High",
+"cat": "Population",
+"score": null,
+"scores": null,
+"hist": "The deck has no discrete card for mass village evacuation; it relies on Village Clearance and Area Domination. A single documented case gives the harm a face. Research K-053 was absorbed into Area Domination; adopting this card needs a decision on double counting.",
+"mech": "Effect primitives: existing.",
+"strat": "Moderate, and Legitimacy-heavy in C4 with DK-069.",
+"defects": [],
+"action": "Approve, edit or reject.",
+"changes": "",
+"ru": "Block only.",
+"rs": "Displacement, migration west and a legitimacy cost.",
+"uncertain": "Double counting with DK-076 Area Domination. Owner decision.",
+"cls": "",
+"refs": [
+{
+"id": "R-HRW94",
+"cite": "Helsinki Watch, Forced Displacement of Ethnic Kurds from Southeastern Turkey, October 1994.",
+"url": "https://hrw.org/reports/TURKEY94O.PDF",
+"check": "web-checked"
+},
+{
+"id": "R-JONGERDEN",
+"cite": "Joost Jongerden, The Settlement Issue in Turkey and the Kurds. Brill, 2007.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-107",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1995-04",
+"origin": "proposed",
+"orig": {
+"title": "Kurdistan Parliament in Exile (Apr 1995)",
+"u": "",
+"s": ""
+},
+"prop": {
+"title": "Kurdistan Parliament in Exile (Apr 1995)",
+"u": "Host governments object: Europe -1. Legitimacy +1.",
+"s": "Exile politics: Europe +1. PKK Resources +1.",
+"flavor": "In April 1995 Kurdish exiles, including former DEP deputies, convened a Kurdistan Parliament in Exile in The Hague. Turkey protested to the Dutch government."
+},
+"disp": "NEW (optional)",
+"conf": "Medium",
+"cat": "Diaspora",
+"score": null,
+"scores": null,
+"hist": "Links the party bans of C4 to diaspora politics.",
+"mech": "Effect primitives: existing.",
+"strat": "Low.",
+"defects": [],
+"action": "Approve, edit or reject.",
+"changes": "",
+"ru": "Turkish protests limit the body's reach.",
+"rs": "A political platform abroad.",
+"uncertain": "Verify the date and Dutch government response.",
+"cls": "",
+"refs": [
+{
+"id": "R-MCDOWALL",
+"cite": "David McDowall, A Modern History of the Kurds. 3rd edition, I.B. Tauris, 2004.",
+"check": "standard-reference"
+}
+]
+},
+{
+"id": "DK-108",
+"campaign": "C3",
+"type": "event",
+"mandatory": false,
+"date": "1992-03",
+"origin": "proposed",
+"orig": {
+"title": "German Arms Deliveries Halted (1992)",
+"u": "",
+"s": ""
+},
+"prop": {
+"title": "German Arms Deliveries Halted (1992)",
+"u": "Deliveries resume: State Resources +2.",
+"s": "Arms halt: State Resources -2. Europe +1.",
+"flavor": "In 1992 reports that German-supplied armor was used against Kurds led Bonn to halt deliveries, and the defence minister resigned. Deliveries later resumed."
+},
+"disp": "NEW (optional)",
+"conf": "Medium",
+"cat": "International",
+"score": null,
+"scores": null,
+"hist": "Shows European arms leverage, otherwise only abstracted in the Europe track.",
+"mech": "Effect primitives: existing.",
+"strat": "Low.",
+"defects": [],
+"action": "Approve, edit or reject.",
+"changes": "",
+"ru": "Supply resumes.",
+"rs": "Arms embargo costs the State.",
+"uncertain": "Halt date and Newroz link not verified; Stoltenberg's 1992 resignation is.",
+"cls": "",
+"refs": [
+{
+"id": "R-PACKAGE",
+"cite": "Project research: research/research-final/package-b-coin-design/08-event-deck.md and data/prototype-deck.csv. Source IDs (S-, E-) point to registry files that are not in this repository.",
+"check": "project"
+}
+]
+},
+{
+"id": "DK-109",
+"campaign": "C4",
+"type": "event",
+"mandatory": false,
+"date": "1993",
+"origin": "proposed",
+"orig": {
+"title": "Pasture Bans and Food Embargo (1993-1995)",
+"u": "",
+"s": ""
+},
+"prop": {
+"title": "Pasture Bans and Food Embargo (1993-1995)",
+"u": "Supply lines cut: PKK Resources -2.",
+"s": "Herds lost, villages empty: Legitimacy -1. Place 1 Reception marker in Diyarbakır City.",
+"flavor": "Security forces banned summer pastures and rationed food in many mountain districts to cut PKK supplies. Herding collapsed and more villagers left for the cities."
+},
+"disp": "NEW (optional)",
+"conf": "Medium",
+"cat": "Economic",
+"score": null,
+"scores": null,
+"hist": "The deck has almost no economic card. Pasture bans and food controls were a central counter-insurgency tool with large civilian costs.",
+"mech": "Effect primitives: existing.",
+"strat": "Low to moderate.",
+"defects": [],
+"action": "Approve, edit or reject.",
+"changes": "",
+"ru": "The PKK loses supplies.",
+"rs": "Livelihoods collapse and migration grows.",
+"uncertain": "Needs a specific documented case for the title.",
+"cls": "",
+"refs": [
+{
+"id": "R-HRW94",
+"cite": "Helsinki Watch, Forced Displacement of Ethnic Kurds from Southeastern Turkey, October 1994.",
+"url": "https://hrw.org/reports/TURKEY94O.PDF",
+"check": "web-checked"
+},
+{
+"id": "R-JONGERDEN",
+"cite": "Joost Jongerden, The Settlement Issue in Turkey and the Kurds. Brill, 2007.",
+"check": "standard-reference"
+}
+]
+}
+]
