@@ -13,6 +13,7 @@ import { CLIENT_ERROR_KINDS, feedbackPrompt, type ClientError } from "../export/
 import { exportMarkdown } from "../export/markdown.ts";
 import { metricsTable } from "../export/metrics.ts";
 import { codeFingerprint, git } from "../package/fingerprint.ts";
+import { rulesBook } from "./rules-book.ts";
 import { APP_VERSION, ServiceError, type SessionService } from "./service.ts";
 
 interface Id {
@@ -74,6 +75,7 @@ export function buildApp(service: SessionService, uiDir: string | null = null): 
     return reply.status(500).send({ error: error instanceof Error ? error.message : String(error), detail: null });
   });
 
+  app.get("/api/rules-book", () => rulesBook());
   app.get("/api/packages", () => service.listPackages());
   app.post("/api/packages/validate", (request) => {
     const { dir } = body<{ dir: string }>(request.body);

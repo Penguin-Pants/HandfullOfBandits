@@ -751,50 +751,69 @@ The Ceasefire track has three steps: **None → Declared → Reciprocal Restrain
 
 # 9.0 Key Terms
 
-**Activate:** change an Underground Guerrilla to Active. It remains the same piece.
+**Activate:** change an Underground Guerrilla to Active. It remains the same piece (3.2.3).
 
-**Adjacent:** connected by an authoritative gameplay border or link, not merely near on the illustration.
+**Adjacent:** connected by an authoritative gameplay border or link, not merely near on the illustration (1.3).
 
-**Always:** mandatory card instruction applied when revealed, before player choice.
+**Always:** mandatory card instruction applied when revealed, before player choice (2.2).
 
-**Available:** the supply from which pieces may be placed. Out of Play is separate.
+**Available:** the supply from which pieces may be placed. Out of Play is separate (1.4).
 
-**Base:** immobile infrastructure. Domestic PKK Bases score; external Bases do not.
+**Base:** immobile infrastructure. Domestic PKK Bases score; external Bases do not (1.2).
 
-**Campaign:** the current period, advanced by Reset. Some cards from the previous pile may remain after a Propaganda card.
+**Campaign:** the current period, advanced by Reset. Some cards from the previous pile may remain after a Propaganda card (6.9).
 
-**Capability:** a lasting Event effect that stays for the game.
+**Capability:** a lasting Event effect that stays for the game (5.2).
 
-**Control:** a strict piece majority in a domestic space, independent of its political level.
-
-**First / Second Eligible:** the order of the two factions' choices on a card. Both normally receive a choice.
-
-**Free:** ordinary Operation or SA Resource cost waived, not a waiver of every condition or political spending cost.
-
-**Harm gate:** the maximum Harm count of six allowed for victory at an opening Propaganda check.
-
-**Location:** a selected map space, permitted box or Europe for Rally. For movement Operations, limits usually concern destinations.
+**Control:** a strict piece majority in a domestic space, independent of its political level (1.5).
 
 **Covert marker:** a face-down State marker from Covert Action. It is State Harm once revealed (4.2.5).
 
+**Eligibility:** the right to choose an action on a card. The First Eligible faction's choice sets next-card order (2.4).
+
+**First / Second Eligible:** the order of the two factions' choices on a card. Both normally receive a choice (2.4).
+
+**Free:** ordinary Operation or SA Resource cost waived, not a waiver of every condition or political spending cost (5.1).
+
+**Harm:** a count of markers that blocks shifts and limits victory. State Harm counts State Harm markers. PKK Harm counts PKK Harm markers plus Coercion markers (1.8).
+
+**Harm gate:** the maximum Harm count of six allowed for victory at an opening Propaganda check (7.2).
+
+**Host Pressure:** a PKK Special Activity that accompanies Rally or March. It costs 2 Resources and rolls to move one host posture one step (4.3.4).
+
+**Legal Space:** the step of Legal Politics: Absent, Open, Prosecuted or Banned (8.5).
+
+**Legitimacy:** acceptance of State conduct, from 0 to 20. It affects the State score, income and the Civic Action cap (1.7).
+
+**Limited Op:** one Operation in one location with no Special Activity (2.6).
+
+**Location:** a selected map space, permitted box or Europe for Rally. For movement Operations, limits usually concern destinations (2.6).
+
+**Margin:** score minus threshold; at final scoring, also subtract excess Harm penalties (7.1).
+
+**Momentum:** a lasting effect discarded at Reset (5.2).
 
 **Office:** a legal-party marker in a domestic space. It caps the space at Passive levels (8.4).
 
+**Op / SA:** Operation / Special Activity. One SA only with a permitted Op + SA choice (4.1).
+
+**Opposition:** the PKK side of the five political levels of a domestic space. Passive Opposition contributes Pop and Active Opposition contributes twice Pop to Total Opposition (1.6).
+
 **Pivotal Event:** a card held in hand and played instead of the revealed Event (5.3).
 
-**Margin:** score minus threshold; at final scoring, also subtract excess Harm penalties.
+**Pop:** a fixed design weight used for political scores and some costs or placements (1.3).
 
-**Momentum:** a lasting effect discarded at Reset.
+**Posture:** one host's relationship and access state. No Control applies in its box (8.1).
 
-**Op / SA:** Operation / Special Activity. One SA only with a permitted Op + SA choice.
+**Propaganda round:** the ordered steps conducted when a Propaganda card is revealed. The first round skips the victory check and round 5 is the final round (6.0).
 
-**Pop:** a fixed design weight used for political scores and some costs or placements.
+**Redress:** pay to remove the relevant faction's Harm marker; it does not itself shift a level (3.6).
 
-**Posture:** one host's relationship and access state. No Control applies in its box.
+**Special Activity:** an added action that accompanies a listed Operation. Take at most one with an Op + SA choice and pay its cost in addition (4.1).
 
-**Redress:** pay to remove the relevant faction's Harm marker; it does not itself shift a level.
+**Support:** the State side of the five political levels of a domestic space. Passive Support contributes Pop and Active Support contributes twice Pop to Total Support (1.6).
 
-**Underground:** a Guerrilla state protected from ordinary Assault, not an absence from Control counts.
+**Underground:** a Guerrilla state protected from ordinary Assault, not an absence from Control counts (1.2).
 
 # 10.0 Scenario and Setup
 

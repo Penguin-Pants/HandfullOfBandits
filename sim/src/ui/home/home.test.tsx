@@ -23,7 +23,7 @@ describe("startBlockers", () => {
 describe("Home", () => {
   it("opens on Campaign home and keeps the seed and rule choices across guided setup", async () => {
     const createSession = vi.fn(() => Promise.resolve({ sessionId: "S1", head: {} as never }));
-    render(<Home api={mockApi({ createSession })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    render(<Home api={mockApi({ createSession })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} onRules={vi.fn()} />);
     expect(screen.getByRole("heading", { name: "A Handful of Bandits" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Continue" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Start a new game" }));
@@ -43,7 +43,7 @@ describe("Home", () => {
   });
 
   it("enables Start for a clean scenario, disables it for the blocked full campaign, and lists PA warnings", async () => {
-    render(<Home initialView="new" api={mockApi()} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    render(<Home initialView="new" api={mockApi()} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} onRules={vi.fn()} />);
     const start = await screen.findByRole("button", { name: "Start game" });
     await waitFor(() => { expect((start as HTMLButtonElement).disabled).toBe(false); });
     fireEvent.change(screen.getByLabelText("Scenario"), { target: { value: "full-campaign" } });
@@ -56,7 +56,7 @@ describe("Home", () => {
   it("starts a session with the seed, name and options, then opens it", async () => {
     const createSession = vi.fn(() => Promise.resolve({ sessionId: "S1", head: {} as never }));
     const onOpen = vi.fn();
-    render(<Home initialView="new" api={mockApi({ createSession })} onOpen={onOpen} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    render(<Home initialView="new" api={mockApi({ createSession })} onOpen={onOpen} onCheck={vi.fn()} onSetup={vi.fn()} onRules={vi.fn()} />);
     const start = await screen.findByRole("button", { name: "Start game" });
     await waitFor(() => { expect((start as HTMLButtonElement).disabled).toBe(false); });
     fireEvent.click(screen.getByText("Advanced options"));
@@ -70,7 +70,7 @@ describe("Home", () => {
     const createSession = vi.fn(() => Promise.resolve({ sessionId: "S2", head: {} as never }));
     const onSetup = vi.fn();
     const pkg = { ...okPackage, variants: [{ name: "thresholds-43-38", ok: true, hash: "c".repeat(64), issues: [], scenario: "short" }, { name: "broken", ok: false, hash: null, issues: [], scenario: null }, { name: "other", ok: true, hash: "e".repeat(64), issues: [], scenario: "full-campaign" }] };
-    render(<Home initialView="new" api={mockApi({ createSession, packages: () => Promise.resolve([pkg]) })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={onSetup} />);
+    render(<Home initialView="new" api={mockApi({ createSession, packages: () => Promise.resolve([pkg]) })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={onSetup} onRules={vi.fn()} />);
     const start = await screen.findByRole("button", { name: "Start game" });
     await waitFor(() => { expect((start as HTMLButtonElement).disabled).toBe(false); });
     expect(screen.getByRole<HTMLOptionElement>("option", { name: "Variant broken (errors)" }).disabled).toBe(true);
@@ -87,7 +87,7 @@ describe("Home", () => {
 
 describe("Home theme content", () => {
   it("shows the unofficial mark, both faction cards and the disclaimer", async () => {
-    render(<Home api={mockApi()} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    render(<Home api={mockApi()} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} onRules={vi.fn()} />);
     expect(screen.getByRole("img", { name: /Unofficial prototype/ })).toBeTruthy();
     expect(screen.getByText(/Not affiliated with GMT Games/)).toBeTruthy();
     expect(await screen.findByText(/Scores Support/)).toBeTruthy();
@@ -98,7 +98,7 @@ describe("Home theme content", () => {
   it("shows the latest save with its scenario, seed and bot, and continues it", async () => {
     const row = { session_id: "S9", name: "my-game", status: "active", scenario_id: "full-campaign", seed: 7, seats: JSON.stringify({ state: "S-ADAPT@4" }), updated_at: "2026-11-29T10:00:00.000Z" } as never;
     const onOpen = vi.fn();
-    render(<Home api={mockApi({ sessions: () => Promise.resolve([row]) })} onOpen={onOpen} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    render(<Home api={mockApi({ sessions: () => Promise.resolve([row]) })} onOpen={onOpen} onCheck={vi.fn()} onSetup={vi.fn()} onRules={vi.fn()} />);
     expect(await screen.findByText(/Full campaign · seed 7/)).toBeTruthy();
     expect(screen.getByText(/bot S-ADAPT@4/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
@@ -107,7 +107,7 @@ describe("Home theme content", () => {
 
   it("disables a blocked scenario card and opens New game from a clean one", async () => {
     const clean = { ...okPackage, scenarios: [{ id: "ready", title: "Ready campaign", blockedBy: [], testOnly: false }, ...okPackage.scenarios.filter((s) => s.id === "full-campaign")] };
-    render(<Home api={mockApi({ packages: () => Promise.resolve([clean]) })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    render(<Home api={mockApi({ packages: () => Promise.resolve([clean]) })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} onRules={vi.fn()} />);
     const cards = await screen.findAllByRole("button", { name: "Use this scenario" });
     expect((cards[1] as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(cards[0] as HTMLButtonElement);
@@ -118,7 +118,7 @@ describe("Home theme content", () => {
   it("clears the variant preview when a scenario card resets the setup", async () => {
     const pkg = { ...okPackage, scenarios: [{ id: "ready", title: "Ready campaign", blockedBy: [], testOnly: false }], variants: [{ name: "v1", ok: true, hash: "c".repeat(64), issues: [], scenario: null }] };
     const checkVariant = vi.fn(() => Promise.resolve({ ok: true, issues: [], hash: "c".repeat(64), changes: [{ kind: "level", space: "hakkari", id: null, face: null, from: 0, to: 1 }], setup: { spaces: [], factions: [], tracks: [] } } as never));
-    render(<Home api={mockApi({ packages: () => Promise.resolve([pkg]), checkVariant })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} />);
+    render(<Home api={mockApi({ packages: () => Promise.resolve([pkg]), checkVariant })} onOpen={vi.fn()} onCheck={vi.fn()} onSetup={vi.fn()} onRules={vi.fn()} />);
     fireEvent.click(await screen.findByRole("button", { name: "New game" }));
     fireEvent.change(await screen.findByLabelText("Setup variant"), { target: { value: "v1" } });
     await waitFor(() => { expect(checkVariant).toHaveBeenCalled(); });
