@@ -229,7 +229,8 @@ try {
   await rules.screenshot({path:join(shots,'rules-glossary.png')});
   check((await small()).length===0,'Glossary is 16 px or more',await small());
   await rules.getByRole('link',{name:'Rule 1.2'}).first().click();
-  check(await rules.evaluate(()=>document.location.hash.startsWith('#rule-')&&document.getElementById(document.location.hash.slice(1))!==null),'Glossary term links to a rule section');
+  await rules.waitForFunction(()=>document.location.hash.startsWith('#rule-')&&document.activeElement?.id===document.location.hash.slice(1));
+  check(true,'Glossary term links to a rule section');
   await rules.close();
  }
  await mapNavigationChecks({browser,base,shots,check});

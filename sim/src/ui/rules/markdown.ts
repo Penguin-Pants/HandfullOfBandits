@@ -88,6 +88,13 @@ export function sections(blocks: readonly Block[]): Section[] {
   return blocks.flatMap((b) => (b.kind === "heading" && b.num !== null ? [{ num: b.num, title: b.text, id: b.id, level: b.level }] : []));
 }
 
+/** Numbers of every link target: sections and numbered lead-in paragraphs such as 3.6.1. */
+export function anchors(blocks: readonly Block[]): Set<string> {
+  const out = new Set(sections(blocks).map((x) => x.num));
+  for (const b of blocks) if (b.kind === "para" && b.id !== null) out.add(b.id.slice("rule-".length).replaceAll("-", "."));
+  return out;
+}
+
 /** Terms of rule 9.0 Key Terms: one `**Term:** definition (n.n).` paragraph each. */
 export function glossary(blocks: readonly Block[]): GlossaryTerm[] {
   const start = blocks.findIndex((b) => b.kind === "heading" && b.num === "9.0");

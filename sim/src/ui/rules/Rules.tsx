@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import type { Api, RulesBook } from "../api.ts";
 import { GOALS } from "../help/Help.tsx";
-import { glossary, inline, parseRules, ruleId, searchIndex, sections, type Block } from "./markdown.ts";
+import { anchors, glossary, inline, parseRules, ruleId, searchIndex, sections, type Block } from "./markdown.ts";
 
 export type RulesTab = "rules" | "factions" | "glossary";
 
@@ -103,7 +103,7 @@ export function Rules({ api }: { readonly api: Api }) {
   }, []);
   const blocks = useMemo(() => (book === null ? [] : parseRules(book.markdown)), [book]);
   const secs = useMemo(() => sections(blocks), [blocks]);
-  const known = useMemo(() => new Set(secs.map((s) => s.num)), [secs]);
+  const known = useMemo(() => anchors(blocks), [blocks]);
   const terms = useMemo(() => glossary(blocks), [blocks]);
   const index = useMemo(() => searchIndex(blocks), [blocks]);
   const tab = tabOf(hash);

@@ -30,6 +30,15 @@ export function App({ api }: { readonly api: Api }) {
   const rules = (): void => { if (!isRulesHash(window.location.hash)) window.location.hash = "#rules"; setScreen({ name: "rules" }); };
   const newGame = (): void => { setScreen({ name: "home", view: "new" }); };
   const review = (): void => { setScreen({ name: "review" }); };
+  // The URL hash and the Rules screen stay in step: Back from Rules leaves it, and leaving Rules clears its hash.
+  useEffect(() => {
+    const on = (): void => { setScreen((old) => (isRulesHash(window.location.hash) ? (old.name === "rules" ? old : { name: "rules" }) : old.name === "rules" ? { name: "home" } : old)); };
+    window.addEventListener("hashchange", on);
+    return () => { window.removeEventListener("hashchange", on); };
+  }, []);
+  useEffect(() => {
+    if (screen.name !== "rules" && isRulesHash(window.location.hash)) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }, [screen]);
   // F opens Feedback review from every screen, except while typing in a field.
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {

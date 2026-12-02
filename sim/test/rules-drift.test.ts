@@ -4,16 +4,18 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { rulesBook } from "../src/server/rules-book.ts";
-import { glossary, inline, parseRules, ruleId, sections } from "../src/ui/rules/markdown.ts";
+import { anchors, glossary, inline, parseRules, ruleId, sections } from "../src/ui/rules/markdown.ts";
 import { kurdish } from "./kurdish-package.ts";
 
-const file = readFileSync(join(process.cwd(), "..", "docs", "rules", "prototype-rules.md"), "utf8");
+// A CRLF checkout (Windows CI) reads the same as LF; the server serves the file bytes as they are.
+const raw = readFileSync(join(process.cwd(), "..", "docs", "rules", "prototype-rules.md"), "utf8");
+const file = raw.replace(/\r\n/g, "\n");
 const blocks = parseRules(file);
-const known = new Set(sections(blocks).map((s) => s.num));
+const known = anchors(blocks);
 
 describe("rules book", () => {
   it("serves the committed rules text unchanged", () => {
-    expect(rulesBook().markdown).toBe(file);
+    expect(rulesBook().markdown).toBe(raw);
   });
 
   it("lists each faction's pieces from the package", () => {
@@ -28,6 +30,11 @@ describe("rules book", () => {
     const headings = [...file.matchAll(/^#{1,4} (\d+(?:\.\d+)*) /gm)].map((m) => m[1]);
     expect(sections(blocks).map((s) => s.num)).toEqual(headings);
     expect(ruleId("3.3.1")).toBe("rule-3-3-1");
+  });
+
+  it("links every section reference in the text to an existing anchor", () => {
+    const missing = [...file.matchAll(/\((\d+(?:\.\d+)+)\)/g)].map((m) => m[1] ?? "").filter((n) => !known.has(n));
+    expect(missing).toEqual([]);
   });
 
   it("keeps every table row and list item", () => {

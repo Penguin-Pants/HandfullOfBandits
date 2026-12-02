@@ -1,9 +1,11 @@
 // Rules screen: tabs, deep links, search and glossary links.
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { RulesBook } from "../api.ts";
 import { mockApi } from "../../../test/ui/mock-api.ts";
+import { App } from "../App.tsx";
 import { Rules } from "./Rules.tsx";
 
 const markdown = [
@@ -65,5 +67,22 @@ describe("Rules", () => {
   it("reports a load failure", async () => {
     render(<Rules api={mockApi({ rulesBook: () => Promise.reject(new Error("down")) })} />);
     await waitFor(() => { expect(screen.getByRole("alert").textContent).toContain("down"); });
+  });
+});
+
+describe("Rules in the app shell", () => {
+  it("leaves Rules when the hash is cleared and clears the hash when leaving through the menu", async () => {
+    render(<App api={mockApi({ rulesBook: () => Promise.resolve(book) })} />);
+    await screen.findByRole("heading", { name: "A Handful of Bandits" });
+    act(() => { window.location.hash = "#rules"; });
+    await screen.findByRole("navigation", { name: "Contents" });
+    act(() => { window.location.hash = ""; });
+    await screen.findByRole("heading", { name: "A Handful of Bandits" });
+    act(() => { window.location.hash = "#glossary"; });
+    await screen.findByRole("navigation", { name: "Rules views" });
+    fireEvent.click(screen.getByRole("menuitem", { name: "Game" }));
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Home" }));
+    await screen.findByRole("heading", { name: "A Handful of Bandits" });
+    expect(window.location.hash).toBe("");
   });
 });
