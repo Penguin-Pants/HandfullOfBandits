@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Deck Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working review desk, calm and exact; the cards speak, the chrome stays quiet.
+   IDEA: a playtest table with one printed COIN event card under the lamp.
+   PICTURE: the card itself, large: title band, Always box, white unshaded half, grey shaded half, flavor line.
+   COLOUR and TYPE: map-board green ground, paper card, grey shaded half, one orange accent; status green, amber, red. Oswald titles, Source Serif flavor, Plex Sans UI.
+   LAYOUT: list | card | audit; stacks to card, actions, audit below 1000px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9ece6,#141b18);--board:light-dark(#2b3a33,#1d2924);--ink:light-dark(#18201c,#e6ebe7);--mute:light-dark(#5b6760,#9aa79f);
+--panel:light-dark(#ffffff,#1c2420);--line:light-dark(#d3d8d2,#2e3a34);--paper:#fbfaf6;--paperInk:#1b1d1c;--shade:#d9d5cc;
+--acc:#e0662b;--ok:#2f8f5b;--ed:#c08a1e;--no:#c0392b;--del:#6b6f6c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 12px;min-height:40px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.item:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+header{background:var(--board);color:#eef2ee;padding:12px max(2vw,12px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+header h1{font:600 22px/1.1 Oswald,sans-serif;margin:0;letter-spacing:.02em}
+.prog{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.prog span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--line)}
+.d-approved{background:var(--ok)}.d-edited{background:var(--ed)}.d-rejected{background:var(--no)}.d-deleted{background:var(--del)}.d-pending{background:#b9c2bc}
+.bar{flex:1 1 220px;height:8px;border-radius:4px;background:rgba(255,255,255,.18);display:flex;overflow:hidden;max-width:360px}
+.bar i{display:block;height:100%}
+header .tools{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+header button{background:transparent;color:#eef2ee;border-color:rgba(255,255,255,.35)}
+.save{font-size:12px;color:#c9d4cd}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(2vw,12px);border-bottom:1px solid var(--line);background:var(--panel);align-items:center}
+.chip{border-radius:999px;padding:6px 12px;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters input,.filters select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 10px;min-height:36px;font-size:16px}
+.filters input{flex:1 1 180px}
+main{display:grid;grid-template-columns:280px minmax(0,1fr) 400px;gap:0;min-height:calc(100vh - 120px)}
+.list{border-inline-end:1px solid var(--line);overflow:auto;max-height:calc(100vh - 120px);background:var(--panel)}
+.item{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:hover{background:var(--bg)}.item[aria-current=true]{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.item b{font-weight:600;font-size:13px}.item small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11px;padding:2px 6px;border-radius:4px;border:1px solid var(--line);white-space:nowrap;color:var(--mute)}
+.stage{padding:22px clamp(12px,3vw,40px);display:flex;flex-direction:column;gap:14px;align-items:center}
+.views{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.table{background:var(--board);border-radius:14px;padding:clamp(14px,2.4vw,28px);width:100%;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.card{background:var(--paper);color:var(--paperInk);width:min(100%,430px);border-radius:12px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 14px 30px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+.card .top{padding:10px 14px 8px;border-bottom:2px solid #1b1d1c;display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.03em}
+.card h2{font:600 26px/1.08 Oswald,sans-serif;margin:10px 14px 8px;text-wrap:balance}
+.card .always{margin:0 14px 10px;border:1.5px solid #1b1d1c;border-radius:6px;padding:7px 9px;font-size:13.5px}
+.card .side{padding:10px 14px 12px;font-size:14.5px;line-height:1.45}
+.card .side.s{background:var(--shade)}
+.card .side h3{margin:0 0 3px;font:600 12px/1.2 "IBM Plex Sans",sans-serif;text-transform:none;color:#4a4f4c}
+.card .flav{padding:10px 14px 14px;font:italic 14px/1.45 "Source Serif 4",Georgia,serif;color:#33373a;border-top:1px solid #cfcac0;margin-top:auto}
+.card.small{width:min(100%,268px)}.card.small h2{font-size:21px}
+.card .lab{font:600 11px/1 "IBM Plex Sans";color:#fff;background:#5b6760;padding:5px 8px;border-radius:0 0 6px 0;align-self:flex-start}
+.card .lab.p{background:var(--acc)}
+.card .stamp{font:600 12px Oswald;padding:1px 7px;border:2px solid;border-radius:4px;letter-spacing:.04em}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.acts button{min-width:108px}
+.b-ok{border-color:var(--ok);color:var(--ok)}.b-ed{border-color:var(--ed);color:var(--ed)}.b-no{border-color:var(--no);color:var(--no)}
+.kbd{font-size:12px;color:var(--mute);text-align:center}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:11px;background:var(--panel)}
+.note{width:min(100%,640px)}.note textarea{width:100%;min-height:62px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);font-size:16px}
+aside{border-inline-start:1px solid var(--line);background:var(--panel);overflow:auto;max-height:calc(100vh - 120px)}
+.tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.tabs button{flex:1;border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{border-bottom-color:var(--acc);font-weight:600}
+.pane{padding:14px 16px 28px}
+.pane h4{margin:16px 0 4px;font:600 13px/1.3 "IBM Plex Sans";color:var(--mute)}
+.pane p{margin:0 0 8px}
+.chain{display:grid;gap:6px;margin:6px 0 10px}
+.chain div{border-inline-start:3px solid var(--line);padding:3px 0 3px 10px}
+.chain div b{display:block;font-size:12px;color:var(--mute)}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) 90px 22px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.meter i{display:block;height:8px;border-radius:4px;background:var(--line)}.meter i>i{background:var(--acc)}
+.big{font:600 40px/1 Oswald;margin:4px 0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);margin:0 4px 4px 0}
+.src{font-size:13px;margin:0 0 8px}.src a{color:var(--acc);word-break:break-word}
+.warn{background:color-mix(in srgb,var(--ed) 18%,transparent);border:1px solid var(--ed);padding:8px 12px;border-radius:8px;margin:10px max(2vw,12px) 0;font-size:14px}
+dialog{border:0;border-radius:14px;padding:0;width:min(720px,96vw);background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,15,12,.55)}
+.form{padding:18px;display:grid;gap:10px}.form h3{margin:0;font:600 20px Oswald}
+.form label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.form input,.form textarea,.form select{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px;font-weight:400}
+.form textarea{min-height:72px}.row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.form .btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.empty{color:var(--mute);padding:30px;text-align:center}
+@media(max-width:1000px){main{grid-template-columns:1fr}.list{max-height:240px;border:0;border-bottom:1px solid var(--line)}aside{max-height:none;border:0}}
+@media(max-width:600px){.row2{grid-template-columns:1fr}.card h2{font-size:22px}header h1{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Event Deck Review</h1>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="prog" id="prog"></div>
+  <div class="tools">
+    <span class="save" id="save">Loading…</span>
+    <button id="addBtn" type="button">New card</button>
+    <button id="expBtn" type="button">Export JSON</button>
+    <button id="copyBtn" type="button">Copy JSON</button>
+  </div>
+</header>
+<div class="filters" role="toolbar" aria-label="Filters">
+  <span id="camps"></span>
+  <select id="fDisp" aria-label="Audit disposition"><option value="">All dispositions</option></select>
+  <select id="fStat" aria-label="Review status"><option value="">All review states</option><option>pending</option><option>approved</option><option>edited</option><option>rejected</option><option>deleted</option></select>
+  <input id="q" type="search" placeholder="Search title, text or ID  ( / )" aria-label="Search">
+</div>
+<div id="warn"></div>
+<main>
+  <nav class="list" id="list" aria-label="Cards"></nav>
+  <section class="stage">
+    <div class="views" role="group" aria-label="Card view">
+      <button type="button" data-v="prop" aria-pressed="true">Proposed</button>
+      <button type="button" data-v="orig" aria-pressed="false">Original</button>
+      <button type="button" data-v="both" aria-pressed="false">Compare</button>
+    </div>
+    <div class="table" id="table"><p class="empty">Loading the deck…</p></div>
+    <div class="acts">
+      <button type="button" id="prev" aria-label="Previous card">← Prev</button>
+      <button type="button" class="b-ok" id="aOk">Approve</button>
+      <button type="button" class="b-ed" id="aEd">Edit</button>
+      <button type="button" class="b-no" id="aNo">Reject</button>
+      <button type="button" id="aDel">Delete</button>
+      <button type="button" id="aReset">Reset</button>
+      <button type="button" id="next" aria-label="Next card">Next →</button>
+    </div>
+    <div class="kbd"><kbd>←</kbd><kbd>→</kbd> move · <kbd>A</kbd> approve · <kbd>E</kbd> edit · <kbd>R</kbd> reject · <kbd>O</kbd> original · <kbd>C</kbd> compare · <kbd>N</kbd> note</div>
+    <label class="note"><span class="kbd">Review note (saved with the card)</span><textarea id="note" placeholder="Why approve, reject or change this card"></textarea></label>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" type="button" data-t="logic" aria-selected="true">Logic</button>
+      <button role="tab" type="button" data-t="hist" aria-selected="false">History</button>
+      <button role="tab" type="button" data-t="audit" aria-selected="false">Audit</button>
+    </div>
+    <div class="pane" id="pane"></div>
+  </aside>
+</main>
+<dialog id="dlg"><form class="form" id="form" method="dialog">
+  <h3 id="fTitle">Edit card</h3>
+  <div class="row2">
+    <label>ID<input name="id" required pattern="DK-[0-9]{3}"></label>
+    <label>Campaign<select name="campaign"><option>C1</option><option>C2</option><option>C3</option><option>C4</option><option>C5</option><option>Pivotal</option></select></label>
+    <label>Type<select name="type"><option>event</option><option>capability</option><option>momentum</option><option>pivotal</option><option>propaganda</option></select></label>
+  </div>
+  <div class="row2"><label style="grid-column:span 2">Title<input name="title" required></label><label>Date<input name="date" placeholder="1993-03"></label></div>
+  <label>Always line<textarea name="always" rows="2"></textarea></label>
+  <label>Unshaded (State side)<textarea name="u"></textarea></label>
+  <label>Shaded (PKK side)<textarea name="s"></textarea></label>
+  <label>Flavor text (25 to 50 words)<textarea name="flavor"></textarea></label>
+  <span class="kbd" id="wc"></span>
+  <div class="btns"><button type="button" id="fCancel">Cancel</button><button type="submit" class="b-ed" id="fSave">Save changes</button></div>
+</form></dialog>
+<dialog id="confirm"><div class="form"><h3 id="cMsg">Delete?</h3><p id="cSub" class="kbd"></p><div class="btns"><button type="button" id="cNo">Cancel</button><button type="button" class="b-no" id="cYes">Confirm</button></div></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CLS={hist:'Mandatory historical correction',mech:'Mandatory mechanical correction','hist-rec':'Recommended historical improvement','game-rec':'Recommended gameplay improvement',edit:'Optional editorial improvement',design:'Design change'};
+const CAMPS=['All','C1','C2','C3','C4','C5','Pivotal'];
+let base=[],ov={},db=null,local=false,cur=null,view='prop',tab='logic',camp='All',filtered=[],pending=null;
+const stCol={approved:'var(--ok)',edited:'var(--ed)',rejected:'var(--no)',deleted:'var(--del)'};
+
+function merged(){
+  const out=base.map(b=>{const o=ov[b.id]||{};return{...b,st:o.status||'pending',note:o.note||'',edit:o.edit||null,
+    cur:{...b.prop,...(o.edit||{}),always:(o.edit&&'always' in o.edit)?o.edit.always:b.orig.always}}});
+  for(const[id,o]of Object.entries(ov)){ if(o.added&&!base.find(b=>b.id===id)){
+    const e=o.edit||{};out.push({id,campaign:e.campaign||'C1',type:e.type||'event',date:e.date||'',origin:'added',orig:{title:'',u:'',s:''},
+      prop:{},disp:'ADDED',conf:'',cat:'',score:null,hist:'Card added in the review app.',mech:'',strat:'',defects:[],action:'',refs:[],ru:'',rs:'',
+      st:o.status||'pending',note:o.note||'',edit:e,cur:{title:e.title||id,u:e.u||'',s:e.s||'',flavor:e.flavor||'',always:e.always||''}})}}
+  const order=['C1','C2','C3','C4','C5','Pivotal'];
+  return out.map(c=>c.edit&&c.edit.campaign?{...c,campaign:c.edit.campaign,type:c.edit.type||c.type,date:c.edit.date??c.date}:c)
+    .sort((a,b)=>order.indexOf(a.campaign)-order.indexOf(b.campaign)||a.id.localeCompare(b.id));
+}
+function apply(){
+  const all=merged(),q=$('#q').value.trim().toLowerCase(),fd=$('#fDisp').value,fs=$('#fStat').value;
+  filtered=all.filter(c=>(camp==='All'||c.campaign===camp)&&(!fd||c.disp===fd)&&(!fs||c.st===fs)&&
+    (!q||[c.id,c.cur.title,c.cur.u,c.cur.s,c.cur.flavor,c.orig.title].join(' ').toLowerCase().includes(q)));
+  if(base.length&&filtered.length&&!filtered.find(c=>c.id===cur))cur=filtered[0].id;
+  renderProg(all);renderList();renderCard();
+}
+function renderProg(all){
+  const n={approved:0,edited:0,rejected:0,deleted:0,pending:0};all.forEach(c=>n[c.st]++);
+  const t=all.length||1;
+  $('#bar').innerHTML=['approved','edited','rejected','deleted'].map(k=>`<i style="width:${n[k]/t*100}%;background:${stCol[k]}"></i>`).join('');
+  $('#prog').innerHTML=Object.entries(n).map(([k,v])=>`<span><i class="dot d-${k}"></i>${v} ${k}</span>`).join('')+`<span>${all.length} cards</span>`;
+}
+function renderList(){
+  const L=$('#list');
+  if(!filtered.length){L.innerHTML='<p class="empty">No card matches the filters.</p>';return}
+  L.innerHTML=filtered.map(c=>`<div class="item" role="button" tabindex="0" data-id="${esc(c.id)}" aria-current="${c.id===cur}">
+    <i class="dot d-${esc(c.st)}" title="${esc(c.st)}"></i><span><b>${esc(c.id)}</b><small>${esc(c.cur.title)}</small></span><span class="tag">${esc(c.disp)}</span></div>`).join('');
+  const a=L.querySelector('[aria-current=true]');if(a){const t=a.offsetTop-L.offsetTop;if(t<L.scrollTop||t+a.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=t-L.clientHeight/3}
+}
+function cardHTML(c,which,small){
+  const o=which==='orig',t=o?c.orig:c.cur,title=o?c.orig.title:c.cur.title;
+  const piv=c.type==='pivotal'||c.type==='propaganda',body=o?(c.orig.pivotal||c.orig.propaganda):(piv?(c.cur.u||c.orig.pivotal||c.orig.propaganda):'');
+  const stamp=!o&&c.st!=='pending'?`<span class="stamp" style="color:${stCol[c.st]}">${esc(c.st.toUpperCase())}</span>`:'';
+  return `<article class="card ${small?'small':''}">
+   <span class="lab ${o?'':'p'}">${o?'ORIGINAL':(c.origin==='existing'?'PROPOSED':'NEW')}</span>
+   <div class="top"><span>${esc(c.id)} · ${esc(c.campaign)} · ${esc(c.type)}${c.mandatory?' · structural':''}</span><span>${stamp||esc(c.date)}</span></div>
+   <h2>${esc(title||'(untitled)')}</h2>
+   ${t.always?`<div class="always"><b>Always:</b> ${esc(t.always)}</div>`:''}
+   ${body?`<div class="side">${esc(body)}</div>`:`
+   <div class="side"><h3>Unshaded · State</h3>${esc(t.u||'—')}</div>
+   <div class="side s"><h3>Shaded · PKK</h3>${esc(t.s||'—')}</div>`}
+   ${!o&&c.cur.flavor?`<div class="flav">${esc(c.cur.flavor)}</div>`:''}
+  </article>`;
+}
+function renderCard(){
+  const c=filtered.find(x=>x.id===cur),T=$('#table');
+  document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  if(!c){T.innerHTML='<p class="empty" style="color:#dfe6e1">No card selected.</p>';$('#pane').innerHTML='';$('#note').value='';return}
+  if(location.hash!=='#'+c.id)try{history.replaceState(null,'','#'+c.id)}catch{}
+  const noOrig=c.origin!=='existing';
+  T.innerHTML=view==='both'&&!noOrig?cardHTML(c,'orig',1)+cardHTML(c,'prop',1):cardHTML(c,view==='orig'&&!noOrig?'orig':'prop');
+  if(document.activeElement!==$('#note'))$('#note').value=c.note;
+  $('#aDel').textContent=c.st==='deleted'?'Restore':'Delete';
+  renderPane(c);
+}
+function renderPane(c){
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  const P=$('#pane');let h='';
+  if(tab==='logic'){
+    h=`<h4>Historical development</h4><p>${esc(c.hist)}</p>
+    <h4>Unshaded: consequence → mechanic</h4><div class="chain"><div><b>Represents</b>${esc(c.ru||'—')}</div><div><b>Effect</b>${esc(c.cur.u||'—')}</div></div>
+    <h4>Shaded: consequence → mechanic</h4><div class="chain"><div><b>Represents</b>${esc(c.rs||'—')}</div><div><b>Effect</b>${esc(c.cur.s||'—')}</div></div>
+    <h4>Mechanical check</h4><p>${esc(c.mech||'—')}</p><h4>Strategic value</h4><p>${esc(c.strat||'—')}</p>`;
+  }else if(tab==='hist'){
+    h=`<h4>Findings</h4><p>${esc(c.hist)}</p>${c.uncertain?`<h4>Uncertainty</h4><p>${esc(c.uncertain)}</p>`:''}
+    <h4>Confidence</h4><p><span class="pill">${esc(c.conf||'n/a')}</span><span class="pill">${esc(c.cat||'')}</span></p>
+    <h4>Sources</h4>${(c.refs||[]).map(r=>`<p class="src">${esc(r.cite)}${r.url&&/^https:\/\//.test(r.url)?` <a href="${esc(r.url)}" target="_blank" rel="noopener">link</a>`:''} <span class="tag">${esc(r.check)}</span></p>`).join('')||'<p>None listed.</p>'}`;
+  }else{
+    const crit=['Historical accuracy','Hist.-mechanical fidelity','Significance','Mechanical validity','Strategic value','Editorial'];
+    h=`<h4>Disposition</h4><p><span class="pill">${esc(c.disp)}</span>${c.cls?`<span class="pill">${esc(CLS[c.cls]||c.cls)}</span>`:''}</p>
+    ${c.score!=null?`<h4>Weighted score</h4><div class="big">${esc(c.score)}<small style="font-size:16px"> / 100</small></div>`+
+      c.scores.map((s,i)=>`<div class="meter"><span>${crit[i]}</span><i><i style="width:${s*20}%"></i></i><b>${esc(s)}</b></div>`).join(''):''}
+    <h4>Defects</h4>${(c.defects||[]).length?c.defects.map(d=>`<p>• ${esc(d)}</p>`).join(''):'<p>None.</p>'}
+    <h4>Recommended action</h4><p>${esc(c.action||'—')}</p>${c.changes?`<h4>Why changed</h4><p>${esc(c.changes)}</p>`:''}
+    ${c.edit?`<h4>Your edits</h4><p>${esc(Object.keys(c.edit).join(', '))}</p>`:''}`;
+  }
+  P.innerHTML=h;
+}
+/* persistence */
+function setSave(t){$('#save').textContent=t}
+async function write(id,o){
+  if(o===null)delete ov[id];else ov[id]=o;apply();
+  if(local){try{localStorage.setItem('deckReview',JSON.stringify(ov));setSave('Saved in this browser')}catch{setSave('Not saved')}return}
+  if(!db)return;setSave('Saving…');
+  try{ if(o===null)await db.collection('reviews').doc(id).delete(); else await db.collection('reviews').doc(id).set({...o,ts:Date.now()});setSave('Saved')}
+  catch(e){setSave(e&&e.code==='invalid_argument'?'Read-only: you cannot save here':'Save failed: '+(e&&e.code||'error'))}
+}
+function setStatus(st){const c=filtered.find(x=>x.id===cur);if(!c)return;const o={...(ov[c.id]||{})};o.status=o.status===st&&st!=='edited'?'pending':st;write(c.id,o)}
+function move(d){if(!filtered.length)return;const i=filtered.findIndex(c=>c.id===cur);cur=filtered[(i+d+filtered.length)%filtered.length].id;renderList();renderCard()}
+/* editor */
+function openEditor(isNew){
+  const f=$('#form'),c=filtered.find(x=>x.id===cur);
+  $('#fTitle').textContent=isNew?'New card':'Edit '+(c?.id||'');
+  if(isNew){const used=new Set([...base.map(b=>b.id),...Object.keys(ov)]);let n=110;while(used.has('DK-'+n))n++;
+    f.id.value='DK-'+n;f.id.readOnly=false;['title','date','always','u','s','flavor'].forEach(k=>f[k].value='');f.campaign.value=camp==='All'?'C1':camp;f.type.value='event'}
+  else{if(!c)return;f.id.value=c.id;f.id.readOnly=true;f.title.value=c.cur.title||'';f.date.value=c.date||'';f.always.value=c.cur.always||'';
+    f.u.value=c.cur.u||c.orig.pivotal||c.orig.propaganda||'';f.s.value=c.cur.s||'';f.flavor.value=c.cur.flavor||'';f.campaign.value=c.campaign;f.type.value=c.type}
+  f.dataset.new=isNew?'1':'';wc();$('#dlg').showModal();f.title.focus();
+}
+function wc(){const n=$('#form').flavor.value.trim().split(/\s+/).filter(Boolean).length;$('#wc').textContent=`Flavor: ${n} words`+(n&&(n<25||n>50)?' (target 25 to 50)':'')}
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,isNew=f.dataset.new==='1',id=f.id.value.trim();
+  if(!/^DK-\d{3}$/.test(id)){f.id.focus();return}
+  if(isNew&&(base.find(b=>b.id===id)||ov[id])){f.id.setCustomValidity('ID already used');f.id.reportValidity();f.id.setCustomValidity('');return}
+  const edit={};['title','date','always','u','s','flavor','campaign','type'].forEach(k=>edit[k]=f[k].value.trim());
+  const o={...(ov[id]||{}),edit,status:isNew?'pending':'edited'};if(isNew)o.added=true;
+  $('#dlg').close();cur=id;if(isNew){camp='All';renderCamps()}write(id,o)});
+$('#form').flavor.addEventListener('input',wc);
+$('#fCancel').onclick=()=>$('#dlg').close();
+function ask(msg,sub,fn){$('#cMsg').textContent=msg;$('#cSub').textContent=sub;pending=fn;$('#confirm').showModal()}
+$('#cNo').onclick=()=>$('#confirm').close();$('#cYes').onclick=()=>{$('#confirm').close();pending&&pending()};
+$('#aDel').onclick=()=>{const c=filtered.find(x=>x.id===cur);if(!c)return;
+  if(c.origin==='added')ask('Delete '+c.id+'?','This card was added here. Deleting removes it for good.',()=>{move(1);write(c.id,null)});
+  else if(c.st==='deleted')write(c.id,{...(ov[c.id]||{}),status:'pending'});
+  else ask('Mark '+c.id+' for deletion?','The card stays in the list as a deletion proposal. Restore it any time.',()=>write(c.id,{...(ov[c.id]||{}),status:'deleted'}))};
+$('#aReset').onclick=()=>{const c=filtered.find(x=>x.id===cur);if(!c||c.origin==='added')return;
+  ask('Reset '+c.id+'?','Clears your status, edits and note for this card.',()=>write(c.id,null))};
+$('#aOk').onclick=()=>setStatus('approved');$('#aNo').onclick=()=>setStatus('rejected');$('#aEd').onclick=()=>openEditor(false);
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);$('#addBtn').onclick=()=>openEditor(true);
+let nt;$('#note').addEventListener('input',e=>{clearTimeout(nt);const id=cur,v=e.target.value;nt=setTimeout(()=>{if(id&&(ov[id]?.note||'')!==v)write(id,{...(ov[id]||{}),note:v})},700)});
+$('#list').addEventListener('click',e=>{const it=e.target.closest('.item');if(it){cur=it.dataset.id;renderList();renderCard()}});
+$('#list').addEventListener('keydown',e=>{if(e.key==='Enter'){const it=e.target.closest('.item');if(it){cur=it.dataset.id;renderList();renderCard()}}});
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{view=b.dataset.v;renderCard()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;const c=filtered.find(x=>x.id===cur);c&&renderPane(c)});
+function renderCamps(){$('#camps').innerHTML=CAMPS.map(k=>`<button type="button" class="chip" data-c="${k}" aria-pressed="${k===camp}">${k}</button>`).join(' ')}
+$('#camps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){camp=b.dataset.c;renderCamps();apply()}});
+['#q','#fDisp','#fStat'].forEach(s=>$(s).addEventListener('input',apply));
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select,dialog')||e.metaKey||e.ctrlKey||e.altKey){if(e.key==='Escape'&&e.target.id==='note')e.target.blur();return}
+  const k=e.key.toLowerCase();
+  if(e.key==='ArrowRight'){e.preventDefault();move(1)}else if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}
+  else if(k==='a')setStatus('approved');else if(k==='r')setStatus('rejected');else if(k==='e'){e.preventDefault();openEditor(false)}
+  else if(k==='o'){view=view==='orig'?'prop':'orig';renderCard()}else if(k==='c'){view=view==='both'?'prop':'both';renderCard()}
+  else if(k==='n'){e.preventDefault();$('#note').focus()}else if(e.key==='/'){e.preventDefault();$('#q').focus()}});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!==cur){cur=id;camp='All';renderCamps();apply()}});
+/* export */
+function exportData(){const all=merged();return JSON.stringify({exported:new Date().toISOString(),
+  cards:all.map(c=>({id:c.id,campaign:c.campaign,type:c.type,date:c.date,status:c.st,note:c.note,audit:c.disp,origin:c.origin,
+   title:c.cur.title,always:c.cur.always||'',unshaded:c.cur.u||'',shaded:c.cur.s||'',flavor:c.cur.flavor||'',edited:!!c.edit}))},null,1)}
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(exportData());setSave('Copied')}catch{setSave('Copy blocked')}};
+$('#expBtn').onclick=async()=>{try{const d=await window.claude?.use?.('downloads');if(!d){setSave('Download unavailable: use Copy');return}
+  await d.save({filename:'deck-review.json',data:exportData()});setSave('Exported')}catch{setSave('Export declined')}};
+/* boot */
+renderCamps();
+cur=location.hash.slice(1)||null;
+fetch('cards.json').then(r=>r.json()).then(d=>{base=d;
+  const ds=[...new Set(d.map(c=>c.disp))];$('#fDisp').innerHTML+=ds.map(x=>`<option>${esc(x)}</option>`).join('');apply()})
+ .catch(()=>{$('#table').innerHTML='<p class="empty" style="color:#dfe6e1">The deck data could not load.</p>'});
+function fallback(){local=true;try{ov=JSON.parse(localStorage.getItem('deckReview')||'{}')}catch{ov={}}
+  $('#warn').innerHTML='<div class="warn">Shared storage is not available. Reviews save in this browser only; use Copy JSON to keep them.</div>';setSave('Browser only');apply()}
+(async()=>{let to=setTimeout(()=>{if(!db)fallback()},10000);
+  try{db=await window.claude?.use?.('db')}catch{db=null}
+  if(!db){clearTimeout(to);if(!local)fallback();return}
+  db.collection('reviews').onSnapshot(s=>{clearTimeout(to);const o={};s.docs.forEach(d=>{o[d.id]=d.data()});ov=o;
+    setSave(s.metadata.fromCache?'Syncing…':'Saved');apply()},e=>{clearTimeout(to);setSave('Storage error: '+(e&&e.code||''));});
+})();
+}
+</script>
+</body>
+</html>

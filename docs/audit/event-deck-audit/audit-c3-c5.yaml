@@ -1,0 +1,947 @@
+# Event deck audit, Campaigns C3 to C5 and Pivotals. Field meanings: see audit-c1-c2.yaml.
+- id: DK-036
+  cat: Political
+  conf: High
+  scores: [5, 4, 5, 5, 4, 2]
+  disp: EDIT
+  class: edit
+  hist: "Decree 413 (April 1990) gave the OHAL regional governor powers to censor the press, exile people from the region and transfer officials. Correct."
+  mech: "Valid. Card text cites 'DD-07.2; 07, section 8.2', research references a player cannot use."
+  strat: "Strong and appropriate."
+  defects: ["Stale research references in card text.", "Exile power, the subject of DK-034, belongs here."]
+  action: "Remove references. Absorb DK-034 into the shaded side."
+  rev:
+    u: "If Emergency Rule is OHAL, set it to OHAL Extended Powers."
+    s: "Press curbs and internal exile: Legitimacy -2. Europe +1."
+  changes: "Removes research references; merges DK-034."
+  flavor: "Decree 413 of April 1990 let the regional governor censor the press, ban strikes and exile people he judged a threat. Critics called it a censorship and exile decree."
+  ru: "Extended emergency powers."
+  rs: "Censorship and exile damage legitimacy at home and abroad."
+  refs: [R-HW1990, R-MCDOWALL]
+- id: DK-037
+  cat: Political
+  conf: High
+  scores: [5, 4, 5, 5, 4, 2]
+  disp: EDIT
+  class: edit
+  hist: "HEP, the first pro-Kurdish legal party, was founded on 7 June 1990 by deputies expelled from the SHP."
+  mech: "Valid. The Always line is printed twice in different words; card text cites '07, section 6.3'."
+  strat: "Structural."
+  defects: ["Duplicated Always text.", "Stale research reference."]
+  action: "Print the Always line once. Cite 8.5."
+  rev:
+    u: "The State may place the Closure Case marker now if none is on the track (8.5)."
+  changes: "Editorial only."
+  flavor: "In June 1990 expelled SHP deputies founded the People's Labor Party (HEP). It opened a legal channel for Kurdish politics and faced prosecution from its first year."
+  ru: "Prosecutors move early against the party."
+  rs: "Legal politics lets the PKK's constituency organize openly."
+  refs: [R-WATTS]
+- id: DK-038
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Decree 430 (December 1990) extended the governor's powers and shielded officials from legal liability for emergency acts."
+  mech: "Valid Momentum."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "Decree 430 of December 1990 widened emergency powers and barred lawsuits against officials for acts under them. Rights groups called it a grant of impunity."
+  ru: "Cheaper sweeps under wider powers."
+  rs: "Near-immunity for officials costs legitimacy."
+  refs: [R-HW1990, R-MCDOWALL]
+- id: DK-039
+  cat: Political
+  conf: High
+  scores: [5, 5, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "The Anti-Terror Law 3713 (12 April 1991) repealed Law 2932, which had banned Kurdish speech and music, and created the 'separatist propaganda' offence of Article 8."
+  mech: "Valid."
+  strat: "Model card: two consequences of one law."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "The April 1991 Anti-Terror Law lifted the ban on spoken Kurdish. Its Article 8 also made 'separatist propaganda' a crime, which jailed hundreds of writers and politicians."
+  ru: "Language ban lifted."
+  rs: "Article 8 prosecutions."
+  refs: [R-MCDOWALL, R-KIRWIN]
+- id: DK-040
+  cat: International
+  conf: High
+  scores: [4, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "After the 1991 uprising and Operation Provide Comfort, Iraqi authority withdrew from much of northern Iraq, leaving a vacuum the PKK exploited."
+  mech: "Valid structural card."
+  strat: "Structural."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "After the 1991 Gulf War, a Kurdish uprising and Allied protection ended Baghdad's control of northern Iraq. The PKK moved camps into the vacuum; Turkey gained room to strike them."
+  ru: "Coalition presence gives Turkey access."
+  rs: "Power vacuum lets the PKK build camps."
+  refs: [R-MCDOWALL, R-OLSON]
+- id: DK-041
+  cat: Military
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Turkey struck PKK camps in northern Iraq by air and ground in August 1991 after a deadly attack on a border post."
+  mech: "Valid (Sweep then Assault)."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In August 1991 Turkish aircraft and troops hit PKK camps across the Iraqi border after an attack on a border post. It was the first large operation into the post-war vacuum."
+  ru: "Cross-border operation."
+  rs: "Criticism abroad and dispersal of fighters."
+  refs: [R-MARCUS, R-OLSON]
+- id: DK-042
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "In the 20 October 1991 elections HEP candidates entered parliament on the SHP list. Leyla Zana's Kurdish words at the oath caused a crisis."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In October 1991 HEP candidates won seats on the SHP list. At the swearing-in, Leyla Zana added a sentence in Kurdish, provoking uproar in parliament."
+  ru: "Deputies inside parliament strengthen institutions."
+  rs: "The vote shows Kurdish opposition in the southeast."
+  refs: [R-WATTS]
+- id: DK-043
+  cat: Population
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "Security forces fired on Newroz crowds in Cizre (Şırnak), Nusaybin (Mardin) and Şırnak on 21-22 March 1992; dozens were killed."
+  mech: "Valid block-only pattern."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "At Newroz in March 1992 security forces opened fire on crowds in Cizre, Nusaybin and Şırnak. Dozens died, and the killings deepened the urban uprising (serhildan)."
+  ru: "Block only."
+  rs: "State Harm, Legitimacy loss and a shift toward Opposition."
+  refs: [R-MCDOWALL, R-MARCUS]
+- id: DK-044
+  cat: International
+  conf: Medium
+  scores: [4, 3, 4, 5, 4, 3]
+  disp: EDIT
+  class: hist-rec
+  hist: "In April 1992 a Turkish delegation signed a security protocol in Damascus. Syria announced a camp closure, but the PKK camp was relocated within the Bekaa and Syria did not comply."
+  mech: "Valid."
+  strat: "Unshaded both shifts Syria toward Hostile and removes a Base, which overstates the outcome."
+  defects: ["Posture shift overstates Syrian compliance."]
+  action: "Keep the Base removal; shift posture only as a fallback."
+  rev:
+    title: "Turkey-Syria Accord (Apr 1992)"
+    u: "Bekaa camp closed: remove 1 PKK Base from Syria-Bekaa if 2 or more are there. Otherwise Syria posture one step toward Hostile."
+  changes: "Either the Base or the posture, not both."
+  flavor: "In April 1992 Syria signed a new security protocol and announced the closure of a PKK camp in the Bekaa. The camp moved elsewhere in the valley within months."
+  ru: "A camp closes, at least on paper."
+  rs: "The leader stays and fighters move to the border."
+  refs: [R-WINEP-SYRIA, R-OLSON]
+- id: DK-045
+  cat: Population
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "On 18-20 August 1992 security forces heavily damaged Şırnak town after a reported PKK attack; much of the population fled."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In August 1992 fighting in Şırnak left much of the town burned and damaged. Officials blamed a PKK attack; residents and rights groups blamed the security forces."
+  ru: "Block only."
+  rs: "State Harm, refugees in Diyarbakır and an Opposition shift."
+  refs: [R-MCDOWALL, R-HRW94]
+- id: DK-047
+  cat: Military
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "In October-November 1992 KDP and PUK forces fought the PKK in northern Iraq while Turkish forces attacked from the north."
+  mech: "Valid."
+  strat: "Good. DK-046 remains out of the package, so the chain has no partner."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In autumn 1992 Iraqi Kurdish parties turned on the PKK while Turkish troops attacked its camps from the north. Thousands of PKK fighters surrendered to the PUK."
+  ru: "Joint pressure on the camps."
+  rs: "Fighters slip away to the PUK zone."
+  refs: [R-MCDOWALL, R-MARCUS]
+- id: DK-048
+  cat: Population
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Houses in Kelekçi village (Dicle, Diyarbakır) were burned in November 1992. The ECtHR (Akdivar and Others, 1996) found Turkey responsible."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In November 1992 houses in Kelekçi village near Diyarbakır were burned. In 1996 the European Court of Human Rights held Turkey responsible in Akdivar and Others."
+  ru: "Block only."
+  rs: "State Harm and European attention."
+  refs: [R-ECHR, R-HRW94]
+- id: DK-049
+  cat: Population
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Journalists and distributors of pro-Kurdish papers, including the writer Musa Anter (September 1992), were killed in 1992. Perpetrators were mostly unidentified."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In 1992 gunmen killed journalists, distributors and the veteran writer Musa Anter. Most cases were never solved, and suspicion fell on state-linked groups."
+  ru: "Block only."
+  rs: "Disputed Harm, a covert reveal and European attention."
+  refs: [R-VANB99, R-HRW-HIZB]
+- id: DK-050
+  cat: Population
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Özgür Gündem began publication on 30 May 1992. It faced prosecutions, attacks on staff and a 1994 bombing."
+  mech: "Valid Momentum."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "The daily Özgür Gündem began publishing in May 1992. Prosecutors seized issues and its staff were killed or jailed, but it gave the conflict a Kurdish-perspective press."
+  ru: "Prosecutions raise the cost of urban agitation."
+  rs: "Reporting raises the cost of covert violence."
+  refs: [R-HRW94, R-MCDOWALL]
+- id: DK-051
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "The chief prosecutor filed to close HEP on 3 July 1992."
+  mech: "Valid (DEC-72)."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In July 1992 the chief prosecutor asked the Constitutional Court to close HEP for separatism. The case set a pattern repeated against each successor party."
+  ru: "Closure case filed."
+  rs: "The case draws attention abroad."
+  refs: [R-WATTS]
+- id: DK-052
+  cat: Military
+  conf: Unverified
+  scores: [1, 3, 2, 5, 4, 3]
+  disp: RESEARCH REQUIRED
+  class: hist
+  hist: "No source found for an attack on a Boğazköy gendarme station in November 1992. Two villages of that name exist (Şemdinli and Dicle). Large PKK raids on posts in 1992 are documented generally."
+  mech: "Valid."
+  strat: "Good tempo card."
+  defects: ["Central event unverified."]
+  action: "Verify. If unverified, retitle to a documented 1992 raid on a gendarmerie post."
+  flavor: "In 1992 the PKK attacked gendarmerie posts with large units, aiming to hold ground. The army answered with reinforcements and village operations."
+  ru: "Reinforcement after an attack."
+  rs: "A large raid on a post."
+  uncertain: "Whole event."
+  refs: [R-PACKAGE]
+- id: DK-053
+  cat: Population
+  conf: Medium
+  scores: [4, 4, 5, 5, 4, 2]
+  disp: EDIT
+  class: edit
+  hist: "Hundreds of 'unknown perpetrator' killings struck Kurdish activists, journalists and suspected PKK supporters in 1991-1994, many in Batman and Diyarbakır. Kurdish Hizbullah carried out many; links to state units were alleged and partly documented."
+  mech: "Valid fixed procedure. Card text cites '07, section 10.1' instead of rule 5.6."
+  strat: "Good."
+  defects: ["Stale research reference."]
+  action: "Cite rule 5.6."
+  rev:
+    u: "Apply 5.6: remove 1 Office or 1 Guerrilla from the highest-Pop eligible space among Şırnak, Mardin, Diyarbakır City and Diyarbakır hinterland. Place a Disputed Harm marker there."
+    s: "Apply 5.6 as unshaded. Then Europe +1 (calls for an inquiry)."
+  changes: "Rule reference only."
+  flavor: "In the early 1990s hundreds of Kurdish activists, journalists and suspected PKK supporters were shot by 'unknown perpetrators'. Kurdish Hizbullah carried out many killings; state links were alleged."
+  ru: "Fixed procedure."
+  rs: "Fixed procedure plus calls for an inquiry."
+  refs: [R-HRW-HIZB, R-VANB99]
+- id: DK-054
+  cat: Population
+  conf: Medium
+  scores: [4, 4, 5, 5, 5, 3]
+  disp: KEEP
+  hist: "Mass urban protests (serhildan) spread from 1990 in Nusaybin, Cizre and other towns."
+  mech: "Valid Pivotal."
+  strat: "Strong, gated."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "From 1990 funerals and Newroz gatherings in southeastern towns turned into mass protests, the serhildan. The PKK gained an urban base it had lacked."
+  ru: "Not applicable: Pivotal."
+  rs: "Not applicable: Pivotal."
+  refs: [R-MARCUS, R-MCDOWALL]
+- id: DK-055
+  cat: Propaganda
+  conf: High
+  disp: KEEP
+  hist: "Propaganda card."
+  mech: "Valid."
+  strat: "Structural."
+  defects: []
+  action: "Keep. Optional flavor."
+  flavor: "1990-1992: serhildan, legal Kurdish politics and the post-Gulf War vacuum transform the conflict."
+  refs: []
+- id: DK-056
+  cat: Political
+  conf: High
+  scores: [5, 4, 5, 5, 4, 2]
+  disp: EDIT
+  class: edit
+  hist: "Öcalan announced a unilateral ceasefire at Bar Elias on 17 March 1993, effective 20 March."
+  mech: "Valid. Card text cites '07, section 7.1' instead of 8.6."
+  strat: "Good."
+  defects: ["Stale research reference."]
+  action: "Cite rule 8.6."
+  rev:
+    s: "Declare Ceasefire for the PKK: Ceasefire to Declared and Europe +1 (8.6). Shift up to 2 spaces with PKK pieces and no Office one level toward Opposition."
+  changes: "Rule reference only."
+  flavor: "In March 1993, with Jalal Talabani mediating, Öcalan announced a unilateral ceasefire in Lebanon. President Özal was reported open to a political approach."
+  ru: "Ankara refuses to recognize the ceasefire."
+  rs: "Declared ceasefire wins sympathy."
+  refs: [R-MARCUS, R-BARKEY]
+- id: DK-057
+  cat: Political
+  conf: Medium
+  scores: [4, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "On 16 April 1993 Öcalan extended the ceasefire indefinitely."
+  mech: "Valid (DEC-73)."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In April 1993 Öcalan extended the ceasefire without a time limit. Kurdish politicians urged Ankara to respond."
+  ru: "The State may accept restraint."
+  rs: "Ceasefire declared, PUK goodwill, European attention."
+  refs: [R-MARCUS]
+- id: DK-058
+  cat: Political
+  conf: High
+  scores: [5, 3, 4, 5, 4, 3]
+  disp: EDIT
+  class: hist-rec
+  hist: "President Özal died on 17 April 1993. Many accounts see his death as removing the main advocate of a political approach; a security-first line under Demirel and Çiller followed."
+  mech: "Valid."
+  strat: "Unshaded 'Spoiler' labels a natural death as sabotage."
+  defects: ["Side title implies sabotage."]
+  action: "Rename the unshaded side. Keep effects."
+  rev:
+    u: "Security line prevails: if Ceasefire is Declared or Reciprocal Restraint, set it to None with no Restraint Broken marker. State Resources +2."
+  changes: "Side title only."
+  flavor: "President Turgut Özal died of a heart attack in April 1993. With him went the strongest advocate in Ankara of a political approach to the Kurdish question."
+  ru: "Hard-line policy takes over and the budget follows."
+  rs: "Uncertainty in Ankara."
+  refs: [R-BARKEY, R-MARCUS]
+- id: DK-059
+  cat: Population
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "On 24 May 1993 PKK fighters stopped buses near Bingöl and killed 33 unarmed off-duty conscripts and several civilians. The ceasefire collapsed."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "On 24 May 1993 PKK fighters stopped a bus on the Bingöl-Elazığ road and killed 33 unarmed conscripts. The killings ended the ceasefire."
+  ru: "PKK Harm, ceasefire ends with a PKK breach."
+  rs: "Block only, ceasefire still ends."
+  refs: [R-MARCUS, R-MCDOWALL]
+- id: DK-060
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "The Constitutional Court dissolved HEP on 14 July 1993."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In July 1993 the Constitutional Court closed HEP for separatism. Its deputies had already formed a successor, DEP."
+  ru: "The ban resolves."
+  rs: "The ban draws protest."
+  refs: [R-WATTS]
+- id: DK-061
+  cat: Diaspora
+  conf: High
+  scores: [5, 3, 4, 5, 3, 3]
+  disp: KEEP
+  hist: "On 24 June 1993 PKK supporters attacked Turkish consulates, banks and offices in dozens of European cities; a second wave followed in November."
+  mech: "Valid."
+  strat: "Shaded pays Resources on the attack card. The Europe -1 offsets it; acceptable as diaspora fund-raising."
+  defects: ["No flavor text."]
+  action: "Keep. Watch the shaded side in playtest."
+  flavor: "On 24 June 1993 PKK supporters attacked Turkish diplomatic and business offices in dozens of European cities. The attacks hardened European governments against the PKK."
+  ru: "European backlash."
+  rs: "Diaspora mobilization raises funds but costs sympathy."
+  refs: [R-BPB93, R-MARCUS]
+- id: DK-062
+  cat: Population
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "DEP deputy Mehmet Sincar was shot dead in Batman on 4 September 1993. Suspects linked to Hizbullah were acquitted."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In September 1993 DEP deputy Mehmet Sincar was shot dead in Batman while investigating killings there. Suspects named by police were later acquitted."
+  ru: "A prosecution opens."
+  rs: "Disputed Harm and a covert reveal."
+  refs: [R-HRW-HIZB]
+- id: DK-063
+  cat: Population
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "After the killing of gendarmerie commander Bahtiyar Aydın in Lice on 22 October 1993, much of the town was destroyed."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In October 1993 the regional gendarmerie commander was shot in Lice. In the following days much of the town burned and many residents fled to Diyarbakır."
+  ru: "Block only."
+  rs: "State Harm, refugees and an Opposition shift in Diyarbakır."
+  refs: [R-HRW94, R-MCDOWALL]
+- id: DK-064
+  cat: Diaspora
+  conf: High
+  scores: [5, 4, 5, 5, 4, 2]
+  disp: EDIT
+  class: edit
+  hist: "Germany banned the PKK and ERNK by an order dated 22 November 1993, announced 26 November. France acted against PKK structures in the same period."
+  mech: "Valid. Card text cites '04, section 3.6' instead of 1.7."
+  strat: "Strong; appropriate."
+  defects: ["Stale research reference."]
+  action: "Cite rule 1.7. Note both dates in the companion."
+  rev:
+    u: "Place the Europe Ban marker (1.7). If Europe is above 3, set it to 3. PKK Resources -2."
+  changes: "Rule reference only."
+  flavor: "In November 1993 Germany banned the PKK and its front ERNK after attacks on Turkish targets. Germany held Europe's largest Kurdish community."
+  ru: "The ban caps diaspora leverage."
+  rs: "Protests across Europe."
+  refs: [R-BPB93]
+- id: DK-065
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "DEP was founded in May 1993 as HEP's successor."
+  mech: "Valid (DEC-71)."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "Expecting HEP's closure, its deputies founded the Democracy Party (DEP) in May 1993. The party carried on in parliament until its own ban."
+  ru: "A closure case may follow."
+  rs: "Non-player Office placement."
+  refs: [R-WATTS]
+- id: DK-066
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Parliament lifted the immunity of DEP deputies on 2-3 March 1994; several were arrested at the parliament gates."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In March 1994 parliament lifted the immunity of DEP deputies. Police arrested Leyla Zana and others outside the building; they were later sentenced to 15 years."
+  ru: "Offices removed at a legitimacy cost."
+  rs: "Arrests draw protest."
+  refs: [R-WATTS]
+- id: DK-067
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "HADEP was founded on 11 May 1994."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In May 1994 activists founded the People's Democracy Party (HADEP) as DEP faced closure. HADEP became the main pro-Kurdish party for the rest of the decade."
+  ru: "Prosecution pressure."
+  rs: "Non-player Office placement."
+  refs: [R-WATTS]
+- id: DK-068
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "The Constitutional Court dissolved DEP on 16 June 1994."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In June 1994 the Constitutional Court dissolved DEP. Six deputies went to Europe, where some later joined the Kurdistan Parliament in Exile."
+  ru: "Ban or filing."
+  rs: "Deputies leave for Europe."
+  refs: [R-WATTS]
+- id: DK-069
+  cat: Population
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Helsinki Watch published 'Forced Displacement of Ethnic Kurds from Southeastern Turkey' in October 1994."
+  mech: "Valid."
+  strat: "Good scaling with Displacement."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In October 1994 Helsinki Watch documented the forced evacuation and burning of Kurdish villages by security forces. Ankara denied a policy of displacement."
+  ru: "Official denial pays only while displacement is small."
+  rs: "Each pair of Displacement markers costs legitimacy."
+  refs: [R-HRW94]
+- id: DK-070
+  cat: International
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Fighting between the KDP and PUK broke out in May 1994. The KDP later sought Turkish support; the PKK exploited the disorder."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In May 1994 the two main Iraqi Kurdish parties went to war with each other. The KDP turned to Ankara, and the PKK moved into the gaps."
+  ru: "KDP leans toward Turkey."
+  rs: "The vacuum widens for PKK camps."
+  refs: [R-MCDOWALL, R-OLSON]
+- id: DK-071
+  cat: Military
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "Operation Steel (20 March - early May 1995) sent about 35,000 Turkish troops into northern Iraq."
+  mech: "Valid; text explicitly overrides the 6-Troop lift."
+  strat: "Strong and appropriate."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In March 1995 some 35,000 Turkish troops crossed into northern Iraq in Operation Steel. Many PKK fighters slipped away before the six-week operation ended."
+  ru: "Large cross-border offensive."
+  rs: "Fighters disperse and return; criticism abroad."
+  refs: [R-OLSON, R-MARCUS]
+- id: DK-072
+  cat: Economic
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: EDIT
+  class: edit
+  hist: "The EU-Turkey Customs Union was agreed on 6 March 1995; the European Parliament gave assent in December 1995 after Turkey amended Article 8 and its constitution."
+  mech: "Valid Momentum (DEC-74)."
+  strat: "Good."
+  defects: ["Date covers only the signing."]
+  action: "Date the card Mar-Dec 1995."
+  rev:
+    title: "EU-Turkey Customs Union (Mar-Dec 1995)"
+  changes: "Date only."
+  flavor: "Turkey and the EU agreed a customs union in March 1995. The European Parliament made its assent depend on human rights reforms, and Turkey amended Article 8."
+  ru: "Trade and recognition."
+  rs: "European conditions raise the cost of village clearance."
+  refs: [R-KIRWIN, R-BARKEY]
+- id: DK-073
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "The PKK declared a second unilateral ceasefire on 15 December 1995."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In December 1995, before Turkish elections, the PKK declared a second unilateral ceasefire. The army continued operations."
+  ru: "Ceasefire not recognized."
+  rs: "Ceasefire declared."
+  refs: [R-MARCUS]
+- id: DK-074
+  cat: International
+  conf: Medium
+  scores: [4, 4, 3, 5, 4, 3]
+  disp: EDIT
+  class: edit
+  hist: "The US FY1995 foreign aid act withheld 10 percent of direct loans to Turkey over human rights and Cyprus; a 1995 State Department report addressed the use of US arms."
+  mech: "Valid Momentum."
+  strat: "Good."
+  defects: ["Title vague."]
+  action: "Retitle."
+  rev:
+    title: "US Congress Conditions Aid (1994-1995)"
+  changes: "Title only."
+  flavor: "In 1994 the US Congress withheld part of Turkey's aid over human rights and Cyprus, and asked how US weapons were used in the southeast. Ankara rejected conditions."
+  ru: "Aid flows regardless."
+  rs: "Conditions raise the cost of harsh methods."
+  refs: [R-CR-1994, R-MERIP-US94]
+- id: DK-075
+  cat: Population
+  conf: High
+  scores: [4, 3, 4, 5, 4, 3]
+  disp: EDIT
+  class: hist
+  hist: "On 22 January 1994 the PKK raided two villages in Mardin province and killed four village guards, six children and nine women (HRW World Report 1995)."
+  mech: "Valid, but the card lets the executor place the marker in any Guard space, detaching it from Mardin."
+  strat: "Good."
+  defects: ["Location not tied to Mardin."]
+  action: "Fix the location to Mardin."
+  rev:
+    title: "Raid on Two Guard Villages in Mardin (Jan 1994)"
+    u: "Place a PKK Harm marker in Mardin. Europe -1. Place 1 Village Guard there (needs Law 3175)."
+    s: "Block only: place a PKK Harm marker in Mardin. No other effect."
+  changes: "Fixed location."
+  flavor: "On 22 January 1994 PKK fighters raided two village-guard villages in Mardin, killing guards, women and children. Such raids were meant to stop villages joining the guards."
+  ru: "PKK Harm and a guard recruited in reaction."
+  rs: "Block only."
+  refs: [R-HRWWR95]
+- id: DK-076
+  cat: Military
+  conf: Medium
+  scores: [4, 4, 5, 5, 5, 3]
+  disp: KEEP
+  hist: "From 1993 the army adopted 'area domination', with mass village evacuations and operations in Tunceli and elsewhere."
+  mech: "Valid Pivotal."
+  strat: "Strong, gated."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "From 1993 the army shifted to holding ground: large sweeps, permanent posts and the evacuation of villages that could supply the PKK. Thousands of villages were emptied."
+  ru: "Not applicable: Pivotal."
+  rs: "Not applicable: Pivotal."
+  refs: [R-JONGERDEN, R-HRW94]
+- id: DK-077
+  cat: Propaganda
+  conf: High
+  disp: KEEP
+  hist: "Propaganda card."
+  mech: "Valid."
+  strat: "Structural."
+  defects: []
+  action: "Keep. Optional flavor."
+  flavor: "1993-1995: the ceasefire collapses, villages are emptied and the war reaches its height."
+  refs: []
+- id: DK-078
+  cat: Population
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "A PKK suicide bombing in Tunceli on 30 June 1996 was the first of several in 1996."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "On 30 June 1996 a PKK militant blew herself up at a military ceremony in Tunceli. Several suicide attacks followed that year."
+  ru: "PKK Harm and a security response."
+  rs: "Block only."
+  refs: [R-MARCUS]
+- id: DK-079
+  cat: Political
+  conf: High
+  scores: [5, 4, 5, 5, 4, 2]
+  disp: EDIT
+  class: edit
+  hist: "A car crash at Susurluk on 3 November 1996 killed a police chief and a wanted ultranationalist and injured a pro-government Kurdish tribal leader and MP."
+  mech: "Valid. Card text cites '07, section 10.2'."
+  strat: "Good."
+  defects: ["Stale research reference."]
+  action: "Cite rule 5.6."
+  rev:
+    s: "Reveal up to 2 Covert markers at random (5.6). Europe +1."
+  changes: "Rule reference only."
+  flavor: "In November 1996 a crash near Susurluk killed a police chief and a fugitive gunman in the same car as a village-guard leader and MP. It exposed links between state, militia and crime."
+  ru: "A contained inquiry."
+  rs: "Covert links exposed."
+  refs: [R-HRW-SUSURLUK, R-VANB99]
+- id: DK-080
+  cat: Political
+  conf: High
+  scores: [4, 4, 4, 5, 4, 2]
+  disp: EDIT
+  class: hist
+  hist: "The parliamentary Susurluk commission (chair Mehmet Elkatmış) published its report in April 1997, not May. The Prime Ministry inspection report followed in January 1998."
+  mech: "Valid. Card text cites '07, section 4.7'."
+  strat: "Good."
+  defects: ["Date error.", "Stale research reference."]
+  action: "Correct the date. Cite rule 5.5."
+  rev:
+    title: "Susurluk Commission Report (Apr 1997)"
+    s: "Reveal up to 2 Covert markers at random. Then apply Guard Abuse (5.5)."
+  changes: "Date and rule reference."
+  flavor: "In April 1997 a parliamentary commission reported on Susurluk, complaining it was denied documents. A January 1998 Prime Ministry report admitted state-linked killings."
+  ru: "Limited redress; a dissenting note reveals one marker."
+  rs: "Revelations and guard abuses."
+  refs: [R-ELKATMIS, R-HRW-SUSURLUK]
+- id: DK-081
+  cat: Political
+  conf: Medium
+  scores: [4, 4, 4, 5, 4, 3]
+  disp: EDIT
+  class: edit
+  hist: "OHAL was narrowed province by province: Mardin was downgraded in 1996 and Batman, Bingöl and Bitlis in 1997."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["Flavor should name the provinces; dates need the Resmî Gazete check."]
+  action: "Keep effects. Add specific flavor."
+  flavor: "From the mid-1990s Ankara removed provinces from emergency rule one by one, starting with Mardin in 1996 and Batman, Bingöl and Bitlis in 1997. Others stayed until 2002."
+  ru: "Province relief."
+  rs: "Emergency rule renewed elsewhere."
+  uncertain: "Exact decree dates."
+  refs: [R-OHAL]
+- id: DK-082
+  cat: Military
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Operation Hammer (May-July 1997) sent Turkish troops into northern Iraq with KDP cooperation."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In May 1997 Turkish forces launched Operation Hammer in northern Iraq, fighting alongside the KDP. The PKK shifted toward PUK-held areas."
+  ru: "Joint operation with the KDP."
+  rs: "Fighters shift to the PUK zone."
+  refs: [R-OLSON]
+- id: DK-083
+  cat: International
+  conf: High
+  scores: [5, 4, 4, 5, 3, 3]
+  disp: KEEP
+  hist: "The US designated the PKK a Foreign Terrorist Organization on 8 October 1997."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In October 1997 the United States listed the PKK as a foreign terrorist organization. Fund-raising and diplomacy abroad became harder."
+  ru: "Designation squeezes funds."
+  rs: "Networks adapt."
+  refs: [R-MARCUS]
+- id: DK-084
+  cat: International
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Turkey hosted KDP-PUK talks in Ankara from October 1996."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "From October 1996 Turkey hosted talks between the KDP and PUK, aiming to secure the border and isolate the PKK. A fragile calm followed."
+  ru: "A host moves toward Turkey."
+  rs: "Calm lets the PKK reposition."
+  refs: [R-OLSON]
+- id: DK-085
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "At HADEP's June 1996 congress the Turkish flag was lowered; party leaders were arrested and convicted."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "At HADEP's June 1996 congress a masked man lowered the Turkish flag. The party's leaders were jailed and a closure case followed."
+  ru: "Closure case filed."
+  rs: "Convictions draw protest."
+  refs: [R-WATTS]
+- id: DK-086
+  cat: Population
+  conf: High
+  scores: [5, 5, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "The ECtHR found Turkey responsible for village destruction and torture in Akdivar (1996), Aksoy (1996) and Selçuk and Asker (1998)."
+  mech: "Valid."
+  strat: "Model card."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "From 1996 the European Court of Human Rights ruled against Turkey in cases of village burning, torture and disappearance. Turkey paid damages but abuses continued."
+  ru: "Pay damages and redress."
+  rs: "Judgments cost legitimacy per State Harm."
+  refs: [R-ECHR]
+- id: DK-087
+  cat: Population
+  conf: Medium
+  scores: [4, 4, 4, 5, 4, 3]
+  disp: EDIT
+  class: edit
+  hist: "A parliamentary research commission on migration from the east and southeast reported in 1998."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["Exact report date unconfirmed."]
+  action: "Keep effects. Use 1998 as the date."
+  rev:
+    title: "Parliamentary Migration Commission (1998)"
+  changes: "Title and date."
+  flavor: "In 1998 a parliamentary commission reported on the mass migration from emptied villages. It recognized hundreds of thousands of displaced people, far below rights groups' estimates."
+  ru: "Official count and relief."
+  rs: "Displacement costs legitimacy; Western cities strain."
+  uncertain: "Report month."
+  refs: [R-TESEV, R-JONGERDEN]
+- id: DK-088
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "The PKK declared a third unilateral ceasefire on 1 September 1998."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "On 1 September 1998 the PKK declared another unilateral ceasefire. Ankara dismissed it and increased pressure on Syria."
+  ru: "Ceasefire not recognized."
+  rs: "Ceasefire declared."
+  refs: [R-MARCUS]
+- id: DK-089
+  cat: International
+  conf: High
+  scores: [5, 2, 4, 5, 3, 3]
+  disp: REDESIGN
+  class: hist
+  hist: "The Washington Agreement (17 September 1998) between the KDP and PUK included pledges to deny the PKK bases. Shaded 'PUK toward Host' runs against the text of the agreement."
+  mech: "Valid."
+  strat: "Shaded contradicts the event."
+  defects: ["Shaded side contradicts the agreement."]
+  action: "Redesign: unshaded closes PUK space; shaded shows non-enforcement."
+  rev:
+    u: "Sanctuary pledge: PUK posture one step toward Hostile. The State conducts a free Diplomacy targeting KDP or PUK with +1."
+    s: "Pledge unenforced: State Resources -2. Move up to 2 Guerrillas between the KDP Zone and PUK Zone, free, Underground."
+  changes: "Both sides rewritten to follow the agreement's PKK clause."
+  flavor: "In September 1998 the KDP and PUK signed a US-brokered peace in Washington. They pledged to deny the PKK bases, but Ankara feared the deal pointed to a Kurdish federal state."
+  ru: "The pledge closes PUK space."
+  rs: "Enforcement lags and fighters move."
+  uncertain: "The explicit deny-sanctuary wording is confirmed in the November 1998 joint declaration; the September text itself was not read."
+  refs: [R-MFA-1998, R-OLSON]
+- id: DK-090
+  cat: International
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "Under Turkish military threat, Syria made Öcalan leave on 9 October 1998."
+  mech: "Valid. Overlaps the DK-098 Pivotal (research 08 s12 test 5)."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In October 1998, facing Turkish troops on the border, Syria made Öcalan leave Damascus. He began a search for asylum in Europe."
+  ru: "Syria turns."
+  rs: "Fighters disperse from Syria."
+  refs: [R-OLSON, R-MARCUS]
+- id: DK-091
+  cat: International
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "The Adana Agreement (20 October 1998) committed Syria to end support for the PKK."
+  mech: "Valid."
+  strat: "Shaded reverses Syria to Restricted: a plausible alternative, strong."
+  defects: ["No flavor text."]
+  action: "Keep. Watch the shaded reversal in playtest."
+  flavor: "In the Adana Agreement of October 1998 Syria declared the PKK a terrorist group and promised to close its camps. The deal ended two decades of Syrian sanctuary."
+  ru: "Syria closes its camps."
+  rs: "Slow implementation."
+  refs: [R-OLSON]
+- id: DK-092
+  cat: Diaspora
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "Öcalan was arrested in Rome on 12 November 1998; Italy refused extradition and he left in January 1999."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "Öcalan was arrested in Rome in November 1998. Italy would not extradite him to a state with the death penalty, and Kurds rallied across Europe."
+  ru: "Diplomatic pressure on Europe."
+  rs: "Asylum campaign."
+  refs: [R-MARCUS]
+- id: DK-093
+  cat: PKK organization
+  conf: High
+  scores: [5, 4, 5, 5, 4, 3]
+  disp: KEEP
+  hist: "Turkish agents seized Öcalan in Nairobi on 15 February 1999."
+  mech: "Valid structural card."
+  strat: "Structural."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "On 15 February 1999 Turkish agents seized Öcalan in Nairobi and flew him to İmralı island. Protests erupted across Europe and the southeast."
+  ru: "Capture or pressure on Syria."
+  rs: "Protests."
+  refs: [R-MARCUS]
+- id: DK-094
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "HADEP won 37 municipalities, including Diyarbakır, in the 18 April 1999 local elections."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In April 1999 HADEP won Diyarbakır and dozens of other town halls. Kurdish politics gained a durable local base."
+  ru: "Elections on time."
+  rs: "Non-player Office placement."
+  refs: [R-WATTS]
+- id: DK-095
+  cat: Population
+  conf: Medium
+  scores: [4, 4, 4, 5, 4, 2]
+  disp: EDIT
+  class: edit
+  hist: "The Return to Village and Rehabilitation Project was announced in 1999. HRW (2002) judged it badly underfunded."
+  mech: "Valid. Card text cites '07, section 3.3'."
+  strat: "Good."
+  defects: ["Stale research reference."]
+  action: "Cite rule 3.6.1."
+  rev:
+    u: "Return event: the State may remove up to 2 Displacement markers for 3 Resources each (3.6.1; no Support shift; Harm stays). Legitimacy +1."
+  changes: "Rule reference only."
+  flavor: "In 1999 the government announced a project to return villagers to emptied villages. Few returned in the following years; funds and security guarantees were lacking."
+  ru: "Return removes displacement at a price."
+  rs: "Return stays small."
+  refs: [R-HRW-RETURN, R-RETURN-ICISLERI]
+- id: DK-096
+  cat: Political
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "The Repentance Law (Law 4459, August 1999) offered reduced sentences to PKK members who surrendered; uptake was small."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In August 1999 parliament passed a 'repentance' law offering lighter sentences to militants who surrendered. Few PKK fighters accepted."
+  ru: "Surrenders."
+  rs: "Few take the offer."
+  refs: [R-MARCUS]
+- id: DK-097
+  cat: PKK organization
+  conf: High
+  scores: [5, 4, 4, 5, 4, 3]
+  disp: KEEP
+  hist: "On 2 August 1999 Öcalan called from prison for a ceasefire and withdrawal; the PKK announced withdrawal from Turkey from 1 September."
+  mech: "Valid."
+  strat: "Good."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In August 1999 Öcalan called from prison for his fighters to stop and leave Turkey. Many withdrew to northern Iraq; some were killed on the way."
+  ru: "Withdrawing fighters exposed."
+  rs: "Ceasefire and withdrawal."
+  refs: [R-MARCUS]
+- id: DK-098
+  cat: International
+  conf: High
+  scores: [5, 4, 5, 5, 5, 3]
+  disp: KEEP
+  hist: "In September-October 1998 Turkish leaders threatened Syria with force unless it expelled the PKK."
+  mech: "Valid Pivotal."
+  strat: "Strong, gated."
+  defects: ["No flavor text."]
+  action: "Keep. Add flavor text."
+  flavor: "In September 1998 Turkish commanders and President Demirel warned Syria that patience had run out. Troops massed on the border until Damascus gave way."
+  ru: "Not applicable: Pivotal."
+  rs: "Not applicable: Pivotal."
+  refs: [R-OLSON]
+- id: DK-099
+  cat: Propaganda
+  conf: High
+  disp: KEEP
+  hist: "Propaganda card."
+  mech: "Valid."
+  strat: "Structural."
+  defects: []
+  action: "Keep. Optional flavor."
+  flavor: "1996-1999: Susurluk, regional isolation and the leader's capture end the decade."
+  refs: []

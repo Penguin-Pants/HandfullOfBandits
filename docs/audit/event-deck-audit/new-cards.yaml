@@ -1,0 +1,157 @@
+# Proposed new cards. IDs DK-101 and up are proposals only. priority: essential or optional.
+# prims: effect primitives the engine already has (adjustTrack, placeMarker, shiftLevel, freeAction, stepOrdinal,
+# movePieces, removePieces, placePieces, conditional, choice). "existing" means no engine change is needed.
+- id: DK-101
+  title: "Right of Individual Petition (Jan 1987)"
+  campaign: C2
+  date: "1987-01-28"
+  cat: Legal
+  priority: essential
+  replaces: DK-034 slot
+  conf: High
+  u: "Turkey courts Europe: Legitimacy +1. Europe -1."
+  s: "Petitions reach Strasbourg: Europe +1. If 2 or more State Harm markers are on the map, Legitimacy -1."
+  flavor: "In January 1987 Turkey let individuals petition the European Commission of Human Rights. A decade later Kurdish villagers used that right to win landmark cases against the state."
+  rationale: "The petition right is the legal precondition for DK-086 Strasbourg Judgments and for the European human rights pressure that the Europe track abstracts. Turkey accepted it while preparing its April 1987 EC membership application."
+  ru: "Turkey gains standing in Europe; diaspora criticism loses force for a time."
+  rs: "Lawyers start the Strasbourg route; existing State Harm becomes costly."
+  impact: "Low to moderate. Gives the State a rare Europe reduction in C2 and links State Harm to later legal costs."
+  prims: existing
+  issues: "Date confirmed (28 January 1987). The 1987 right covered the Commission; Court jurisdiction followed in 1990."
+  refs: [R-ECHR-PETITION, R-KIRWIN]
+- id: DK-102
+  title: "Euphrates Waters Halted (Jan 1990)"
+  campaign: C3
+  date: "1990-01"
+  cat: International
+  priority: essential
+  conf: Medium
+  u: "Water leverage: the State conducts a free Diplomacy targeting Syria with +1."
+  s: "Damascus retaliates: Syria posture one step toward Host. PKK Resources +1."
+  flavor: "In January 1990 Turkey stopped the Euphrates for a month to fill the Atatürk Dam. Syria protested, and Turkish officials linked water to Syria's support for the PKK."
+  rationale: "Water and the PKK were the two linked issues in Turkish-Syrian relations through the 1990s. The deck has no card on the Southeastern Anatolia Project (GAP) or the water dispute."
+  ru: "Water gives Ankara leverage over Damascus."
+  rs: "Syria answers pressure by keeping the PKK card in play."
+  impact: "Moderate. Adds a Syria posture swing in C3, where the Syria track has only DK-044."
+  prims: existing
+  issues: "The water-PKK linkage is interpretive (medium confidence). Wording must not claim an explicit trade."
+  refs: [R-NATION-WATER, R-OLSON]
+- id: DK-103
+  title: "MED-TV Begins Broadcasting (1995)"
+  campaign: C4
+  date: "1995-03"
+  cat: Diaspora
+  priority: essential
+  conf: High
+  u: "Ankara presses the regulators: Europe -1. PKK Resources -1."
+  s: "Kurdish-language television: Europe +1. Shift one City with a PKK Guerrilla and no Office one level toward Opposition."
+  flavor: "From 1995 MED-TV broadcast in Kurdish by satellite from Europe under a British licence. Turkey called it a PKK channel; the regulator revoked its licence in 1999."
+  rationale: "Media and diaspora politics are underrepresented. Satellite television reached Kurdish homes in Turkey despite the broadcast ban and was a major diaspora asset."
+  ru: "Turkish pressure on European regulators costs the channel money and reach."
+  rs: "Kurdish-language broadcasts reach city audiences."
+  impact: "Moderate. One of few shaded sides that shifts a City."
+  prims: existing
+  issues: "Avoid stating PKK ownership as fact; the link was alleged and contested."
+  refs: [R-MEDTV]
+- id: DK-104
+  title: "Commander Defects and Is Seized (Apr 1998)"
+  campaign: C5
+  date: "1998-04"
+  cat: PKK organization
+  priority: essential
+  conf: High
+  u: "Commander's testimony: the State conducts a free Sweep in up to 2 spaces, then a free Assault in one of them."
+  s: "Discipline restored: flip all Guerrillas Underground in up to 2 spaces with a PKK Base. Europe -1."
+  flavor: "Senior commander Şemdin Sakık broke with Öcalan in March 1998 and fled to the KDP. Turkish commandos seized him in northern Iraq in April; his testimony aided later operations."
+  rationale: "The deck has no card on internal PKK splits, purges or defections, which shaped the movement in the late 1990s."
+  ru: "Intelligence from the defector guides operations."
+  rs: "The leadership tightens control; the purge damages its image abroad."
+  impact: "Moderate. State tempo card with a PKK recovery option."
+  prims: existing
+  issues: "Free Sweep then Assault in one space needs the same pairing as DK-041."
+  refs: [R-SAKIK, R-MARCUS]
+- id: DK-105
+  title: "Saturday Mothers Begin Vigils (May 1995)"
+  campaign: C4
+  date: "1995-05-27"
+  cat: Population
+  priority: optional
+  conf: High
+  u: "Official silence: if no Covert marker is on the map, Legitimacy +1."
+  s: "The disappeared are named: reveal 1 Covert marker at random. Europe +1."
+  flavor: "From May 1995 relatives of people who disappeared in custody gathered every Saturday in Istanbul's Galatasaray Square. Police later broke up the vigils."
+  rationale: "Disappearances are a major documented dimension of the war and give the Covert system a civilian-led reveal."
+  ru: "Without exposed cases, the state contains the issue."
+  rs: "Families' vigils expose covert killings."
+  impact: "Low to moderate."
+  prims: existing
+  issues: "Was a reserve candidate (K-060) in research 08."
+  refs: [R-MCDOWALL]
+- id: DK-106
+  title: "Villages Emptied in Tunceli (Oct 1994)"
+  campaign: C4
+  date: "1994-10"
+  cat: Population
+  priority: optional
+  conf: High
+  u: "Block only: place a State Harm marker and a New Displacement marker in Bingöl-Tunceli. No other effect."
+  s: "Place a State Harm marker and a New Displacement marker in Bingöl-Tunceli. Place 1 Reception marker in Western Cities. Legitimacy -1."
+  flavor: "In autumn 1994 security forces burned and evacuated dozens of villages in Tunceli. Rights groups documented the operation as part of a wider policy of forced displacement."
+  rationale: "The deck has no discrete card for mass village evacuation; it relies on Village Clearance and Area Domination. A single documented case gives the harm a face. Research K-053 was absorbed into Area Domination; adopting this card needs a decision on double counting."
+  ru: "Block only."
+  rs: "Displacement, migration west and a legitimacy cost."
+  impact: "Moderate, and Legitimacy-heavy in C4 with DK-069."
+  prims: existing
+  issues: "Double counting with DK-076 Area Domination. Owner decision."
+  refs: [R-HRW94, R-JONGERDEN]
+- id: DK-107
+  title: "Kurdistan Parliament in Exile (Apr 1995)"
+  campaign: C4
+  date: "1995-04"
+  cat: Diaspora
+  priority: optional
+  conf: Medium
+  u: "Host governments object: Europe -1. Legitimacy +1."
+  s: "Exile politics: Europe +1. PKK Resources +1."
+  flavor: "In April 1995 Kurdish exiles, including former DEP deputies, convened a Kurdistan Parliament in Exile in The Hague. Turkey protested to the Dutch government."
+  rationale: "Links the party bans of C4 to diaspora politics."
+  ru: "Turkish protests limit the body's reach."
+  rs: "A political platform abroad."
+  impact: "Low."
+  prims: existing
+  issues: "Verify the date and Dutch government response."
+  refs: [R-MCDOWALL]
+- id: DK-108
+  title: "German Arms Deliveries Halted (1992)"
+  campaign: C3
+  date: "1992-03"
+  cat: International
+  priority: optional
+  conf: Medium
+  u: "Deliveries resume: State Resources +2."
+  s: "Arms halt: State Resources -2. Europe +1."
+  flavor: "In 1992 reports that German-supplied armor was used against Kurds led Bonn to halt deliveries, and the defence minister resigned. Deliveries later resumed."
+  rationale: "Shows European arms leverage, otherwise only abstracted in the Europe track."
+  ru: "Supply resumes."
+  rs: "Arms embargo costs the State."
+  impact: "Low."
+  prims: existing
+  issues: "Halt date and Newroz link not verified; Stoltenberg's 1992 resignation is."
+  refs: [R-PACKAGE]
+- id: DK-109
+  title: "Pasture Bans and Food Embargo (1993-1995)"
+  campaign: C4
+  date: "1993"
+  cat: Economic
+  priority: optional
+  conf: Medium
+  u: "Supply lines cut: PKK Resources -2."
+  s: "Herds lost, villages empty: Legitimacy -1. Place 1 Reception marker in Diyarbakır City."
+  flavor: "Security forces banned summer pastures and rationed food in many mountain districts to cut PKK supplies. Herding collapsed and more villagers left for the cities."
+  rationale: "The deck has almost no economic card. Pasture bans and food controls were a central counter-insurgency tool with large civilian costs."
+  ru: "The PKK loses supplies."
+  rs: "Livelihoods collapse and migration grows."
+  impact: "Low to moderate."
+  prims: existing
+  issues: "Needs a specific documented case for the title."
+  refs: [R-HRW94, R-JONGERDEN]
