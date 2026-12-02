@@ -86,7 +86,7 @@ export interface HelpProps {
 export function Help({ onClose, view, forms = [] }: HelpProps) {
   return (
     <section className="panel help" aria-label="Help">
-      <div className="row" style={{ justifyContent: "space-between" }}>
+      <div className="row overlay-bar" style={{ justifyContent: "space-between" }}>
         <h2>How to play</h2>
         <a href="/#rules" target="_blank" rel="noopener">Read the full rules (new tab)</a>
         <button type="button" onClick={onClose}>
