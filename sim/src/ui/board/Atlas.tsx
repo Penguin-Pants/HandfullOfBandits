@@ -11,6 +11,15 @@ export function atlasLayout(space: SpaceView): AtlasSpace | undefined {
   return ATLAS.spaces[space.id] ?? ATLAS.insets[space.id];
 }
 
+/** Map names are Turkish and upper case (DEC-91), so they take Turkish casing: Siirt shows as SİİRT, Iğdır as IĞDIR.
+ * These lines are English words or non-Turkish places and keep English casing (Iran stays IRAN, not İRAN). */
+const ENGLISH_LABELS: ReadonlySet<string> = new Set(["hinterland", "CITY", "Western", "Cities", "Europe", "Iran", "KDP Zone", "PUK Zone", "Syria-Bekaa"]);
+
+/** The language whose upper-case rules a map name line follows. */
+export function labelLang(text: string): "tr" | "en" {
+  return ENGLISH_LABELS.has(text) ? "en" : "tr";
+}
+
 /** Name line pitch in SVG units: above the 22 px Georgia line box (about 25.3), so two-line names do not touch. */
 const LABEL_LINE = 30;
 
@@ -22,7 +31,7 @@ export function AtlasInfo({ space, view, layout, highlights = [] }: {readonly sp
   const [control, political, population] = statusLayout(space);
   const alignment = level ?? (space.level === null ? null : "Neutral");
   return <g data-callout={p.callout ? "true" : undefined} data-info={space.id} pointerEvents="none" transform={blockTransform(layout)}>
-    {names.map((text,i) => <text key={text} x={p.x+p.width/2} y={p.y+20+i*LABEL_LINE} textAnchor="middle" className={text === "CITY" ? "atlas-subtitle" : "map-label atlas-label"}>{text}</text>)}
+    {names.map((text,i) => <text key={text} x={p.x+p.width/2} y={p.y+20+i*LABEL_LINE} textAnchor="middle" lang={labelLang(text)} className={text === "CITY" ? "atlas-subtitle" : "map-label atlas-label"}>{text}</text>)}
     {control !== undefined && political !== undefined && population !== undefined && <>
       <g className="atlas-counter" aria-label={faction === undefined ? "No Control" : `${faction.name} Control`}>
         <rect x={control.x+1.5} y={control.y+2} width={control.width} height={control.height} rx={3} className="counter-shadow" />
