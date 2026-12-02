@@ -253,7 +253,7 @@ function renderPane(c){
 function setSave(t){$('#save').textContent=t}
 async function write(id,o){
   if(o===null)delete ov[id];else ov[id]=o;apply();
-  if(local){try{localStorage.setItem('deckReview',JSON.stringify(ov));setSave('Saved in this browser')}catch{setSave('Not saved')}return}
+  if(local){if(o)o.ts=Date.now();try{localStorage.setItem('deckReview',JSON.stringify(ov));setSave('Saved in this browser')}catch{setSave('Not saved')}return}
   if(!db){queued.add(id);setSave('Storage starting: change held');return}setSave('Saving…');
   try{ if(o===null)await db.collection('reviews').doc(id).delete(); else await db.collection('reviews').doc(id).set({...o,ts:Date.now()});setSave('Saved')}
   catch(e){setSave(e&&e.code==='invalid_argument'?'Read-only: you cannot save here':'Save failed: '+(e&&e.code||'error'))}
@@ -289,7 +289,9 @@ $('#aReset').onclick=()=>{const c=filtered.find(x=>x.id===cur);if(!c||c.origin==
   ask('Reset '+c.id+'?','Clears your status, edits and note for this card.',()=>write(c.id,null))};
 $('#aOk').onclick=()=>setStatus('approved');$('#aNo').onclick=()=>setStatus('rejected');$('#aEd').onclick=()=>openEditor(false);
 $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);$('#addBtn').onclick=()=>openEditor(true);
-const nt={};$('#note').addEventListener('input',e=>{const id=cur,v=e.target.value;if(!id)return;clearTimeout(nt[id]);nt[id]=setTimeout(()=>{delete nt[id];if((ov[id]?.note||'')!==v)write(id,{...(ov[id]||{}),note:v})},700)});
+const nt={};function saveNote(id,v){delete nt[id];if((ov[id]?.note||'')!==v)write(id,{...(ov[id]||{}),note:v})}
+function flushNotes(){for(const[id,p]of Object.entries(nt)){clearTimeout(p.t);saveNote(id,p.v)}}
+$('#note').addEventListener('input',e=>{const id=cur,v=e.target.value;if(!id)return;if(nt[id])clearTimeout(nt[id].t);nt[id]={v,t:setTimeout(()=>saveNote(id,v),700)}});
 $('#list').addEventListener('click',e=>{const it=e.target.closest('.item');if(it){cur=it.dataset.id;renderList();renderCard()}});
 $('#list').addEventListener('keydown',e=>{if(e.key==='Enter'){const it=e.target.closest('.item');if(it){cur=it.dataset.id;renderList();renderCard()}}});
 document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{view=b.dataset.v;renderCard()});
@@ -306,7 +308,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='n'){e.preventDefault();$('#note').focus()}else if(e.key==='/'){e.preventDefault();$('#q').focus()}});
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&id!==cur){cur=id;camp='All';renderCamps();apply()}});
 /* export */
-function exportData(){const all=merged();return JSON.stringify({exported:new Date().toISOString(),
+function exportData(){flushNotes();const all=merged();return JSON.stringify({exported:new Date().toISOString(),
   cards:all.map(c=>({id:c.id,campaign:c.campaign,type:c.type,date:c.date,status:c.st,note:c.note,audit:c.disp,origin:c.origin,
    title:c.cur.title,always:c.cur.always||'',unshaded:c.cur.u||c.orig.pivotal||c.orig.propaganda||'',shaded:c.cur.s||'',flavor:c.cur.flavor||'',edited:!!c.edit}))},null,1)}
 $('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(exportData());setSave('Copied')}catch{setSave('Copy blocked')}};
@@ -325,6 +327,11 @@ function fallback(){local=true;const mem={...ov};try{ov=JSON.parse(localStorage.
   try{db=await window.claude?.use?.('db')}catch{db=null}
   if(!db){clearTimeout(to);if(!local)fallback();return}
   for(const id of [...queued]){const o=ov[id];try{if(o)await db.collection('reviews').doc(id).set({...o,ts:Date.now()});else await db.collection('reviews').doc(id).delete();queued.delete(id)}catch{}}
+  if(!local){/* browser-only reviews from an earlier visit: copy the newer ones to shared storage */
+    let saved={};try{saved=JSON.parse(localStorage.getItem('deckReview')||'{}')}catch{}
+    let ok=true;for(const[id,o]of Object.entries(saved)){if(!o)continue;try{const r=await db.collection('reviews').doc(id).get();
+      if(!r.exists||(o.ts||0)>((r.data()||{}).ts||0))await db.collection('reviews').doc(id).set({...o,ts:o.ts||Date.now()})}catch{ok=false}}
+    if(ok&&Object.keys(saved).length)try{localStorage.removeItem('deckReview')}catch{}}
   if(local){/* db arrived after the browser-only fallback: copy browser changes to shared storage, then switch */
     const pend={...ov};local=false;$('#warn').innerHTML='';setSave('Syncing browser changes…');
     try{for(const[id,o]of Object.entries(pend)){if(o)await db.collection('reviews').doc(id).set({...o,ts:Date.now()})}
