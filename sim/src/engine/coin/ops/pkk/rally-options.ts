@@ -29,10 +29,13 @@ export interface RallySpaceOptions {
   readonly extraUncertain: boolean;
 }
 
-/** Resources along the action (R21 c). `sa.counted`: the SA passes its own check and has a location, so its cost and income count. */
+/**
+ * Resources along the action (R21 c). `sa.counted`: the SA passes its own check and has a location, so
+ * its cost and income count. `sa.rolls`: the SA rolls a die, so a "before" SA leaves the board unknown (step 7).
+ */
 export interface RallyStrip {
   readonly now: number;
-  readonly sa: { readonly id: string; readonly timing: "before" | "after"; readonly cost: number; readonly counted: boolean } | null;
+  readonly sa: { readonly id: string; readonly timing: "before" | "after"; readonly cost: number; readonly counted: boolean; readonly rolls: boolean } | null;
   /** Resources on the board the Rally meets. */
   readonly afterSa: number;
   /** Every Rally location, Agitation and the Europe Ban cost included. */
@@ -198,7 +201,7 @@ export function rallyOptions(ruleset: Ruleset, original: GameState, command: Any
   return {
     spaces,
     planWide: chooseOperationHandler.check(ruleset, original, command).filter((v) => v.location === null),
-    strip: { now, sa: rawId === null ? null : { id: rawId, timing, cost: sa === null ? 0 : saCost, counted }, afterSa, rallyCost, left: afterSa - rallyCost - (afterCounted ? saCost : 0) },
+    strip: { now, sa: rawId === null ? null : { id: rawId, timing, cost: sa === null ? 0 : saCost, counted, rolls: saRolls }, afterSa, rallyCost, left: afterSa - rallyCost - (afterCounted ? saCost : 0) },
   };
 }
 
