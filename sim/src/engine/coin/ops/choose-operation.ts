@@ -259,10 +259,10 @@ function executePlan(ctx: Exec, command: AnyCommand, plan: ParsedPlan): void {
 
 /**
  * The Rally legal options probe (plan 48 Phase 2 step 5, D6 as revised): the command's violations
- * with the Resources check skipped, and, when they are none and `judgeEffect` is set, the no-effect
- * violations of a dry run from the original board.
+ * with the Resources check skipped, and, when they are none, the no-effect violations of a dry run
+ * from the original board. A probe whose dry run rolls a die is not judged, as at Commit (step 7).
  */
-export function probeViolations(ruleset: Ruleset, state: GameState, command: AnyCommand, judgeEffect: boolean): { violations: Violation[]; noEffect: Violation[] } {
+export function probeViolations(ruleset: Ruleset, state: GameState, command: AnyCommand): { violations: Violation[]; noEffect: Violation[] } {
   const { violations, plan } = parse(ruleset, state, command, undefined, true);
-  return { violations, noEffect: plan === null || !judgeEffect ? [] : noEffectViolations(ruleset, state, command, plan) };
+  return { violations, noEffect: plan === null ? [] : noEffectViolations(ruleset, state, command, plan) };
 }

@@ -31,7 +31,7 @@ export interface RallySpaceOptions {
 
 /**
  * Resources along the action (R21 c). `sa.counted`: the SA passes its own check and has a location, so
- * its cost and income count. `sa.rolls`: the SA rolls a die, so a "before" SA leaves the board unknown (step 7).
+ * its cost and income count. `sa.rolls`: a counted "before" SA rolls a die, so the board the Rally meets is unknown (step 7).
  */
 export interface RallyStrip {
   readonly now: number;
@@ -128,7 +128,8 @@ export function rallyOptions(ruleset: Ruleset, original: GameState, command: Any
   const passes = (on: GameState): boolean => sa !== null && sa.part.locations.length > 0 && sa.handler.check(ruleset, on, sa.part, draftSaOptions).length === 0;
   const beforeCounted = sa?.timing === "before" && passes(atStart);
   const met = beforeCounted ? preview(ruleset, atStart, (ctx) => { sa.handler.execute(ctx, sa.part, draftSaOptions); }) : atStart;
-  const saRolls = sa !== null && rolls(ruleset, atStart, (ctx) => { sa.handler.execute(ctx, sa.part, draftSaOptions); });
+  // Only an SA that passes its own check runs (PR 190 review): an unchecked location can stop the dry run.
+  const saRolls = beforeCounted && rolls(ruleset, atStart, (ctx) => { sa.handler.execute(ctx, sa.part, draftSaOptions); });
   // Only spaces that pass their own check run: an unknown space would stop the dry run.
   const runnable = only(draft, draft.locations.filter((l) => rallySpaceViolations(ruleset, met, draft, l).length === 0));
   const runOptions = { ...options, subActions: subs.filter((x) => runnable.locations.includes(x.space)) };
@@ -165,8 +166,9 @@ export function rallyOptions(ruleset: Ruleset, original: GameState, command: Any
       const after = sa?.timing === "after" ? cleanSa(ruleset, preview(ruleset, board, (ctx) => { rally.execute(ctx, kept, { ...options, subActions: agitate }); }), sa, saOptions(kept.locations)) : null;
       const saPart = sa === null ? null : sa.timing === "before" ? before : after;
       const plan = { ...raw, locations: [...kept.locations], perLocation: kept.perLocation, subActions: agitate.map((x): JsonObject => ({ action: x.action, space: x.space, params: x.params })), sa: saPart === null || sa === null ? null : { action: sa.handler.id, locations: [...saPart.locations], perLocation: saPart.perLocation, timing: sa.timing } };
-      // A rolling SA is not judged for no-effect at Commit (choose-operation.ts noEffectViolations), so it is not judged here (step 7).
-      const { violations, noEffect } = probeViolations(ruleset, original, { ...command, plan }, !saRolls);
+      // The probe's own dry run decides whether a roll skips the no-effect check, as at Commit (step 7):
+      // an SA the probe drops cannot roll.
+      const { violations, noEffect } = probeViolations(ruleset, original, { ...command, plan });
       const mine = violations.find((v) => v.location === target);
       if (mine !== undefined) return grey(mine.message);
       const others = new Set(violations.flatMap((v) => (v.location !== null && v.location !== target ? [v.location] : [])));
@@ -182,7 +184,7 @@ export function rallyOptions(ruleset: Ruleset, original: GameState, command: Any
     return { legal: true, reason: COMMIT_NOTE, uncertain: true };
   };
 
-  const pressured = sa !== null && saRolls && sa.timing === "before" ? sa.part.locations : [];
+  const pressured = sa !== null && saRolls ? sa.part.locations : [];
   const spaces: Record<string, RallySpaceOptions> = {};
   for (const loc of new Set(draft.locations)) {
     if (loc === EUROPE_SPACE) continue;

@@ -92,6 +92,16 @@ describe("Rally options: rolling SA (Host Pressure)", () => {
     expect(high.strip.sa).toMatchObject({ id: "pkk.host-pressure", cost: 2, rolls: true });
   });
 
+  it("Host Pressure that fails its own check is dropped, so flip is judged for no-effect (PR 190 review)", () => {
+    // The KDP box holds no PKK piece, so Host Pressure fails its check and cannot roll.
+    const empty = setPieces(setPieces(lone, "kdp-zone", "guerrilla", 0), "kdp-zone", "pkkBase", 0);
+    for (const timing of ["before", "after"] as const) {
+      const r = query(empty, rally({ sirnak: { option: "flip" } }, pressure("kdp-zone", timing)));
+      expect(flag(r, "sirnak", "flip")).toMatchObject({ legal: false, reason: expect.stringContaining("Nothing would happen in sirnak") as unknown });
+      expect(r.strip.sa).toMatchObject({ counted: false, rolls: false });
+    }
+  });
+
   it("after Rally: flip with only Underground Guerrillas is not judged (legal), as at Commit", () => {
     const r = query(lone, rally({ sirnak: { option: "flip" } }, pressure("kdp-zone", "after")));
     expect(flag(r, "sirnak", "flip")).toEqual(legal);
@@ -105,6 +115,12 @@ describe("Rally options: invalid parts are dropped from the probe (D6 as revised
     expect(Object.keys(r.spaces).sort()).toEqual(["mardin", "sirnak"]);
     expect(flag(r, "sirnak", "place")).toEqual(legal);
     expect(engine.validate(ruleset, lone, command).violations.map((v) => [v.location, v.code])).toContainEqual(["mardin", "rallyOption"]);
+  });
+
+  it("an unknown Extort space before Rally does not stop the query (PR 190 review)", () => {
+    const r = query(lone, rally({ sirnak: { option: "place" } }, extort(["nowhere"], "before")));
+    expect(flag(r, "sirnak", "place")).toEqual(legal);
+    expect(r.strip.sa).toMatchObject({ id: "pkk.extort", counted: false, rolls: false });
   });
 
   it("an unknown space with Agitation and an after SA does not stop the query", () => {
