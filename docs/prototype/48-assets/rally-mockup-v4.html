@@ -19,7 +19,7 @@ output{min-width:28px;text-align:center;font-weight:700}.hint{color:#777;font-si
 .seq{display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:12px}
 .step{border:1px solid #999;border-radius:3px;padding:2px 8px;background:#eef}.step.cur{background:#2d4a6b;color:#fff;border-color:#2d4a6b}
 </style>
-<h1>Rally form v2 (mockup, not built): legal options and SA timing</h1>
+<h1>Rally form v4 (mockup, not built): legal options by whole-action check</h1>
 
 <h2>D. Op + SA, Extort runs BEFORE Rally. Resources 0 now. Şırnak: 1 Underground Guerrilla, Pop 1, 1 Base</h2>
 <div class=grid>
@@ -30,15 +30,15 @@ output{min-width:28px;text-align:center;font-weight:700}.hint{color:#777;font-si
 <div class=row><span class=choice><span class=lab>Option</span><button aria-pressed=true>place</button><button class=off>base</button><button>flip</button></span>
 <span class=stepper><span class=lab>Guerrillas</span><button disabled>−</button><output>max (2)</output><button>+</button></span></div>
 <span class=tip>base: needs 2 Guerrillas here (has 1)</span>
-<div class=hint>flip is legal here because Extort made the Guerrilla Active.</div></div>
+<div class=hint>flip is legal: Extort and flip both apply an effect in Şırnak (no-effect rule judges activity).</div></div>
 <div class=card><h3>Same plan, Extort runs AFTER Rally <span class="tag bad">Rally not payable</span></h3>
 <div class=seq><span class="step cur">1 Rally</span>→<span class="step">2 Extort (after)</span></div>
 <div class="strip no"><b>Resources:</b> 0 now. Rally costs 1. Extort income arrives after Rally, so it cannot pay for it.</div>
 <span class=sp>Şırnak</span><span class=meta>board now: 1 Guerrilla (Underground) · Pop 1 · 1 Base · limit 2</span>
-<div class=row><span class=choice><span class=lab>Option</span><button aria-pressed=true>place</button><button class=off>base</button><button class=off>flip</button></span>
+<div class=row><span class=choice><span class=lab>Option</span><button aria-pressed=true>place</button><button class=off>base</button><button>flip</button></span>
 <span class=stepper><span class=lab>Guerrillas</span><button disabled>−</button><output>max (2)</output><button>+</button></span></div>
-<span class=tip>base: needs 2 Guerrillas here (has 1)</span><span class=tip>flip: no Active Guerrilla here</span>
-<div class=hint>Commit stays disabled: cannotPay. Switching the timing to "before" clears it.</div></div></div>
+<span class=tip>base: needs 2 Guerrillas here (has 1)</span>
+<div class=hint>flip is legal: Extort (after) applies an effect in Şırnak. Commit stays disabled: cannotPay. Switching the timing to "before" clears it.</div></div></div>
 
 <h2>E. Incomplete or invalid SA draft</h2>
 <div class=grid>
@@ -54,7 +54,15 @@ output{min-width:28px;text-align:center;font-weight:700}.hint{color:#777;font-si
 <span class=stepper><span class=lab>Guerrillas</span><button disabled>−</button><output>max (2)</output><button>+</button></span></div>
 <div class=hint>Every option is legal. The user can still switch freely.</div></div></div>
 
+<h2>G. SA before Rally rolls a die (Host Pressure)</h2>
+<div class=card><h3>Host Pressure (before) then Rally in a host box <span class="tag bad">result uncertain</span></h3>
+<div class=seq><span class="step">1 Host Pressure (before)</span>→<span class="step cur">2 Rally</span></div>
+<div class="strip no"><b>Depends on the die roll.</b> The host posture after the roll is unknown, so legal flags are not shown as exact.</div>
+<span class=sp>KDP Zone</span><span class=meta>posture changes after the roll</span>
+<div class=row><span class=choice><span class=lab>Option</span><button aria-pressed=true>place</button><button>base</button><button>flip</button></span></div>
+<div class=hint>All options stay enabled. Note: "Depends on the Host Pressure roll. Checked at Commit."</div></div>
+
 <h2>F. Tooltip reasons for greyed options (one line each)</h2>
 <div class=card>
-<span class=tip>base: needs 2 Guerrillas here</span><span class=tip>base: PKK Base stacking limit reached</span><span class=tip>base: host posture does not allow a Base here</span><span class=tip>base: no PKK Base in Available</span><span class=tip>flip: no Active Guerrilla here</span><span class=tip>place: no Guerrilla in Available</span>
+<span class=tip>base: needs 2 Guerrillas here</span><span class=tip>base: PKK Base stacking limit reached</span><span class=tip>base: host posture does not allow a Base here</span><span class=tip>base: no PKK Base in Available</span><span class=tip>place: no Guerrilla in Available</span><span class=tip>any: nothing is applied in Şırnak (whole action)</span>
 <div class=hint>Each reason comes from the server (same check as Commit), so the UI never copies a rule.</div></div>
