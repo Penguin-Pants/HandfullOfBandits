@@ -3,7 +3,7 @@
 // the Resources check skipped and the parts that are invalid for other reasons dropped. Commit stays
 // the authority: this query only greys options in the form.
 import { createExec, PreviewStop, type Exec } from "../../../core/exec.ts";
-import type { AnyCommand, GameState, JsonObject, Ruleset, Violation } from "../../../core/types.ts";
+import type { AnyCommand, GameState, JsonObject, Ruleset, SubAction, Violation } from "../../../core/types.ts";
 import { applyRestraint, type ActionUse } from "../../ceasefire.ts";
 import { BOX } from "../../sequence/ct.ts";
 import type { ActionHandler, ActionOptions, ActionPart } from "../action.ts";
@@ -12,7 +12,8 @@ import { resources } from "../common.ts";
 import { EUROPE_SPACE } from "../ids.ts";
 import { asObject, asString } from "../plan.ts";
 import { actionHandlers } from "../registry.ts";
-import { baseShort, guerrillaShort, NO_BASE_AVAILABLE, NO_GUERRILLA_AVAILABLE, rally, RALLY_OPTIONS, rallyDemand, rallyPlaceLimit, rallySpaceViolations, type RallyOption } from "./rally.ts";
+import { readAgitation } from "./agitation.ts";
+import { agitateViolations, baseShort, guerrillaShort, NO_BASE_AVAILABLE, NO_GUERRILLA_AVAILABLE, rally, RALLY_OPTIONS, rallyDemand, rallyPlaceLimit, rallyPlacement, rallySpaceViolations, type RallyOption } from "./rally.ts";
 
 /** One option of one space. `uncertain`: enabled, but only Commit can judge it. */
 export interface RallyOptionFlag {
@@ -117,6 +118,12 @@ export function rallyOptions(ruleset: Ruleset, original: GameState, command: Any
   const sa = usableSa(rawSa, box, faction);
   const options: ActionOptions = { faction, limited: box === BOX.limitedOp, free: false, constraints: {}, op: null, sa: sa?.handler.id ?? null, opLocations: [], saLocations: sa?.part.locations ?? [], subActions: subs };
   const saOptions = (opLocations: readonly string[]): ActionOptions => ({ ...options, op: rally.id, sa: null, opLocations, saLocations: [], subActions: [] });
+  // A projection runs only Agitation that passes its own check (PR 190 review): an unchecked spend
+  // loops once per Coercion or PKK Harm marker it names, so a huge count would block the server.
+  const checkedAgitation = (board: GameState, part: ActionPart, list: readonly SubAction[]): SubAction[] => {
+    const placed = rallyPlacement(ruleset, board, part, { ...options, subActions: [] });
+    return list.filter((x) => x.action === "agitate" && agitateViolations(ruleset, placed, part, { space: x.space, spend: readAgitation(x.params) }).length === 0);
+  };
   const restrained = (part: ActionPart, saPart: ActionPart | null): GameState => {
     const uses: ActionUse[] = [{ id: rally.id, part }, ...(sa === null || saPart === null ? [] : [{ id: sa.handler.id, part: saPart }])];
     return preview(ruleset, state, (ctx) => { applyRestraint(ctx, faction, uses); });
@@ -132,7 +139,7 @@ export function rallyOptions(ruleset: Ruleset, original: GameState, command: Any
   const saRolls = beforeCounted && rolls(ruleset, atStart, (ctx) => { sa.handler.execute(ctx, sa.part, draftSaOptions); });
   // Only spaces that pass their own check run: an unknown space would stop the dry run.
   const runnable = only(draft, draft.locations.filter((l) => rallySpaceViolations(ruleset, met, draft, l).length === 0));
-  const runOptions = { ...options, subActions: subs.filter((x) => runnable.locations.includes(x.space)) };
+  const runOptions = { ...options, subActions: checkedAgitation(met, runnable, subs) };
   const afterCounted = sa?.timing === "after" && passes(preview(ruleset, met, (ctx) => { rally.execute(ctx, runnable, runOptions); }));
 
   const probe = (target: string, choice: RallyOption): RallyOptionFlag => {
@@ -163,7 +170,7 @@ export function rallyOptions(ruleset: Ruleset, original: GameState, command: Any
     for (let round = 0; round <= draft.locations.length; round++) {
       const kept = part;
       const agitate = subs.filter((x) => x.action !== "agitate" || kept.locations.includes(x.space));
-      const after = sa?.timing === "after" ? cleanSa(ruleset, preview(ruleset, board, (ctx) => { rally.execute(ctx, kept, { ...options, subActions: agitate }); }), sa, saOptions(kept.locations)) : null;
+      const after = sa?.timing === "after" ? cleanSa(ruleset, preview(ruleset, board, (ctx) => { rally.execute(ctx, kept, { ...options, subActions: checkedAgitation(board, kept, agitate) }); }), sa, saOptions(kept.locations)) : null;
       const saPart = sa === null ? null : sa.timing === "before" ? before : after;
       const plan = { ...raw, locations: [...kept.locations], perLocation: kept.perLocation, subActions: agitate.map((x): JsonObject => ({ action: x.action, space: x.space, params: x.params })), sa: saPart === null || sa === null ? null : { action: sa.handler.id, locations: [...saPart.locations], perLocation: saPart.perLocation, timing: sa.timing } };
       // The probe's own dry run decides whether a roll skips the no-effect check, as at Commit (step 7):

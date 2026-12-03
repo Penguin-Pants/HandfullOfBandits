@@ -139,6 +139,19 @@ function supplyViolations(state: GameState, placing: number, basing: number): Vi
   ];
 }
 
+/**
+ * One Agitate sub-action's own checks on the board after placement (07 s1.3). `check` and the legal
+ * options query share them: a projection runs only Agitation that passes (plan 48 Phase 2, PR 190 review).
+ */
+export function agitateViolations(ruleset: Ruleset, placed: GameState, part: ActionPart, a: { readonly space: string; readonly spend: AgitationSpend | null }): Violation[] {
+  const out: Violation[] = [];
+  if (!part.locations.includes(a.space)) out.push(at(a.space, "agitateNotSelected", "Agitate must be in a Rally space.", ruleRef));
+  if (!canAgitateAfterRally(ruleset, placed, a.space)) out.push(at(a.space, "agitateWhere", "Agitate needs a PKK Base or PKK Control.", ruleRef));
+  if (a.spend === null) out.push(at(a.space, "agitateBadSpend", "Agitate spend is not well formed.", "07 s1.3"));
+  else out.push(...agitationViolations(ruleset, placed, a.space, a.spend));
+  return out;
+}
+
 /** Agitation eligibility uses the board after Rally placement (06 s4.1). */
 export function canAgitateAfterRally(ruleset: Ruleset, state: GameState, location: string): boolean {
   return canAgitate(ruleset, state, location)
@@ -172,12 +185,7 @@ export const rally: ActionHandler = {
     if (agits.length > modifierLimit(state, MOD.extraAgitate, "maxSpaces", 1) || new Set(agits.map(a => a.space)).size !== agits.length || options.subActions.length > agits.length) out.push(at(null, "rallySubAction", "Choose different Agitate spaces within the current limit.", ruleRef));
     // Agitate runs after the placements, so check it on that board (only when the spaces pass).
     const placed = agits.length > 0 && out.length === 0 ? rallyPlacement(ruleset, state, part, options) : state;
-    for (const a of agits) {
-      if (!part.locations.includes(a.space)) out.push(at(a.space, "agitateNotSelected", "Agitate must be in a Rally space.", ruleRef));
-      if (!canAgitateAfterRally(ruleset, placed, a.space)) out.push(at(a.space, "agitateWhere", "Agitate needs a PKK Base or PKK Control.", ruleRef));
-      if (a.spend === null) out.push(at(a.space, "agitateBadSpend", "Agitate spend is not well formed.", "07 s1.3"));
-      else out.push(...agitationViolations(ruleset, placed, a.space, a.spend));
-    }
+    for (const a of agits) out.push(...agitateViolations(ruleset, placed, part, a));
     return out;
   },
   cost(ruleset, state, part, options) {
