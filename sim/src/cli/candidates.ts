@@ -10,6 +10,7 @@ import type { AnyCommand, FactionId, GameState, JsonObject, JsonValue, Question,
 import type { Engine } from "../engine/index.ts";
 import { controlOf, count, isTerrain, markers, resources, terrainRate } from "../engine/coin/ops/common.ts";
 import { postureOf } from "../engine/coin/ops/common-pkk.ts";
+import { rallyAgitationPosition } from "../engine/coin/ops/choose-operation.ts";
 import { canAgitate } from "../engine/coin/ops/pkk/agitation.ts";
 import { crossBorderOrigins } from "../engine/coin/ops/sa/cross-border.ts";
 import { actionHandlers } from "../engine/coin/ops/registry.ts";
@@ -275,10 +276,12 @@ function rallyPlans(r: Ruleset, s: GameState, limited: boolean, wide: number): P
     return out;
   };
   const locs = [...domestic(r), ...HOSTS, "europe"].filter(open).sort((a, b) => Number(count(s, b, "pkkBase") > 0) - Number(count(s, a, "pkkBase") > 0));
-  const agitate = (l: string): JsonObject[] => !canAgitate(r, s, l, { rally: true }) ? [] : [1, 2].filter((n) => level(s, l) - n >= -2).map((n) => ({ action: "agitate", space: l, params: agitationSpend(s, l, n) }));
+  // Agitation meets the board after Rally placement (06 s4.1; DEC-97), as in the engine check.
+  const placed = (p: Plan): GameState => rallyAgitationPosition(r, s, opCommand("pkk", limited ? "limitedOp" : "opOnly", "pkk.rally", p))?.state ?? s;
+  const agitate = (l: string, board: GameState): JsonObject[] => !canAgitate(r, board, l, { rally: true }) ? [] : [1, 2].filter((n) => level(board, l) - n >= -2).map((n) => ({ action: "agitate", space: l, params: agitationSpend(board, l, n) }));
   const singles = locs.map((l) => {
     const list = byKindRank(atoms(l)).map((a) => plan([l], { [l]: a }));
-    for (const a of firstPerOption(atoms(l))) for (const g of agitate(l)) list.push(plan([l], { [l]: a }, [g]));
+    for (const a of firstPerOption(atoms(l))) for (const g of agitate(l, placed(plan([l], { [l]: a })))) list.push(plan([l], { [l]: a }, [g]));
     return list;
   });
   const out = interleave(singles);
@@ -289,10 +292,11 @@ function rallyPlans(r: Ruleset, s: GameState, limited: boolean, wide: number): P
       for (const set of combos(ranked.slice(0, 7), k, 5 * wide)) {
         const per = Object.fromEntries(set.map((l) => [l, atoms(l)[0] ?? {}]));
         out.push(plan(set, per));
-        const domesticSet = set.filter((l) => agitate(l).length > 0);
-        for (const l of domesticSet.slice(0, 2)) out.push(plan(set, per, agitate(l).slice(-1)));
+        const after = placed(plan(set, per));
+        const domesticSet = set.filter((l) => agitate(l, after).length > 0);
+        for (const l of domesticSet.slice(0, 2)) out.push(plan(set, per, agitate(l, after).slice(-1)));
         const extra = s.modifiers.some((m) => m.id === "extra-agitate");
-        if (extra && domesticSet.length >= 2) out.push(plan(set, per, domesticSet.slice(0, 2).flatMap((l) => agitate(l).slice(0, 1))));
+        if (extra && domesticSet.length >= 2) out.push(plan(set, per, domesticSet.slice(0, 2).flatMap((l) => agitate(l, after).slice(0, 1))));
       }
     }
   }
