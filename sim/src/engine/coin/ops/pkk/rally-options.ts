@@ -8,7 +8,7 @@ import { applyRestraint, type ActionUse } from "../../ceasefire.ts";
 import { BOX } from "../../sequence/ct.ts";
 import type { ActionHandler, ActionOptions, ActionPart } from "../action.ts";
 import { chooseOperationHandler, operationState, probeViolations, readPart, readSubActions } from "../choose-operation.ts";
-import { resources } from "../common.ts";
+import { resources, space } from "../common.ts";
 import { EUROPE_SPACE } from "../ids.ts";
 import { asObject, asString } from "../plan.ts";
 import { actionHandlers } from "../registry.ts";
@@ -124,8 +124,11 @@ export function rallyOptions(ruleset: Ruleset, original: GameState, command: Any
     const placed = rallyPlacement(ruleset, board, part, { ...options, subActions: [] });
     return list.filter((x) => x.action === "agitate" && agitateViolations(ruleset, placed, part, { space: x.space, spend: readAgitation(x.params) }).length === 0);
   };
+  // Restraint runs only over known spaces (PR 190 review): a breach places its marker in the first
+  // location, and at Commit an unknown space never gets this far.
+  const known = (part: ActionPart): ActionPart => only(part, part.locations.filter((l) => space(ruleset, l) !== undefined));
   const restrained = (part: ActionPart, saPart: ActionPart | null): GameState => {
-    const uses: ActionUse[] = [{ id: rally.id, part }, ...(sa === null || saPart === null ? [] : [{ id: sa.handler.id, part: saPart }])];
+    const uses: ActionUse[] = [{ id: rally.id, part: known(part) }, ...(sa === null || saPart === null ? [] : [{ id: sa.handler.id, part: known(saPart) }])];
     return preview(ruleset, state, (ctx) => { applyRestraint(ctx, faction, uses); });
   };
 
