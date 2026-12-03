@@ -20,6 +20,19 @@ const allLegal = (s: GameState, set: CandidateSet): void => {
 const rich = (s: GameState): GameState => setTrack(setTrack({ ...s, flags: { ...s.flags, law3175: true }, pools: { ...s.pools, guards: { available: 16, outOfPlay: 0 } } }, "resources.state", 30), "resources.pkk", 20);
 const propaganda = (s: GameState, phase: string, round = 1): GameState => ({ ...s, turn: { ...s.turn, phase: "propaganda", step: ruleset.sequence.propagandaPhases.indexOf(phase), propagandaRound: round } });
 
+describe("Rally Agitate candidates (DEC-97)", () => {
+  it("proposes Agitate in a space that gains PKK Control through Rally placement, never in an external box", () => {
+    const empty = ["guerrilla", "pkkBase", "troops", "police", "guards", "stateBase"].reduce((b, piece) => setPieces(b, "hakkari", piece, 0), turnOf("pkk"));
+    const s = withCard(empty, "DK-014");
+    const agitations = gen(s, "card", "pkk", true).candidates.flatMap((c) => {
+      const plan = c.command["plan"] as { op?: string; subActions?: { space: string }[] } | undefined;
+      return plan?.op === "pkk.rally" ? (plan.subActions ?? []).map((a) => a.space) : [];
+    });
+    expect(agitations).toContain("hakkari");
+    expect(agitations.filter((space) => ["syria-bekaa", "kdp-zone", "puk-zone"].includes(space))).toEqual([]);
+  });
+});
+
 describe("card decisions (19 s5 Initiative, Operations, Special Activities)", () => {
   it("covers every State Operation, every State Special Activity and Pass for the First Eligible", () => {
     const s = withCard(setPieces(setPieces(rich(turnOf("state")), "sirnak", "guerrilla", 2, "active"), "bingol-tunceli", "guards", 1), "DK-014");

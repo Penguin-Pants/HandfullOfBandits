@@ -40,6 +40,7 @@ describe("political spending (07 s1.3; 05 s6.6)", () => {
     expect(codes(setLevel(pkk0, "sirnak", -2), rallyAgitate("sirnak", "sirnak", { shifts: 1 }))).toContain("agitateNoRoom");
     expect(codes(pkk0, rallyAgitate("sirnak", "sirnak", { shifts: 3 }))).toContain("agitateTooManyShifts");
     expect(codes(pkk0, rallyAgitate("sirnak", "sirnak", { shifts: "one" }))).toContain("agitateBadSpend");
+    expect(codes(pkk0, rallyAgitate("sirnak", "sirnak", {}))).toContain("agitateNoEffect");
     expect(codes(propaganda(pkk0, "agitation"), choice("agitation", { spaces: { sirnak: { shifts: -1 } } }))).toContain("agitateBadSpend");
   });
 

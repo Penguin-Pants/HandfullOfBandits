@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rallyAgitationPosition } from "../choose-operation.ts";
-import { canAgitateAfterRally } from "./rally.ts";
+import { canAgitate } from "./agitation.ts";
 import { rollDie } from "../../../core/rng.ts";
 import { codes, engine, op, pieces, play, ruleset, setLevel, setMarkers, setPieces, setTrack, turnOf, withCard, withRoll } from "../../../../../test/board.ts";
 
@@ -22,7 +22,7 @@ describe("Rally (06 s4.1)", () => {
     const position = rallyAgitationPosition(ruleset, board, command);
     expect(position?.locations).toEqual(["hakkari"]);
     expect(position?.state.spaces["hakkari"]?.markers["pkkHarm"]?.["default"]).toBe(1);
-    expect(canAgitateAfterRally(ruleset, position?.state ?? board, "hakkari")).toBe(true);
+    expect(canAgitate(ruleset, position?.state ?? board, "hakkari", { rally: true })).toBe(true);
     expect(position?.state.spaces["hakkari"]?.level).toBe(board.spaces["hakkari"]?.level);
   });
 
@@ -96,6 +96,21 @@ describe("Rally (06 s4.1)", () => {
     expect(codes(start, rally("limitedOp", { "bingol-tunceli": {} }, { subActions: [{ action: "agitate", space: "bingol-tunceli", params: { shifts: 1 } }] }))).toEqual(["agitateWhere"]);
     const harmed = setMarkers(start, "sirnak", "pkkHarm", 1);
     expect(codes(harmed, rally("limitedOp", { sirnak: {} }, { subActions: [{ action: "agitate", space: "sirnak", params: { shifts: 1 } }] }))).toEqual(["agitateBlocked"]);
+  });
+
+  it("refuses Agitate in an external box, even with a Base or a removable marker (DEC-97)", () => {
+    const board = setPieces(start, "puk-zone", "pkkBase", 1);
+    const agitate = (loc: string, params: Record<string, number>): ReturnType<typeof op> =>
+      rally("limitedOp", { [loc]: { option: "place" } }, { subActions: [{ action: "agitate", space: loc, params }] });
+    for (const loc of ["syria-bekaa", "kdp-zone", "puk-zone"]) {
+      expect(codes(board, agitate(loc, { pkkHarm: 0, coercion: 0, shifts: 0 })), loc).toContain("agitateWhere");
+      expect(codes(setMarkers(board, loc, "pkkHarm", 1), agitate(loc, { pkkHarm: 1 })), loc).toContain("agitateWhere");
+    }
+  });
+
+  it("refuses an Agitate that removes nothing and shifts nothing (DEC-97)", () => {
+    const command = rally("limitedOp", { sirnak: { option: "place" } }, { subActions: [{ action: "agitate", space: "sirnak", params: {} }] });
+    expect(codes(start, command)).toEqual(["agitateNoEffect"]);
   });
 });
 

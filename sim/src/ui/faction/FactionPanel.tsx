@@ -64,7 +64,12 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
   const targetIds = plan.target === "sa" ? saForm?.locations : form?.locations;
   useEffect(() => { onTargets?.(targetIds ?? null); return () => {onTargets?.(null);}; }, [targetIds, onTargets]);
   const locations = plan.op.locations;
-  const activeSubSpaces = subSpaces.filter(s => locations.includes(s));
+  const rallyKey = JSON.stringify([box, op, plan.op, sa, saTiming, plan.sa]);
+  const rallyControls = validation?.rallyKey === rallyKey ? validation.result.rallyAgitation : undefined;
+  // DEC-97: Agitate is offered only in spaces the server marks eligible, so a stale pick drops out.
+  const agitating = sub?.id === "agitate";
+  const pickable = agitating ? locations.filter(loc => rallyControls?.[loc]?.eligible === true) : locations;
+  const activeSubSpaces = subSpaces.filter(s => pickable.includes(s));
   const subActions = sub === null ? [] : activeSubSpaces.flatMap(space => {
     const params = perLocation(sub.fields, subValues[space] ?? {}) as Record<string, number>;
     return sub.id === "agitate" && !Object.values(params).some(n => n > 0) ? [] : [{ action: sub.id, space, params }];
@@ -79,9 +84,7 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
         };
   const command = draft === null ? null : toCommand(faction, draft, actions);
   const key = JSON.stringify(command);
-  const rallyKey = JSON.stringify([box, op, plan.op, sa, saTiming, plan.sa]);
   const result = validation?.key === key ? validation.result : null;
-  const rallyControls = validation?.rallyKey === rallyKey ? validation.result.rallyAgitation : undefined;
   // Plan 48 Phase 3 step 5: Rally options belong to the full command `key` (they depend on draft
   // Agitation, which `rallyKey` leaves out). The form shows the latest result for this Op until the
   // next one arrives, so the steppers stay in place; only the fresh `result` triggers R22.
@@ -240,7 +243,9 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
           {form.subAction !== null && locations.length > 0 && (
             <div className="row" role="group" aria-label="Sub-action">
               <span className="stepper-label">{words(form.subAction.id)} in</span>
-              {locations.map((loc) => (
+              {agitating && rallyControls === undefined && <p className="hint">Agitation options appear after Rally placement is valid.</p>}
+              {agitating && rallyControls !== undefined && pickable.length === 0 && <p className="hint">No selected space can Agitate.</p>}
+              {pickable.map((loc) => (
                 <button key={loc} type="button" aria-pressed={subSpaces.includes(loc)} onClick={() => { setSubSpaces(subSpaces.includes(loc) ? subSpaces.filter(s => s !== loc) : (form.subAction?.maxSpaces ?? 1) === 1 ? [loc] : [...subSpaces, loc].slice(-(form.subAction?.maxSpaces ?? 1))); }}>
                   {view.spaces.find((s) => s.id === loc)?.name ?? words(loc)}
                 </button>
@@ -248,13 +253,9 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
               {sub?.id !== "agitate" && activeSubSpaces.map(space => <Fields key={space} at={view.spaces.find(s => s.id === space)?.name ?? words(space)} fields={sub?.fields ?? []} values={subValues[space] ?? {}} onChange={(k, v) => { setSubValues({...subValues, [space]: {...subValues[space], [k]: v}}); }} />)}
             </div>
           )}
-          {sub?.id === "agitate" && activeSubSpaces.length > 0 && (
+          {agitating && rallyControls !== undefined && activeSubSpaces.length > 0 && (
             <div className="agitation-spend">
-              {rallyControls === undefined ? (
-                <p className="hint">Agitation options appear after Rally placement is valid.</p>
-              ) : (
-                <AgitationColumns rally rows={agitationRows(view, activeSubSpaces, rallyDraft, rallyControls)} onChange={setRallySpend} />
-              )}
+              <AgitationColumns rally rows={agitationRows(view, activeSubSpaces, rallyDraft, rallyControls)} onChange={setRallySpend} />
             </div>
           )}
         </>

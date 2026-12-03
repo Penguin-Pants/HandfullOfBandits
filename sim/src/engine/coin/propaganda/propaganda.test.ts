@@ -135,6 +135,13 @@ describe("T-PROP: Civic Action and Agitation (05 s6.6)", () => {
     expect(codes(at(setPieces(s0, "mardin", "guerrilla", 2, "underground"), "agitation"), spend("mardin"))).toEqual(["agitateWhere"]);
   });
 
+  it("PKK Agitation is domestic only and must do something (DEC-97)", () => {
+    const board = setPieces(s0, "puk-zone", "pkkBase", 1);
+    const spend = (space: string): AnyCommand => choice("agitation", { spaces: { [space]: {} } });
+    for (const loc of ["syria-bekaa", "kdp-zone", "puk-zone"]) expect(codes(at(board, "agitation"), spend(loc)), loc).toContain("agitateWhere");
+    expect(codes(at(board, "agitation"), spend("sirnak"))).toEqual(["agitateNoEffect"]);
+  });
+
   it("ends the final round after Agitation: metrics row and final scoring", () => {
     // Margins -26 (PKK) and -28 (State): a difference of 2 is "narrow" (09 s4).
     const { state, entries } = play(at(s0, "agitation", 5), advance);

@@ -1,8 +1,8 @@
-import { hasModifier, modifierLimit } from "../../../core/modifiers.ts";
+import { modifierLimit } from "../../../core/modifiers.ts";
 import { MOD } from "../../modifiers.ts";
 // Rally (research 06 s4.1; DEC-96): per location, place Guerrillas up to the place limit, replace 2
 // Guerrillas with a Base, or flip all Underground. Europe as a location: Europe +1.
-// Optional Agitate in one space with a PKK Base or PKK Control (07 s1.3).
+// Optional Agitate in one domestic space with a PKK Base or PKK Control (07 s1.3; DEC-97).
 import { stackingRoom } from "../../../core/effects/common.ts";
 import { createExec, type Exec } from "../../../core/exec.ts";
 import { param } from "../../../core/params.ts";
@@ -146,16 +146,10 @@ function supplyViolations(state: GameState, placing: number, basing: number): Vi
 export function agitateViolations(ruleset: Ruleset, placed: GameState, part: ActionPart, a: { readonly space: string; readonly spend: AgitationSpend | null }): Violation[] {
   const out: Violation[] = [];
   if (!part.locations.includes(a.space)) out.push(at(a.space, "agitateNotSelected", "Agitate must be in a Rally space.", ruleRef));
-  if (!canAgitateAfterRally(ruleset, placed, a.space)) out.push(at(a.space, "agitateWhere", "Agitate needs a PKK Base or PKK Control.", ruleRef));
+  if (!canAgitate(ruleset, placed, a.space, { rally: true })) out.push(at(a.space, "agitateWhere", "Agitate needs a domestic space with a PKK Base or PKK Control.", ruleRef));
   if (a.spend === null) out.push(at(a.space, "agitateBadSpend", "Agitate spend is not well formed.", "07 s1.3"));
   else out.push(...agitationViolations(ruleset, placed, a.space, a.spend));
   return out;
-}
-
-/** Agitation eligibility uses the board after Rally placement (06 s4.1). */
-export function canAgitateAfterRally(ruleset: Ruleset, state: GameState, location: string): boolean {
-  return canAgitate(ruleset, state, location)
-    || (hasModifier(state, MOD.ernk) && isTerrain(ruleset, location, TERRAIN.city) && count(state, location, PIECE.guerrilla) > 0);
 }
 
 export function rallyPlacement(ruleset: Ruleset, state: GameState, part: ActionPart, options: ActionOptions): GameState {
