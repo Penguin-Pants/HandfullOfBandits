@@ -262,7 +262,7 @@ If a Rally plans more Guerrillas than are Available, place all that are Availabl
 
 In **Europe**, pay the Rally cost and raise Europe by one instead of placing pieces. If the Europe Ban marker is present, Europe Rally costs 2 and Europe cannot exceed 3.
 
-After Rally placement, the PKK may Agitate in one selected space with a PKK Base or PKK Control (3.6). Pay normal Agitation costs even if Rally is free. ERNK, Academy and Momentum may modify these options (5.2).
+After Rally placement, the PKK may Agitate in one selected domestic space with a PKK Base or PKK Control (3.6). Pay normal Agitation costs even if Rally is free. ERNK, Academy and Momentum may modify these options (5.2).
 
 ### 3.3.2 March
 
@@ -321,7 +321,7 @@ Underground Guerrillas cannot be removed by ordinary Assault or Cross-Border Ass
 
 Maximum two Support shifts per space per action or phase. Return is permitted at Normalizing, in C5 or by an applicable Event; it does not itself remove State Harm or grant Support. The State's **total** Propaganda Civic Action spending may not exceed half current Legitimacy, rounded down. There is no such cap on Train Civic Action.
 
-**3.6.2 Agitation.** The PKK needs a **PKK Base or PKK Control**, both during Rally and during Propaganda. ERNK gives a Rally-only City exception (5.2). Pay any combination:
+**3.6.2 Agitation.** The PKK needs a **domestic space with a PKK Base or PKK Control**, both during Rally and during Propaganda. ERNK gives a Rally-only City exception (5.2). Pay any combination:
 
 | Agitation step | Cost |
 |:---|---:|
@@ -329,7 +329,7 @@ Maximum two Support shifts per space per action or phase. Return is permitted at
 | Redress: remove one PKK Harm | 2 |
 | Shift one level toward Opposition | 1 |
 
-Maximum two Opposition shifts per space per action or phase. Remove every Coercion and PKK Harm marker that blocks the planned shifts. Agitation has no Legitimacy-based spending cap. It is limited by PKK Resources. In an external Base space it can remove qualifying markers, but cannot shift a political level because the box has none.
+Maximum two Opposition shifts per space per action or phase. Remove every Coercion and PKK Harm marker that blocks the planned shifts. Agitation has no Legitimacy-based spending cap. It is limited by PKK Resources.
 
 > **EXAMPLE:** Şırnak has a PKK Base, one Coercion and one PKK Harm. One Opposition shift costs 4 Resources: 1 to remove Coercion, 2 to redress PKK Harm and 1 to shift. The PKK may instead pay only for removals and make no shift.
 
@@ -580,7 +580,7 @@ The State may spend in any number of eligible spaces. Each requires State Contro
 
 ## 6.7 PKK Agitation and Final-Round End
 
-The PKK may spend in any number of spaces with a PKK Base or PKK Control, using 3.6.2. A Guerrilla alone without either condition is insufficient. The PKK may spend nothing.
+The PKK may spend in any number of domestic spaces with a PKK Base or PKK Control, using 3.6.2. A Guerrilla alone without either condition is insufficient. The PKK may spend nothing.
 
 **Final round:** after Agitation, reveal all face-down Covert markers, replacing each with State Harm and losing two Legitimacy each. Recompute final margins and determine the winner (7.3). Skip Redeploy and Reset.
 
