@@ -1,6 +1,6 @@
 # Upstream proposal: build-plan skills
 
-**Status** Proposed, 2026-12-03. Not applied upstream.
+**Status** Applied upstream on 2026-12-03 in Penguin-Pants/repo-template#9 (commit 911ae0f), except Change 4. The shared `writing-build-plans` skill reaches this repository through the synchronization controller, so the local copy was removed.
 
 **Target** The shared standards repository that the sync bot copies into `.agents/` (see `.agents/ownership.json`). Do not apply these changes in this repository: the sync bot overwrites managed files.
 
