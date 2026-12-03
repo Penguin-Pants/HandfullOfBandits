@@ -64,7 +64,7 @@ Use these section groups in this order. If a section has no content, write "None
 ## 5. Review and deliver
 
 1. Run the analysis `TWO-PASS REVIEW`. In pass 2, for each step ask: "Can the executor finish this step without reading an unnamed file or choosing a value?" Fix each "no".
-2. A plan to keep goes in `docs/prototype/NN-<topic>-build-plan.md` (next free `NN`). Copy the status, source, requirement IDs and acceptance IDs from the newest build plan in that folder.
+2. A plan to keep goes in `docs/prototype/NN-<topic>-build-plan.md` (next free `NN`). Reuse only the section layout of the newest build plan in that folder. Do not copy its values. Set Status to `Draft` or `Ready`, write Source for the current task and number its requirement and acceptance IDs from `R1` and `AC1`.
 3. A handoff for a fresh session goes in one fenced `markdown` block. It must stand alone: no reference to "this conversation" or to "above".
 4. End with the model and effort recommendation and one next step.
 
