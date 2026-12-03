@@ -1,6 +1,6 @@
 # 48 Rally place merge build plan
 
-**Status** Not started. Requirements R1 to R22 approved by the owner on 2026-12-03. R23 added with D4. R24 to R27 added with D5 to D8 after the plan review of 2026-12-03 (section 10). D1, D2, D4 and D5 to D8 decided on 2026-12-03 (D2 revised after PR review). Mockup v4 replaces v2 and v3. No code is written.
+**Status** In progress (Phase 0 built). Requirements R1 to R22 approved by the owner on 2026-12-03. R23 added with D4. R24 to R27 added with D5 to D8 after the plan review of 2026-12-03 (section 10). D1, D2, D4 and D5 to D8 decided on 2026-12-03 (D2 revised after PR review). Mockup v4 replaces v2 and v3.
 
 **Source** Owner request, the confirmed requirements in the planning session and the plan review in section 10. `R1` to `R27` and `AC1` to `AC13` below identify requirements and their checks.
 
@@ -335,7 +335,7 @@ Analysis review against the source (F1 to F4). Every outcome below is applied in
 
 | Phase | Status | Evidence and review |
 | --- | --- | --- |
-| 0 | Not started | |
+| 0 | Done, PR open | `DEC-95`. `inactiveLocations` in `no-effect.ts` replaces `unchangedLocations`. Rule 3.1 and the Rally line reworded, `make print` run. Tests: `no-effect.test.ts` (7 unit), `test/dec-95-activity.test.ts` (Extort then `flip`, `flip` alone refused, Strike then Europe Rally). `make check` and `make test` pass (2003 tests). No golden replay changed. Review: F2 fixed (test titles named the old state basis). F4: the section 6 test "March where nothing moves" cannot be built, because `march.ts:71` refuses an empty move list with `badMoves`. Same-space Garrison covers the case. |
 | 1 | Not started | |
 | 2 | Not started | |
 | 3 | Not started | |

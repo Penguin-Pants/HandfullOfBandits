@@ -201,7 +201,7 @@ The simulator uses a stored random seed. The same scenario, options and seed rep
 
 ## 3.1 General Procedure
 
-Choose one Operation type and its locations. Pay its cost for each selected location unless it has a total cost. A piece cannot move more than once during the same movement Operation. Operations must satisfy their conditions and use only available pieces. Each selected location must be able to change something, by the Operation or by its Special Activity in that location: for example, no Rally in Europe at its cap, no Rally flip without an Active Guerrilla, no Assault that can remove nothing and no Sweep or Garrison that moves no pieces and can activate nothing. A Special Activity has its own cost and limits (4.0).
+Choose one Operation type and its locations. Pay its cost for each selected location unless it has a total cost. A piece cannot move more than once during the same movement Operation. Operations must satisfy their conditions and use only available pieces. Each selected location must have an effect applied there, by the Operation or by its Special Activity: a piece placed, removed, moved in or out or flipped, a marker placed, removed or flipped, or a level shifted. In Europe, the Europe track must move. The effect counts even if a later step undoes it. For example, no Rally in Europe at its cap, no Rally flip without an Active Guerrilla, no Assault that can remove nothing and no Sweep or Garrison that moves no pieces and can activate nothing. Extort and then a Rally flip of the same Guerrilla is legal. A Special Activity has its own cost and limits (4.0).
 
 **Mountains:** Sweep and Garrison activate one Underground Guerrilla per two eligible State pieces, rounded down. Assault removes one PKK piece per two Troops, rounded down. KDP and PUK count as Mountains. Guards assist detection, not Assault. In Cities, Police assist Assault.
 
@@ -258,7 +258,7 @@ Choose one option in each selected space or camp:
 - At a PKK Base, place up to **Pop + PKK Bases there** Guerrillas from Available. An external box counts as Pop 1. This is a placement allowance, not a ceiling on the total Guerrillas present.
 - Flip all Guerrillas there Underground. No PKK Base is required.
 
-If a Rally plans more Guerrillas than are Available, place all that are Available. Each selected location must still receive or change something (3.1).
+If a Rally plans more Guerrillas than are Available, place all that are Available. Each selected location must still have an effect applied there (3.1).
 
 In **Europe**, pay the Rally cost and raise Europe by one instead of placing pieces. If the Europe Ban marker is present, Europe Rally costs 2 and Europe cannot exceed 3.
 
