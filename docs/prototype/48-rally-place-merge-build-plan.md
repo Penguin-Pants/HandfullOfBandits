@@ -77,8 +77,8 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 
 1. Add `DEC-96` to `docs/prototype/13-design-decisions.md`. State the new basis and why (the state comparison needed a special case for March A to B to C: `20-Nov-26-MiscFixes-Implementation-Plan.md:67,87`).
 2. Write failing tests first (section 6, Phase 0 group).
-3. In `no-effect.ts`, replace `unchangedLocations` with a check on log entries: a location is active when an `EffectApplied` entry has it as `space`, `from` or `to`, or (Europe) a track entry for the Europe track. Delete the before and after comparison and the `movePieces` special case. Keep `rolled`.
-4. Audit the effects in `sim/src/engine/core/effects/`. Most log `EffectApplied` only when something changed and `EffectSkipped` otherwise (verified for `setPieceState`, `placePieces`, `removePieces`, `movePieces`, `shiftLevel`). The track effects (`adjust-track.ts:24-27`, `set-track.ts`, `step-ordinal.ts`) log `EffectApplied` even when the value does not move. Only the Europe track matters here, so confirm Rally Europe at the cap is still refused by `rallyEuropeCap` and add a test.
+3. In `no-effect.ts`, replace `unchangedLocations` with a check on log entries: a location is active when an `EffectApplied` entry has it as `space`, or as `from` or `to` of a `movePieces` entry where `from` differs from `to` (`move-pieces.ts:27` logs a same-space move as applied), or (Europe) a track entry for the Europe track whose `before` differs from its `after`. Delete the before and after comparison. Keep `rolled`.
+4. Audit the effects in `sim/src/engine/core/effects/`. Most log `EffectApplied` only when something changed and `EffectSkipped` otherwise (verified for `setPieceState`, `placePieces`, `removePieces`, `movePieces`, `shiftLevel`). The track effects (`adjust-track.ts:24-27`, `set-track.ts`, `step-ordinal.ts`) log `EffectApplied` even when the value does not move. Only the Europe track matters here. `europeCap` is Infinity without a Ban marker (`common.ts:83`), so `rallyEuropeCap` does not refuse Rally at the normal maximum 5, and `adjustTrack` clamps but still logs `EffectApplied` (`adjust-track.ts:24`). The `before` and `after` test in step 3 covers both the Ban cap and the maximum.
 5. Make sure entries from the ceasefire restraint (`applyRestraint`, 07 s7.2) do not count as activity in the selected space. The current baseline excludes them by design (`choose-operation.ts:176-181`).
 6. Update callers: `choose-operation.ts:167,181` (`changes` in `hasReplacement`, `noEffectViolations`). Delete the old function and its tests that assert the state-comparison behavior.
 7. Run `make check` and `make test`. Check that no golden replay changes. If one does, stop and show the diff.
@@ -186,7 +186,8 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 - `place` with no Guerrilla Available (`EffectSkipped`): refused.
 - March A to B and B to C: accepted. March where nothing moves: refused (`pkk-ops.test.ts:57`).
 - Same-space Garrison: refused (`state-ops.test.ts`).
-- Rally on Europe at the cap: refused.
+- Rally on Europe at the Ban cap: refused. Rally on Europe at 5 with no Ban marker: refused (`decisions-2026-11-19.test.ts`).
+- A move whose `from` and `to` are the same space does not count as activity.
 - Ceasefire restraint entries alone do not make a space active.
 
 **Server group (Phase 2)**
@@ -225,7 +226,7 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 | AC10 | The form matches mockup v4 for cases D, E, F and G. |
 | AC11 | A press on a disabled option does nothing. The chosen option falls back to `place` when it turns illegal. |
 | AC12 | `DEC-95` exists. `rally.ts` cites it. Goldens change only with owner approval. |
-| AC13 | Extort then `flip` in one space is accepted. `flip` with nothing to flip and no other effect is refused. March A to B to C is accepted without a special case. Same-space Garrison and a no-op March stay refused. `DEC-96` exists. |
+| AC13 | Extort then `flip` in one space is accepted. `flip` with nothing to flip and no other effect is refused. March A to B to C is accepted without a special case. Same-space Garrison, a no-op March and Rally on Europe at its maximum stay refused. `DEC-96` exists. |
 
 ## 8. Risks
 
