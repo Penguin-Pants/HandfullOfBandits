@@ -148,6 +148,14 @@ describe("Rally options: invalid parts are dropped from the probe (D6 as revised
     }
   });
 
+  it("an unknown space before a restraint breach does not stop the query (PR 190 review)", () => {
+    // Reciprocal Restraint: base in a domestic space breaks it, and the marker goes to the first location.
+    const command = rally({ nowhere: { option: "place" }, sirnak: { option: "place" } });
+    const r = query(setTrack(lone, "ceasefire", "reciprocalRestraint"), command);
+    expect(flag(r, "nowhere", "place")?.legal).toBe(false);
+    expect(flag(r, "sirnak", "base")).toMatchObject({ legal: false, reason: "A Base replaces 2 Guerrillas." });
+  });
+
   it("an unknown space with Agitation and an after SA does not stop the query", () => {
     const command = rally({ nowhere: { option: "place" }, sirnak: { option: "place" } }, extort(["sirnak"], "after"), "opSa", [{ action: "agitate", space: "nowhere", params: { shifts: 1 } }]);
     const r = query(lone, command);
