@@ -77,6 +77,20 @@ describe("Rally fields", () => {
     expect([less.disabled, more.disabled]).toEqual([true, true]);
   });
 
+  it("keeps the count editable with no server limit, as in a free Event Rally (PR 191 review)", () => {
+    // DecisionView (event/decision.tsx) renders PlanForm with no Rally options.
+    render(<Form locations={["syria-bekaa"]} />);
+    const more = screen.getByRole<HTMLButtonElement>("button", { name: "More Syria-Bekaa Guerrillas" });
+    expect(output("Syria-Bekaa Guerrillas")).toBe("max");
+    fireEvent.click(more);
+    expect(output("Syria-Bekaa Guerrillas")).toBe("1");
+    fireEvent.click(more);
+    expect(output("Syria-Bekaa Guerrillas")).toBe("2");
+    fireEvent.click(screen.getByRole("button", { name: "Less Syria-Bekaa Guerrillas" }));
+    fireEvent.click(screen.getByRole("button", { name: "Less Syria-Bekaa Guerrillas" }));
+    expect(output("Syria-Bekaa Guerrillas")).toBe("max");
+  });
+
   it("hides the stepper for base and flip", () => {
     render(<Form locations={["sirnak", "mardin"]} values={{ sirnak: { option: "base" }, mardin: { option: "flip" } }} rally={options({ sirnak: space(), mardin: space() })} />);
     expect(screen.queryByRole("group", { name: "Şırnak Guerrillas" })).toBeNull();
