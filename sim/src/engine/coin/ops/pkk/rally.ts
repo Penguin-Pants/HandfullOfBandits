@@ -175,7 +175,10 @@ export const rally: ActionHandler = {
     let placing = 0;
     let basing = 0;
     for (const loc of part.locations) {
-      out.push(...rallySpaceViolations(ruleset, state, part, loc));
+      const refused = rallySpaceViolations(ruleset, state, part, loc);
+      out.push(...refused);
+      // A refused location draws nothing from Available, as in the options query (PR 190 review).
+      if (refused.length > 0) continue;
       const d = rallyDemand(ruleset, state, part, loc);
       placing += d.guerrillas;
       basing += d.bases;

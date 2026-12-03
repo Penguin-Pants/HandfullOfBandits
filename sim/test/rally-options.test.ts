@@ -138,6 +138,16 @@ describe("Rally options: invalid parts are dropped from the probe (D6 as revised
     expect(flag(r, "sirnak", "place")).toMatchObject({ legal: false, reason: "Not that many Coercion markers here." });
   });
 
+  it("a location named like an inherited object key is refused, not thrown (PR 190 review)", () => {
+    for (const id of ["constructor", "toString"]) {
+      const command = rally({ [id]: { option: "place" }, sirnak: { option: "place" } });
+      expect(engine.validate(ruleset, lone, command).violations.map((v) => [v.location, v.code])).toContainEqual([id, "rallyWhere"]);
+      const r = query(lone, command);
+      expect(flag(r, id, "place")?.legal).toBe(false);
+      expect(flag(r, "sirnak", "place")).toEqual(legal);
+    }
+  });
+
   it("an unknown space with Agitation and an after SA does not stop the query", () => {
     const command = rally({ nowhere: { option: "place" }, sirnak: { option: "place" } }, extort(["sirnak"], "after"), "opSa", [{ action: "agitate", space: "nowhere", params: { shifts: 1 } }]);
     const r = query(lone, command);
