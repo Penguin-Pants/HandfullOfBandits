@@ -165,6 +165,15 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .plan-part { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 6px; }
 .plan-loc { display: grid; gap: 4px; margin: 4px 0; }
 .plan-move { padding-left: 16px; }
+/* Rally header and option reasons (plan 48 Phase 3, mockup v4). */
+.seq { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
+.seq .step { border: 1px solid var(--line); border-radius: 3px; padding: 2px 8px; }
+.seq .step.cur { border: 2px solid var(--accent); font-weight: 700; }
+.strip { border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 3px; padding: 5px 8px; margin: 4px 0 8px; }
+.strip.no { border-left-color: var(--bad); }
+.option-notes { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px; }
+.option-note { color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 1px 6px; }
+.choice button[aria-disabled="true"] { border-style: dashed; text-decoration: line-through; }
 .map { user-select: none; -webkit-user-select: none; }
 .map.dragging, .map.dragging .map-space { cursor: crosshair; }
 .map-arrow line { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
