@@ -47,12 +47,13 @@ describe("Rally (06 s4.1)", () => {
     expect(codes(west, rally("limitedOp", { "western-cities": { option: "base" } }))).toEqual(["rallyBaseStacking"]);
   });
 
-  it("at a Base places up to Pop + Bases (external box Pop 1) and can flip Guerrillas", () => {
-    expect(pieces(play(start, rally("limitedOp", { sirnak: { option: "grow" } })).state, "sirnak", "guerrilla")).toEqual({ underground: 4, active: 0 });
-    expect(pieces(play(start, rally("limitedOp", { "kdp-zone": { option: "grow" } })).state, "kdp-zone", "guerrilla")).toEqual({ underground: 5, active: 0 });
+  it("at a Base places up to Pop + Bases (external box Pop 1) and can flip Guerrillas (DEC-96)", () => {
+    expect(pieces(play(start, rally("limitedOp", { sirnak: { option: "place" } })).state, "sirnak", "guerrilla")).toEqual({ underground: 4, active: 0 });
+    expect(pieces(play(start, rally("limitedOp", { "kdp-zone": { option: "place" } })).state, "kdp-zone", "guerrilla")).toEqual({ underground: 5, active: 0 });
     const active = setPieces(setPieces(start, "sirnak", "guerrilla", 0), "sirnak", "guerrilla", 2, "active");
     expect(pieces(play(active, rally("limitedOp", { sirnak: { option: "flip" } })).state, "sirnak", "guerrilla")).toEqual({ underground: 2, active: 0 });
-    expect(codes(start, rally("limitedOp", { hakkari: { option: "grow" } }))).toEqual(["rallyNeedsBase"]);
+    // No PKK Base: the limit is 1.
+    expect(codes(start, rally("limitedOp", { hakkari: { option: "place", count: 2 } }))).toEqual(["rallyPlaceCount"]);
   });
 
   it("flips Active Guerrillas Underground in multiple spaces without Bases", () => {

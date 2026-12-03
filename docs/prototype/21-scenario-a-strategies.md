@@ -21,7 +21,7 @@ These strategies are hypotheses about scoring routes. They are not proven strong
 
 ## Candidate generation and pruning
 
-Generator version `cand-5` (revisions: `cand-2` to `cand-5` fix PR #40 and #41 review findings; see "Generator revisions and known gaps" below). Every emitted command passed engine validation. Each family has its own cap of 14 retained candidates, so one family cannot crowd out another. Single-location plans are split by option (for example `train/base`, `rally/grow`), by multi-location plans (`/multi`), by Europe Rally and by political sub-action (`/civicAction`, `/agitate`).
+Generator version `cand-8` (revisions: `cand-2` to `cand-5` fix PR #40 and #41 review findings, `cand-8` follows the Rally option merge; see "Generator revisions and known gaps" below). Every emitted command passed engine validation. Each family has its own cap of 14 retained candidates, so one family cannot crowd out another. Single-location plans are split by option (for example `train/base`, `rally/place`), by multi-location plans (`/multi`), by Europe Rally and by political sub-action (`/civicAction`, `/agitate`).
 
 | Decision | Generated plans | Pruning |
 |---|---|---|
@@ -30,7 +30,7 @@ Generator version `cand-5` (revisions: `cand-2` to `cand-5` fix PR #40 and #41 r
 | Garrison | Activation in each space with Underground Guerrillas, with 0 or enough Police moved in | Police from spaces with 2 or more |
 | Sweep | Each target with all adjacent Troops, none, or half; 2 to 3 targets together | 4 sets per size |
 | Assault | Each target, all affordable targets, pairs | 3 pairs |
-| Rally | Per location grow (maximum), Base, place, flip; Europe; Academy extras; Agitate 1 or 2 shifts (two spaces with Extra Agitate); 2 to 4 locations, Bases first | 5 sets per size, 7 best locations |
+| Rally | Per location place (the limit: Pop + PKK Bases at a Base, otherwise 1; DEC-96), Base, flip; Europe; Academy extras; Agitate 1 or 2 shifts (two spaces with Extra Agitate); 2 to 4 locations, Bases first | 5 sets per size, 7 best locations |
 | March | Per destination all, Underground only, groups of 2, all but one; pairs of domestic destinations with disjoint origins | 8 pairs |
 | Attack, Coerce | Each space, all together, pairs | 3 pairs |
 | Special Activities | Air Mobility from the two largest Troop stacks; Cross-Border lifts of 0, 2, 3 or 6 into KDP or PUK; Diplomacy at each target; Ambush in Attack spaces; Extort in all qualifying spaces, before or after; Strike Collaborators in each Guard space or pairs; Host Pressure before or after | First 6 Operation plans per SA |
@@ -51,6 +51,7 @@ A wider generator (all bounds x4) is compared with the bounded one on three open
 | `cand-3` | A shift's frontier value includes the Harm its required redress removes; Train places 1-2 Troops or 2 Police alone when supplies are low | PR #40 review, round 2 |
 | `cand-4` | Spending: one exact search replaces the greedy fallback and the redress add-on; fixes the four gaps below | PR #40 review, rounds 3 and 4 |
 | `cand-5` | Spending: up to three tied Civic Action allocations with different exposed shifts kept per search state | PR #41 review |
+| `cand-8` | Rally `grow` is merged into `place`. One `place` atom per space, at the limit. No `place` at 1 in a Base space | DEC-96, decision D1 of `48-rally-place-merge-build-plan.md` |
 
 Gaps in `cand-3`, found in review rounds 3 and 4 and fixed in `cand-4` (each has a regression test in `sim/test/candidates.test.ts`):
 

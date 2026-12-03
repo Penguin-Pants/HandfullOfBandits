@@ -55,10 +55,21 @@ describe("card decisions (19 s5 Initiative, Operations, Special Activities)", ()
     const f = families(set);
     for (const op of ["pkk.rally", "pkk.march", "pkk.attack", "pkk.coerce"]) expect(f).toContain(`op:${op}@limitedOp`);
     for (const v of ["pkk.rally/multi", "pkk.rally/multi+agitate", "pkk.march/multi", "pkk.attack/multi"]) expect(f).toContain(`op:${v}@opOnly`);
-    for (const v of ["pkk.rally/grow+agitate", "pkk.rally/europe", "pkk.rally/base"]) expect(f).toContain(`op:${v}@limitedOp`);
+    for (const v of ["pkk.rally/agitate", "pkk.rally/europe", "pkk.rally/base"]) expect(f).toContain(`op:${v}@limitedOp`);
     for (const pair of ["pkk.attack+pkk.ambush", "pkk.rally+pkk.extort", "pkk.march+pkk.host-pressure", "pkk.rally+pkk.strike-collaborators", "pkk.coerce+pkk.extort"]) expect(f).toContain(`op:${pair}@opSa`);
     const rally = set.candidates.filter((c) => c.family.startsWith("op:pkk.rally")).map((c) => JSON.stringify(c.command));
-    for (const needle of ["\"grow\"", "\"base\"", "\"place\"", "\"agitate\"", "\"europe\""]) expect(rally.some((t) => t.includes(needle)), needle).toBe(true);
+    for (const needle of ["\"base\"", "\"place\"", "\"agitate\"", "\"europe\""]) expect(rally.some((t) => t.includes(needle)), needle).toBe(true);
+  });
+
+  it("lists one place atom per Base space, at the limit (D1 of plan 48, DEC-96)", () => {
+    const s = rich(turnOf("pkk"));
+    const set = gen(s, "card", "pkk");
+    const sirnak = set.candidates.flatMap((c) => {
+      const plan = c.command["plan"] as { op?: string; locations?: string[]; perLocation?: Record<string, { option?: string }> } | undefined;
+      return plan?.op === "pkk.rally" && plan.locations?.length === 1 && plan.locations[0] === "sirnak" ? [JSON.stringify(plan.perLocation?.["sirnak"] ?? {})] : [];
+    });
+    // Şırnak has 2 Guerrillas and a Base: one place atom (the limit) and one base atom, no grow.
+    expect([...new Set(sirnak)].sort()).toEqual([JSON.stringify({ option: "base" }), JSON.stringify({ option: "place" })]);
   });
 
   it("offers the Second Eligible only the boxes the matrix allows, including Op + SA without an SA", () => {

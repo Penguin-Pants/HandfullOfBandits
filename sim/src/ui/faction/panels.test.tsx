@@ -383,10 +383,10 @@ describe("EventPanel", () => {
 });
 
 describe("plan fields", () => {
-  it("shows the handler default for an unset Rally grow count (UC-5)", () => {
+  it("shows the handler default for an unset Rally Guerrillas count (UC-5; DEC-96)", () => {
     const view = pkkView;
     render(<PlanForm view={view} faction="pkk" op={{ id: "pkk.rally", label: "Rally", fields: rallyFields }} plan={{ ...emptyPlan, op: { locations: ["sirnak"], values: {}, moves: {} } }} dispatch={vi.fn()} />);
-    expect(screen.getByRole("group", { name: "Şırnak Grow count" }).querySelector("output")?.textContent).toBe("max");
+    expect(screen.getByRole("group", { name: "Şırnak Guerrillas" }).querySelector("output")?.textContent).toBe("max");
   });
 });
 

@@ -1,6 +1,6 @@
 # 48 Rally place merge build plan
 
-**Status** In progress (Phase 0 built). Requirements R1 to R22 approved by the owner on 2026-12-03. R23 added with D4. R24 to R27 added with D5 to D8 after the plan review of 2026-12-03 (section 10). D1, D2, D4 and D5 to D8 decided on 2026-12-03 (D2 revised after PR review). Mockup v4 replaces v2 and v3.
+**Status** In progress (Phases 0 and 1 built). Requirements R1 to R22 approved by the owner on 2026-12-03. R23 added with D4. R24 to R27 added with D5 to D8 after the plan review of 2026-12-03 (section 10). D1, D2, D4 and D5 to D8 decided on 2026-12-03 (D2 revised after PR review). Mockup v4 replaces v2 and v3.
 
 **Source** Owner request, the confirmed requirements in the planning session and the plan review in section 10. `R1` to `R27` and `AC1` to `AC13` below identify requirements and their checks.
 
@@ -336,9 +336,9 @@ Analysis review against the source (F1 to F4). Every outcome below is applied in
 | Phase | Status | Evidence and review |
 | --- | --- | --- |
 | 0 | Done, PR open | `DEC-95`. `inactiveLocations` in `no-effect.ts` replaces `unchangedLocations`. Rule 3.1 and the Rally line reworded, `make print` run. Tests: `no-effect.test.ts` (7 unit), `test/dec-95-activity.test.ts` (Extort then `flip`, `flip` alone refused, Strike then Europe Rally). `make check` and `make test` pass (2003 tests). No golden replay changed. Review: F2 fixed (test titles named the old state basis). F4: the section 6 test "March where nothing moves" cannot be built, because `march.ts:71` refuses an empty move list with `badMoves`. Same-space Garrison covers the case. |
-| 1 | Not started | |
+| 1 | Done, PR open | `DEC-96`. `rally.ts`: options `place`, `base`, `flip`; `rallyPlaceLimit` and one count code `rallyPlaceCount`; `rallyNeedsBase` and `rallyGrowCount` deleted. Callers migrated: `choose-operation.ts`, `cli/candidates.ts` (`cand-8`, one `place` atom per space, D1), `cli/strategies/index.ts`, `forms.ts` (default `place`, field "Guerrillas"). Tests: `test/dec-96-rally-place.test.ts` (9), D1 candidate test, 6 migrated tests. Count change named on purpose: DK-019 shaded free Rally in Syria now places 2 (fixture 3 to 4). Audit of the section 6 list: no other test asserts a placed count in a Base space. `full-campaign.test.ts` passes with no golden change, so the D3 gate did not trigger. Review: F2 fixed (the first D1 test also passed on the old code). F3 recorded: saved sessions that hold `grow`, or `place` in a Base space, replay differently (DEC-19 fingerprint check). |
 | 2 | Not started | |
 | 3 | Not started | |
 | 4 | Not started | |
 
-**Blockers** None before Phase 0. D3 is open until the last step of Phase 1.
+**Blockers** None. D3 closed without a rewrite: the golden replay did not change.

@@ -154,7 +154,7 @@ function hasReplacement(ruleset: Ruleset, state: GameState, plan: ParsedPlan): b
   const ids = ruleset.spaces.map((x) => x.id);
   const probes: ActionPart[] = plan.op.id === "pkk.march"
     ? ids.flatMap((to) => ids.filter((from) => from !== to).map((from) => ({ locations: [to], perLocation: { [to]: { moves: [{ from, count: 1 }] } } })))
-    : ids.flatMap((loc) => ["place", "base", "grow", "flip"].map((option) => ({ locations: [loc], perLocation: { [loc]: { option } } })));
+    : ids.flatMap((loc) => ["place", "base", "flip"].map((option) => ({ locations: [loc], perLocation: { [loc]: { option } } })));
   const budget = resources(ruleset, state, plan.options.faction);
   // A replacement is a new resume command: no Special Activity. It may Agitate in a Rally space
   // (sub-actions), so each Rally probe is also tried with one Agitation shift there.

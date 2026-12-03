@@ -18,7 +18,7 @@ import { closureViolations } from "../engine/coin/propaganda/legal-politics.ts";
 import { emergencyMoves } from "../engine/coin/propaganda/legitimacy.ts";
 import { activeFaction, BOX, legalBoxes } from "../engine/coin/sequence/ct.ts";
 
-export const GENERATOR_VERSION = "cand-7";
+export const GENERATOR_VERSION = "cand-8";
 
 export type DecisionKind = "card" | "pivotal" | "resume" | "upkeep" | "legitimacy" | "legalPoliticsState" | "legalPoliticsPkk" | "civicAction" | "agitation" | "redeployState" | "redeployPkk";
 
@@ -248,7 +248,7 @@ function assaultPlans(r: Ruleset, s: GameState, limited: boolean, wide: number):
 }
 
 /**
- * Rally: per location place / base / grow (maximum) / flip, Europe +1, Academy extras; optional
+ * Rally: per location place (the limit, DEC-96) / base / flip, Europe +1, Academy extras; optional
  * Agitate (1 or 2 shifts) in one Rally space, two with Extra Agitate. Multi-location plans use the
  * best option per location.
  */
@@ -265,9 +265,11 @@ function rallyPlans(r: Ruleset, s: GameState, limited: boolean, wide: number): P
     const out: JsonObject[] = [];
     const base = count(s, l, "pkkBase") > 0;
     const academy = l === "syria-bekaa" && s.modifiers.some((m) => m.id === "academy") ? 2 : 0; // literal-ok: Academy extra recruits (rules 5.2)
-    if (base) out.push({ option: "grow", ...(academy > 0 ? { extra: academy } : {}) });
+    // One place atom per space (D1 of plan 48): place resolves to the limit, so place at 1 is not listed.
+    const place = { option: "place", ...(base && academy > 0 ? { extra: academy } : {}) };
+    if (base) out.push(place);
     if (count(s, l, "guerrilla") >= 2 && l !== "western-cities") out.push({ option: "base" });
-    out.push({ option: "place" });
+    if (!base) out.push(place);
     if (count(s, l, "guerrilla", "active") > 0) out.push({ option: "flip" });
     return out;
   };

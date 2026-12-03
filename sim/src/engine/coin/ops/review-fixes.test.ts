@@ -24,10 +24,10 @@ describe("operation review fixes", () => {
     expect(codes(board, op("pkk", "opSa", { op: "pkk.rally", locations: ["agri-igdir"], sa }))).toContain("duplicateLocation");
   });
 
-  it("lets Rally grow place a chosen count up to Pop + Bases", () => {
-    const plan = op("pkk", "limitedOp", { op: "pkk.rally", locations: ["sirnak"], perLocation: { sirnak: { option: "grow", count: 1 } } });
+  it("lets Rally place a chosen count up to Pop + Bases (DEC-96)", () => {
+    const plan = op("pkk", "limitedOp", { op: "pkk.rally", locations: ["sirnak"], perLocation: { sirnak: { option: "place", count: 1 } } });
     expect(pieces(play(pkkTurn, plan).state, "sirnak", "guerrilla")).toEqual({ underground: 3, active: 0 });
-    expect(codes(pkkTurn, op("pkk", "limitedOp", { op: "pkk.rally", locations: ["sirnak"], perLocation: { sirnak: { option: "grow", count: 4 } } }))).toEqual(["rallyGrowCount"]);
+    expect(codes(pkkTurn, op("pkk", "limitedOp", { op: "pkk.rally", locations: ["sirnak"], perLocation: { sirnak: { option: "place", count: 4 } } }))).toEqual(["rallyPlaceCount"]);
   });
 
   it("pays an Op from income an earlier SA gave", () => {
