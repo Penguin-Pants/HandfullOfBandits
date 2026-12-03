@@ -13,12 +13,12 @@ export function space(ruleset: Ruleset, id: string): RulesetSpace | undefined {
 
 /** Pieces of a type in a space, all faces, or one face. */
 export function count(state: GameState, spaceId: SpaceId, piece: string, face: string | null = null): number {
-  const faces = state.spaces[spaceId]?.pieces[piece];
+  const faces = own(state.spaces, spaceId)?.pieces[piece];
   return face === null ? total(faces) : (faces?.[face] ?? 0);
 }
 
 export function markers(state: GameState, spaceId: SpaceId, marker: string): number {
-  return total(state.spaces[spaceId]?.markers[marker]);
+  return total(own(state.spaces, spaceId)?.markers[marker]);
 }
 
 export function controlOf(ruleset: Ruleset, state: GameState, spaceId: SpaceId): FactionId | null {
