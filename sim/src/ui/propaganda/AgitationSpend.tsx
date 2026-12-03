@@ -47,9 +47,7 @@ export function AgitationColumns({ rows, rally = false, onChange }: {
                 {space.name}
                 {eligible && !rally && <small>{space.control === "pkk" ? "PKK Control" : "PKK Base"}</small>}
               </th>
-              {!eligible ? <td colSpan={3}>{rally ? "Cannot Agitate after Rally placement." : "Needs a PKK Base or PKK Control."}
-                {rally && ACTIONS.some(({ key }) => spend[key] > 0) && <button type="button" onClick={() => { onChange(space.id, NONE); }}>Clear Agitation</button>}
-              </td> : ACTIONS.map(({ key, label }) => (
+              {!eligible ? <td colSpan={3}>Needs a domestic space with a PKK Base or PKK Control.</td> : ACTIONS.map(({ key, label }) => (
                 <td key={key}>
                   {limits[key] === 0 && spend[key] === 0 ? <small>{key === "shifts" ? (space.level === null ? "No scale" : "At limit") : "None"}</small> : (
                     <>

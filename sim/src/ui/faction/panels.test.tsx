@@ -49,6 +49,7 @@ function Faction({ api, legal: choices = legal, onCommit = vi.fn(), onDraft = vi
     <>
       <button type="button" onClick={() => { dispatch({ type: "click", id: "sirnak", add: false }); }}>map sirnak</button>
       <button type="button" onClick={() => { dispatch({ type: "click", id: "bingol-tunceli", add: false }); }}>map bingol-tunceli</button>
+      <button type="button" onClick={() => { dispatch({ type: "click", id: "kdp-zone", add: true }); }}>map kdp-zone</button>
       <button type="button" onClick={() => { dispatch({ type: "drag", from: "hakkari", to: "sirnak" }); }}>drag hakkari sirnak</button>
       <FactionPanel api={api} sessionId="S" view={pkkView} legal={choices} plan={plan} dispatch={dispatch} onCommit={onCommit} onDraft={onDraft} />
     </>
@@ -173,7 +174,7 @@ describe("FactionPanel", () => {
     click("Op + SA");
     click("Rally");
     click("map sirnak");
-    click("Şırnak");
+    fireEvent.click(await screen.findByRole("button", { name: "Şırnak" }));
     const columns = await screen.findByRole("table", { name: "Agitation actions by space" });
     expect(columns.textContent).toContain("Coercion");
     expect(screen.queryByRole("button", { name: "More Coercion removals in Şırnak" })).toBeNull();
@@ -200,6 +201,19 @@ describe("FactionPanel", () => {
     click("Strike Collaborators");
     click("Strike Collaborators spaces");
     expect(screen.getByText("No spaces yet.", { selector: "[aria-label='SA plan'] p" })).toBeTruthy();
+  });
+
+  it("offers Agitate only in spaces the server marks eligible (DEC-97)", async () => {
+    const limits = { shifts: 1, coercion: 0, pkkHarm: 0 };
+    const costs = { shifts: 1, coercion: 1, pkkHarm: 2 };
+    const rallyAgitation = { sirnak: { eligible: true, limits, costs }, "kdp-zone": { eligible: false, limits: { shifts: 0, coercion: 0, pkkHarm: 0 }, costs } };
+    render(<Faction api={mockApi({ validate: vi.fn(() => Promise.resolve({ ...ok, rallyAgitation })) })} onDraft={vi.fn()} />);
+    click("Op + SA");
+    click("Rally");
+    click("map sirnak");
+    click("map kdp-zone");
+    await screen.findByRole("button", { name: "Şırnak" });
+    expect(screen.queryByRole("button", { name: "KDP Zone" })).toBeNull();
   });
 
   it("lets the player choose the timing of an SA with no fixed order", async () => {
@@ -430,7 +444,7 @@ describe("PropagandaPanel", () => {
     const shift = screen.getByRole<HTMLButtonElement>("button", { name: "More Opposition shifts in Şırnak" });
     expect(shift.disabled).toBe(true);
     expect(screen.queryByRole("button", { name: /^More PKK Harm removals in Batman/ })).toBeNull();
-    expect(screen.getByText("Needs a PKK Base or PKK Control.")).toBeTruthy();
+    expect(screen.getByText("Needs a domestic space with a PKK Base or PKK Control.")).toBeTruthy();
     click("More Coercion removals in Şırnak");
     expect(shift.disabled).toBe(true);
     click("More PKK Harm removals in Şırnak");
