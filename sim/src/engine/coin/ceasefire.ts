@@ -12,6 +12,8 @@ import { activeFaction, BOX, legalBoxes, placeCylinder, sequenceViolations } fro
 import { availableFrom, SWITCH } from "./switches.ts";
 
 const ruleRef = "07 s7.2";
+/** The `ruleRef` of every restraint effect. The no-effect rule skips them (DEC-95). */
+export const RESTRAINT_RULE_REF = ruleRef;
 export const CEASEFIRE = "ceasefire";
 const MARKER_RB = "restraintBroken";
 const DECLARED_PKK = ["pkk.attack", "pkk.ambush", "pkk.strike-collaborators"];

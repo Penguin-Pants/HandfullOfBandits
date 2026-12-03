@@ -6,8 +6,8 @@ import { codes, op, pieces, play, ruleset, setPieces, setTrack, turnOf, withCard
 
 const garrison = (perLocation: Record<string, unknown>, box = "limitedOp"): AnyCommand => op("state", box, { op: "state.garrison", locations: ["mardin"], perLocation: { mardin: perLocation } });
 
-describe("Decision 18 (m-17): every selected location must change, by the Operation or its Special Activity there", () => {
-  // One generic check (chooseOperationHandler): a dry run of the whole command on the real board.
+describe("Decision 18 (m-17) as revised by DEC-95: every selected location must have an effect applied there, by the Operation or its Special Activity", () => {
+  // One generic check (chooseOperationHandler): a dry run of the whole command on the real board, judged by its log entries.
   const NO_EFFECT = "locationNoEffect";
 
   it("Rally in Europe at the track end (5) with no Europe Ban marker is refused", () => {
@@ -59,7 +59,7 @@ describe("Decision 18 (m-17): every selected location must change, by the Operat
     expect(codes(hidden, garrison({ moves: [] }))).toEqual([]);
   });
 
-  it("a ceasefire record marker is not a change: a useless Assault stays refused during Declared", () => {
+  it("ceasefire restraint entries are not activity: a useless Assault stays refused during Declared (DEC-95)", () => {
     const board = setTrack(setPieces(setPieces(setPieces(turnOf("state"), "hakkari", "guerrilla", 0), "hakkari", "guerrilla", 1, "active"), "hakkari", "troops", 1), "ceasefire", "declared");
     expect(codes(board, op("state", "limitedOp", { op: "state.assault", locations: ["hakkari"], perLocation: {} }))).toEqual([NO_EFFECT]);
   });
