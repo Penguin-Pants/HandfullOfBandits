@@ -11,6 +11,7 @@ import type { UiFocus } from "../annotate/types.ts";
 import { derive } from "../engine/coin/derive.ts";
 import { rallyAgitationPosition } from "../engine/coin/ops/choose-operation.ts";
 import { canAgitateAfterRally } from "../engine/coin/ops/pkk/rally.ts";
+import { rallyOptions } from "../engine/coin/ops/pkk/rally-options.ts";
 import type { CommandValidation } from "./api-types.ts";
 import { coinHandlers } from "../engine/coin/handlers.ts";
 import { activeFaction, legalBoxes, responderBoxes } from "../engine/coin/sequence/ct.ts";
@@ -443,10 +444,12 @@ export class SessionService {
   validateCommand(sessionId: string, command: AnyCommand): CommandValidation {
     const { head, ruleset } = this.session(sessionId);
     const result = this.engine.validate(ruleset, head.state, command);
+    const options = rallyOptions(ruleset, head.state, command);
+    const withOptions = options === null ? result : { ...result, rallyOptions: options };
     const position = rallyAgitationPosition(ruleset, head.state, command);
-    if (position === null) return result;
+    if (position === null) return withOptions;
     const { state, locations } = position;
-    return { ...result, rallyAgitation: Object.fromEntries(locations.map(id => [
+    return { ...withOptions, rallyAgitation: Object.fromEntries(locations.map(id => [
       id, agitationControls(ruleset, state, id, canAgitateAfterRally(ruleset, state, id)),
     ])) };
   }

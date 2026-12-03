@@ -4,4 +4,6 @@ export type { RuleLookup } from "../annotate/rule-index.ts";
 
 export type CommandValidation = import("../engine/core/types.ts").ValidationResult & {
   readonly rallyAgitation?: Readonly<Record<string, import("./view.ts").AgitationControls>>;
+  /** Rally legal options, place limits, plan-wide errors and the Resource strip (plan 48 Phase 2, R21). */
+  readonly rallyOptions?: import("../engine/coin/ops/pkk/rally-options.ts").RallyOptionsResult;
 };
