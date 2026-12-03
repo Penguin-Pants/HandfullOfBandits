@@ -1,0 +1,60 @@
+<!doctype html><meta charset=utf-8><style>
+body{font:14px system-ui,sans-serif;background:#f4f1ea;color:#222;margin:0;padding:20px;width:1100px}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:18px 0 6px;color:#555;text-transform:uppercase;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid #cfc8b8;border-radius:6px;padding:10px 12px}
+.card h3{margin:0 0 8px;font-size:13px}.tag{font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:6px}
+.bad{background:#f5c9c4;color:#7a1d12}.good{background:#c8e6c9;color:#1b5e20}
+.sp{font-weight:700}.meta{color:#777;font-size:12px;margin-left:6px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:6px}
+.choice,.stepper{display:inline-flex;align-items:center;gap:4px}.lab{color:#777}
+button{min-height:28px;padding:0 8px;border:1px solid #999;background:#f7f7f7;border-radius:3px;font:inherit}
+button[aria-pressed=true]{background:#2d4a6b;color:#fff;border-color:#2d4a6b}
+button.off{opacity:.4;border-style:dashed;text-decoration:line-through}
+.stepper button{min-width:30px;font-weight:700}.stepper button[disabled]{opacity:.4}
+output{min-width:28px;text-align:center;font-weight:700}.hint{color:#777;font-size:12px;margin-top:5px}
+.tip{display:inline-block;background:#222;color:#fff;font-size:11px;padding:2px 6px;border-radius:3px;margin:4px 4px 0 0}
+.strip{font-size:12px;border-radius:3px;padding:5px 8px;margin-bottom:8px;border:1px solid}
+.ok{background:#e8f5e9;border-color:#a5d6a7}.no{background:#fdecea;border-color:#ef9a9a}
+.seq{display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:12px}
+.step{border:1px solid #999;border-radius:3px;padding:2px 8px;background:#eef}.step.cur{background:#2d4a6b;color:#fff;border-color:#2d4a6b}
+</style>
+<h1>Rally form v2 (mockup, not built): legal options and SA timing</h1>
+
+<h2>D. Op + SA, Extort runs BEFORE Rally. Resources 0 now. Şırnak: 1 Underground Guerrilla, Pop 1, 1 Base</h2>
+<div class=grid>
+<div class=card><h3>Draft plan <span class="tag good">Rally allowed</span></h3>
+<div class=seq><span class="step">1 Extort (before)</span>→<span class="step cur">2 Rally</span></div>
+<div class="strip ok"><b>Resources:</b> 0 now → <b>1</b> after Extort → Rally costs 1 → <b>0</b> left. Legal options use the board after Extort.</div>
+<span class=sp>Şırnak</span><span class=meta>after Extort: 1 Guerrilla (Active) · Pop 1 · 1 Base · limit 2</span>
+<div class=row><span class=choice><span class=lab>Option</span><button aria-pressed=true>place</button><button class=off>base</button><button>flip</button></span>
+<span class=stepper><span class=lab>Guerrillas</span><button disabled>−</button><output>max (2)</output><button>+</button></span></div>
+<span class=tip>base: needs 2 Guerrillas here (has 1)</span>
+<div class=hint>flip is legal here because Extort made the Guerrilla Active.</div></div>
+<div class=card><h3>Same plan, Extort runs AFTER Rally <span class="tag bad">Rally not payable</span></h3>
+<div class=seq><span class="step cur">1 Rally</span>→<span class="step">2 Extort (after)</span></div>
+<div class="strip no"><b>Resources:</b> 0 now. Rally costs 1. Extort income arrives after Rally, so it cannot pay for it.</div>
+<span class=sp>Şırnak</span><span class=meta>board now: 1 Guerrilla (Underground) · Pop 1 · 1 Base · limit 2</span>
+<div class=row><span class=choice><span class=lab>Option</span><button aria-pressed=true>place</button><button class=off>base</button><button class=off>flip</button></span>
+<span class=stepper><span class=lab>Guerrillas</span><button disabled>−</button><output>max (2)</output><button>+</button></span></div>
+<span class=tip>base: needs 2 Guerrillas here (has 1)</span><span class=tip>flip: no Active Guerrilla here</span>
+<div class=hint>Commit stays disabled: cannotPay. Switching the timing to "before" clears it.</div></div></div>
+
+<h2>E. Incomplete or invalid SA draft</h2>
+<div class=grid>
+<div class=card><h3>Extort (before) chosen, no space picked yet</h3>
+<div class="strip no"><b>Resources:</b> SA plan incomplete, so no income counted. Showing legal options on the board as it stands.</div>
+<span class=sp>Şırnak</span><span class=meta>board now · limit 2</span>
+<div class=row><span class=choice><span class=lab>Option</span><button aria-pressed=true>place</button><button class=off>base</button><button class=off>flip</button></span></div>
+<div class=hint>Pick an Extort space to unlock Rally with income.</div></div>
+<div class=card><h3>Standalone Rally, 2 Guerrillas (1 Active), Base in supply</h3>
+<div class="strip ok"><b>Resources:</b> 3. Rally costs 1.</div>
+<span class=sp>Şırnak</span><span class=meta>2 Guerrillas · Pop 1 · 1 Base · limit 2</span>
+<div class=row><span class=choice><span class=lab>Option</span><button aria-pressed=true>place</button><button>base</button><button>flip</button></span>
+<span class=stepper><span class=lab>Guerrillas</span><button disabled>−</button><output>max (2)</output><button>+</button></span></div>
+<div class=hint>Every option is legal. The user can still switch freely.</div></div></div>
+
+<h2>F. Tooltip reasons for greyed options (one line each)</h2>
+<div class=card>
+<span class=tip>base: needs 2 Guerrillas here</span><span class=tip>base: PKK Base stacking limit reached</span><span class=tip>base: host posture does not allow a Base here</span><span class=tip>base: no PKK Base in Available</span><span class=tip>flip: no Active Guerrilla here</span><span class=tip>place: no Guerrilla in Available</span>
+<div class=hint>Each reason comes from the server (same check as Commit), so the UI never copies a rule.</div></div>
