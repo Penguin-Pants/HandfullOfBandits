@@ -1,8 +1,8 @@
 # 48 Rally place merge build plan
 
-**Status** Not started. Requirements R1 to R22 approved (R23 added with D4) by the owner on 2026-12-03. D1, D2 and D4 decided on 2026-12-03 (D2 revised after PR review). Mockup v4 replaces v2 and v3. No code is written.
+**Status** Not started. Requirements R1 to R22 approved by the owner on 2026-12-03. R23 added with D4. R24 to R27 added with D5 to D8 after the plan review of 2026-12-03 (section 10). D1, D2, D4 and D5 to D8 decided on 2026-12-03 (D2 revised after PR review). Mockup v4 replaces v2 and v3. No code is written.
 
-**Source** Owner request and the confirmed requirements in the planning session. `R1` to `R22` and `AC1` to `AC12` below identify requirements and their checks.
+**Source** Owner request, the confirmed requirements in the planning session and the plan review in section 10. `R1` to `R27` and `AC1` to `AC13` below identify requirements and their checks.
 
 ## 1. Outcome
 
@@ -15,14 +15,22 @@ Worked example: Şırnak has Pop 1 and 1 PKK Base. Rally with no other input pla
 - `sim/src/engine/coin/ops/pkk/rally.ts:49-51`: a missing `option` becomes `place`. `rally.ts:156`: `place` places exactly 1.
 - `rally.ts:30-43`: `growLimit` is Pop + PKK Bases (external box: `rally.externalPop`; Mountain: minus Rivals, minimum 1). `count` applies only to `grow`.
 - `rally.ts:100-118`: option checks. `rallyNeedsBase` and `rallyGrowCount` belong to `grow`.
+- `rally.ts:79-83`: Europe skips the option checks. `rally.ts:27`: Europe costs `rally.europeBanCost` (2) with the Ban marker.
+- `rally.ts:92-93`: in an external box, a closed posture (`rallyHost`) refuses every option. `rally.ts:96`: the Academy extra also depends on the posture.
 - `sim/src/server/forms.ts:48`: the Rally form. The Option select has no default. Grow count has `blank: "max"`.
 - `sim/src/ui/faction/PlanForm.tsx:9-20,26`: `Choice` has no disabled state. Pressing the pressed button clears the value.
+- `sim/src/ui/common/Stepper.tsx:22`: with a `blank` word, "+" from the blank value goes to `min`.
 - `sim/src/engine/coin/ops/choose-operation.ts:115-128`: each part is checked on the board it meets and paid from the Resources it has then. A "before" SA runs first through `simulate`.
-- `choose-operation.ts:137-146` and `sim/src/server/service.ts:442-452`: `validateCommand` already returns data from a projected board (`rallyAgitation`). It runs only when the plan is valid.
-- `sim/src/engine/coin/ops/no-effect.ts` and `choose-operation.ts:176-181`: a plan that changes a location is refused (`NO_EFFECT`, rules 3.1). The check judges the whole Op + SA, not Rally alone. A dry run that rolled a die is not judged (`no-effect.ts`, `rolled`).
-- `sim/src/engine/coin/ops/sa/extort.ts:34-39`: Extort Activates one Guerrilla and gains `extort.gain` (1) Resource per space. `rally.costPerLocation` is 1 (`parameters.yaml:52`).
-- `grow` call sites to migrate: `choose-operation.ts:157`, `cli/candidates.ts:268`, `cli/strategies/index.ts:62,69,84`, `forms.ts:48` and the tests in section 6.
-- `sim/test/golden/full-campaign-seed-7.json` holds two `pkk.rally` commands with `option: "place"` in Hakkari. They may change (see risk RK1).
+- `choose-operation.ts:137-146` and `sim/src/server/service.ts:442-452`: `validateCommand` runs for every command. It adds `rallyAgitation` from a projected board only when the Op check passes, before the cost check (`choose-operation.ts:119-122`).
+- `sim/src/ui/faction/FactionPanel.tsx:71-99`: the UI sends a validation request as soon as a box and an Op are chosen, valid plan or not. `FactionPanel.tsx:81`: `rallyKey` leaves out the Agitation sub-actions.
+- `sim/src/engine/coin/ops/no-effect.ts` and `choose-operation.ts:176-193`: a plan with a selected location that does not change is refused (`NO_EFFECT`, rules 3.1). The check judges the whole Op + SA, not Rally alone. It runs only when `parse` returns a legal plan (`choose-operation.ts:192-193`). `parse` fails on `cannotPay` (`:122,133`), an invalid "before" SA (`:128`), any invalid space and the plan-wide `rallySupply` (`rally.ts:120-121`). A dry run that rolled a die is not judged (`no-effect.ts`, `rolled`; `choose-operation.ts:179`).
+- `sim/src/engine/coin/events.ts:20,269`: free Event Operations also call `unchangedLocations`. They judge only entries after `mark` (`events.ts:249`), so the ceasefire restraint is already excluded there.
+- `sim/src/engine/coin/ceasefire.ts:65,78-79`: the restraint places its marker in the first selected location, so its `EffectApplied` entry names that space. All restraint effects use `ruleRef` "07 s7.2" (`ceasefire.ts:14`). `ceasefire.ts:56,58` already finds restraint effects by that `ruleRef`.
+- `sim/src/engine/coin/ops/sa/extort.ts:34-39`: Extort Activates one Guerrilla and gains `extort.gain` (1) Resource per space. `rally.costPerLocation` is 1 (`parameters.yaml:52`). Host Pressure costs 2 (`parameters.yaml:98`). Strike Collaborators costs 1 per space and lowers Europe by 1 (`strike-collaborators.ts:42,51`).
+- `grow` call sites to migrate: `choose-operation.ts:157`, `cli/candidates.ts:251,268`, `cli/strategies/index.ts:62,69,84`, `forms.ts:48` and the tests in section 6.
+- Sites where `place` changes meaning from 1 to the limit in a Base space: `engine/coin/stop-rules.ts:34` (the `legalOps` probe behind `scriptedPolicy`, `cli/play.ts:64`, and the golden replay), `cli/strategies/index.ts:63,84` (resume now tries place at the limit first) and `cli/candidates.ts:268-270` (the `grow` and `place` atoms become duplicates in a Base space).
+- `sim/test/golden/full-campaign-seed-7.json` holds two `pkk.rally` commands with `option: "place"` in Hakkari, at command indices 104 and 127. `scriptedPolicy` produces them (`full-campaign.test.ts:42-45`). The test compares every hash (`full-campaign.test.ts:55-58`).
+- `docs/rules/prototype-rules.md:204,261`: the printed rule says each selected location "must be able to change something" and "must still receive or change something".
 
 ## 3. Requirements
 
@@ -37,29 +45,37 @@ Worked example: Şırnak has Pop 1 and 1 PKK Base. Rally with no other input pla
 | R7 | Academy `extra` stays separate and adds to the placed count. |
 | R8 | Each space resolves its own option, count and limit. |
 | R9 | The form shows `place` pressed at start. Pressing it again leaves it pressed. |
-| R10 | The count field is "Guerrillas" with blank word `max (N)`. Its maximum is the limit. It is hidden for `base` and `flip`. |
+| R10 | The count field is "Guerrillas" with blank word `max (N)`. Its maximum is the limit. It is hidden for `base` and `flip`. A Europe row shows no Option and no count. |
 | R11 | The server supplies the per-space limit. The UI does not copy rules. |
 | R12 | The Rally summary text in `forms.ts` matches the new options. |
 | R13 | All `grow` call sites migrate in the same change. The old code is deleted. |
 | R14 | The candidate generator version is bumped. `21-scenario-a-strategies.md` is updated. |
 | R15 | New tests cover the cases in section 6. |
-| R16 | Existing tests that name `grow` migrate. |
+| R16 | Existing tests that name `grow` migrate. Existing tests that use `place` (explicit or default) in a Base space are audited. |
 | R17 | Assertions that still pass with the requirement inverted are deleted. |
-| R18 | A `DEC-95` entry records the change. `rally.ts` cites it. |
+| R18 | A `DEC-96` entry records the merge. `rally.ts` cites it. |
 | R19 | Golden replays are rewritten only after the owner approves `UPDATE_GOLDEN=1`. |
 | R20 | `make check` and `make test` pass before each commit. |
-| R21 | Legal options. (a) The server returns per-space legal options and the place limit, computed on the board the Operation meets (after ceasefire restraint and after a "before" SA). (b) Each illegal option has a one-line reason. (c) The server returns a Resource strip: now, after SA, Rally cost over all selected spaces, left. (d) An incomplete or invalid SA draft counts no income. (e) An "after" SA never funds Rally. |
-| R22 | If a state change makes the chosen option illegal, the form falls back to `place`. |
-| R23 | The no-effect rule (Decision 18, rules 3.1) judges activity: a selected location passes when an `EffectApplied` entry names it. It no longer compares the space before and after. A `DEC-96` entry records the change. |
+| R21 | Legal options. (a) The server returns per-space legal options and the place limit, computed on the board the Operation meets (after ceasefire restraint and after a "before" SA). (b) Each illegal option has a one-line reason. (c) The server returns a Resource strip: now, SA cost, after SA, Rally cost over all selected spaces (Agitation and the Europe Ban cost included), left after every cost. (d) An incomplete or invalid SA draft counts no income. (e) An "after" SA never funds Rally. (f) Plan-wide violations are returned once, apart from the per-space flags. |
+| R22 | If a state change makes the chosen option illegal, the form falls back to `place`. Only a fresh result for the current command triggers it. An `uncertain` flag never triggers it. |
+| R23 | The no-effect rule (Decision 18, rules 3.1) judges activity: a selected location passes when an `EffectApplied` entry names it. It no longer compares the space before and after. A `DEC-95` entry records the change. |
+| R24 | Free Event Operations use the same activity rule as Operations (D5). |
+| R25 | Per-space legal options come from a probe of that space alone, with its SA and its Agitation, and with the cost check skipped (D6). |
+| R26 | Any Europe track entry whose `before` differs from its `after` is activity in Europe, whatever its source (D7). |
+| R27 | The printed rule 3.1 states the activity basis (D8). |
 
 ## 4. Decisions needed from the owner
 
 | ID | Decision | Recommendation | Needed by |
 | --- | --- | --- | --- |
 | D1 | Does the AI list both `place` at max and `place` at 1 for a Base space? | **Decided 2026-12-03: max only.** | Closed |
-| D2 | How is `flip` (and every option) greyed? | **Decided 2026-12-03: whole-action dry run.** For each space and option, run the whole Op + SA on the projected board and apply the existing no-effect check (`choose-operation.ts:176-181`). Do not use an "Active only" rule. Reason: Extort after Rally can make `flip` legal on an Underground space. Extort before then `flip` can undo itself and be refused. | Closed |
+| D2 | How is `flip` (and every option) greyed? | **Decided 2026-12-03: whole-action dry run.** Run the whole Op + SA from the original board and apply the existing no-effect check (`choose-operation.ts:176-181`). D6 sets the probe. Do not use an "Active only" rule. Reason: Extort after Rally can make `flip` legal on an Underground space. Extort before then `flip` undoes itself and passes only under D4. | Closed |
 | D4 | Should the no-effect rule compare before and after state, or look for activity in the space? | **Decided 2026-12-03: activity in the space** (an `EffectApplied` entry names the location). Replaces the state comparison and the March `movePieces` special case. Phase 0. | Closed |
-| D3 | Approve `UPDATE_GOLDEN=1` if the golden replay changes. | Approve only after the diff shows Hakkari placement changes and nothing else. | Phase 1 last step |
+| D5 | Does the activity rule also cover free Event Operations (`events.ts:269`)? | **Decided 2026-12-03: yes.** | Closed |
+| D6 | When the whole plan fails (cannot pay, a bad space, a bad SA), how are per-space flags found? | **Decided 2026-12-03: probe each space alone with its SA, costs ignored.** Plan-wide errors are reported once. | Closed |
+| D7 | Does Strike Collaborators' Europe loss count as activity for a Rally in Europe? | **Decided 2026-12-03: yes.** Strike before, then Rally in Europe at 5 (5 to 4 to 5) is legal. Record it in `DEC-95`. | Closed |
+| D8 | Is rule 3.1 in the printed rules reworded to the activity basis? | **Decided 2026-12-03: yes.** Phase 0. | Closed |
+| D3 | Approve `UPDATE_GOLDEN=1` if the golden replay changes. | Approve only if: commands and hashes before index 104 are identical; the first difference is the Rally at index 104; the game still ends by final scoring in C5. A Hakkari Base at index 104 changes every later hash, so later differences are expected. | Phase 1 last step |
 
 Stop at each decision. Continue independent steps while waiting.
 
@@ -67,21 +83,22 @@ Stop at each decision. Continue independent steps while waiting.
 
 Each phase is one pull request. A phase passes `make check` and `make test` before commit. Each phase ends with the two-pass review (F1 to F4) from `.agents/shared/instructions.md`.
 
-### Phase 0. No-effect rule judges activity (R23, D4)
+### Phase 0. No-effect rule judges activity (R23 to R24, R26 to R27, D4, D5, D7, D8)
 
-**Goal** A selected space passes when an effect was applied there. Extort then `flip` is legal. A `flip` with nothing to flip is still refused.
+**Goal** A selected space passes when an effect was applied there. Extort then `flip` is legal. A `flip` with nothing to flip is still refused. Operations and free Event Operations use the same rule.
 
-**Requirements** R23, R17.
+**Requirements** R17, R23, R24, R26, R27.
 
 **Steps**
 
-1. Add `DEC-96` to `docs/prototype/13-design-decisions.md`. State the new basis and why (the state comparison needed a special case for March A to B to C: `20-Nov-26-MiscFixes-Implementation-Plan.md:67,87`).
+1. Add `DEC-95` to `docs/prototype/13-design-decisions.md`. State the new basis and why (the state comparison needed a special case for March A to B to C: `20-Nov-26-MiscFixes-Implementation-Plan.md:67,87`). State the scope (Operations and free Event Operations, D5), that flip then flip back passes (D4) and that any Europe track change counts (D7).
 2. Write failing tests first (section 6, Phase 0 group).
-3. In `no-effect.ts`, replace `unchangedLocations` with a check on log entries: a location is active when an `EffectApplied` entry has it as `space`, or as `from` or `to` of a `movePieces` entry where `from` differs from `to` (`move-pieces.ts:27` logs a same-space move as applied), or (Europe) a track entry for the Europe track whose `before` differs from its `after`. Delete the before and after comparison. Keep `rolled`.
-4. Audit the effects in `sim/src/engine/core/effects/`. Most log `EffectApplied` only when something changed and `EffectSkipped` otherwise (verified for `setPieceState`, `placePieces`, `removePieces`, `movePieces`, `shiftLevel`). The track effects (`adjust-track.ts:24-27`, `set-track.ts`, `step-ordinal.ts`) log `EffectApplied` even when the value does not move. Only the Europe track matters here. `europeCap` is Infinity without a Ban marker (`common.ts:83`), so `rallyEuropeCap` does not refuse Rally at the normal maximum 5, and `adjustTrack` clamps but still logs `EffectApplied` (`adjust-track.ts:24`). The `before` and `after` test in step 3 covers both the Ban cap and the maximum.
-5. Make sure entries from the ceasefire restraint (`applyRestraint`, 07 s7.2) do not count as activity in the selected space. The current baseline excludes them by design (`choose-operation.ts:176-181`).
-6. Update callers: `choose-operation.ts:167,181` (`changes` in `hasReplacement`, `noEffectViolations`). Delete the old function and its tests that assert the state-comparison behavior.
-7. Run `make check` and `make test`. Check that no golden replay changes. If one does, stop and show the diff.
+3. In `no-effect.ts`, replace `unchangedLocations` with one activity helper over log entries. A location is active when an `EffectApplied` entry has it as `space`, or as `from` or `to` of a `movePieces` entry where `from` differs from `to` (`move-pieces.ts:27` logs a same-space move as applied), or (Europe) a Europe track entry whose `before` differs from its `after`, from any source (D7). Read `from` and `to` only for `movePieces`: `setPieceState`, `flipMarker`, `removePieces` and `transferPool` use those keys for faces, sides and pools. Delete the before and after comparison. Keep `rolled`.
+4. Audit the effects in `sim/src/engine/core/effects/`. Most log `EffectApplied` only when something changed and `EffectSkipped` otherwise (verified for `setPieceState`, `placePieces`, `removePieces`, `movePieces`, `shiftLevel`, `placeMarker`, `removeMarker`, `flipMarker`, `transferPool`). The track effects (`adjust-track.ts:24-27`, `set-track.ts`, `step-ordinal.ts`), `setFlag` (`set-flag.ts:10`) and the `addModifier`, `discardMomentum` and `diplomacyRoll` logs (`core/modifiers.ts:12,17`, `host-actions.ts:45`) log `EffectApplied` even when nothing moves. None of them names a space, so only the Europe track matters here. `europeCap` is Infinity without a Ban marker (`common.ts:83`), so `rallyEuropeCap` does not refuse Rally at the normal maximum 5, and `adjustTrack` clamps but still logs `EffectApplied` (`adjust-track.ts:24`). The `before` and `after` test in step 3 covers the maximum. No core effect changes the board without a log entry, and `ctx.write` touches only bookkeeping fields.
+5. Exclude the ceasefire restraint from activity. Export the restraint `ruleRef` ("07 s7.2", `ceasefire.ts:14`) and skip entries with that `ruleRef`, as `ceasefire.ts:56,58` already does for effects. Reason: the restraint marker names the first selected location (`ceasefire.ts:65,78-79`), and `noEffectViolations` runs `execute` as one unit with no entry offset (`choose-operation.ts:178,230`).
+6. Update callers: `choose-operation.ts:167,181` (`changes` in `hasReplacement`, `noEffectViolations`) and `events.ts:269` (keep the `mark` slice, D5). Delete `unchangedLocations` and the tests in `no-effect.test.ts` that assert the state comparison. Keep the same-space move test, migrated to the new helper.
+7. Reword rule 3.1 in `docs/rules/prototype-rules.md:204` and the Rally line at `:261` to the activity basis: each selected location must have an effect applied there, by the Operation or its Special Activity. Keep the examples that stay true. Run `make print` (D8).
+8. Run `make check` and `make test`. Check that no golden replay changes. If one does, stop and show the diff.
 
 **Acceptance** AC13 passes.
 
@@ -95,14 +112,14 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 
 **Steps**
 
-1. Add `DEC-95` to `docs/prototype/13-design-decisions.md`. State the merge, the limit rule, the max default and the rejection of `grow`.
+1. Add `DEC-96` to `docs/prototype/13-design-decisions.md`. State the merge, the limit rule, the max default and the rejection of `grow`.
 2. Write failing tests first (section 6, engine group).
-3. In `rally.ts`, remove `grow` from `Option` and `OPTIONS`. Make `place` resolve its count: `count` or the limit. Rename the limit helper. Keep the Mountain and Rivals math. Cite `DEC-95` and `06 s4.1`.
+3. In `rally.ts`, remove `grow` from `Option` and `OPTIONS`. Make `place` resolve its count: `count` or the limit. Rename the limit helper. Keep the Mountain and Rivals math. Cite `DEC-96` and `06 s4.1`.
 4. In `rally.ts` `check`, validate `place` count with one error code. Sum the resolved count into `placing` so the supply check at `rally.ts:121` still holds. Delete `rallyNeedsBase`.
-5. Migrate callers: `choose-operation.ts:157` (probe options), `cli/candidates.ts:268` (decision D1), `cli/strategies/index.ts:62,69,84`. Bump `GENERATOR_VERSION` in `cli/candidates.ts:21`. Update `docs/prototype/21-scenario-a-strategies.md:33`.
+5. Migrate callers: `choose-operation.ts:157` (probe options), `cli/candidates.ts:251,268-270` (decision D1: one `place` atom per space, no duplicate), `cli/strategies/index.ts:62,69,84` (remove the duplicate `place` entries at `:63` and `:84`). Check `stop-rules.ts:34`: the `place` probe now places the limit, which changes `scriptedPolicy` and the golden. Bump `GENERATOR_VERSION` in `cli/candidates.ts:21`. Update `docs/prototype/21-scenario-a-strategies.md:33`.
 6. In `forms.ts:48`, change the options to `place`, `base`, `flip`. Add `default: "place"`. Rename the field to "Guerrillas" with `blank: "max"`. Rewrite the summary text.
-7. Migrate the tests in section 6. Delete inverted-pass assertions.
-8. Run `make test`. Check whether `full-campaign.test.ts` fails. If it does, show the owner the diff (decision D3). Run `UPDATE_GOLDEN=1 make test` only after approval.
+7. Migrate the tests in section 6. Audit every test that uses `place` (explicit or default) in a space with a PKK Base (section 6 list). Update each count assertion on purpose and name the change in the commit. Delete inverted-pass assertions.
+8. Run `make test`. Check whether `full-campaign.test.ts` fails. If it does, show the owner the diff against the D3 gate. Run `UPDATE_GOLDEN=1 make test` only after approval.
 
 **Acceptance** AC1 to AC6 and AC12 pass.
 
@@ -110,27 +127,30 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 
 **Note on size** Removing `grow` and migrating its callers must land together (`AGENTS.md`: replace the old pattern in one change). The pull request may pass 400 lines. Most lines are tests.
 
-### Phase 2. Server legal options (R21, R11)
+### Phase 2. Server legal options (R21, R11, R25)
 
 **Goal** The server tells the UI which options are legal for each selected space and what the Resources will be.
 
-**Requirements** R21 (a to e), R11, R5 (shared reason text).
+**Requirements** R21 (a to f), R11, R25, R5 (shared reason text).
 
 **Steps**
 
-1. D2 is decided (whole-action dry run). Phase 0 is merged, so the dry run judges activity.
+1. D2 and D6 are decided. Phase 0 is merged, so the dry run judges activity.
 2. Write failing tests first (section 6, server group).
-3. In `rally.ts`, extract one per-space function. It returns for `place`, `base` and `flip`: legal flag, reason and the place limit. `check` calls it. The new query calls it. No rule text exists in two places. The `flip` flag and the no-effect part of every flag come from step 4, not from this function.
-4. In `choose-operation.ts`, add a query beside `rallyAgitationPosition`. It builds the board the Rally meets: after ceasefire restraint, then after a valid "before" SA. It must work when the Rally part is incomplete or invalid. It must not depend on the Rally plan being valid (the existing agitation path does).
-5. For each selected space and each option, run the whole Op + SA from the original board with that option and apply the no-effect check (`noEffectViolations`, `choose-operation.ts:176-181`, which starts from the real board). Do not start from the projected board: an "before" SA such as Extort would run twice and fail its own check. Use the projected board only for Rally-specific checks (cost, Resource strip, limits). Include draft Agitation and the SA with its timing. An option that fails is greyed with the no-effect reason.
-6. Uncertain preview: if the SA before Rally rolls (Host Pressure: `host-actions.ts:65-68`; `PreviewStop` at `core/exec.ts:87,94`), the projected board lacks the posture change. Return the flags as `uncertain` for options that depend on posture (all `base` flags in host boxes, and no-effect results). The form shows them enabled with the note "Depends on the Host Pressure roll. Checked at Commit." Do not show pre-roll flags as exact. This matches the existing rule that a rolled dry run is not judged (`no-effect.ts`, `rolled`).
-7. Compute the Resource strip: Resources now, Resources on the Rally board, total Rally cost over the selected spaces (including draft Agitation), left. For an "after" SA or an invalid SA, use the board as it stands.
-8. Add the result to `CommandValidation` in `server/api-types.ts` and fill it in `service.validateCommand` (`service.ts:442`). Keep `rallyAgitation` unchanged.
-9. Confirm the UI sends a validation request as soon as a Rally space is selected, even with no valid plan. If it does not, record the finding in section 8 for Phase 3.
+3. In `rally.ts`, extract one per-space function. It returns for `place`, `base` and `flip`: legal flag, reason and the place limit. `check` calls it. The new query calls it. No rule text exists in two places. The `flip` flag and the no-effect part of every flag come from step 5, not from this function.
+4. In `choose-operation.ts`, add a query beside `rallyAgitationPosition`. It builds the board the Rally meets: after ceasefire restraint, then after a "before" SA that passes its own check. If the SA fails its check, use the board after restraint and count no SA income. The query must work when the Rally part, the cost or the SA is invalid. It must not depend on `parse` returning a plan.
+5. Per-space probe (D6). For each selected space and each option, build a probe command: Rally in that space only, with that option and its count, the full SA part and timing, and the Agitation sub-action for that space only. Drop the SA from the probe when it fails its own check. Parse the probe with the cost check skipped: add a `parse` flag that skips the `cannotPay` check (`choose-operation.ts:120-123`). Do not use `free`, because `free` changes Rally execution. Run the no-effect check on the probe from the original board (`noEffectViolations`, `choose-operation.ts:176-181`). Do not start from the projected board: a "before" SA such as Extort would run twice. Grey an option with the reason of the first location-scoped violation of its probe, or the no-effect reason. Use the projected board only for the limit and the Resource strip.
+6. Plan-wide violations (R21 f). Validate the real command as today. Return the violations that have no location (`cannotPay`, `rallySupply`, `rallySubAction`, sequence and SA codes) once, apart from the flags. Reason: a one-space probe cannot see cross-space supply (a `base` in one space frees Guerrillas for another, `rally.ts:121`).
+7. Rolling SA (Host Pressure: `host-actions.ts:65-68`; `PreviewStop` at `core/exec.ts:87,94`).
+   - Before Rally: the projected board lacks the posture change. Return every option and the Academy extra in the Host Pressure target box as `uncertain` (`rally.ts:92-93,96`). Other spaces keep exact check flags. The form shows `uncertain` options enabled with the note "Depends on the Host Pressure roll. Checked at Commit."
+   - Before or after Rally: a dry run that rolls is not judged at Commit (`choose-operation.ts:179`), so report the no-effect part as "not judged" (legal, no note). Skip the no-effect probe in that case.
+8. Compute the Resource strip: Resources now, SA cost, Resources on the Rally board, Rally cost from `rally.cost` (Agitation and the Europe Ban cost included), left after every cost, an "after" SA included. An "after" SA adds no income before Rally. For an invalid SA, use the board as it stands.
+9. Europe: return no option flags and no limit for Europe. Return its cost in the strip.
+10. Add the result to `CommandValidation` in `server/api-types.ts` and fill it in `service.validateCommand` (`service.ts:442`). Keep `rallyAgitation` unchanged.
 
 **Acceptance** AC7 to AC9 pass.
 
-**Dependencies** Phase 1 merged. D4.
+**Dependencies** Phase 1 merged. Phase 0 merged.
 
 ### Phase 3. UI: greyed options, count field, Resource strip (R9, R10, R21, R22)
 
@@ -142,10 +162,10 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 
 1. Write failing component tests first (section 6, UI group).
 2. `PlanForm.tsx`: `Choice` accepts a disabled set with a reason per option. Disabled buttons use `aria-disabled` and a tooltip. Use the `OpTip` pattern from `FactionPanel.tsx:38` so a disabled button still shows its reason.
-3. `Choice` for Rally: a press on the pressed option does nothing (no clearing). `place` is pressed when unset.
-4. `Fields`: pass the per-space limit from the server. Show the "Guerrillas" stepper with `max` set to the limit and blank word `max (N)`. Hide it for `base` and `flip`.
-5. `FactionPanel.tsx`: read the new validation field (key must include the SA, its timing and its plan, as `rallyKey` does at line 82). Render the sequence chips and the Resource strip above the space rows.
-6. R22: when the chosen option becomes illegal, set it to `place` in the draft.
+3. `Choice` for Rally: a press on the pressed option does nothing (no clearing). `place` is pressed when unset. Other `Choice` users (Face, Train Option) keep their clearing behavior.
+4. `Fields`: pass the per-space limit from the server. Show the "Guerrillas" stepper with `min` 1, `max` set to the limit and blank word `max (N)`. Disable "+" while the value is blank, because blank is already the limit (`Stepper.tsx:22`). Hide the stepper for `base` and `flip`. Show no Option and no stepper for Europe.
+5. `FactionPanel.tsx`: read the new validation field keyed on the full command `key`, not `rallyKey`. Reason: the flags and the strip depend on draft Agitation, which `rallyKey` leaves out (`FactionPanel.tsx:81`). Render the sequence chips, the plan-wide errors and the Resource strip above the space rows.
+6. R22: when a fresh result (its key equals the current command key) marks the chosen option illegal, set it to `place` in the draft. Never act on `uncertain`. Never act when the chosen option is already `place`, so the fallback cannot loop.
 7. Run `make e2e` and `make ux`. Check the Extort before and after cases in a browser.
 
 **Acceptance** AC10 and AC11 pass.
@@ -159,7 +179,7 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 **Steps**
 
 1. Update `11-build-plan.md` section 0 with a one-line pointer to this plan. Do not edit the historical task text at line 381.
-2. Confirm no `grow` remains: `grep -rn "grow" sim/src sim/test docs/prototype` shows only unrelated English use.
+2. Confirm no `grow` remains: `grep -rnw "grow" sim/src sim/test docs/prototype` shows only unrelated English use, `DEC-96`, this plan and `11-build-plan.md:381`.
 3. Run `make check`, `make test`, `make e2e` and `make ux`. Report each skipped check and its reason.
 4. Final two-pass review. Record F1 to F4 outcomes in the Implementation progress table.
 
@@ -177,38 +197,50 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 - Available smaller than the limit: legal, places what is Available (keep `decisions.test.ts:157-161`, migrated).
 - Academy `extra` adds to the placed count.
 - Two spaces in one Rally resolve independently.
-- Migrate: `pkk-ops.test.ts:51-55`, `review-fixes.test.ts:28-30`, `modifier-hooks.test.ts:30-34`, `decisions.test.ts:159`, `test/candidates.test.ts:58-61`, `ui/faction/panels.test.tsx:389`.
+- Candidate generator: one `place` atom per Base space, no duplicate.
+- Migrate: `pkk-ops.test.ts:51-55`, `review-fixes.test.ts:28-30`, `modifier-hooks.test.ts:30-34`, `decisions.test.ts:159`, `test/candidates.test.ts:58-61`, `ui/faction/panels.test.tsx:386-389`.
+- Audit (`place`, explicit or default, in a Base space; full-campaign setup has Bases in Şırnak, KDP Zone and Syria): `host-actions.test.ts:12,171`, `modifier-hooks.test.ts:21`, `c5-cards.test.ts:356`, `rejection-codes.test.ts:115,122`, `ceasefire.test.ts:71`, `test/candidates.test.ts:152`, `sa.test.ts:79,94` and any test that a `grep "pkk.rally"` finds with these spaces.
 
 **No-effect group (Phase 0)**
 
 - Extort before, then `flip` on the same Guerrilla: accepted.
-- `flip` with only Underground Guerrillas and no SA: refused.
-- `place` with no Guerrilla Available (`EffectSkipped`): refused.
+- `flip` with only Underground Guerrillas and no SA: refused with `locationNoEffect`.
+- `place` in three spaces with 2 Guerrillas Available: the third space is refused with `locationNoEffect` (`decisions.test.ts:163-166`; the board passes `check`, so `rallySupply` does not mask the rule).
 - March A to B and B to C: accepted. March where nothing moves: refused (`pkk-ops.test.ts:57`).
-- Same-space Garrison: refused (`state-ops.test.ts`).
-- Rally on Europe at the Ban cap: refused. Rally on Europe at 5 with no Ban marker: refused (`decisions-2026-11-19.test.ts`).
+- Same-space Garrison: refused (`state-ops.test.ts:104-107`).
+- Rally on Europe at 5 with no Ban marker: refused (`decisions-2026-11-19.test.ts:13-17`).
+- Strike Collaborators before, then Rally in Europe at 5: accepted (D7).
 - A move whose `from` and `to` are the same space does not count as activity.
-- Ceasefire restraint entries alone do not make a space active.
+- Ceasefire restraint entries alone do not make a space active: a useless Assault during Declared stays refused (`decisions-2026-11-19.test.ts:62-65`).
+- Free Event Operation: DK-011 free Sweep in Şırnak with nothing to activate is refused, and with Guerrillas there is accepted (`decisions-2026-11-19.test.ts:67-71`, D5).
+- `make test` passes `print-drift.test.ts` after the rule 3.1 change.
 
 **Server group (Phase 2)**
 
 - Op + SA, Extort before, Resources 0, one Underground Guerrilla in Şırnak: Rally payable. `base` illegal with reason. `flip` legal (Extort and `flip` both apply effects in Şırnak, D4). `place` legal. The dry run runs Extort once.
-- No Extort, one Underground Guerrilla: `flip` illegal (`EffectSkipped`, nothing applied).
-- Extort after, one Underground Guerrilla: not payable. `flip` legal (Extort applies an effect there). `base` illegal.
-- Host Pressure before Rally: flags return `uncertain`. The test fixes the dice so the result is stable, and a second case with the other roll.
+- No Extort, one Underground Guerrilla: `flip` illegal (no `EffectApplied` in the space).
+- Extort after, one Underground Guerrilla, Resources 0: plan-wide `cannotPay` returned once. `flip` legal (Extort applies an effect there). `base` illegal.
+- Host Pressure before, Rally in the target box and in Şırnak: every option in the target box is `uncertain`. Şırnak flags are exact. The result is the same for a success roll and a backfire roll.
+- Host Pressure after Rally: `flip` with only Underground Guerrillas is "not judged" (legal), as at Commit.
 - Extort before with no Extort space: no income counted.
-- Invalid Rally part (unknown option): the query still returns options for selected spaces.
-- Two Rally spaces and income for one: strip cost is 2.
+- Extort before with an invalid Extort space: the probe drops the SA. Flags use the board as it stands.
+- Invalid Rally part in another space (unknown option): the query still returns flags for every selected space, and the plan-wide errors list the bad space.
+- Two Rally spaces and income for one: strip Rally cost is 2.
+- Europe with the Ban marker: strip Rally cost is 2. No option flags for Europe.
+- Host Pressure before: the strip shows SA cost 2.
 - Each reason string matches the `check` message for the same cause.
 
 **UI group (Phase 3)**
 
 - `place` pressed at first open. Pressing it again keeps it pressed.
 - `max (2)` shown for Şırnak. `max (1)` with disabled buttons for a Base-less space.
-- Stepper hidden for `base` and `flip`. "−" from 1 returns to max.
+- Stepper hidden for `base` and `flip`. "−" from 1 returns to max. "+" is disabled at max.
 - Disabled option shows its reason and cannot be pressed.
-- Chosen option becomes illegal after an SA change: falls back to `place`.
-- Strip text for Extort before and after matches mockup v4.
+- Chosen option becomes illegal after an SA change: falls back to `place`. A stale result and an `uncertain` flag do not change the choice.
+- Strip text for Extort before and after matches mockup v4 (case D).
+- Incomplete SA draft: the strip says no income is counted (case E).
+- Host Pressure before: target-box options enabled with the roll note (case G).
+- Europe row: no Option and no stepper.
 
 ## 7. Acceptance criteria
 
@@ -219,38 +251,66 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 | AC3 | Count 1 places 1. A Base-less space places 1 and rejects count 2. |
 | AC4 | Mountain, Rivals and external-box limits match section 3 R2. |
 | AC5 | Supply shortfall, Academy extra and per-space resolution behave as before. |
-| AC6 | No `grow` code, text or test remains. `make check` and `make test` pass. |
-| AC7 | The server returns legal flags, reasons and the limit per selected space. |
+| AC6 | No `grow` code or test remains. No current doc names `grow`, except `DEC-96`, this plan and `11-build-plan.md:381`. `make check` and `make test` pass. |
+| AC7 | The server returns legal flags, reasons and the limit per selected space. It returns plan-wide violations once. |
 | AC8 | Extort before with 0 Resources makes Rally payable. Extort after does not. |
-| AC9 | An incomplete SA draft counts no income. An invalid Rally part still returns options. A rolling SA before Rally returns `uncertain` flags. `flip` follows the whole-action dry run from the original board. |
+| AC9 | An incomplete or invalid SA draft counts no income. An invalid Rally part or an unpayable plan still returns flags for every space. Host Pressure before marks the target box `uncertain`. A rolling SA leaves no-effect not judged. `flip` follows the per-space whole-action probe from the original board. |
 | AC10 | The form matches mockup v4 for cases D, E, F and G. |
-| AC11 | A press on a disabled option does nothing. The chosen option falls back to `place` when it turns illegal. |
-| AC12 | `DEC-95` exists. `rally.ts` cites it. Goldens change only with owner approval. |
-| AC13 | Extort then `flip` in one space is accepted. `flip` with nothing to flip and no other effect is refused. March A to B to C is accepted without a special case. Same-space Garrison, a no-op March and Rally on Europe at its maximum stay refused. `DEC-96` exists. |
+| AC11 | A press on a disabled option does nothing. The chosen option falls back to `place` when a fresh result marks it illegal. |
+| AC12 | `DEC-96` exists. `rally.ts` cites it. Goldens change only with owner approval under the D3 gate. |
+| AC13 | Extort then `flip` in one space is accepted. `flip` with nothing to flip and no other effect is refused. March A to B to C is accepted without a special case. Same-space Garrison, a no-op March, a no-op free Event Operation and Rally on Europe at 5 stay refused. Strike before a Europe Rally at 5 is accepted. Restraint entries are not activity. Rule 3.1 in the printed rules states the activity basis. `DEC-95` exists. |
 
 ## 8. Risks
 
-- **RK1 Golden drift.** Hakkari `place` may now place more than 1. Mitigation: show the diff first (D3).
+- **RK1 Golden drift.** Hakkari `place` may now place more than 1. If Hakkari has a Base at command index 104, every later hash changes. Mitigation: the D3 gate.
 - **RK2 Board for legality.** An SA before the Rally changes the board and Resources. Mitigation: reuse the `simulate` path in `choose-operation.ts:115-128`. Do not copy its rules.
-- **RK3 Validation timing.** The UI may skip validation until the plan is valid. Mitigation: Phase 2 step 9 and Phase 3 test.
+- **RK3 Validation timing.** Closed. The UI sends a request once a box and an Op are chosen (`FactionPanel.tsx:71-99`). The server side is covered by Phase 2 step 4.
 - **RK4 AI search width.** Dropping `place` at 1 changes candidate counts. Mitigation: D1 and the version bump (R14).
-- **RK5 Rolling SA before Rally.** Host Pressure rolls, so the projected board is not exact (Codex review of PR 187, verified). Mitigation: the `uncertain` state in Phase 2 step 6. Rally itself does not roll. Other Ops are out of scope.
-- **RK6 Activity rule gaps.** Track effects log `EffectApplied` without a change, and restraint entries may count as activity. Mitigation: Phase 0 steps 4 and 5 and their tests.
-- **RK7 Pointless pairs pass.** Flip then flip back counts as activity. This is the owner's intent (D4). Record it in `DEC-96`.
+- **RK5 Rolling SA before Rally.** Host Pressure rolls, so the projected board is not exact (Codex review of PR 187, verified). Mitigation: Phase 2 step 7. Rally itself does not roll. No other SA that accompanies Rally rolls or picks (`host-actions.ts:65` is the only one). Other Ops are out of scope.
+- **RK6 Activity rule gaps.** Track effects log `EffectApplied` without a change, and restraint entries name a selected space. Mitigation: Phase 0 steps 3 to 5 and their tests.
+- **RK7 Pointless pairs pass.** Flip then flip back, and Strike then Rally in Europe, count as activity. This is the owner's intent (D4, D7). Record it in `DEC-95`.
+- **RK8 One-space probe.** A probe cannot see cross-space supply. Mitigation: plan-wide violations from the real command (Phase 2 step 6).
+- **RK9 Validation cost.** Each request runs up to 3 probes per selected space. Mitigation: skip the no-effect probe when the SA rolls (Phase 2 step 7). Measure if a request feels slow.
 
 ## 9. Out of scope
 
 - Research rule text. No `grow` option appears there, so `make rules` is not needed.
 - Legal-option grey-out for other Operations.
 - Historical text in `11-build-plan.md`.
+- Deferred (review finding O, F3): the form forces Strike Collaborators "before" (`forms.ts:55`), but the handler has no `timing` (`strike-collaborators.ts:18-24`), so the API and the AI accept "after". Check the rule (06 s5.3) and fix in a separate change.
+
+## 10. Plan review 2026-12-03
+
+Analysis review against the source (F1 to F4). Every outcome below is applied in this plan.
+
+| ID | Class | Finding | Outcome |
+| --- | --- | --- | --- |
+| A | F1 | Phase 0 deleted `unchangedLocations`, still used by `events.ts:269`. | D5. Phase 0 step 6. |
+| B | F1 | The dry run needs `parse` to pass, so an unpayable or invalid plan had no flags. | D6. Phase 2 steps 4 to 6. |
+| C | F2 | No method to exclude restraint entries. | Phase 0 step 5 (`ruleRef` filter). |
+| D | F2 | Host Pressure `uncertain` scope was wrong, and a rolled no-effect is never refused. | Phase 2 step 7. |
+| E | F2 | `place` changes meaning at unlisted sites and tests. | Section 2, Phase 1 steps 5 and 7, section 6 audit list. |
+| F | F2 | The D3 gate could never pass. | D3 rewritten. |
+| G | F2 | The printed rule 3.1 kept the state basis. | D8. Phase 0 step 7. |
+| H | F2 | Two Phase 0 tests passed with the rule inverted. | Section 6 rewritten. |
+| I | F2 | `rallyKey` leaves out Agitation. R22 could act on a stale result. | Phase 3 steps 5 and 6. |
+| J | F2 | No Europe behavior. Strip cost ignored the Ban cost. | R10, Phase 2 step 9, Phase 3 step 4. |
+| K | F2 | The strip ignored SA costs. | R21 (c), Phase 2 step 8. |
+| L | F2 | Strike before a Europe Rally passes under the activity rule. | D7. Recorded in `DEC-95`. |
+| M | F2 | "+" from blank lowers the count. | Phase 3 step 4. |
+| N | F2 | Text errors, stale blockers, DEC order, AC6 conflict, missing UI tests. | Fixed. `DEC-95` is now the activity rule (built first), `DEC-96` the merge. |
+| O | F3 | Strike Collaborators timing differs between form and engine. | Deferred (section 9). |
+| P | F4 | Limit, supply, Academy and per-space claims. | Rejected: they match 06 s4.1 and `c1.yaml:343-344`. |
+| Q | F4 | Other rolling SAs or Ops before Rally. | Rejected: only Host Pressure rolls. |
 
 ## Implementation progress
 
 | Phase | Status | Evidence and review |
 | --- | --- | --- |
+| 0 | Not started | |
 | 1 | Not started | |
 | 2 | Not started | |
 | 3 | Not started | |
 | 4 | Not started | |
 
-**Blockers** D1 to D3 are open.
+**Blockers** None before Phase 0. D3 is open until the last step of Phase 1.
