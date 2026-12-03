@@ -178,7 +178,7 @@ export function boardView(ruleset: Ruleset, data: PackageData, state: GameState)
       confidence: s.confidence ?? null,
       hostEntry: entry,
       hostEntryCost: entry === "restricted" ? param(ruleset, "march.restrictedExtraCost", "number") : 0,
-      ...(agitationOpen ? { agitation: agitationControls(ruleset, state, s.id, canAgitate(ruleset, state, s.id)) } : {}),
+      ...(agitationOpen ? { agitation: agitationControls(ruleset, state, s.id, canAgitate(ruleset, state, s.id, { rally: false })) } : {}),
     };
   });
   const card = state.deck.currentCard;

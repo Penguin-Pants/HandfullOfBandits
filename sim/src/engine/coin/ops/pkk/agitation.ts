@@ -5,10 +5,10 @@ import { SINGLE_FACE } from "../../../core/state.ts";
 import { param } from "../../../core/params.ts";
 import type { GameState, JsonObject, Ruleset, Violation } from "../../../core/types.ts";
 import { at } from "../action.ts";
-import { controlOf, count, markers, pay } from "../common.ts";
-import { modifierLimit } from "../../../core/modifiers.ts";
+import { controlOf, count, isTerrain, markers, pay, space } from "../common.ts";
+import { hasModifier, modifierLimit } from "../../../core/modifiers.ts";
 import { MOD } from "../../modifiers.ts";
-import { FACTION, MARKER, PIECE, PRESS_SPACE } from "../ids.ts";
+import { FACTION, MARKER, PIECE, PRESS_SPACE, TERRAIN } from "../ids.ts";
 import { asCount } from "../plan.ts";
 
 const ruleRef = "07 s1.3";
@@ -43,10 +43,12 @@ export function agitationShiftRoom(ruleset: Ruleset, state: GameState, spaceId: 
   return Math.max(0, level + cap);
 }
 
-/** Marker and shift limits. The caller checks where Agitation may happen. */
+/** Marker and shift limits and the no-effect check. The caller checks where Agitation may happen. */
 export function agitationViolations(ruleset: Ruleset, state: GameState, spaceId: string, spend: AgitationSpend): Violation[] {
   const v = (code: string, message: string): Violation => at(spaceId, code, message, ruleRef);
   const out: Violation[] = [];
+  // DEC-97: an Agitate that removes no marker and shifts nothing does nothing.
+  if (spend.coercion + spend.pkkHarm + spend.shifts === 0) out.push(v("agitateNoEffect", "Agitation must remove a marker or shift the space."));
   if (spend.coercion > markers(state, spaceId, MARKER.coercion)) out.push(v("agitateNoMarker", "Not that many Coercion markers here."));
   if (spend.pkkHarm > markers(state, spaceId, MARKER.pkkHarm)) out.push(v("agitateNoMarker", "Not that many PKK Harm markers here."));
   if (spend.shifts > 0) {
@@ -69,8 +71,14 @@ export function agitationExecute(ctx: Exec, spaceId: string, spend: AgitationSpe
   if (spend.shifts > 0) ctx.apply({ type: "shiftLevel", space: spaceId, direction: "opposition", steps: spend.shifts, ruleRef, assumptionRef: null });
 }
 
-/** Where the PKK may Agitate, in a Rally or in Propaganda: a space with a PKK Base or PKK Control
- * (07 s1.3; one rule for both, designer decision after the S0 playtests). */
-export function canAgitate(ruleset: Ruleset, state: GameState, spaceId: string): boolean {
-  return count(state, spaceId, PIECE.pkkBase) > 0 || controlOf(ruleset, state, spaceId) === FACTION.pkk;
+/**
+ * Where the PKK may Agitate (rules 3.6.2, 1.3.3; DEC-97): a domestic space with a PKK Base or PKK
+ * Control, in Rally and in Propaganda. External boxes never qualify. ERNK (rules 5.2) also lets a
+ * Rally Agitate in a domestic City with a PKK Guerrilla. This is the one eligibility rule for the
+ * engine, the server, the UI and the bots.
+ */
+export function canAgitate(ruleset: Ruleset, state: GameState, spaceId: string, opts: { readonly rally: boolean }): boolean {
+  if (space(ruleset, spaceId)?.kind !== "domestic") return false;
+  if (count(state, spaceId, PIECE.pkkBase) > 0 || controlOf(ruleset, state, spaceId) === FACTION.pkk) return true;
+  return opts.rally && hasModifier(state, MOD.ernk) && isTerrain(ruleset, spaceId, TERRAIN.city) && count(state, spaceId, PIECE.guerrilla) > 0;
 }

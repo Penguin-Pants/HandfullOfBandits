@@ -10,7 +10,7 @@ import { lookupRule, ruleIndexOf, ruleSource, type RuleLookup } from "../annotat
 import type { UiFocus } from "../annotate/types.ts";
 import { derive } from "../engine/coin/derive.ts";
 import { rallyAgitationPosition } from "../engine/coin/ops/choose-operation.ts";
-import { canAgitateAfterRally } from "../engine/coin/ops/pkk/rally.ts";
+import { canAgitate } from "../engine/coin/ops/pkk/agitation.ts";
 import { rallyOptions } from "../engine/coin/ops/pkk/rally-options.ts";
 import type { CommandValidation } from "./api-types.ts";
 import { coinHandlers } from "../engine/coin/handlers.ts";
@@ -450,7 +450,7 @@ export class SessionService {
     if (position === null) return withOptions;
     const { state, locations } = position;
     return { ...withOptions, rallyAgitation: Object.fromEntries(locations.map(id => [
-      id, agitationControls(ruleset, state, id, canAgitateAfterRally(ruleset, state, id)),
+      id, agitationControls(ruleset, state, id, canAgitate(ruleset, state, id, { rally: true })),
     ])) };
   }
 

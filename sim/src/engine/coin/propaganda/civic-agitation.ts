@@ -67,7 +67,7 @@ export const agitationPhase: PropagandaPhase = {
         out.push(violation("agitateBadSpend", "Agitation spend is not well formed.", "07 s1.3", space));
         continue;
       }
-      if (!canAgitate(ruleset, state, space)) out.push(violation("agitateWhere", "Agitation needs a PKK Base or PKK Control (07 s1.3).", "07 s1.3", space));
+      if (!canAgitate(ruleset, state, space, { rally: false })) out.push(violation("agitateWhere", "Agitation needs a domestic space with a PKK Base or PKK Control (rules 3.6.2).", "07 s1.3", space));
       out.push(...agitationViolations(ruleset, state, space, spend));
       spent += agitationCost(ruleset, state, space, spend);
     }
