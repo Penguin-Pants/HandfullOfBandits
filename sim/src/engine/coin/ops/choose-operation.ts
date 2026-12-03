@@ -29,7 +29,8 @@ interface ParsedPlan {
   readonly saOptions: ActionOptions | null;
 }
 
-function part(value: JsonObject): ActionPart | null {
+/** An Op or SA part of a raw plan, or null when it is not well formed. */
+export function readPart(value: JsonObject): ActionPart | null {
   const locations = asList(value["locations"]);
   const perLocation = value["perLocation"] === undefined ? {} : asObject(value["perLocation"]);
   if (!locations.every((l) => typeof l === "string") || perLocation === null) return null;
@@ -37,7 +38,8 @@ function part(value: JsonObject): ActionPart | null {
   return { locations: locations.filter((l) => typeof l === "string"), perLocation: perLocation as Readonly<Record<string, JsonObject>> };
 }
 
-function subActions(value: unknown): SubAction[] | null {
+/** The sub-actions of a raw plan, or null when they are not well formed. */
+export function readSubActions(value: unknown): SubAction[] | null {
   const list = asList(value);
   const out: SubAction[] = [];
   for (const item of list) {
@@ -62,8 +64,11 @@ function simulate(ruleset: Ruleset, state: GameState, run: (ctx: Exec) => void):
   return ctx.state;
 }
 
-/** Parse and check a ChooseOperation command. Returns violations, or the plan when it is legal. */
-function parse(ruleset: Ruleset, state: GameState, command: AnyCommand, onCheckedOp?: (state: GameState, part: ActionPart, options: ActionOptions) => void): { violations: Violation[]; plan: ParsedPlan | null } {
+/**
+ * Parse and check a ChooseOperation command. Returns violations, or the plan when it is legal.
+ * `skipCost`: no Resources check, for the Rally legal options probe (plan 48 Phase 2 step 5, D6).
+ */
+function parse(ruleset: Ruleset, state: GameState, command: AnyCommand, onCheckedOp?: (state: GameState, part: ActionPart, options: ActionOptions) => void, skipCost = false): { violations: Violation[]; plan: ParsedPlan | null } {
   const fail = (code: string, message: string): { violations: Violation[]; plan: null } => ({ violations: [at(null, code, message, ruleRef)], plan: null });
   const faction = String(command["faction"]);
   const box = String(command["box"]);
@@ -78,8 +83,8 @@ function parse(ruleset: Ruleset, state: GameState, command: AnyCommand, onChecke
   const sequence = sequenceViolations(ruleset, state, command["faction"], box);
   if (sequence.length > 0) return { violations: sequence, plan: null };
   const raw = asObject(command["plan"]);
-  const opPart = raw === null ? null : part(raw);
-  const subs = subActions(raw?.["subActions"]);
+  const opPart = raw === null ? null : readPart(raw);
+  const subs = readSubActions(raw?.["subActions"]);
   if (raw === null || opPart === null || subs === null) return fail("badPlan", "The plan is not well formed (05 s3.1).");
   const opId = asString(raw["op"]) ?? "";
   const op = actionHandlers[opId];
@@ -92,7 +97,7 @@ function parse(ruleset: Ruleset, state: GameState, command: AnyCommand, onChecke
   const rawSa = raw["sa"] === undefined || raw["sa"] === null ? null : asObject(raw["sa"]);
   let sa: ParsedPlan["sa"] = null;
   if (rawSa !== null) {
-    const saPart = part(rawSa);
+    const saPart = readPart(rawSa);
     const saId = asString(rawSa["action"]) ?? "";
     const handler = actionHandlers[saId];
     const timing = rawSa["timing"] === "before" ? "before" : rawSa["timing"] === "after" ? "after" : null;
@@ -117,6 +122,7 @@ function parse(ruleset: Ruleset, state: GameState, command: AnyCommand, onChecke
     violations.push(...found);
     if (found.length > 0) return false;
     if (handler === op && violations.length === 0) onCheckedOp?.(on, p, o);
+    if (skipCost) return true;
     const cost = handler.cost(ruleset, on, p, o);
     const have = resources(ruleset, on, faction);
     if (cost > have) violations.push(at(null, "cannotPay", `${handler.id} costs ${String(cost)} Resources; ${faction} has ${String(have)} then (06 s1 item 4).`, "06 s1"));
@@ -175,7 +181,7 @@ function hasReplacement(ruleset: Ruleset, state: GameState, plan: ParsedPlan): b
  */
 function noEffectViolations(ruleset: Ruleset, state: GameState, command: AnyCommand, plan: ParsedPlan): Violation[] {
   const ctx = createExec(ruleset, state);
-  chooseOperationHandler.execute?.(ctx, command);
+  executePlan(ctx, command, plan);
   if (rolled(ctx.entries) || ctx.state.pending?.resume !== undefined) return [];
   return inactiveLocations(plan.part.locations, ctx.entries).map((loc) => at(loc, NO_EFFECT, noEffectMessage(loc), "rules 3.1"));
 }
@@ -198,50 +204,65 @@ export const chooseOperationHandler: CommandHandler = {
   execute(ctx: Exec, command) {
     const { plan } = parse(ctx.ruleset, ctx.state, command);
     if (plan === null) throw new Error("ChooseOperation executed without a legal plan");
-    if (ctx.state.pending?.resume?.kind === "operation") {
-      const {id, ruleRef: decisionRef} = ctx.state.pending;
-      ctx.write(s => ({...s, pending: null, turn: {...s.turn, phase: "card"}}));
-      ctx.log("DecisionAnswered", {decisionId: id, op: plan.op.id, locations: [...plan.part.locations]}, decisionRef);
-      applyRestraint(ctx, plan.options.faction, uses(plan));
-      ctx.review(plan.op.id, () => { plan.op.execute(ctx, plan.part, plan.options); }, { locations: plan.part.locations });
-      return;
-    }
-    const placed = placeCylinder(ctx.state, plan.options.faction, String(command["box"]));
-    ctx.write(() => placed.state);
-    ctx.log(placed.entry.kind, { ...placed.entry.data, op: plan.op.id, sa: plan.sa?.handler.id ?? null }, placed.entry.ruleRef);
-    const runSa = (timing: "before" | "after"): void => {
-      const { sa, saOptions } = plan;
-      if (sa?.timing !== timing || saOptions === null) return;
-      const found = sa.handler.check(ctx.ruleset, ctx.state, sa.part, saOptions);
-      if (found.length > 0) {
-        ctx.review(sa.handler.id, () => {
-          ctx.log("EffectSkipped", { effect: "specialActivity", action: sa.handler.id, reason: found.map((v) => v.code).join(",") }, sa.handler.ruleRef);
-        }, { notice: found.map(v => v.message).join(" ") });
-        return;
-      }
-      ctx.review(sa.handler.id, () => {
-        const before = ctx.state;
-        sa.handler.execute(ctx, sa.part, saOptions);
-        if (HARMFUL_ACTIONS.includes(sa.handler.id)) flagHarmful(ctx, sa.handler.id, plan.options.faction, before);
-      }, { locations: sa.part.locations });
-    };
-    notePassOnly(ctx, plan.options.faction, false);
-    applyRestraint(ctx, plan.options.faction, uses(plan));
-    runSa("before");
-    if (plan.sa?.handler.id === "pkk.host-pressure" && plan.sa.timing === "before" && (plan.op.check(ctx.ruleset, ctx.state, plan.part, plan.options).length > 0 || plan.op.cost(ctx.ruleset, ctx.state, plan.part, plan.options) > resources(ctx.ruleset, ctx.state, plan.options.faction))) {
-      const march = plan.op.id === "pkk.march";
-      const decisionRef = march ? "DEC-56" : "DEC-54";
-      // No legal, affordable replacement: the Operation ends; the roll, posture change and costs stand.
-      if (!hasReplacement(ctx.ruleset, ctx.state, plan)) {
-        ctx.review(plan.op.id, () => { ctx.log("EffectSkipped", { effect: "operation", action: plan.op.id, reason: "noLegalReplacement" }, decisionRef); });
-        return;
-      }
-      const pending = {id: `operation-${String(ctx.state.meta.stateSeq)}`, faction: plan.options.faction, prompt: `Host Pressure changed access. Choose new legal ${march ? "March destinations" : "Rally locations"}. The roll and cost remain (${decisionRef}).`, answers: [], ruleRef: decisionRef, resume: {kind: "operation" as const, op: plan.op.id, box: String(command["box"])}};
-      ctx.write(s => ({...s, pending, turn: {...s.turn, phase: "decision"}}));
-      ctx.log("DecisionOpened", {decisionId: pending.id, prompt: pending.prompt}, decisionRef);
-      return;
-    }
-    ctx.review(plan.op.id, () => { plan.op.execute(ctx, plan.part, plan.options); }, { locations: plan.part.locations });
-    runSa("after");
+    executePlan(ctx, command, plan);
   },
 };
+
+/** Resolve a parsed plan: the real execution and the no-effect dry run share it. */
+function executePlan(ctx: Exec, command: AnyCommand, plan: ParsedPlan): void {
+  if (ctx.state.pending?.resume?.kind === "operation") {
+    const {id, ruleRef: decisionRef} = ctx.state.pending;
+    ctx.write(s => ({...s, pending: null, turn: {...s.turn, phase: "card"}}));
+    ctx.log("DecisionAnswered", {decisionId: id, op: plan.op.id, locations: [...plan.part.locations]}, decisionRef);
+    applyRestraint(ctx, plan.options.faction, uses(plan));
+    ctx.review(plan.op.id, () => { plan.op.execute(ctx, plan.part, plan.options); }, { locations: plan.part.locations });
+    return;
+  }
+  const placed = placeCylinder(ctx.state, plan.options.faction, String(command["box"]));
+  ctx.write(() => placed.state);
+  ctx.log(placed.entry.kind, { ...placed.entry.data, op: plan.op.id, sa: plan.sa?.handler.id ?? null }, placed.entry.ruleRef);
+  const runSa = (timing: "before" | "after"): void => {
+    const { sa, saOptions } = plan;
+    if (sa?.timing !== timing || saOptions === null) return;
+    const found = sa.handler.check(ctx.ruleset, ctx.state, sa.part, saOptions);
+    if (found.length > 0) {
+      ctx.review(sa.handler.id, () => {
+        ctx.log("EffectSkipped", { effect: "specialActivity", action: sa.handler.id, reason: found.map((v) => v.code).join(",") }, sa.handler.ruleRef);
+      }, { notice: found.map(v => v.message).join(" ") });
+      return;
+    }
+    ctx.review(sa.handler.id, () => {
+      const before = ctx.state;
+      sa.handler.execute(ctx, sa.part, saOptions);
+      if (HARMFUL_ACTIONS.includes(sa.handler.id)) flagHarmful(ctx, sa.handler.id, plan.options.faction, before);
+    }, { locations: sa.part.locations });
+  };
+  notePassOnly(ctx, plan.options.faction, false);
+  applyRestraint(ctx, plan.options.faction, uses(plan));
+  runSa("before");
+  if (plan.sa?.handler.id === "pkk.host-pressure" && plan.sa.timing === "before" && (plan.op.check(ctx.ruleset, ctx.state, plan.part, plan.options).length > 0 || plan.op.cost(ctx.ruleset, ctx.state, plan.part, plan.options) > resources(ctx.ruleset, ctx.state, plan.options.faction))) {
+    const march = plan.op.id === "pkk.march";
+    const decisionRef = march ? "DEC-56" : "DEC-54";
+    // No legal, affordable replacement: the Operation ends; the roll, posture change and costs stand.
+    if (!hasReplacement(ctx.ruleset, ctx.state, plan)) {
+      ctx.review(plan.op.id, () => { ctx.log("EffectSkipped", { effect: "operation", action: plan.op.id, reason: "noLegalReplacement" }, decisionRef); });
+      return;
+    }
+    const pending = {id: `operation-${String(ctx.state.meta.stateSeq)}`, faction: plan.options.faction, prompt: `Host Pressure changed access. Choose new legal ${march ? "March destinations" : "Rally locations"}. The roll and cost remain (${decisionRef}).`, answers: [], ruleRef: decisionRef, resume: {kind: "operation" as const, op: plan.op.id, box: String(command["box"])}};
+    ctx.write(s => ({...s, pending, turn: {...s.turn, phase: "decision"}}));
+    ctx.log("DecisionOpened", {decisionId: pending.id, prompt: pending.prompt}, decisionRef);
+    return;
+  }
+  ctx.review(plan.op.id, () => { plan.op.execute(ctx, plan.part, plan.options); }, { locations: plan.part.locations });
+  runSa("after");
+}
+
+/**
+ * The Rally legal options probe (plan 48 Phase 2 step 5, D6 as revised): the command's violations
+ * with the Resources check skipped, and, when they are none, the no-effect violations of a dry run
+ * from the original board. A probe whose dry run rolls a die is not judged, as at Commit (step 7).
+ */
+export function probeViolations(ruleset: Ruleset, state: GameState, command: AnyCommand): { violations: Violation[]; noEffect: Violation[] } {
+  const { violations, plan } = parse(ruleset, state, command, undefined, true);
+  return { violations, noEffect: plan === null ? [] : noEffectViolations(ruleset, state, command, plan) };
+}
