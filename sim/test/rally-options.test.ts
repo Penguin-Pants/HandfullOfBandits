@@ -102,6 +102,12 @@ describe("Rally options: rolling SA (Host Pressure)", () => {
     }
   });
 
+  it("a before SA that Resources cannot cover keeps its unpaid cost in the strip (PR 190 review)", () => {
+    // 0 Resources: Host Pressure costs 2 and the Rally 1, so 3 are missing, not 1.
+    const r = query(setTrack(lone, "resources.pkk", 0), rally({ sirnak: { option: "place" } }, pressure("kdp-zone", "before")));
+    expect(r.strip).toEqual({ now: 0, sa: { id: "pkk.host-pressure", timing: "before", cost: 2, counted: true, rolls: true }, afterSa: -2, rallyCost: 1, left: -3 });
+  });
+
   it("after Rally: flip with only Underground Guerrillas is not judged (legal), as at Commit", () => {
     const r = query(lone, rally({ sirnak: { option: "flip" } }, pressure("kdp-zone", "after")));
     expect(flag(r, "sirnak", "flip")).toEqual(legal);
