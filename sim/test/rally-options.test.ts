@@ -123,6 +123,15 @@ describe("Rally options: invalid parts are dropped from the probe (D6 as revised
     expect(r.strip.sa).toMatchObject({ id: "pkk.extort", counted: false, rolls: false });
   });
 
+  it("an Agitation spend that fails its own check is not run in a projection (PR 190 review)", () => {
+    // Şırnak holds no Coercion marker. Running this spend would loop once per marker named.
+    const command = rally({ sirnak: { option: "place" } }, extort(["sirnak"], "after"), "opSa", [{ action: "agitate", space: "sirnak", params: { coercion: 5_000_000 } }]);
+    const started = Date.now();
+    const r = query(lone, command);
+    expect(Date.now() - started).toBeLessThan(1000);
+    expect(flag(r, "sirnak", "place")).toMatchObject({ legal: false, reason: "Not that many Coercion markers here." });
+  });
+
   it("an unknown space with Agitation and an after SA does not stop the query", () => {
     const command = rally({ nowhere: { option: "place" }, sirnak: { option: "place" } }, extort(["sirnak"], "after"), "opSa", [{ action: "agitate", space: "nowhere", params: { shifts: 1 } }]);
     const r = query(lone, command);
