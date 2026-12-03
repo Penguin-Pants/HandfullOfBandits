@@ -1,33 +1,65 @@
 // Plan form (UC-5): the spaces, moves and choices of one action and its SA, all by mouse. Map
 // clicks pick spaces, a drag on the map adds a move, steppers set counts, buttons set choices.
-import type { BoardView, FormField } from "../api.ts";
+import type { ReactNode } from "react";
+import type { BoardView, FormField, RallyOptionFlag, RallyOptionsResult, RallySpaceOptions } from "../api.ts";
 import { words } from "../common/names.ts";
 import { Stepper } from "../common/Stepper.tsx";
-import { dragMode, type PlanEvent, type PlanState, type Side, type Values } from "./plan.ts";
+import { Tip } from "../common/Tip.tsx";
+import { dragMode, shown, type PlanEvent, type PlanState, type Side, type Values } from "./plan.ts";
 
-/** Choice buttons for a fixed list of options; the pressed one is the value. */
-export function Choice({ label, name = label, options, value, onChange }: { readonly label: string; readonly name?: string; readonly options: readonly string[]; readonly value: string; readonly onChange: (v: string) => void }) {
+/**
+ * Choice buttons for a fixed list of options; the pressed one is the value. A press on the pressed
+ * option clears it, unless `sticky` (plan 48 Phase 3 step 3). An option in `off` carries its reason:
+ * `aria-disabled`, a tooltip and no action on press (step 2, the `OpTip` pattern).
+ */
+export function Choice({ label, name = label, options, value, onChange, off = {}, sticky = false }: { readonly label: string; readonly name?: string; readonly options: readonly string[]; readonly value: string; readonly onChange: (v: string) => void; readonly off?: Readonly<Record<string, string>>; readonly sticky?: boolean }) {
   return (
     <span className="choice" role="group" aria-label={name}>
       <span className="stepper-label">{label}</span>
-      {options.map((o) => (
-        <button key={o} type="button" aria-pressed={value === o} onClick={() => { onChange(value === o ? "" : o); }}>
-          {words(o)}
-        </button>
-      ))}
+      {options.map((o) => {
+        const reason = off[o];
+        const button = (
+          <button key={o} type="button" aria-pressed={value === o} aria-disabled={reason === undefined ? undefined : true} onClick={() => { if (reason === undefined && !(sticky && value === o)) onChange(value === o ? "" : o); }}>
+            {words(o)}
+          </button>
+        );
+        return reason === undefined ? button : <Tip key={o} heading={words(o)} text={reason}>{button}</Tip>;
+      })}
     </span>
   );
 }
 
-/** One location's choices: buttons for options, steppers for numbers. Moves come from the map. */
-export function Fields({ fields, values, onChange, at }: { readonly fields: readonly FormField[]; readonly values: Values; readonly onChange: (key: string, value: string) => void; readonly at?: string }) {
+/**
+ * One location's choices: buttons for options, steppers for numbers. Moves come from the map.
+ * `rally`: the server's options and place limit for this space (plan 48 R11, R21 a and b).
+ */
+export function Fields({ fields, values, onChange, at, loc, rally }: { readonly fields: readonly FormField[]; readonly values: Values; readonly onChange: (key: string, value: string) => void; readonly at?: string; readonly loc?: string; readonly rally?: RallySpaceOptions | undefined }) {
   const name = (label: string): string => (at === undefined ? label : `${at} ${label}`);
-  return fields.map((f) =>
-    f.kind === "select" ? (
-      <Choice key={f.key} label={f.label} name={name(f.label)} options={f.options ?? []} value={values[f.key] ?? ""} onChange={(v) => { onChange(f.key, v); }} />
-    ) : f.kind === "number" ? (
-      <Stepper key={f.key} label={f.label} name={name(f.label)} value={values[f.key] ?? f.default ?? ""} onChange={(v) => { onChange(f.key, v); }} {...(f.blank === undefined ? {} : { blank: f.blank })} />
-    ) : null,
+  const flags: Readonly<Record<string, RallyOptionFlag | undefined>> = rally?.options ?? {};
+  const visible = fields.filter((f) => shown(fields, f, values, loc));
+  const off = Object.fromEntries(Object.entries(flags).flatMap(([o, x]) => (x === undefined || x.legal || x.uncertain ? [] : [[o, x.reason ?? ""]])));
+  const notes = [...new Set(Object.values(flags).flatMap((x) => (x?.uncertain === true && x.reason !== null ? [x.reason] : [])))];
+  const select = visible.some((f) => f.kind === "select");
+  const lines = [...(select ? Object.entries(off).map(([o, reason]) => `${words(o)}: ${reason}`) : []), ...(select ? notes : [])];
+  return (
+    <>
+      {visible.map((f) =>
+        f.kind === "select" ? (
+          <Choice key={f.key} label={f.label} name={name(f.label)} options={f.options ?? []} value={values[f.key] ?? f.default ?? ""} onChange={(v) => { onChange(f.key, v); }} off={off} sticky={f.default !== undefined} />
+        ) : f.kind === "number" ? (
+          f.blankIsMax === true ? (
+            <Stepper key={f.key} label={f.label} name={name(f.label)} value={values[f.key] ?? ""} onChange={(v) => { onChange(f.key, v); }} min={1} {...(rally === undefined ? {} : { max: rally.limit })} blank={rally === undefined ? (f.blank ?? "") : `${f.blank ?? "max"} (${String(rally.limit)})`} blankIsMax />
+          ) : (
+            <Stepper key={f.key} label={f.label} name={name(f.label)} value={values[f.key] ?? f.default ?? ""} onChange={(v) => { onChange(f.key, v); }} {...(f.blank === undefined ? {} : { blank: f.blank })} />
+          )
+        ) : null,
+      )}
+      {lines.length > 0 && (
+        <span className="option-notes">
+          {lines.map((line) => <span key={line} className="option-note">{line}</span>)}
+        </span>
+      )}
+    </>
   );
 }
 
@@ -38,9 +70,13 @@ export interface PlanFormProps {
   readonly sa?: { readonly id: string; readonly label: string; readonly fields: readonly FormField[]; readonly summary?: string } | undefined;
   readonly plan: PlanState;
   readonly dispatch: (event: PlanEvent) => void;
+  /** Rally legal options per Op space (plan 48 Phase 3). */
+  readonly rally?: RallyOptionsResult | undefined;
+  /** Shown above the Op space rows: the sequence, the Resource strip and plan-wide errors (step 5). */
+  readonly header?: ReactNode;
 }
 
-export function PlanForm({ view, faction, op, sa, plan, dispatch }: PlanFormProps) {
+export function PlanForm({ view, faction, op, sa, plan, dispatch, rally, header }: PlanFormProps) {
   const name = (id: string): string => view.spaces.find((s) => s.id === id)?.name ?? words(id);
   /** Faces this faction's mobile pieces can show, from the piece data: a preceding SA can flip
    * pieces, so the faces at the origin now are not the limit. */
@@ -60,12 +96,13 @@ export function PlanForm({ view, faction, op, sa, plan, dispatch }: PlanFormProp
             : "click the button above to build this part on the map."}
         </p>
         {form.summary !== undefined && form.summary !== "" && <p className="action-summary">{form.summary}</p>}
+        {side === "op" && header}
         {p.locations.length === 0 && <p className="muted">No spaces yet.</p>}
         {p.locations.map((loc) => (
           <div key={loc} className="plan-loc">
             <div className="row">
               <strong>{name(loc)}</strong>
-              <Fields fields={form.fields} at={name(loc)} values={p.values[loc] ?? {}} onChange={(key, value) => { dispatch({ type: "value", side, loc, key, value }); }} />
+              <Fields fields={form.fields} at={name(loc)} loc={loc} rally={side === "op" ? rally?.spaces[loc] : undefined} values={p.values[loc] ?? {}} onChange={(key, value) => { dispatch({ type: "value", side, loc, key, value }); }} />
             </div>
             {(p.moves[loc] ?? []).map((m, index) => {
               const label = `${name(m.from)} to ${name(m.to ?? loc)}`;

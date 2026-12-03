@@ -12,12 +12,13 @@ import type { Cell as MetricsCell, MetricsTable } from "../export/metrics.ts";
 import type { ActionRow } from "../store/repos/actions.ts";
 import type { LogEntryRow } from "../store/repos/log-entries.ts";
 import type { RulesBook } from "../server/rules-book.ts";
-import type { AnyCommand, CommandValidation, GameState, Question, RuleLookup, ValidationResult, Violation } from "../server/api-types.ts";
+import type { AnyCommand, CommandValidation, GameState, Question, RallyOption, RallyOptionFlag, RallyOptionsResult, RallySpaceOptions, RallyStrip, RuleLookup, ValidationResult, Violation } from "../server/api-types.ts";
 import type { ActionForm, FormField } from "../server/forms.ts";
 import type { UiFocus } from "../annotate/types.ts";
 import type { ClientError, FeedbackReport } from "../export/feedback-prompt.ts";
 
 export type { ActionForm, AnyCommand, ClientError, CommandValidation, FormField, Question, UiFocus, ValidationResult, Violation };
+export type { RallyOption, RallyOptionFlag, RallyOptionsResult, RallySpaceOptions, RallyStrip };
 export type { ExperimentDetail, ExperimentGameRow, ExperimentSummary, SeatPlayer };
 export type { SetupBase, SetupChange, VariantCheck, VariantSummary };
 export type { HistoryEntry, MetricsCell, MetricsTable, ReviewRow, RuleLookup };

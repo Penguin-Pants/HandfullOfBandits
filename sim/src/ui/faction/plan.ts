@@ -110,10 +110,17 @@ export function dragMode(fields: readonly FormField[] | undefined, id: string | 
   return id === "state.garrison" ? "route" : id === "state.air-mobility" ? "both" : "into";
 }
 
-/** One location's per-location object: numbers, choices and its moves. */
-export function perLocation(fields: readonly FormField[], values: Values, moves: readonly Move[] = []): Record<string, unknown> {
+/** Whether a field applies at a location (plan 48 R10): its `notAt` and `when` from the form data. */
+export function shown(fields: readonly FormField[], f: FormField, values: Values, loc?: string): boolean {
+  if (loc !== undefined && f.notAt?.includes(loc) === true) return false;
+  return Object.entries(f.when ?? {}).every(([key, want]) => (values[key] ?? fields.find((x) => x.key === key)?.default) === want);
+}
+
+/** One location's per-location object: numbers, choices and its moves. A hidden field is not sent. */
+export function perLocation(fields: readonly FormField[], values: Values, moves: readonly Move[] = [], loc?: string): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const f of fields) {
+    if (!shown(fields, f, values, loc)) continue;
     if (f.kind === "moves") {
       if (moves.length > 0) out[f.key] = moves;
       continue;
@@ -127,7 +134,7 @@ export function perLocation(fields: readonly FormField[], values: Values, moves:
 
 /** An action part `{locations, perLocation}` from one side of the plan. */
 export function partOf(fields: readonly FormField[], plan: SidePlan): { locations: readonly string[]; perLocation: Record<string, unknown> } {
-  return { locations: plan.locations, perLocation: Object.fromEntries(plan.locations.map((l) => [l, perLocation(fields, plan.values[l] ?? {}, plan.moves[l])])) };
+  return { locations: plan.locations, perLocation: Object.fromEntries(plan.locations.map((l) => [l, perLocation(fields, plan.values[l] ?? {}, plan.moves[l], l)])) };
 }
 
 export interface Draft {

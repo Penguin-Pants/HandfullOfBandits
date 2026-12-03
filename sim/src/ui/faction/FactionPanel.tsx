@@ -4,13 +4,14 @@
 import { Tip } from "../common/Tip.tsx";
 import { useEffect, useRef, useState, type ReactElement } from "react";
 import { confirmWarnings } from "../common/confirm.ts";
-import type { Api, AnyCommand, BoardView, CommandValidation, LegalChoices } from "../api.ts";
+import type { Api, AnyCommand, BoardView, CommandValidation, LegalChoices, RallyOptionFlag } from "../api.ts";
 import { words } from "../common/names.ts";
 import { FactionMark } from "../common/FactionMark.tsx";
 import { previewLine } from "../log/plain.ts";
 import { EligibilityTrack } from "./EligibilityTrack.tsx";
 import { agitationRows, AgitationColumns, type Spend } from "../propaganda/AgitationSpend.tsx";
 import { Fields, PlanForm } from "./PlanForm.tsx";
+import { RallyHeader } from "./RallyHeader.tsx";
 import { dragMode, perLocation, toCommand, type Draft, type PlanEvent, type PlanState, type Values } from "./plan.ts";
 
 export interface FactionPanelProps {
@@ -53,7 +54,7 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
   const [saTiming, setSaTiming] = useState<"before" | "after">("after");
   const [subSpaces, setSubSpaces] = useState<readonly string[]>([]);
   const [subValues, setSubValues] = useState<Readonly<Record<string, Values>>>({});
-  const [validation, setValidation] = useState<{ key: string; rallyKey: string; result: CommandValidation } | null>(null);
+  const [validation, setValidation] = useState<{ key: string; rallyKey: string; op: string | null; result: CommandValidation } | null>(null);
   useEffect(() => {
     if (resume !== undefined) {setBox(resume.box); setOp(resume.op); setSa(null);}
   }, [view.status.pending?.id]);
@@ -81,6 +82,10 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
   const rallyKey = JSON.stringify([box, op, plan.op, sa, saTiming, plan.sa]);
   const result = validation?.key === key ? validation.result : null;
   const rallyControls = validation?.rallyKey === rallyKey ? validation.result.rallyAgitation : undefined;
+  // Plan 48 Phase 3 step 5: Rally options belong to the full command `key` (they depend on draft
+  // Agitation, which `rallyKey` leaves out). The form shows the latest result for this Op until the
+  // next one arrives, so the steppers stay in place; only the fresh `result` triggers R22.
+  const rally = validation !== null && validation.op === op ? validation.result.rallyOptions : undefined;
   const rallyDraft = Object.fromEntries(subActions.map(({ space, params }) => [space, {
     shifts: params["shifts"] ?? 0, coercion: params["coercion"] ?? 0, pkkHarm: params["pkkHarm"] ?? 0,
   }]));
@@ -96,10 +101,26 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
       return;
     }
     let live = true;
-    void api.validate(sessionId, command).then((r) => { if (live) setValidation({ key, rallyKey, result: r }); });
+    void api.validate(sessionId, command).then((r) => { if (live) setValidation({ key, rallyKey, op, result: r }); });
     return () => { live = false; };
     // The command is rebuilt each render; `key` is its stable identity, so it is the only dependency.
   }, [key]);
+
+  // R22 (plan 48 Phase 3 step 6): a fresh result that marks the chosen option illegal sets it back
+  // to the field default (place). Never on an uncertain flag; never when the default is chosen, so
+  // the fallback cannot loop.
+  useEffect(() => {
+    const spaces = result?.rallyOptions?.spaces;
+    const choice = form?.fields.find((f) => f.kind === "select" && f.default !== undefined);
+    const fallback = choice?.default;
+    if (spaces === undefined || choice === undefined || fallback === undefined) return;
+    for (const loc of plan.op.locations) {
+      const chosen: string = plan.op.values[loc]?.[choice.key] ?? fallback;
+      const flags: Readonly<Record<string, RallyOptionFlag | undefined>> = spaces[loc]?.options ?? {};
+      const flag = flags[chosen];
+      if (chosen !== fallback && flag !== undefined && !flag.legal && !flag.uncertain) dispatch({ type: "value", side: "op", loc, key: choice.key, value: fallback });
+    }
+  }, [result]);
 
   // Drags on the map add moves only for an action that moves pieces (UC-5).
   useEffect(() => {
@@ -215,7 +236,7 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
               </button>
             </div>
           )}
-          <PlanForm view={view} faction={faction} op={form} sa={saForm} plan={plan} dispatch={dispatch} />
+          <PlanForm view={view} faction={faction} op={form} sa={saForm} plan={plan} dispatch={dispatch} rally={rally} header={rally === undefined ? undefined : <RallyHeader options={rally} op={form.label} sa={saForm === undefined ? null : { label: saForm.label, timing: saForm.timing ?? saTiming }} />} />
           {form.subAction !== null && locations.length > 0 && (
             <div className="row" role="group" aria-label="Sub-action">
               <span className="stepper-label">{words(form.subAction.id)} in</span>
@@ -240,7 +261,8 @@ export function FactionPanel({ onTargets, api, sessionId, view, legal, plan, dis
       )}
       {result !== null && (
         <div aria-label="Validation">
-          {result.violations.map((v, i) => (
+          {/* With Rally options, plan-wide errors show once in the header (R21 f). */}
+          {result.violations.filter((v) => result.rallyOptions === undefined || v.location !== null).map((v, i) => (
             <p key={i} className="bad">
               {v.location === null ? "" : `${spaceName(v.location)}: `}
               {v.message} {v.ruleRef === null ? "" : `(${v.ruleRef})`}
