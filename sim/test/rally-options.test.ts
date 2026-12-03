@@ -38,7 +38,7 @@ describe("Rally options: SA timing and Resources", () => {
     expect(flag(r, "sirnak", "flip")).toEqual(legal);
     expect(flag(r, "sirnak", "base")).toMatchObject({ legal: false, reason: "A Base replaces 2 Guerrillas." });
     expect(r.spaces["sirnak"]?.limit).toBe(2);
-    expect(r.strip).toEqual({ now: 0, sa: { id: "pkk.extort", timing: "before", cost: 0, counted: true }, afterSa: 1, rallyCost: 1, left: 0 });
+    expect(r.strip).toEqual({ now: 0, sa: { id: "pkk.extort", timing: "before", cost: 0, counted: true, rolls: false }, afterSa: 1, rallyCost: 1, left: 0 });
   });
 
   it("no Extort, one Underground Guerrilla: flip is illegal with the no-effect reason", () => {
@@ -89,7 +89,7 @@ describe("Rally options: rolling SA (Host Pressure)", () => {
     for (const option of ["place", "base", "flip"] as const) expect(flag(high, "kdp-zone", option)).toEqual({ legal: true, reason: ROLL_NOTE, uncertain: true });
     expect(high.spaces["kdp-zone"]?.extraUncertain).toBe(true);
     expect(flag(high, "sirnak", "place")).toEqual(legal);
-    expect(high.strip.sa).toMatchObject({ id: "pkk.host-pressure", cost: 2 });
+    expect(high.strip.sa).toMatchObject({ id: "pkk.host-pressure", cost: 2, rolls: true });
   });
 
   it("after Rally: flip with only Underground Guerrillas is not judged (legal), as at Commit", () => {
