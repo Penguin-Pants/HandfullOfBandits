@@ -70,6 +70,10 @@ describe("HTTP API (P2-11)", () => {
   it("validates a command without changing the session, and lists legal choices", async () => {
     const result = await call<{ ok: boolean }>("POST", `/api/sessions/${sessionId}/validate`, { command: { type: "Pass", faction: "pkk" } });
     expect(result.body.ok).toBe(false);
+    // Plan 48 Phase 2 (R21): a Rally draft also returns its legal options, limits and Resource strip.
+    const rally = { type: "ChooseOperation", faction: "pkk", box: "opOnly", plan: { op: "pkk.rally", locations: ["sirnak"], perLocation: {}, sa: null, subActions: [] } };
+    const options = await call<{ rallyOptions?: { spaces: Record<string, { limit: number }>; planWide: unknown[]; strip: { rallyCost: number } } }>("POST", `/api/sessions/${sessionId}/validate`, { command: rally });
+    expect([options.body.rallyOptions?.spaces["sirnak"]?.limit, options.body.rallyOptions?.strip.rallyCost, (options.body.rallyOptions?.planWide.length ?? 0) > 0]).toEqual([2, 1, true]);
     expect((await call<{ phase: string; advance: boolean }>("GET", `/api/sessions/${sessionId}/legal`)).body).toMatchObject({ phase: "setup", advance: true });
     // UC-6: the action reference is there before the first card too.
     expect((await call<{ forms: unknown[] }>("GET", `/api/sessions/${sessionId}/legal`)).body.forms.length).toBeGreaterThan(0);
