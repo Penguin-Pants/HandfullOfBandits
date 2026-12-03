@@ -19,7 +19,7 @@ Worked example: Şırnak has Pop 1 and 1 PKK Base. Rally with no other input pla
 - `rally.ts:92-93`: in an external box, a closed posture (`rallyHost`) refuses every option. `rally.ts:96`: the Academy extra also depends on the posture.
 - `sim/src/server/forms.ts:48`: the Rally form. The Option select has no default. Grow count has `blank: "max"`.
 - `sim/src/ui/faction/PlanForm.tsx:9-20,26`: `Choice` has no disabled state. Pressing the pressed button clears the value.
-- `sim/src/ui/common/Stepper.tsx:22`: with a `blank` word, "+" from the blank value goes to `min`.
+- `sim/src/ui/common/Stepper.tsx:17-18,22,28`: with a `blank` word, "−" is disabled and does nothing while the value is blank, and "+" from the blank value goes to `min`.
 - `sim/src/engine/coin/ops/choose-operation.ts:115-128`: each part is checked on the board it meets and paid from the Resources it has then. A "before" SA runs first through `simulate`.
 - `choose-operation.ts:137-146` and `sim/src/server/service.ts:442-452`: `validateCommand` runs for every command. It adds `rallyAgitation` from a projected board only when the Op check passes, before the cost check (`choose-operation.ts:119-122`).
 - `sim/src/ui/faction/FactionPanel.tsx:71-99`: the UI sends a validation request as soon as a box and an Op are chosen, valid plan or not. `FactionPanel.tsx:81`: `rallyKey` leaves out the Agitation sub-actions.
@@ -163,7 +163,7 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 1. Write failing component tests first (section 6, UI group).
 2. `PlanForm.tsx`: `Choice` accepts a disabled set with a reason per option. Disabled buttons use `aria-disabled` and a tooltip. Use the `OpTip` pattern from `FactionPanel.tsx:38` so a disabled button still shows its reason.
 3. `Choice` for Rally: a press on the pressed option does nothing (no clearing). `place` is pressed when unset. Other `Choice` users (Face, Train Option) keep their clearing behavior.
-4. `Fields`: pass the per-space limit from the server. Show the "Guerrillas" stepper with `min` 1, `max` set to the limit and blank word `max (N)`. Disable "+" while the value is blank, because blank is already the limit (`Stepper.tsx:22`). Hide the stepper for `base` and `flip`. Show no Option and no stepper for Europe.
+4. `Fields`: pass the per-space limit from the server. Show the "Guerrillas" stepper with `min` 1, `max` set to the limit and blank word `max (N)`. While the value is blank: "+" is disabled, because blank is already the limit (`Stepper.tsx:22`); "−" is enabled when the limit is above 1, and a press selects the limit minus 1 (today "−" is disabled at blank, `Stepper.tsx:17-18,28`). "−" from 1 returns to blank. "+" stops at the limit. With limit 1, both buttons are disabled. Mockup v4 shows this state. Hide the stepper for `base` and `flip`. Show no Option and no stepper for Europe.
 5. `FactionPanel.tsx`: read the new validation field keyed on the full command `key`, not `rallyKey`. Reason: the flags and the strip depend on draft Agitation, which `rallyKey` leaves out (`FactionPanel.tsx:81`). Render the sequence chips, the plan-wide errors and the Resource strip above the space rows.
 6. R22: when a fresh result (its key equals the current command key) marks the chosen option illegal, set it to `place` in the draft. Never act on `uncertain`. Never act when the chosen option is already `place`, so the fallback cannot loop.
 7. Run `make e2e` and `make ux`. Check the Extort before and after cases in a browser.
@@ -234,7 +234,9 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 
 - `place` pressed at first open. Pressing it again keeps it pressed.
 - `max (2)` shown for Şırnak. `max (1)` with disabled buttons for a Base-less space.
-- Stepper hidden for `base` and `flip`. "−" from 1 returns to max. "+" is disabled at max.
+- Stepper hidden for `base` and `flip`.
+- At `max (2)`: "+" is disabled and "−" selects 1. "−" from 1 returns to `max (2)`. "+" from 1 selects 2.
+- At `max (1)`: both buttons are disabled.
 - Disabled option shows its reason and cannot be pressed.
 - Chosen option becomes illegal after an SA change: falls back to `place`. A stale result and an `uncertain` flag do not change the choice.
 - Strip text for Extort before and after matches mockup v4 (case D).
@@ -297,7 +299,7 @@ Analysis review against the source (F1 to F4). Every outcome below is applied in
 | J | F2 | No Europe behavior. Strip cost ignored the Ban cost. | R10, Phase 2 step 9, Phase 3 step 4. |
 | K | F2 | The strip ignored SA costs. | R21 (c), Phase 2 step 8. |
 | L | F2 | Strike before a Europe Rally passes under the activity rule. | D7. Recorded in `DEC-95`. |
-| M | F2 | "+" from blank lowers the count. | Phase 3 step 4. |
+| M | F2 | "+" from blank lowers the count. The first fix disabled "+" at blank, which left no way to select 1, because "−" is also disabled at blank (Codex review of PR 187, commit `285ea23`). | Phase 3 step 4: "−" at blank selects the limit minus 1. Mockup v4 updated. |
 | N | F2 | Text errors, stale blockers, DEC order, AC6 conflict, missing UI tests. | Fixed. `DEC-95` is now the activity rule (built first), `DEC-96` the merge. |
 | O | F3 | Strike Collaborators timing differs between form and engine. | Deferred (section 9). |
 | P | F4 | Limit, supply, Academy and per-space claims. | Rejected: they match 06 s4.1 and `c1.yaml:343-344`. |
