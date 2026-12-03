@@ -12,15 +12,16 @@ export interface StepperProps {
   readonly blank?: string;
   /**
    * The unset value is `max` (plan 48 Phase 3 step 4): at blank, + is off and - selects max - 1.
-   * With no `max` yet (the server has not answered), both buttons are off at blank.
+   * With no `max` (no server limit, such as a free Event Rally), the stepper works as without this
+   * flag, so the count stays editable (PR 191 review).
    */
   readonly blankIsMax?: boolean;
 }
 
 export function Stepper({ label, name = label, value, onChange, min = 0, max, blank, blankIsMax = false }: StepperProps) {
   const n = value === "" ? null : Number(value);
-  const atMax = blankIsMax && n === null;
-  const belowMax = atMax && max !== undefined && max > min;
+  const atMax = blankIsMax && max !== undefined && n === null;
+  const belowMax = atMax && max > min;
   const down = (): void => {
     if (belowMax) onChange(String(max - 1));
     if (n === null) return;
