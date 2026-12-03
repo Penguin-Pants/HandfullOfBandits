@@ -139,8 +139,9 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 2. Write failing tests first (section 6, server group).
 3. In `rally.ts`, extract one per-space function. It returns for `place`, `base` and `flip`: legal flag, reason and the place limit. `check` calls it. The new query calls it. No rule text exists in two places. The `flip` flag and the no-effect part of every flag come from step 5, not from this function.
 4. In `choose-operation.ts`, add a query beside `rallyAgitationPosition`. It builds the board the Rally meets: after ceasefire restraint, then after a "before" SA that passes its own check. If the SA fails its check, use the board after restraint and count no SA income. The query must work when the Rally part, the cost or the SA is invalid. It must not depend on `parse` returning a plan.
-5. Per-space probe (D6). For each selected space and each option, build a probe command: Rally in that space only, with that option and its count, the full SA part and timing, and the Agitation sub-action for that space only. Drop the SA from the probe when it fails its own check. Parse the probe with the cost check skipped: add a `parse` flag that skips the `cannotPay` check (`choose-operation.ts:120-123`). Do not use `free`, because `free` changes Rally execution. Run the no-effect check on the probe from the original board (`noEffectViolations`, `choose-operation.ts:176-181`). Do not start from the projected board: a "before" SA such as Extort would run twice. Grey an option with the reason of the first location-scoped violation of its probe, or the no-effect reason. Use the projected board only for the limit and the Resource strip.
-6. Plan-wide violations (R21 f). Validate the real command as today. Return the violations that have no location (`cannotPay`, `rallySupply`, `rallySubAction`, sequence and SA codes) once, apart from the flags. Reason: a one-space probe cannot see cross-space supply (a `base` in one space frees Guerrillas for another, `rally.ts:121`).
+5. Per-space probe (D6). For each selected space and each option, build a probe command: Rally in that space only, with that option and its count, the full SA part and timing, and the Agitation sub-action for that space only. Drop the SA from the probe when it fails its own check. Parse the probe with the cost check skipped: add a `parse` flag that skips the `cannotPay` check (`choose-operation.ts:120-123`). Do not use `free`, because `free` changes Rally execution. Run the no-effect check on the probe from the original board (`noEffectViolations`, `choose-operation.ts:176-181`). Do not start from the projected board: a "before" SA such as Extort would run twice. Grey an option with the reason of the first location-scoped violation of its probe, or the supply reason from step 5a, or the no-effect reason. Use the projected board only for the limit and the Resource strip.
+   - 5a. Supply. Both supply checks report no location (`rallySupply`, `rally.ts:120-121`). Judge supply on the full draft with this option put in this space, with the cost check skipped, not on the one-space probe. Reason: a one-space `place` probe fails with 0 Guerrillas Available, but the full draft passes when another space chooses `base` (`rally.ts:121` skips the check when `basing` is above 0). A `rallySupply` violation there greys the option with its `check` message. Skip the no-effect check for that option.
+6. Plan-wide violations (R21 f). Validate the real command as today. Return the violations that have no location (`cannotPay`, `rallySupply`, `rallySubAction`, sequence and SA codes) once, apart from the flags. A `rallySupply` violation of the current draft also greys the chosen option in step 5a.
 7. Rolling SA (Host Pressure: `host-actions.ts:65-68`; `PreviewStop` at `core/exec.ts:87,94`).
    - Before Rally: the projected board lacks the posture change. Return every option and the Academy extra in the Host Pressure target box as `uncertain` (`rally.ts:92-93,96`). Other spaces keep exact check flags. The form shows `uncertain` options enabled with the note "Depends on the Host Pressure roll. Checked at Commit."
    - Before or after Rally: a dry run that rolls is not judged at Commit (`choose-operation.ts:179`), so report the no-effect part as "not judged" (legal, no note). Skip the no-effect probe in that case.
@@ -228,6 +229,9 @@ Each phase is one pull request. A phase passes `make check` and `make test` befo
 - Two Rally spaces and income for one: strip Rally cost is 2.
 - Europe with the Ban marker: strip Rally cost is 2. No option flags for Europe.
 - Host Pressure before: the strip shows SA cost 2.
+- No PKK Base Available, 2 Guerrillas in Şırnak: `base` greyed with "No PKK Base is Available." `place` and `flip` keep their own flags.
+- No Guerrilla Available, one Rally space: `place` greyed with "No Guerrilla is Available."
+- No Guerrilla Available, `base` in space A and `place` in space B: `place` in B stays legal, because the full draft passes the supply check.
 - Each reason string matches the `check` message for the same cause.
 
 **UI group (Phase 3)**
@@ -304,6 +308,7 @@ Analysis review against the source (F1 to F4). Every outcome below is applied in
 | O | F3 | Strike Collaborators timing differs between form and engine. | Deferred (section 9). |
 | P | F4 | Limit, supply, Academy and per-space claims. | Rejected: they match 06 s4.1 and `c1.yaml:343-344`. |
 | Q | F4 | Other rolling SAs or Ops before Rally. | Rejected: only Host Pressure rolls. |
+| R | F2 | Supply violations have no location, so a probe could not grey `base` or `place` for an empty pool (Codex review of PR 187, commit `fba19ae`). A one-space probe also misjudges cross-space supply. | Phase 2 step 5a and three server tests. |
 
 ## Implementation progress
 
