@@ -1,7 +1,7 @@
 import { hasModifier, modifierLimit } from "../../../core/modifiers.ts";
 import { MOD } from "../../modifiers.ts";
-// Rally (research 06 s4.1): per location, place 1 Guerrilla, replace 2 Guerrillas with a Base, or
-// at a Base place up to Pop + Bases, or flip all Underground. Europe as a location: Europe +1.
+// Rally (research 06 s4.1; DEC-96): per location, place Guerrillas up to the place limit, replace 2
+// Guerrillas with a Base, or flip all Underground. Europe as a location: Europe +1.
 // Optional Agitate in one space with a PKK Base or PKK Control (07 s1.3).
 import { stackingRoom } from "../../../core/effects/common.ts";
 import { createExec, type Exec } from "../../../core/exec.ts";
@@ -16,8 +16,8 @@ import { agitationCost, agitationExecute, agitationViolations, canAgitate, readA
 
 const ruleRef = "06 s4.1";
 const AGITATE = "agitate";
-type Option = "place" | "base" | "grow" | "flip";
-const OPTIONS: readonly Option[] = ["place", "base", "grow", "flip"];
+type Option = "place" | "base" | "flip";
+const OPTIONS: readonly Option[] = ["place", "base", "flip"];
 
 function banned(state: GameState): boolean {
   return markers(state, EUROPE_SPACE, MARKER.europeBan) > 0;
@@ -27,19 +27,29 @@ function costOf(ruleset: Ruleset, state: GameState, loc: string): number {
   return loc === EUROPE_SPACE && banned(state) ? param(ruleset, "rally.europeBanCost", "number") : param(ruleset, "rally.costPerLocation", "number");
 }
 
-/** Guerrillas the `grow` option may place: Pop (external box: rally.externalPop) + PKK Bases. */
-function growLimit(ruleset: Ruleset, state: GameState, loc: string): number {
+/**
+ * Guerrillas `place` may put in a space (06 s4.1; DEC-96): 1 with no PKK Base. With a Base, Pop
+ * (external box: rally.externalPop) + PKK Bases; a Mountain subtracts Rivals, minimum 1.
+ */
+function rallyPlaceLimit(ruleset: Ruleset, state: GameState, loc: string): number {
+  const bases = count(state, loc, PIECE.pkkBase);
+  if (bases === 0) return 1;
   const s = space(ruleset, loc);
   const pop = s?.kind === "external" ? param(ruleset, "rally.externalPop", "number") : (s?.pop ?? 0);
-  const base = pop + count(state, loc, PIECE.pkkBase);
-  return isTerrain(ruleset, loc, TERRAIN.mountain) ? Math.max(1, base - modifierLimit(state, MOD.rivals, "reduction", 0)) : base;
+  const limit = pop + bases;
+  return isTerrain(ruleset, loc, TERRAIN.mountain) ? Math.max(1, limit - modifierLimit(state, MOD.rivals, "reduction", 0)) : limit;
 }
 
-/** Guerrillas the plan places with `grow`: `count`, default the limit. Null: outside 1 to the limit. */
-function growCount(ruleset: Ruleset, state: GameState, part: ActionPart, loc: string): number | null {
-  const limit = growLimit(ruleset, state, loc);
+/** Guerrillas `place` puts in a space: `count`, default the limit (DEC-96). Null: outside 1 to the limit. */
+function placeCount(ruleset: Ruleset, state: GameState, part: ActionPart, loc: string): number | null {
+  const limit = rallyPlaceLimit(ruleset, state, loc);
   const n = asCount(part.perLocation[loc]?.["count"], limit);
   return n === null || n < 1 || n > limit ? null : n;
+}
+
+/** The one message for a `place` count outside 1 to the limit (DEC-96). */
+function placeCountMessage(limit: number): string {
+  return `Place 1 to ${String(limit)} Guerrillas here (1 with no PKK Base; with a Base, Pop + PKK Bases).`;
 }
 
 function agitations(options: ActionOptions): { space: string; spend: AgitationSpend | null }[] {
@@ -98,23 +108,21 @@ export const rally: ActionHandler = {
       placing += extra ?? 0;
       const choice = option(part, loc);
       if (choice === null) {
-        v("rallyOption", "Choose option place, base, grow or flip.");
+        v("rallyOption", "Choose option place, base or flip.");
       } else if (choice === "place") {
-        placing += 1;
+        // DEC-96: one count check; the supply check below sees the resolved count.
+        const n = placeCount(ruleset, state, part, loc);
+        if (n === null) v("rallyPlaceCount", placeCountMessage(rallyPlaceLimit(ruleset, state, loc)));
+        placing += n ?? 0;
       } else if (choice === "base") {
         const need = param(ruleset, "rally.baseFromGuerrillas", "number");
         if (count(state, loc, PIECE.guerrilla) < need) v("rallyBaseGuerrillas", `A Base replaces ${String(need)} Guerrillas.`);
         if (stackingRoom(ruleset, state, loc, PIECE.pkkBase) < 1) v("rallyBaseStacking", "PKK Base stacking limit (03 s5).");
         if (s.kind === "external" && !rallyBaseOpen(state, loc)) v("rallyBaseHost", "The host posture does not allow a Base here (07 s5.1).");
         basing += 1;
-      } else if (choice === "flip" && count(state, loc, PIECE.guerrilla) === 0) {
+      } else if (count(state, loc, PIECE.guerrilla) === 0) {
+        // flip
         v("rallyFlipGuerrilla", "Flipping needs a Guerrilla here.");
-      } else if (choice === "grow" && count(state, loc, PIECE.pkkBase) === 0) {
-        v("rallyNeedsBase", "This option needs a PKK Base here.");
-      } else if (choice === "grow") {
-        const n = growCount(ruleset, state, part, loc);
-        if (n === null) v("rallyGrowCount", `Place 1 to ${String(growLimit(ruleset, state, loc))} Guerrillas (Pop + Bases).`);
-        placing += n ?? 0;
       }
     }
     if (basing > (state.pools[PIECE.pkkBase]?.available ?? 0)) out.push(at(null, "rallySupply", "No PKK Base is Available.", ruleRef));
@@ -153,8 +161,7 @@ function placeAll(ctx: Exec, part: ActionPart, options: ActionOptions): void {
         if (n > 0) ctx.apply({ type: "placePieces", piece: PIECE.guerrilla, count: n, space: loc, state: FACE.underground, ruleRef, assumptionRef: null });
       };
       const choice = option(part, loc);
-      if (choice === "place") place(1);
-      else if (choice === "grow") place(growCount(ctx.ruleset, ctx.state, part, loc) ?? 0);
+      if (choice === "place") place(placeCount(ctx.ruleset, ctx.state, part, loc) ?? 0);
       else if (choice === "flip") ctx.apply({ type: "setPieceState", piece: PIECE.guerrilla, space: loc, from: FACE.active, to: FACE.underground, count: "all", ruleRef, assumptionRef: null });
       else if (choice === "base") {
         // Active Guerrillas go first: they are the ones a later Assault could remove.

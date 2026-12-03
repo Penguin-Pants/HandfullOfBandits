@@ -59,14 +59,13 @@ function proposals(r: Ruleset, s: GameState, faction: string, name: string): Any
   } else if (name === "sanctuary") {
     for (const loc of spaces.filter(x => Object.hasOwn(HOST_OF,x.id))) {
       add("pkk.rally",loc.id,{option: "base"});
-      add("pkk.rally",loc.id,{option: "grow"});
       add("pkk.rally",loc.id,{option: "place"});
     }
   } else if (name === "concealment") {
     for (const loc of spaces) if (count(s,loc.id,"guerrilla","active") > 0) add("pkk.rally",loc.id,{option: "flip"});
     for (const loc of spaces.filter(x => count(s,x.id,"pkkBase") > 0)) {
       for (const from of neighbors(r,loc.id)) if (count(s,from,"guerrilla","active") > 0) add("pkk.march",loc.id,{moves: [{from,count: count(s,from,"guerrilla","active"),face: "active"}]});
-      add("pkk.rally",loc.id,{option: "grow"});
+      add("pkk.rally",loc.id,{option: "place"});
     }
   } else if (name === "coerce-only") {
     for (const loc of spaces) add("pkk.coerce",loc.id);
@@ -81,7 +80,7 @@ export function resumeOperation(engine: Engine, r: Ruleset, s: GameState): AnyCo
   if (pending?.resume === undefined) return null;
   const {op,box} = pending.resume;
   for (const space of r.spaces) {
-    const choices: JsonObject[] = op === "pkk.rally" ? [{option: "place"},{option: "flip"},{option: "grow"},{option: "base"}] : neighbors(r,space.id).flatMap(from => ["underground","active"].map(face => ({moves: [{from,count: 1,face}]})));
+    const choices: JsonObject[] = op === "pkk.rally" ? [{option: "place"},{option: "flip"},{option: "base"}] : neighbors(r,space.id).flatMap(from => ["underground","active"].map(face => ({moves: [{from,count: 1,face}]})));
     for (const choice of choices) {
       const c = {type: "ChooseOperation",faction: pending.faction,box,plan: {op,locations: [space.id],perLocation: {[space.id]: choice},sa: null}};
       if (engine.validate(r,s,c).ok) return c;

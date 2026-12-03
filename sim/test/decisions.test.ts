@@ -154,11 +154,12 @@ describe("Decision 13 (M-11), limited by decision 18 (2026-11-19): Rally places 
   };
   const place = (...spaces: string[]): AnyCommand => op("pkk", "opOnly", { op: "pkk.rally", locations: spaces, perLocation: Object.fromEntries(spaces.map((l) => [l, { option: "place" }])) });
 
-  it("a grow plan larger than Available is legal and places what is Available", () => {
+  it("a place plan larger than Available is legal and places what is Available (DEC-96)", () => {
     // Sirnak: Pop 1 + 1 PKK Base allows 2; only 1 is Available.
-    const grow = op("pkk", "limitedOp", { op: "pkk.rally", locations: ["sirnak"], perLocation: { sirnak: { option: "grow", count: 2 } } });
-    expect(codes(withAvailable(1), grow)).toEqual([]);
-    expect(play(withAvailable(1), grow).state.pools["guerrilla"]?.available).toBe(0);
+    const most = op("pkk", "limitedOp", { op: "pkk.rally", locations: ["sirnak"], perLocation: { sirnak: { option: "place", count: 2 } } });
+    expect(codes(withAvailable(1), most)).toEqual([]);
+    const { state } = play(withAvailable(1), most);
+    expect([state.pools["guerrilla"]?.available, state.spaces["sirnak"]?.pieces["guerrilla"]?.["underground"]]).toEqual([0, 3]);
   });
 
   it("a location that would receive nothing is refused (decision 18): 3 place locations with 2 Available", () => {

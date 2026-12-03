@@ -27,11 +27,11 @@ it("the extra Agitate Momentum allows two different spaces at normal cost, never
 });
 it("Academy adds chosen extra recruits in Syria while rivals reduce Mountain recruits to at least one", () => {
   const academy = mod(turnOf("pkk"), "academy", {extra: 2});
-  const command = op("pkk", "limitedOp", {op: "pkk.rally", locations: ["syria-bekaa"], perLocation: {"syria-bekaa": {option: "grow", extra: 2}}});
+  const command = op("pkk", "limitedOp", {op: "pkk.rally", locations: ["syria-bekaa"], perLocation: {"syria-bekaa": {option: "place", extra: 2}}});
   expect(play(academy, command).state.spaces["syria-bekaa"]?.pieces["guerrilla"]?.["underground"]).toBe(6);
   expect(codes(turnOf("pkk"), command)).toContain("rallyExtra");
   const rivals = mod(turnOf("pkk"), "rivals", {reduction: 1});
-  expect(play(rivals, op("pkk", "limitedOp", {op: "pkk.rally", locations: ["sirnak"], perLocation: {sirnak: {option: "grow"}}})).state.spaces["sirnak"]?.pieces["guerrilla"]?.["underground"]).toBe(3);
+  expect(play(rivals, op("pkk", "limitedOp", {op: "pkk.rally", locations: ["sirnak"], perLocation: {sirnak: {option: "place"}}})).state.spaces["sirnak"]?.pieces["guerrilla"]?.["underground"]).toBe(3);
 });
 it("Strike Force raises both Air Mobility limits and Ambush Momentum raises its Attack space limit", () => {
   const state = turnOf("state");
