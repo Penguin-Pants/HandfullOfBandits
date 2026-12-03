@@ -37,7 +37,7 @@ export interface RallySpaceOptions {
 export interface RallyStrip {
   readonly now: number;
   readonly sa: { readonly id: string; readonly timing: "before" | "after"; readonly cost: number; readonly counted: boolean; readonly rolls: boolean } | null;
-  /** Resources on the board the Rally meets. */
+  /** Resources on the board the Rally meets, less any "before" SA cost that Resources could not cover (below 0 then). */
   readonly afterSa: number;
   /** Every Rally location, Agitation and the Europe Ban cost included. */
   readonly rallyCost: number;
@@ -205,7 +205,10 @@ export function rallyOptions(ruleset: Ruleset, original: GameState, command: Any
   const counted = beforeCounted || afterCounted;
   const timing = rawSa?.["timing"] === "after" ? "after" : "before";
   const rawId = rawSa === null ? null : asString(rawSa["action"]) ?? "";
-  const afterSa = resources(ruleset, met, faction);
+  // A "before" SA pays only down to 0 on the board (adjustTrack clamps). Keep the unpaid part, so
+  // `left` shows every counted cost (PR 190 review).
+  const unpaid = beforeCounted ? Math.max(0, saCost - now) : 0;
+  const afterSa = resources(ruleset, met, faction) - unpaid;
   const rallyCost = rally.cost(ruleset, met, draft, options);
   return {
     spaces,
