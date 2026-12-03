@@ -68,7 +68,7 @@ describe("card decisions (19 s5 Initiative, Operations, Special Activities)", ()
       const plan = c.command["plan"] as { op?: string; locations?: string[]; perLocation?: Record<string, { option?: string }> } | undefined;
       return plan?.op === "pkk.rally" && plan.locations?.length === 1 && plan.locations[0] === "sirnak" ? [JSON.stringify(plan.perLocation?.["sirnak"] ?? {})] : [];
     });
-    // Şırnak has 2 Guerrillas and a Base: one place atom (the limit) and one base atom, no grow.
+    // Şırnak has 2 Guerrillas and a Base: one place atom (the limit) and one base atom (D1).
     expect([...new Set(sirnak)].sort()).toEqual([JSON.stringify({ option: "base" }), JSON.stringify({ option: "place" })]);
   });
 

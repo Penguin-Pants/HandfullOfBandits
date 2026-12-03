@@ -51,7 +51,7 @@ A wider generator (all bounds x4) is compared with the bounded one on three open
 | `cand-3` | A shift's frontier value includes the Harm its required redress removes; Train places 1-2 Troops or 2 Police alone when supplies are low | PR #40 review, round 2 |
 | `cand-4` | Spending: one exact search replaces the greedy fallback and the redress add-on; fixes the four gaps below | PR #40 review, rounds 3 and 4 |
 | `cand-5` | Spending: up to three tied Civic Action allocations with different exposed shifts kept per search state | PR #41 review |
-| `cand-8` | Rally `grow` is merged into `place`. One `place` atom per space, at the limit. No `place` at 1 in a Base space | DEC-96, decision D1 of `48-rally-place-merge-build-plan.md` |
+| `cand-8` | Rally options are `place`, `base` and `flip`. One `place` atom per space, at the limit. No `place` at 1 in a Base space | DEC-96, decision D1 of `48-rally-place-merge-build-plan.md` |
 
 Gaps in `cand-3`, found in review rounds 3 and 4 and fixed in `cand-4` (each has a regression test in `sim/test/candidates.test.ts`):
 

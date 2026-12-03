@@ -6,6 +6,8 @@ Status: planning document. Phase 1 done: P0-01, P1-01 to P1-12 and IC-1. Phase 2
 
 A new session starts here. Read this section, then `AGENTS.md`, then the task row.
 
+**Rally place merge (2026-12-03):** `48-rally-place-merge-build-plan.md` reduces the Rally options to `place`, `base` and `flip` (DEC-96), judges the no-effect rule by activity (DEC-95) and adds Rally legal options, a place-limit stepper and a Resource strip to the form. Its progress table holds the status.
+
 **Current state (2026-11-20):** audit Plans 1 to 4 are done (docs 43 to 45, `docs/audit/playtest-readiness-audit.md`). The app seats a bot and plays the full campaign; the designer plays against the bot seat. Bot-against-bot studies are paused (`docs/audit/OPEN_QUESTIONS.md`, Plan 3). The code tasks still open in section 5 are P4-09, P4-11 and P4-13.
 
 **Next human step: the P4-08 tester run.** P4-08 is built (see below). Windows install by the owner passed on 2026-11-06 (install only). Its acceptance needs a person who has not used the app: give them only `docs/tester/INSTALL.md` and `docs/tester/HOW-TO-PLAY.md`, ask them to play the full campaign, and record who ran it and what blocked them. Then IC-4 (M5): two package versions and at least three sessions compared with recorded evidence. Three approved proposals are applied (smoke cleanup, link color, smoke label; see section 5); the `e2e/ux.mjs` Diyarbakir hinterland collision is fixed (owner chose option A, a wider name line gap); the Windows atlas label fit is fixed with a bundled label font (owner chose option B). Phase 4 started before IC-3c by owner decision (DEC-80). IC-3a, IC-3b and IC-3c stay open for the designer.
