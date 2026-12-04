@@ -132,13 +132,17 @@ export class Sheet {
   /** Assault (rows 1 to 3 of doc 49 s7.4). Each space is judged by a one-space dry run. */
   assault(box: string, limited: boolean): { move: Move | null; fires: boolean } {
     const probes = this.domestic.filter((l) => (this.pieces(l, "guerrilla", "active") > 0 || (this.pieces(l, "pkkBase") > 0 && this.pieces(l, "guerrilla") === 0))).flatMap((l) => {
-      const command = this.op(box, "state.assault", [l], { [l]: {} });
-      const after = this.trial(command);
+      // A space with no Troops can still be Assaulted after Air Mobility (Op + SA only; doc 49 s7.5).
+      const lift = this.airlift(l, box);
+      let command = this.op(box, "state.assault", [l], { [l]: {} });
+      let after = this.trial(command);
+      let airlifted = false;
+      if (after === null && lift !== null) { command = this.op(box, "state.assault", [l], { [l]: {} }, lift); after = this.trial(command); airlifted = after !== null; }
       if (after === null) return [];
       const removed = this.pkkPieces(this.s, l) - this.pkkPieces(after, l);
       const base = this.pieces(l, "pkkBase") - count(after, l, "pkkBase") > 0;
       const restores = this.ctl(l) !== "state" && controlOf(this.r, after, l) === "state";
-      return [{ l, removed, base, restores, agitation: base && this.level(l) < 0, city: isTerrain(this.r, l, "city") }];
+      return [{ l, removed, base, restores, agitation: base && this.level(l) < 0, city: isTerrain(this.r, l, "city"), lift: airlifted ? lift : null }];
     });
     const key = (p: (typeof probes)[number]): number[] => [p.base ? 1 : 0, p.base && this.pop(p.l) >= 2 ? 1 : 0, p.agitation ? 1 : 0, p.restores && this.level(p.l) > 0 ? 1 : 0, p.removed, p.city ? 1 : 0, this.pop(p.l)];
     const order = probes.filter((p) => p.removed > 0).sort((a, b) => { const x = key(a); const y = key(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return (y[i] ?? 0) - (x[i] ?? 0); return tieIndex(a.l) - tieIndex(b.l); });
@@ -146,11 +150,22 @@ export class Sheet {
     if (order.length === 0) return { move: null, fires };
     const take = limited ? 1 : Math.min(3, this.spacesFor(2)); // literal-ok: doc 49 s7.4 max 3
     for (let n = Math.min(take, order.length); n >= 1; n--) {
-      const locations = order.slice(0, n).map((p) => p.l);
-      const command = this.op(box, "state.assault", locations, {});
-      if (this.legal(command)) return { move: { command, path: "assault" }, fires };
+      const chosen = order.slice(0, n);
+      const lift = chosen.find((p) => p.lift !== null)?.lift ?? null; // one Air Mobility per Operation
+      const locations = chosen.filter((p) => p.lift === null || p.lift === lift).map((p) => p.l);
+      const command = this.op(box, "state.assault", locations, {}, lift);
+      if (this.legal(command)) return { move: { command, path: lift === null ? "assault" : "assault+airlift" }, fires };
     }
     return { move: null, fires };
+  }
+
+  /** Air Mobility before an Operation in `dest`: up to 4 Troops from the largest stack with no PKK Base near (doc 49 s7.5). Op + SA only. */
+  airlift(dest: string, box: string): { action: string; locations: string[]; perLocation: Record<string, JsonObject>; timing: "before" | "after" } | null {
+    if (box !== BOX.opSa) return null;
+    const from = this.domestic.filter((l) => l !== dest && this.pieces(l, "troops") > 1 && this.pieces(l, "pkkBase") === 0 && this.pkkBaseNear(l) === 0).sort((a, b) => this.pieces(b, "troops") - this.pieces(a, "troops"))[0];
+    if (from === undefined || this.pieces(dest, "troops") >= 4) return null; // literal-ok: Air Mobility only where Troops are short (doc 49 s7.5)
+    const n = Math.min(4, this.pieces(from, "troops") - 1); // literal-ok: rules 4.2.1 up to 4 Troops
+    return { action: "state.air-mobility", locations: [from, dest], perLocation: { [dest]: { moves: [{ from, count: n }] } }, timing: "before" };
   }
 
   /** Activation capacity of a Sweep or Garrison in a space after the sheet's moves (doc 49 s7.3 S2). */
@@ -255,6 +270,8 @@ export class Sheet {
       const probe = this.op(box, "state.train", spaces, Object.fromEntries([...picked, { l, atom }].map((p) => [p.l, p.atom])), null, sub);
       if (this.legal(probe)) picked.push({ l, atom });
     };
+    // Western Cities with no Police: Train there first, one Police (doc 49 s7.4 Train row 2; Garrison cannot enter it).
+    if (this.ctl("western-cities") === "state" && this.pieces("western-cities", "police") === 0) add("western-cities", { option: "place", troops: 0, police: 1 });
     // Row 1: a Base in the highest-Pop State-Controlled Mountain or Plain with 2+ Police and no State Base.
     for (const l of this.domestic.filter((x) => !isTerrain(this.r, x, "city") && this.ctl(x) === "state" && this.pieces(x, "police") >= 2 && this.pieces(x, "stateBase") === 0)) { add(l, { option: "base" }); if (picked.length > 0) break; }
     // Row 2: Civic Action in one space: highest Pop with Control and Police; no PKK Base next to it first; Western Cities at a tie.
@@ -262,15 +279,19 @@ export class Sheet {
       .sort((a, b) => Number(this.pkkBaseNear(a) > 0) - Number(this.pkkBaseNear(b) > 0) || this.pop(b) - this.pop(a) || Number(b === "western-cities") - Number(a === "western-cities") || tieIndex(a) - tieIndex(b));
     for (const l of civicSpaces) {
       if (this.pieces(l, "police") === 0 && l !== "western-cities") continue;
-      const atom: JsonObject = this.pieces(l, "police") === 0 ? { option: "place", troops: 0, police: 1 } : { option: "place", troops: Math.max(0, Math.min(2, this.pieces(l, "police") + 2 - this.pieces(l, "troops"))), police: 0 };
-      if (Number(atom["troops"]) === 0 && Number(atom["police"]) === 0) Object.assign(atom, { troops: 1 }); // literal-ok: at least one cube so the Train space has an effect
-      for (const shifts of [2, 1]) { // literal-ok: rules 3.6.1 at most two shifts
-        if (this.level(l) + shifts > 2) continue; // literal-ok: Active Support
-        const params = { coercion: markers(this.s, l, "coercion"), reception: markers(this.s, l, "reception"), stateHarm: markers(this.s, l, "stateHarm"), displacement: 0, shifts };
-        const sub: JsonObject = { action: "civicAction", space: l, params };
-        const spaces = [...picked.map((p) => p.l).filter((x) => x !== l), l];
-        const per = Object.fromEntries([...picked.filter((p) => p.l !== l), { l, atom }].map((p) => [p.l, p.atom]));
-        if (this.legal(this.op(box, "state.train", spaces, per, null, [sub]))) { civic = sub; add(l, atom); break; }
+      // Recruitment atoms in order of preference; a short Available supply falls to the next (trainSupply).
+      const want = Math.max(0, Math.min(2, this.pieces(l, "police") + 2 - this.pieces(l, "troops"))); // literal-ok: Troops up to 2 over Police
+      const atoms: JsonObject[] = (this.pieces(l, "police") === 0 ? [[0, 1]] : [[want, 0], [1, 0], [0, 1]]).filter(([tr = 0, po = 0]) => tr + po > 0).map(([troops = 0, police = 0]) => ({ option: "place", troops, police }));
+      for (const atom of atoms) {
+        for (const shifts of [2, 1]) { // literal-ok: rules 3.6.1 at most two shifts
+          if (this.level(l) + shifts > 2) continue; // literal-ok: Active Support
+          const params = { coercion: markers(this.s, l, "coercion"), reception: markers(this.s, l, "reception"), stateHarm: markers(this.s, l, "stateHarm"), displacement: 0, shifts };
+          const sub: JsonObject = { action: "civicAction", space: l, params };
+          const spaces = [...picked.map((p) => p.l).filter((x) => x !== l), l];
+          const per = Object.fromEntries([...picked.filter((p) => p.l !== l), { l, atom }].map((p) => [p.l, p.atom]));
+          if (this.legal(this.op(box, "state.train", spaces, per, null, [sub]))) { civic = sub; picked.splice(0, picked.length, ...picked.filter((p) => p.l !== l)); add(l, atom); break; }
+        }
+        if (civic !== null) break;
       }
       if (civic !== null) break;
     }
@@ -306,13 +327,15 @@ export class Sheet {
       const command = this.op(box, op, locations, per, sa, subActions);
       return this.legal(command) ? { command, path: `${move.path}+${path}` } : null;
     };
+    if (plan["sa"] !== null && plan["sa"] !== undefined) return move; // the Assault row already chose Air Mobility
     const spare = this.res - this.opCost(move);
     // Village Clearance and Covert Action need Legitimacy of 10 or more, State Harm of 4 or less and at most 2 face-down Covert markers.
     const guarded = this.legitimacy >= 10 && (derive(this.r, this.s).harm["state"] ?? 0) <= 4 && this.covertOnMap < 2; // literal-ok: doc 49 s7.1 guards
     if ((op === "state.sweep" || op === "state.garrison") && guarded) {
       // Covert Action: the last Underground Guerrilla that guards a Base in a State-Controlled space with Police.
       const covert = this.domestic.filter((l) => this.ctl(l) === "state" && this.pieces(l, "police") > 0 && this.pieces(l, "pkkBase") > 0 && this.pieces(l, "guerrilla", "underground") === 1 && markers(this.s, l, "office") === 0)[0];
-      if (covert !== undefined) { const m = tryWith("covert", { action: "state.covert-action", locations: [covert], perLocation: {}, timing: "after" }); if (m !== null) return m; }
+      // After the Operation if the guard is still Underground; otherwise before it (a Garrison or Sweep there would activate it).
+      if (covert !== undefined) for (const timing of ["after", "before"] as const) { const m = tryWith("covert", { action: "state.covert-action", locations: [covert], perLocation: {}, timing }); if (m !== null) return m; }
     }
     if (op === "state.sweep" || op === "state.assault") {
       const dest = locations.find((l) => this.r.spaces.find((x) => x.id === l)?.kind === "domestic");
@@ -368,7 +391,8 @@ export class Sheet {
       const assault = this.assault(box, limited);
       const act = this.activationFires();
       const trainFires = this.trainFires();
-      const start: StateOp | null = assault.fires ? "state.assault" : act !== null ? (act.sweep > act.garrison ? "state.sweep" : "state.garrison") : trainFires ? "state.train" : this.bareFires() ? "state.garrison" : null;
+      const bare = this.bareTargets(); // S4: Western Cities by Train (no Garrison move enters it, rule 1.3.4), elsewhere by Garrison
+      const start: StateOp | null = assault.fires ? "state.assault" : act !== null ? (act.sweep > act.garrison ? "state.sweep" : "state.garrison") : trainFires ? "state.train" : bare.length > 0 ? (bare[0] === "western-cities" ? "state.train" : "state.garrison") : null;
       this.visited.clear();
       if (start === null) return null;
       const why = assault.fires ? "S1" : act !== null ? "S2" : trainFires ? "S3" : "S4";
@@ -394,9 +418,10 @@ export class Sheet {
     return this.domestic.some((l) => this.pop(l) >= 2 && this.ctl(l) === "state" && (((isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0) && this.level(l) < 2 && this.pieces(l, "police") > 0) || (!isTerrain(this.r, l, "city") && this.pieces(l, "police") >= 2 && this.pieces(l, "stateBase") === 0))); // literal-ok: Pop 2+ (doc 49 s7.3 S3)
   }
   /** S4: a Controlled Pop 2+ space at Neutral or Support has no Police. */
-  bareFires(): boolean {
-    return this.domestic.some((l) => this.pop(l) >= 2 && this.ctl(l) === "state" && this.level(l) >= 0 && this.pieces(l, "police") === 0); // literal-ok: Pop 2+ (doc 49 s7.3 S4)
+  bareTargets(): string[] {
+    return this.domestic.filter((l) => this.pop(l) >= 2 && this.ctl(l) === "state" && this.level(l) >= 0 && this.pieces(l, "police") === 0); // literal-ok: Pop 2+ (doc 49 s7.3 S4)
   }
+  bareFires(): boolean { return this.bareTargets().length > 0; }
 }
 
 // ------------------------------------------------------------ other decisions (doc 49 s7.2 item 1, s7.6)

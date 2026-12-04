@@ -14,7 +14,7 @@ import { BOX } from "../src/engine/coin/sequence/ct.ts";
 import { MOD } from "../src/engine/coin/modifiers.ts";
 import { TransitionBudget } from "../src/cli/players.ts";
 import type { GameState } from "../src/engine/core/types.ts";
-import { engine, inCampaign, ruleset, setMarkers, setPieces, setTrack, turnOf } from "./board.ts";
+import { engine, inCampaign, ruleset, setLevel, setMarkers, setPieces, setTrack, turnOf } from "./board.ts";
 
 vi.setConfig({ testTimeout: 240_000 });
 
@@ -236,5 +236,56 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     s = setPieces(setPieces(s, "diyarbakir-city", "troops", 2), "diyarbakir-city", "stateBase", 0);
     const move = sheetFor(s).train(BOX.opOnly, false);
     expect(move?.path).toBe("train+civic");
+  });
+
+  // A board with nothing on it: every domestic space empty, PKK pieces gone, every level Neutral.
+  const empty = (s: GameState): GameState => ruleset.spaces.filter((x) => x.kind === "domestic").reduce((x, sp) => setLevel(clear(x, sp.id), sp.id, 0), s);
+  const terrainOf = (id: string): string | null => ruleset.spaces.find((x) => x.id === id)?.terrain ?? null;
+
+  it("Covert Action runs before the Operation when the Garrison would activate its target", () => {
+    let s = inCampaign(ruleset, setTrack(empty(base()), "legitimacy", 14), "C3");
+    s = setPieces(setPieces(setPieces(setPieces(s, "sanliurfa", "police", 1), "sanliurfa", "troops", 2), "sanliurfa", "pkkBase", 1), "sanliurfa", "guerrilla", 1);
+    s = setPieces(s, "mardin", "police", 3);
+    const sheet = sheetFor(s);
+    const move = { command: sheet.op(BOX.opSa, "state.garrison", ["sanliurfa"], { sanliurfa: { moves: [{ from: "mardin", count: 1, to: "sanliurfa" }] } }), path: "garrison" };
+    const out = sheet.withSa(move, BOX.opSa, "state.garrison");
+    expect(out.path).toContain("covert");
+    expect(((out.command["plan"] as { sa: { timing: string } }).sa).timing).toBe("before");
+  });
+
+  it("Train recruits a Police in an uncovered Western Cities first, and S4 starts Train there even when a Garrison is legal", () => {
+    // Western Cities: State-Controlled by Troops, no Police, at Active Support (no Civic Action row) and 2 Resources (one Train space).
+    let s = setLevel(setPieces(setTrack(empty(base()), "resources.state", 2), "western-cities", "troops", 2), "western-cities", 2);
+    const plain = ruleset.spaces.find((x) => x.kind === "domestic" && terrainOf(x.id) === "plain" && x.id !== "western-cities")?.id ?? "";
+    s = setPieces(setPieces(s, plain, "police", 1), plain, "guerrilla", 1); // a legal Garrison that S1 to S3 do not select
+    s = setPieces(s, "diyarbakir-city", "pkkBase", 1); // row 3 would prefer this City (a PKK Base in it), so only the Western Cities row can pick Western Cities
+    const sheet = sheetFor(s);
+    expect(sheet.bareTargets()[0]).toBe("western-cities");
+    expect(sheet.garrison(BOX.opOnly, false)).not.toBeNull();
+    expect((sheet.train(BOX.opOnly, false)?.command["plan"] as { locations: string[] } | undefined)?.locations).toEqual(["western-cities"]);
+    expect(sheet.card().path).toMatch(/^S4>train/);
+  });
+
+  it("Civic Action falls back to a smaller recruitment when Troops are short in supply", () => {
+    let s = setTrack(empty(base()), "resources.state", 6);
+    s = setPieces(setPieces(s, "diyarbakir-city", "police", 1), "diyarbakir-city", "troops", 1);
+    s = setPieces(s, "diyarbakir-city", "troops", 0);
+    s = { ...s, pools: { ...s.pools, troops: { available: 1, outOfPlay: s.pools["troops"]?.outOfPlay ?? 0 } } };
+    expect(sheetFor(s).train(BOX.opOnly, false)?.path).toBe("train+civic");
+  });
+
+  it("Assault probes Air Mobility for a Base space with no Troops (Op + SA)", () => {
+    const target = ruleset.spaces.find((x) => x.kind === "domestic" && terrainOf(x.id) === "plain" && x.id !== "western-cities")?.id ?? "";
+    const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), target, "pkkBase", 1);
+    const probe = sheetFor(withBase);
+    const donor = ruleset.spaces.find((x) => x.kind === "domestic" && x.id !== target && x.id !== "western-cities" && probe.pkkBaseNear(x.id) === 0)?.id ?? "";
+    expect(donor).not.toBe(""); // a donor stack with no PKK Base in or next to it (doc 49 s7.5)
+    const s = setPieces(withBase, donor, "troops", 5);
+    const { move, fires } = sheetFor(s).assault(BOX.opSa, false);
+    expect(fires).toBe(true);
+    expect(move?.path).toBe("assault+airlift");
+    expect(((move?.command["plan"] as { sa: { action: string } }).sa).action).toBe("state.air-mobility");
+    // Op Only has no Special Activity, so the same board gives no Assault.
+    expect(sheetFor(s).assault(BOX.opOnly, false).move).toBeNull();
   });
 });
