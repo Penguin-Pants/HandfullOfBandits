@@ -216,7 +216,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 
 **Sweep** (onEmpty: Garrison; SA: Air Mobility; Village Clearance if its row fires)
 
-1. Bring Troops into Mountain Base spaces until the activation covers every Guerrilla.
+1. Bring Troops into a Base space (Mountain first, then any other terrain, rule 3.2.3) until the activation covers every Underground Guerrilla there.
 2. Sweep in place where most Underground Guerrillas stand next to a Base.
 
 **Train** (max 3 spaces; onEmpty: Garrison; SA: Diplomacy if its row fires, else Air Mobility)
@@ -230,10 +230,10 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 
 | SA | Rows |
 |---|---|
-| Air Mobility | Up to 4 Troops from the largest stack without a PKK Base threat into the Assault or Sweep space |
+| Air Mobility | Up to 4 Troops from the largest stack without a PKK Base threat into the Assault or Sweep space. Rule 4.2.1 lets it accompany any State Operation, but this row names no destination for Garrison or Train |
 | Diplomacy | (1) Europe at 4 or 5 (2) Syria at Host or Tolerant while Leadership is Present (3) KDP from C3 (+1) |
 | Cross-Border | Only to remove a camp Base, with Disputed Harm on the map 1 or fewer |
-| Covert Action | Remove the last Underground Guerrilla that guards a Base, or the one that gives PKK Control in an Agitation space. Guards in 7.1 |
+| Covert Action | Remove the last Underground Guerrilla that guards a Base, in a State-Controlled space with Police and no Office (rule 4.2.5). It cannot remove the Guerrilla that gives PKK Control: Covert Action needs State Control first. Guards in 7.1 |
 | Village Clearance | Only in a Pop 1 space with a Base, to expose its guards for the next Assault. Guards in 7.1 |
 
 ### 7.6 Propaganda and phases
@@ -341,8 +341,8 @@ Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. Section 10 se
 |:--|:--|
 | Cross-Border | Not built. |
 | Deny (7.2 item 3) | Skipped. An Event box with no Event has no legal command. |
-| Air Mobility | Only with Assault or Sweep (rule 4.2.1). The Garrison and Train "else Air Mobility" links have no legal row. |
-| Covert Action | The Agitation clause is dropped. It needs State Control, which the first clause already requires. |
+| Air Mobility | Only with Assault or Sweep. The "else Air Mobility" links of Garrison and Train have no destination row (section 7.5), so they are skipped. The engine would allow them (rule 4.2.1). |
+| Covert Action | The Agitation clause was removed from section 7.5 (Codex review, 2026-12-04): Covert Action needs State Control. |
 | Village Clearance | Not built (fixture finding above). |
 | Reserve for Civic Action | Approximated from the 9th card: the draw pile has 5 cards or fewer. |
 | Event answers | The first completion the generator offers. Card questions have no sheet rows. |
