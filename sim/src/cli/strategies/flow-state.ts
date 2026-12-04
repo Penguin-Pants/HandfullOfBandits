@@ -184,17 +184,18 @@ export class Sheet {
   }
   garrisonPlan(t: string, limited: boolean): { moves: JsonObject[]; capacity: number } {
     const under = this.pieces(t, "guerrilla", "underground");
-    let police = this.pieces(t, "police") + this.pieces(t, "guards");
+    let police = this.pieces(t, "police"); // Garrison needs at least one real Police; Guards add strength only (rule 3.2.2)
+    const guards = this.pieces(t, "guards");
     const moves: JsonObject[] = [];
     let left = 6; // literal-ok: rules 3.2.2 Police moved
     for (const from of this.domestic.filter((x) => x !== t && this.landLinked(x) && this.pieces(x, "police") > 1)) {
       // A target with no Police needs one even when nothing is there to activate (S4 replenishment, rule 3.2.2).
-      if ((terrainRate(this.r, t, police) >= under && police > 0) || left === 0) break;
-      const want = Math.max((isTerrain(this.r, t, "mountain") ? 2 : 1) * under - police, police === 0 ? 1 : 0);
+      if ((terrainRate(this.r, t, police + guards) >= under && police > 0) || left === 0) break;
+      const want = Math.max((isTerrain(this.r, t, "mountain") ? 2 : 1) * under - police - guards, police === 0 ? 1 : 0);
       const n = Math.min(this.pieces(from, "police") - (this.pieces(from, "stateBase") > 0 ? 2 : 1), left, want);
       if (n > 0) { moves.push({ from, count: n, ...(limited ? {} : { to: t }) }); police += n; left -= n; }
     }
-    return { moves, capacity: terrainRate(this.r, t, police) };
+    return { moves, capacity: police === 0 ? 0 : terrainRate(this.r, t, police + guards) };
   }
   /** Targets of an activation row: Base spaces with Underground Guerrillas first, then the most Underground next to a Base space. */
   activationTargets(): string[] {
@@ -286,13 +287,17 @@ export class Sheet {
     // Row 1: a Base in the highest-Pop State-Controlled Mountain or Plain with 2+ Police and no State Base.
     for (const l of this.domestic.filter((x) => !isTerrain(this.r, x, "city") && this.ctl(x) === "state" && this.pieces(x, "police") >= 2 && this.pieces(x, "stateBase") === 0)) { add(l, { option: "base" }); if (picked.length > 0) break; }
     // Row 2: Civic Action in one space: highest Pop with Control and Police; no PKK Base next to it first; Western Cities at a tie.
-    const civicSpaces = this.domestic.filter((l) => (isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0) && this.ctl(l) === "state" && this.level(l) < 2 && this.pop(l) > 0)
+    // A Base that row 1 chose counts: Train places it, then Civic Action runs on that board (Base replaces 2 Police, train.baseFromPolice).
+    const baseAt = picked.find((p) => p.atom["option"] === "base")?.l;
+    const civicSpaces = this.domestic.filter((l) => (isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0 || l === baseAt) && this.ctl(l) === "state" && this.level(l) < 2 && this.pop(l) > 0)
       .sort((a, b) => Number(this.pkkBaseNear(a) > 0) - Number(this.pkkBaseNear(b) > 0) || this.pop(b) - this.pop(a) || Number(b === "western-cities") - Number(a === "western-cities") || tieIndex(a) - tieIndex(b));
     for (const l of civicSpaces) {
-      if (this.pieces(l, "police") === 0 && l !== "western-cities") continue;
+      const police = this.pieces(l, "police") - (l === baseAt ? 2 : 0); // literal-ok: train.baseFromPolice
+      if (police === 0 && l !== "western-cities") continue;
       // Recruitment atoms in order of preference; a short Available supply falls to the next (trainSupply).
-      const want = Math.max(0, Math.min(2, this.pieces(l, "police") + 2 - this.pieces(l, "troops"))); // literal-ok: Troops up to 2 over Police
-      const atoms: JsonObject[] = (this.pieces(l, "police") === 0 ? [[0, 1]] : [[want, 0], [1, 0], [0, 1]]).filter(([tr = 0, po = 0]) => tr + po > 0).map(([troops = 0, police = 0]) => ({ option: "place", troops, police }));
+      const want = Math.max(0, Math.min(2, police + 2 - this.pieces(l, "troops"))); // literal-ok: Troops up to 2 over Police
+      const recruit: JsonObject[] = (police === 0 ? [[0, 1]] : [[want, 0], [1, 0], [0, 1]]).filter(([tr = 0, po = 0]) => tr + po > 0).map(([troops = 0, pol = 0]) => ({ option: "place", troops, police: pol }));
+      const atoms: JsonObject[] = l === baseAt ? [{ option: "base" }] : recruit; // the chosen Base stays when Civic Action is attached
       for (const atom of atoms) {
         for (const shifts of [2, 1]) { // literal-ok: rules 3.6.1 at most two shifts
           if (this.level(l) + shifts > 2) continue; // literal-ok: Active Support
@@ -361,7 +366,7 @@ export class Sheet {
     }
     if (spare >= 4) { // literal-ok: Diplomacy only with Resources to spare (doc 49 s7.5)
       const europe = Number(this.s.tracks["europe"]);
-      const rows: string[] = [...(europe >= 4 ? ["europe"] : []), ...(this.s.tracks["posture.syria"] === "host" || this.s.tracks["posture.syria"] === "tolerant" ? ["syria-bekaa"] : []), "kdp-zone"]; // literal-ok: Europe 4 or 5 (rules 1.7)
+      const rows: string[] = [...(europe >= 4 ? ["europe"] : []), ...(this.s.tracks["posture.syria"] === "host" || this.s.tracks["posture.syria"] === "tolerant" ? ["syria-bekaa"] : []), ...(Number(/\d+/.exec(this.s.turn.campaign ?? "")?.[0] ?? 0) >= 3 ? ["kdp-zone"] : [])]; // literal-ok: Europe 4 or 5 (rules 1.7); KDP only from C3 (doc 49 s7.5)
       for (const t of rows) { const m = tryWith(`diplomacy:${t}`, { action: "state.diplomacy", locations: [t], perLocation: {}, timing: "after" }); if (m !== null) return m; }
     }
     return move;

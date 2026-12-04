@@ -328,6 +328,36 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(Object.values(plan?.perLocation ?? {}).flatMap((x) => x.moves)).toEqual([]);
   });
 
+  it("Garrison brings a real Police to a target that holds only Guards (rule 3.2.2)", () => {
+    // Mardin: two Guards, one Underground Guerrilla and a Base; Sanliurfa has three Police to give.
+    let s = setTrack(empty(base()), "resources.state", 8);
+    s = setPieces(setPieces(setPieces(s, "mardin", "guards", 2), "mardin", "guerrilla", 1, "underground"), "mardin", "pkkBase", 1);
+    s = setPieces(s, "sanliurfa", "police", 3);
+    const plan = sheetFor(noCard(s)).garrisonPlan("mardin", false);
+    expect(plan.moves.length).toBeGreaterThan(0); // the engine refuses a Garrison with no Police there (garrisonNeedsPolice)
+    expect(plan.capacity).toBeGreaterThan(0);
+  });
+
+  it("Train attaches Civic Action to the Base that row 1 builds (Base replaces 2 Police, 3 Police remain 1)", () => {
+    let s = setTrack(empty(base()), "resources.state", 12);
+    s = setPieces(setPieces(s, "sanliurfa", "police", 3), "sanliurfa", "troops", 1);
+    const move = sheetFor(noCard(s)).train(BOX.opOnly, false);
+    const plan = move?.command["plan"] as { perLocation: Record<string, { option: string }>; subActions?: { action: string; space: string }[] } | undefined;
+    expect(plan?.perLocation["sanliurfa"]?.option).toBe("base");
+    expect(plan?.subActions?.map((x) => x.space)).toEqual(["sanliurfa"]);
+  });
+
+  it("KDP Diplomacy is not attached before C3", () => {
+    const board = (campaign: string): Sheet => {
+      let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 14), "europe", 1), "posture.syria", "restricted");
+      s = setPieces(setPieces(s, "diyarbakir-city", "police", 1), "diyarbakir-city", "troops", 1);
+      return sheetFor(noCard(inCampaign(ruleset, s, campaign)));
+    };
+    const withDiplomacy = (campaign: string): string => { const sheet = board(campaign); const move = sheet.train(BOX.opSa, false); return move === null ? "none" : sheet.withSa(move, BOX.opSa, "state.train").path; };
+    expect(withDiplomacy("C1")).not.toContain("diplomacy:kdp-zone");
+    expect(withDiplomacy("C3")).toContain("diplomacy:kdp-zone"); // the same board does take it from C3
+  });
+
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
     const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), "mardin", "pkkBase", 1);
     const probe = sheetFor(withBase);
