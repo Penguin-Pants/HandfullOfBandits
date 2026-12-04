@@ -1,6 +1,6 @@
 # 49 Flowchart bots: proposal for a Non-Player State and a Non-Player PKK
 
-Date: 2026-12-04. Status: proposal. Nothing is built. Designer answers of 2026-12-04: simulator players only (FB-1), NP-State first (FB-2). Bot priorities are design choices: section 9 lists the decisions.
+Date: 2026-12-04. Status: `S-FLOW@1` (NP-State) is built, section 12. `P-FLOW@1` (NP-PKK) is not built. Designer answers of 2026-12-04: simulator players only (FB-1), NP-State first (FB-2). Bot priorities are design choices: section 9 lists the decisions.
 
 Sources: GMT bot patterns in the COIN-wizard repository (`docs/research/bot-patterns/*.yaml`, README gap list G1 to G22; `docs/research/coin-analysis/games/07-colonial-twilight.md` "Non-player (bot) system"). Rules: `docs/rules/prototype-rules.md` (R4). Setup: `game-packages/kurdish-coin/0.1.0/scenarios/full-campaign.yaml`. Bot evidence: docs [21](21-scenario-a-strategies.md), [26](26-bot-reference.md), [37](37-bot-retune-v4.md), [43](43-solo-opponent-plan2.md).
 
@@ -266,7 +266,7 @@ A fixed order keeps replays identical.
 
 - **Player.** New families `S-FLOW@1` and `P-FLOW@1` in `sim/src/cli/strategies/`, `access: "observation"` (no hidden information), registered in `player-registry.ts`.
 - **Commands.** Build each command from the rows and check it with `engine.validate`; on failure go to the next row, as the IC-2a policy does (`sim/src/cli/play.ts`). Do not filter the generated candidates: the cap of 14 per family can drop the row's plan (doc 21).
-- **Contract change (required).** Today `Choice` (`sim/src/cli/players.ts`) returns only a `candidateId`, and `decideObserved` (`sim/src/cli/game-runner.ts`) and `runFixture` (`sim/src/cli/qualification.ts`) reject any ID outside the capped set. Add an optional `command` to `Choice`. `decideObserved` and `runFixture` then accept it only after `engine.validate`, record family `flow` and the node path, and keep the ID path unchanged for the search roster. Seats use `decideObserved`, so they need no separate change (doc 43). Tests: a sheet command outside the generated set runs; an invalid one is refused.
+- **Contract change (done, section 12).** Before the change, `Choice` (`sim/src/cli/players.ts`) returns only a `candidateId`, and `decideObserved` (`sim/src/cli/game-runner.ts`) and `runFixture` (`sim/src/cli/qualification.ts`) reject any ID outside the capped set. Add an optional `command` to `Choice`. `decideObserved` and `runFixture` then accept it only after `engine.validate`, record family `flow` and the node path, and keep the ID path unchanged for the search roster. Seats use `decideObserved`, so they need no separate change (doc 43). Tests: a sheet command outside the generated set runs; an invalid one is refused.
 - **Why?** Record the node path (`P2 Rally row 1`) in the decision notes; `BotWhy` shows it.
 - **Old pattern.** If FLOW bots replace the legacy controls (`S-CTRL-*`, `P-CTRL-*`, research 12 s7), migrate their uses and delete them in the same change (AGENTS project rules).
 
@@ -305,3 +305,54 @@ Pass 2, challenges:
 | Win rates | Not predicted | None claimed |
 
 Confidence: high on the rule facts, medium on the archetype mapping, low on the ceasefire, Emergency Rule and initiative rows until simulated.
+
+## 12. Build report: `S-FLOW@1` (2026-12-04)
+
+Built from sections 7, 8 and 10. Code: `sim/src/cli/strategies/flow-state.ts`. Contract change: optional `command` on `Choice` (`players.ts`), checked by `directCandidate` (`candidates.ts`) in `decideObserved` and `runFixture`. Registered in `player-registry.ts`; listed as a seat (not the recommended one). Tests: `sim/test/flow-bot.test.ts`.
+
+### 12.1 Result
+
+| Check (section 10) | Result |
+|:--|:--|
+| 1. 200 full campaigns, 0 rejected commands, identical replays | ✅ 200 of 200 complete against `P-RANDOM@1`, 0 failures, 0 fallbacks, 200 of 200 identical replays (two runs, final hashes compared) |
+| 2. Decision time p95 under 50 ms | ✅ Bot time 0.5 ms median, 7.6 ms p95 (53 State decisions, Linux). Candidate generation in the runner takes 70 ms median and 115 ms p95 for every bot, so it is not counted |
+| 3. Pairings, 50 seeds, Wilson 95% | ⚠️ See 12.2 |
+| 4. Qualification suite | ⚠️ 32 of 35 fixtures pass; 3 fail (12.3) |
+
+### 12.2 Pairings
+
+| State bot | PKK bot | State wins | Wilson 95% | PKK wins at a check, of its wins |
+|:--|:--|--:|:--|--:|
+| `S-FLOW@1` | `P-RANDOM@1` | 188 of 200 | 89.8 to 96.5% | 2 of 12 |
+| `S-FLOW@1` | `P-SURV@4` | 0 of 50 | 0 to 7.1% | 50 of 50 |
+| `S-CON@4` | `P-SURV@4` | 12 of 50 | 14.3 to 37.4% | 5 of 38 |
+
+Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. Section 10 sets no win-rate target, but 50 of 50 losses at a check is a finding: `P-SURV@4` reaches 32 by campaign 3 (seed 1: PKK score 34 at the C3 check, State Resources 2, Legitimacy 8) and the sheet has no row that reacts to a check. `S-CON@4` loses 38 of 50 too, mostly at final scoring.
+
+### 12.3 Findings
+
+1. **No check awareness.** `S-WIN-CHECK` and `S-C4-WIN-CHECK` fail (the Train + Civic Action win at 47 is not seen). `S-C3-CLEARANCE-DEFEND` fails (no Village Clearance row). `flow-bot.test.ts` pins these three IDs; remove an ID when a row fixes it.
+2. **The Event gate fires often.** Section 7.2 item 2 passes most State unshaded sides (they place pieces or shift Support). In 12 games the bot played an Event on 241 of about 600 State card decisions (40%). An Event that changes no piece, track, marker or flag is skipped (59 of 300 before the skip). This is the gate as written, not a coding error.
+3. **Resource starvation.** State Resources were 4, 0 and 2 at the first three checkpoints of seed 1. The bot passes at S0 when Resources are below the cheapest Operation (10 of 45 decisions).
+
+### 12.4 Differences from section 7 (narrowings)
+
+| Item | `S-FLOW@1` |
+|:--|:--|
+| Cross-Border | Not built. |
+| Deny (7.2 item 3) | Skipped. An Event box with no Event has no legal command. |
+| Air Mobility | Only with Assault or Sweep (rule 4.2.1). The Garrison and Train "else Air Mobility" links have no legal row. |
+| Covert Action | The Agitation clause is dropped. It needs State Control, which the first clause already requires. |
+| Village Clearance | Not built (fixture finding above). |
+| Reserve for Civic Action | Approximated from the 9th card: the draw pile has 5 cards or fewer. |
+| Event answers | The first completion the generator offers. Card questions have no sheet rows. |
+| Event gate | Adds a no-op skip (finding 2). |
+| Box choice | FB-3 option (a) only. |
+| Garrison row 2 (keep 2 Police for a planned Base) | Folded into the keep-back rule: 2 Police stay in a State Base space. |
+
+### 12.5 Decision for the designer
+
+**FB-6. Check rows for the State sheet.** Options: (a) leave as is: a readable, weak opponent (b) add a win-now row (try Train + Civic Action when the State is within 2 of 49 at a check card) and a defend row (Assault or Sweep when the PKK is within 4 of 32 at a check card) (c) add Village Clearance. Recommendation: (b). It is the cheapest change that fixes two of the three fixtures and it is how GMT bots handle a victory check. Not built: this is a bot priority (section 9).
+
+Two-pass review of the code: one decision path per kind; every sheet command is validated on the projection and again on the live state; a failed projection check falls back to the first generated candidate and records `fallback` in the notes (0 in 200 games).
+
