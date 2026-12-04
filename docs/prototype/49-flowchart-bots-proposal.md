@@ -196,7 +196,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 |---|---|---|---|
 | S0 | Resources cannot pay for the cheapest legal Operation (Sweep costs 1 under OHAL Extended Powers or KHK 430 Momentum; otherwise 2) | Pass | S1 |
 | S1 | Assault removes a domestic Base, removes 2+ PKK pieces in a Pop 2+ space or restores State Control | Assault | S2 |
-| S2 | A Base space has only Underground Guerrillas that Garrison or Sweep can activate | Sweep if adjacent Troops can activate more there, else Garrison | S3 |
+| S2 | A Base space has only Underground Guerrillas that Garrison or Sweep can activate | Compare activation capacity: Sweep counts Troops, Police and Guards in the space after adjacent Troops move in (rule 3.2.3); Garrison counts Police and Guards only, after up to 6 Police move in (rule 3.2.2); both halved in a Mountain. Take the larger; on a tie take Garrison | S3 |
 | S3 | Train can shift a Pop 2+ space toward Support, or build a Base in a Pop 2+ Mountain or Plain | Train | S4 |
 | S4 | A Controlled Pop 2+ space at Neutral or Support has no Police | Train in Western Cities; Garrison elsewhere (no Garrison move into or out of Western Cities, 1.3.4, 3.2.2) | Pass |
 
@@ -266,6 +266,7 @@ A fixed order keeps replays identical.
 
 - **Player.** New families `S-FLOW@1` and `P-FLOW@1` in `sim/src/cli/strategies/`, `access: "observation"` (no hidden information), registered in `player-registry.ts`.
 - **Commands.** Build each command from the rows and check it with `engine.validate`; on failure go to the next row, as the IC-2a policy does (`sim/src/cli/play.ts`). Do not filter the generated candidates: the cap of 14 per family can drop the row's plan (doc 21).
+- **Contract change (required).** Today `Choice` (`sim/src/cli/players.ts`) returns only a `candidateId`, and `decideObserved` (`sim/src/cli/game-runner.ts`) and `runFixture` (`sim/src/cli/qualification.ts`) reject any ID outside the capped set. Add an optional `command` to `Choice`. `decideObserved` and `runFixture` then accept it only after `engine.validate`, record family `flow` and the node path, and keep the ID path unchanged for the search roster. Seats use `decideObserved`, so they need no separate change (doc 43). Tests: a sheet command outside the generated set runs; an invalid one is refused.
 - **Why?** Record the node path (`P2 Rally row 1`) in the decision notes; `BotWhy` shows it.
 - **Old pattern.** If FLOW bots replace the legacy controls (`S-CTRL-*`, `P-CTRL-*`, research 12 s7), migrate their uses and delete them in the same change (AGENTS project rules).
 
@@ -289,7 +290,7 @@ The simulator closes most GMT gaps that blocked the COIN-wizard model:
 
 ## 11. Two-pass review (analysis)
 
-Pass 1, completeness and evidence: every rule fact in section 5 cites a rule or file. The GMT patterns cite the normalized YAML files. Section 10 names the existing code it reuses.
+Pass 1, completeness and evidence: every rule fact in section 5 cites a rule or file. The GMT patterns cite the normalized YAML files. Section 10 names the existing code it reuses and the contract change it needs.
 
 Pass 2, challenges:
 
@@ -300,7 +301,7 @@ Pass 2, challenges:
 | Attack on Police-only spaces | No attrition is certain; success still needs die ≤ Guerrillas | Kept; P1 needs Ambush, 6+ or no Troops |
 | Host Pressure never on KDP | Odds 2/6 each way (4.3.4) give zero expected gain | Kept |
 | Ceasefire and Emergency rows | Based on reading the rules, no bot data | Marked as decision FB-4 (confidence low) |
-| Codex review, 4 P2 findings (2026-12-04) | Rally and March `onEmpty` loop with no exit; Garrison cannot reach Western Cities; S0 ignored the 1-Resource Sweep; redress rows blocked below Harm 6 | All four fixed (three more P2 findings from the re-reviews are fixed too: Garrison Mountain row, one-step Emergency Rule moves, an Attack row for spaces with no Troops): terminal Pass rule, Western Cities by Train, S0 tests the cheapest legal Operation, redress at any Harm total when it unblocks a planned shift |
+| Codex review, 4 P2 findings (2026-12-04) | Rally and March `onEmpty` loop with no exit; Garrison cannot reach Western Cities; S0 ignored the 1-Resource Sweep; redress rows blocked below Harm 6 | All four fixed (three more P2 findings from the re-reviews are fixed too: Garrison Mountain row, one-step Emergency Rule moves, an Attack row for spaces with no Troops, the S2 capacity comparison, the direct-command contract change): terminal Pass rule, Western Cities by Train, S0 tests the cheapest legal Operation, redress at any Harm total when it unblocks a planned shift |
 | Win rates | Not predicted | None claimed |
 
 Confidence: high on the rule facts, medium on the archetype mapping, low on the ceasefire, Emergency Rule and initiative rows until simulated.
