@@ -1,30 +1,64 @@
 name: CI
 
-# Docs-only changes do not start a build. The filter runs CI for every path except root Markdown
-# files and docs/, then adds back the docs files that `make test` reads: the print sources and
-# outputs checked by sim/test/print-drift.test.ts. research/ stays in: `make test` compares the
-# package rules.yaml with the research documents. Later patterns override earlier ones.
+# Docs-only changes skip the sim job (see the changes job). Code means every path except root
+# Markdown files and docs/, plus the docs files that `make test` reads: the print sources and
+# outputs checked by sim/test/print-drift.test.ts. research/ counts as code: `make test` compares
+# the package rules.yaml with the research documents. ci-ok is the required check.
 on:
   push:
     branches: [main]
-    paths:
-      - '**'
-      - '!*.md'
-      - '!docs/**'
-      - 'docs/rules/**'
-      - 'docs/card-catalogue/**'
-      - 'docs/printdata.py'
   pull_request:
-    paths:
-      - '**'
-      - '!*.md'
-      - '!docs/**'
-      - 'docs/rules/**'
-      - 'docs/card-catalogue/**'
-      - 'docs/printdata.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Decides whether code changed. Docs-only changes skip the build jobs; ci-ok still reports.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - id: filter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = pull_request ]; then
+            gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)' > files.txt
+          elif [ -n "${BEFORE:-}" ] && [ "${BEFORE}" != 0000000000000000000000000000000000000000 ] \
+            && gh api "repos/$REPO/compare/$BEFORE...$SHA" --jq '.files[] | .filename, (.previous_filename // empty)' > files.txt \
+            && [ "$(wc -l < files.txt)" -lt 300 ]; then
+            :
+          else
+            echo '<ALL>' > files.txt
+          fi
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import pathlib
+          files = [l for l in pathlib.Path("files.txt").read_text().splitlines() if l]
+          def is_code(f):
+              return f.startswith(("docs/rules/", "docs/card-catalogue/")) or f == "docs/printdata.py" or not (("/" not in f and f.endswith(".md")) or f.startswith("docs/"))
+          code = "<ALL>" in files or any(is_code(f) for f in files)
+          print(f"code={str(code).lower()}")
+          PY
+          echo "Changed files: $(wc -l < files.txt)"; cat "$GITHUB_OUTPUT"
+
   sim:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -44,3 +78,16 @@ jobs:
       - run: make install
       - run: make check
       - run: make test
+
+  # The only required check from this workflow. Skipped jobs count as passed.
+  ci-ok:
+    if: always()
+    needs: [changes, sim]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          echo "Job results: ${{ join(needs.*.result, ', ') }}"
+          [ "$FAILED" = false ]
