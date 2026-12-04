@@ -42,6 +42,7 @@ Status (2026-11-20): Phases 1 and 2 complete. Phases 3a to 3c built; their desig
 | [43-solo-opponent-plan2.md](43-solo-opponent-plan2.md) | Audit Plan 2: bot seat, decision review and C3 to C5 positions done; State retune blocked on forced passes |
 | [44-simulation-analysis-plan3.md](44-simulation-analysis-plan3.md) | Audit Plan 3: paired run compare, studies without hashes, card side counts, report viewer in the app |
 | [45-setup-controls-plan4.md](45-setup-controls-plan4.md) | Audit Plan 4: variant overlays with derived Available, setup editor, variants in studies, setup sheet |
+| [49-flowchart-bots-proposal.md](49-flowchart-bots-proposal.md) | Proposal: GMT-style flowchart bots for the State and PKK (simulator only, NP-State first) |
 
 ## Method
 
