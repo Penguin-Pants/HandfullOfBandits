@@ -314,7 +314,7 @@ Built from sections 7, 8 and 10. Code: `sim/src/cli/strategies/flow-state.ts`. C
 
 | Check (section 10) | Result |
 |:--|:--|
-| 1. 200 full campaigns, 0 rejected commands, identical replays | ✅ 200 of 200 complete against `P-RANDOM@1`, 0 failures, 0 fallbacks, 200 of 200 identical replays (two runs, final hashes compared; run after the Codex fixes of 2026-12-04) |
+| 1. 200 full campaigns, 0 rejected commands, identical replays | ✅ 200 of 200 complete against `P-RANDOM@1`, 0 failures, 0 fallbacks, 200 of 200 identical replays (two runs, final hashes compared; run after the second round of Codex fixes, 2026-12-04) |
 | 2. Decision time p95 under 50 ms | ✅ Bot time 0.5 ms median, 7.6 ms p95 (53 State decisions, Linux). Candidate generation in the runner takes 70 ms median and 115 ms p95 for every bot, so it is not counted |
 | 3. Pairings, 50 seeds, Wilson 95% | ⚠️ See 12.2 |
 | 4. Qualification suite | ⚠️ 32 of 35 fixtures pass; 3 fail (12.3) |
@@ -323,16 +323,16 @@ Built from sections 7, 8 and 10. Code: `sim/src/cli/strategies/flow-state.ts`. C
 
 | State bot | PKK bot | State wins | Wilson 95% | PKK wins at a check, of its wins |
 |:--|:--|--:|:--|--:|
-| `S-FLOW@1` | `P-RANDOM@1` | 191 of 200 | 91.7 to 97.6% | 1 of 9 |
-| `S-FLOW@1` | `P-SURV@4` | 0 of 50 | 0 to 7.1% | 50 of 50 |
+| `S-FLOW@1` | `P-RANDOM@1` | 199 of 200 | 97.2 to 99.9% | 1 of 1 |
+| `S-FLOW@1` | `P-SURV@4` | 0 of 50 | 0 to 7.1% | 48 of 50 |
 | `S-CON@4` | `P-SURV@4` | 12 of 50 | 14.3 to 37.4% | 5 of 38 |
 
-Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. Section 10 sets no win-rate target, but 50 of 50 losses at a check is a finding: `P-SURV@4` reaches 32 by campaign 3 (seed 1: PKK score 34 at the C3 check, State Resources 2, Legitimacy 8) and the sheet has no row that reacts to a check. `S-CON@4` loses 38 of 50 too, mostly at final scoring.
+Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. Section 10 sets no win-rate target, but 50 of 50 losses (48 at a check) is a finding: `P-SURV@4` reaches 32 by campaign 3 (seed 1, measured before the review fixes: PKK score 34 at the C3 check, State Resources 2, Legitimacy 8) and the sheet has no row that reacts to a check. `S-CON@4` loses 38 of 50 too, mostly at final scoring.
 
 ### 12.3 Findings
 
 1. **No check awareness.** `S-WIN-CHECK` and `S-C4-WIN-CHECK` fail (the Train + Civic Action win at 47 is not seen). `S-C3-CLEARANCE-DEFEND` fails (no Village Clearance row). `flow-bot.test.ts` pins these three IDs; remove an ID when a row fixes it.
-2. **The Event gate fires often.** Section 7.2 item 2 passes most State unshaded sides (they place pieces or shift Support). In 12 games the bot played an Event on 241 of about 600 State card decisions (40%). An Event that changes no piece, track, marker or flag is skipped (59 of 300 before the skip). This is the gate as written, not a coding error.
+2. **The Event gate fires often.** Section 7.2 item 2 passes most State unshaded sides (they place pieces or shift Support). In 12 games (measured before the review fixes) the bot played an Event on 241 of about 600 State card decisions (40%). An Event that changes no piece, track, marker or flag is skipped (59 of 300 before the skip). This is the gate as written, not a coding error.
 3. **Resource starvation.** State Resources were 4, 0 and 2 at the first three checkpoints of seed 1. The bot passes at S0 when Resources are below the cheapest Operation (10 of 45 decisions).
 
 ### 12.4 Differences from section 7 (narrowings)
