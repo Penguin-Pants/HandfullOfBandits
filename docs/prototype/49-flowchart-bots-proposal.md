@@ -108,6 +108,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 - **Keep-back.** Never move, Extort or Attack with the last Underground Guerrilla in a domestic Base space. Keep 2 where State pieces there could activate 1 by Sweep or Garrison.
 - **Budget.** Spend at most 2/3 of Resources (round down) on one action, all if Resources are 8 or less. From the 9th card of a Campaign keep 1 Resource per planned Agitation shift (max 4).
 - **Harm guard.** No Coerce or Strike Collaborators if PKK Harm would go above 5.
+- **Terminal Pass.** If every onEmpty link has been tried and no legal plan exists, Pass. Visit each Operation once per decision (this ends the Rally and March loop).
 - **Phase.** *Build* in C1 to C3. *Convert* in C4 and C5, and in any Campaign from its 9th card if the next Propaganda round is the final one.
 - **Tie-break.** Highest Pop, then the order in section 8.
 
@@ -167,7 +168,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 
 ### 6.6 Propaganda and phases
 
-- **Agitation.** Spend 2/3 of Resources, all in the final round. Rows: (1) shifts that reach Active Opposition in Pop 2+ spaces (2) highest Pop (3) redress PKK Harm only if Harm is above 6.
+- **Agitation.** Spend 2/3 of Resources, all in the final round. Rows: (1) shifts that reach Active Opposition in Pop 2+ spaces (2) highest Pop (3) redress PKK Harm that blocks a planned shift, at any Harm total (rules 3.6.2, 8.4); also redress when Harm is above 6, to restore victory eligibility.
 - **Redeploy.** Move Guerrillas so each Base space holds Pop + 1 Underground, max 3 (CT 8.5).
 - **Ceasefire (C3+).** Declare (Limited Op box) if 2 or more Bases could be removed by the State's next Sweep and Assault and the PKK margin is at least the State margin. Leave Reciprocal Restraint in Convert phase if Coerce or Attack would gain more than 2 points.
 
@@ -178,6 +179,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 - **Budget.** Same 2/3 rule as NP-PKK. From the 9th card keep min(Legitimacy/2, 6) Resources for Propaganda Civic Action.
 - **Legitimacy guard.** No Village Clearance or Covert Action at Legitimacy below 10, or if State Harm would go above 4.
 - **Covert guard.** At most 2 face-down Covert markers on the map (3 trigger exposure, 6.4 step 5).
+- **Terminal Pass.** If every onEmpty link has been tried and no legal plan exists, Pass. Visit each Operation once per decision (this ends the Assault, Garrison, Train and Sweep loop).
 - **Tie-break.** Highest Pop, then the order in section 8.
 
 ### 7.2 Event gate
@@ -191,11 +193,11 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 
 | Id | Test | Yes | No |
 |---|---|---|---|
-| S0 | Resources below 2 | Pass | S1 |
+| S0 | Resources cannot pay for the cheapest legal Operation (Sweep costs 1 under OHAL Extended Powers or KHK 430 Momentum; otherwise 2) | Pass | S1 |
 | S1 | Assault removes a domestic Base, removes 2+ PKK pieces in a Pop 2+ space or restores State Control | Assault | S2 |
 | S2 | A Base space has only Underground Guerrillas that Garrison or Sweep can activate | Garrison (Sweep in Mountains with Troops) | S3 |
 | S3 | Train can shift a Pop 2+ space toward Support, or build a Base in a Pop 2+ Mountain or Plain | Train | S4 |
-| S4 | A Controlled Pop 2+ space at Neutral or Support has no Police | Garrison | Pass |
+| S4 | A Controlled Pop 2+ space at Neutral or Support has no Police | Train in Western Cities; Garrison elsewhere (no Garrison move into or out of Western Cities, 1.3.4, 3.2.2) | Pass |
 
 ### 7.4 Operations
 
@@ -207,7 +209,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 
 **Garrison** (onEmpty: Train; SA: Covert Action if its row fires, else Air Mobility)
 
-1. Move Police so each Controlled Pop 2+ space has 1 Police: Şanlıurfa, Western Cities, Diyarbakır City, Van City first.
+1. Move Police so each Controlled Pop 2+ space has 1 Police: Şanlıurfa, Diyarbakır City, Van City first. Never to or from Western Cities.
 2. Keep 2 Police where a Base is planned.
 3. Activate in the Base space with most Underground Guerrillas (not a Mountain, where the count halves).
 
@@ -219,7 +221,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 **Train** (max 3 spaces; onEmpty: Garrison; SA: Diplomacy if its row fires, else Air Mobility)
 
 1. Build a Base in the highest-Pop State-Controlled Mountain or Plain with 2 Police and no State Base (income): Şanlıurfa, then Ağrı-Iğdır.
-2. Civic Action in 1 space: highest Pop with Control and Police, no PKK Base adjacent first (harder to reverse), Western Cities preferred at a tie.
+2. Civic Action in 1 space: highest Pop with Control and Police, no PKK Base adjacent first (harder to reverse), Western Cities preferred at a tie. If Western Cities holds no Police, Train there first (recruit 1 Police).
 3. Place cubes in a City or State Base space next to most PKK Bases: Troops up to 2 more than Police.
 4. Guards (after Law 3175): only in a Mountain or Plain with a Base threat and only if next upkeep is paid.
 
@@ -235,7 +237,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 
 ### 7.6 Propaganda and phases
 
-- **Civic Action.** Spend to the cap: (1) shifts that cannot be reversed next round (no PKK Base or Control in or adjacent) (2) highest Pop (3) redress State Harm only if Harm is above 6.
+- **Civic Action.** Spend to the cap: (1) shifts that cannot be reversed next round (no PKK Base or Control in or adjacent) (2) highest Pop (3) redress State Harm that blocks a planned shift, at any Harm total (rules 3.6.1, 8.4); also redress when Harm is above 6, to restore victory eligibility.
 - **Emergency Rule.** C1 and C2: keep OHAL. From C3: go to Normalizing unless the State holds Area Domination, Total Opposition is 12 or more and Legitimacy is 12 or more; then OHAL Extended Powers.
 - **Legal Politics.** Never file a closure case; line 6 files on its own timer. Accept a ceasefire unless a domestic Base in a Pop 2+ space is exposed (no Guerrilla, or only Active Guerrillas).
 - **Redeploy.** Troops to State Base spaces next to the most PKK Bases. Police to Controlled Pop 2+ spaces with none.
@@ -297,6 +299,7 @@ Pass 2, challenges:
 | Attack on Police-only spaces | No attrition is certain; success still needs die ≤ Guerrillas | Kept; P1 needs Ambush, 6+ or no Troops |
 | Host Pressure never on KDP | Odds 2/6 each way (4.3.4) give zero expected gain | Kept |
 | Ceasefire and Emergency rows | Based on reading the rules, no bot data | Marked as decision FB-4 (confidence low) |
+| Codex review, 4 P2 findings (2026-12-04) | Rally and March `onEmpty` loop with no exit; Garrison cannot reach Western Cities; S0 ignored the 1-Resource Sweep; redress rows blocked below Harm 6 | All four fixed: terminal Pass rule, Western Cities by Train, S0 tests the cheapest legal Operation, redress at any Harm total when it unblocks a planned shift |
 | Win rates | Not predicted | None claimed |
 
 Confidence: high on the rule facts, medium on the archetype mapping, low on the ceasefire, Emergency Rule and initiative rows until simulated.
