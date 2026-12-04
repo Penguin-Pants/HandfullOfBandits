@@ -258,6 +258,11 @@ export class Sheet {
     return null;
   }
 
+  /** A command that is legal and costs no more than `spend`; the first space of a plan is always allowed (doc 49 s7.1). */
+  fits(command: AnyCommand, first: boolean): boolean {
+    const after = this.trial(command);
+    return after !== null && (first || this.res - resources(this.r, after, "state") <= this.spend);
+  }
   train(box: string, limited: boolean): Move | null {
     const cap = limited ? 1 : Math.min(3, this.spacesFor(2)); // literal-ok: doc 49 s7.4 max 3
     const picked: { l: string; atom: JsonObject }[] = [];
@@ -268,7 +273,7 @@ export class Sheet {
       const spaces = [...picked.map((p) => p.l), l];
       const sub = civic !== null && spaces.includes(str(civic["space"])) ? [civic] : [];
       const probe = this.op(box, "state.train", spaces, Object.fromEntries([...picked, { l, atom }].map((p) => [p.l, p.atom])), null, sub);
-      if (this.legal(probe)) picked.push({ l, atom });
+      if (this.fits(probe, picked.length === 0 && sub.length === 0)) picked.push({ l, atom });
     };
     // Western Cities with no Police: Train there first, one Police (doc 49 s7.4 Train row 2; Garrison cannot enter it).
     if (this.ctl("western-cities") === "state" && this.pieces("western-cities", "police") === 0) add("western-cities", { option: "place", troops: 0, police: 1 });
@@ -289,7 +294,7 @@ export class Sheet {
           const sub: JsonObject = { action: "civicAction", space: l, params };
           const spaces = [...picked.map((p) => p.l).filter((x) => x !== l), l];
           const per = Object.fromEntries([...picked.filter((p) => p.l !== l), { l, atom }].map((p) => [p.l, p.atom]));
-          if (this.legal(this.op(box, "state.train", spaces, per, null, [sub]))) { civic = sub; picked.splice(0, picked.length, ...picked.filter((p) => p.l !== l)); add(l, atom); break; }
+          if (this.fits(this.op(box, "state.train", spaces, per, null, [sub]), false)) { civic = sub; picked.splice(0, picked.length, ...picked.filter((p) => p.l !== l)); add(l, atom); break; }
         }
         if (civic !== null) break;
       }
@@ -392,7 +397,7 @@ export class Sheet {
       const act = this.activationFires();
       const trainFires = this.trainFires();
       const bare = this.bareTargets(); // S4: Western Cities by Train (no Garrison move enters it, rule 1.3.4), elsewhere by Garrison
-      const start: StateOp | null = assault.fires ? "state.assault" : act !== null ? (act.sweep > act.garrison ? "state.sweep" : "state.garrison") : trainFires ? "state.train" : bare.length > 0 ? (bare[0] === "western-cities" ? "state.train" : "state.garrison") : null;
+      const start: StateOp | null = assault.fires ? "state.assault" : act !== null ? this.activationOp(act) : trainFires ? "state.train" : bare.length > 0 ? (bare[0] === "western-cities" ? "state.train" : "state.garrison") : null;
       this.visited.clear();
       if (start === null) return null;
       const why = assault.fires ? "S1" : act !== null ? "S2" : trainFires ? "S3" : "S4";
@@ -405,7 +410,8 @@ export class Sheet {
       if (m !== null) {
         const op = str(((m.command["plan"] ?? {}) as JsonObject)["op"]);
         const withSa = this.withSa(m, BOX.opSa, op);
-        if (withSa.command !== m.command) return withSa;
+        const hasSa = ((m.command["plan"] ?? {}) as JsonObject)["sa"] != null; // an Assault row may have chosen Air Mobility already
+        if (hasSa || withSa.command !== m.command) return withSa;
         if (!boxes.includes(BOX.opOnly)) return m;
       }
     }
@@ -416,6 +422,12 @@ export class Sheet {
   /** S3: Train can shift a Pop 2+ space toward Support, or build a Base in a Pop 2+ Mountain or Plain. */
   trainFires(): boolean {
     return this.domestic.some((l) => this.pop(l) >= 2 && this.ctl(l) === "state" && (((isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0) && this.level(l) < 2 && this.pieces(l, "police") > 0) || (!isTerrain(this.r, l, "city") && this.pieces(l, "police") >= 2 && this.pieces(l, "stateBase") === 0))); // literal-ok: Pop 2+ (doc 49 s7.3 S3)
+  }
+  /** S2: the larger capacity wins, a tie goes to Garrison; an Operation the State cannot pay for loses (Sweep costs 1 under Extended Powers or KHK 430, Garrison 2). */
+  activationOp(act: { garrison: number; sweep: number }): StateOp {
+    const sweepOk = this.res >= this.sweepCost;
+    const garrisonOk = this.res >= 2; // literal-ok: rules 3.2.2
+    return sweepOk && (!garrisonOk || act.sweep > act.garrison) ? "state.sweep" : "state.garrison";
   }
   /** S4: a Controlled Pop 2+ space at Neutral or Support has no Police. */
   bareTargets(): string[] {

@@ -258,7 +258,7 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     let s = setLevel(setPieces(setTrack(empty(base()), "resources.state", 2), "western-cities", "troops", 2), "western-cities", 2);
     const plain = ruleset.spaces.find((x) => x.kind === "domestic" && terrainOf(x.id) === "plain" && x.id !== "western-cities")?.id ?? "";
     s = setPieces(setPieces(s, plain, "police", 1), plain, "guerrilla", 1); // a legal Garrison that S1 to S3 do not select
-    s = setPieces(s, "diyarbakir-city", "pkkBase", 1); // row 3 would prefer this City (a PKK Base in it), so only the Western Cities row can pick Western Cities
+    s = setPieces(setPieces(s, "diyarbakir-city", "pkkBase", 1), "diyarbakir-city", "guerrilla", 1); // a guarded Base: row 3 prefers this City, no Assault can remove it, and nothing here can activate it
     const sheet = sheetFor(s);
     expect(sheet.bareTargets()[0]).toBe("western-cities");
     expect(sheet.garrison(BOX.opOnly, false)).not.toBeNull();
@@ -287,5 +287,41 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(((move?.command["plan"] as { sa: { action: string } }).sa).action).toBe("state.air-mobility");
     // Op Only has no Special Activity, so the same board gives no Assault.
     expect(sheetFor(s).assault(BOX.opOnly, false).move).toBeNull();
+  });
+
+  const noCard = (s: GameState): GameState => ({ ...s, deck: { ...s.deck, currentCard: null } });
+
+  it("late in a Campaign, Train plus Civic Action stays inside the sheet's spending limit", () => {
+    let s = setPieces(setPieces(setTrack(setTrack(empty(base()), "resources.state", 12), "legitimacy", 14), "diyarbakir-city", "police", 2), "diyarbakir-city", "troops", 2);
+    s = noCard({ ...s, deck: { ...s.deck, piles: [s.deck.piles.flat().slice(0, 3)] } }); // the 11th card of a Campaign: Civic Action reserve applies
+    const sheet = sheetFor(s);
+    expect(sheet.spend).toBe(6); // 12 Resources less a reserve of min(14 / 2, 6)
+    const move = sheet.train(BOX.opOnly, false);
+    expect(move).not.toBeNull();
+    expect(sheet.opCost(move as NonNullable<typeof move>)).toBeLessThanOrEqual(sheet.spend);
+  });
+
+  it("a tight limit leaves one Civic Action shift instead of two", () => {
+    let s = setPieces(setPieces(setTrack(setTrack(empty(base()), "resources.state", 10), "legitimacy", 14), "diyarbakir-city", "police", 2), "diyarbakir-city", "troops", 2);
+    s = noCard({ ...s, deck: { ...s.deck, piles: [s.deck.piles.flat().slice(0, 3)] } });
+    const sheet = sheetFor(s);
+    expect(sheet.spend).toBe(4); // two shifts would cost 6 with the Train space
+    const move = sheet.train(BOX.opOnly, false);
+    expect(move?.path).toBe("train+civic");
+    expect(sheet.opCost(move as NonNullable<typeof move>)).toBeLessThanOrEqual(sheet.spend);
+  });
+
+  it("S2 takes the Sweep when only the Sweep is affordable (1 Resource under KHK 430)", () => {
+    let s = setPieces(setPieces(setPieces(empty(setTrack(base(), "resources.state", 1)), "mardin", "pkkBase", 1), "mardin", "guerrilla", 1), "mardin", "police", 3);
+    s = noCard({ ...s, modifiers: [{ id: MOD.khk430, sourceCard: "DK-038", duration: "game", params: {} }] });
+    expect(sheetFor(s).card().path).toMatch(/^S2>sweep/);
+  });
+
+  it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
+    const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), "mardin", "pkkBase", 1);
+    const probe = sheetFor(withBase);
+    const donor = ruleset.spaces.find((x) => x.kind === "domestic" && x.id !== "mardin" && x.id !== "western-cities" && probe.pkkBaseNear(x.id) === 0)?.id ?? "";
+    const path = sheetFor(noCard(setPieces(withBase, donor, "troops", 5))).card().path;
+    expect(path).toContain("assault+airlift");
   });
 });
