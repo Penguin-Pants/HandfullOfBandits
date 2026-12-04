@@ -9,8 +9,12 @@ import { resolvePlayer } from "../src/cli/player-registry.ts";
 import { isObservationPlayer, type ObservationPlayer, type Player } from "../src/cli/players.ts";
 import { FIXTURES, runFixture } from "../src/cli/qualification.ts";
 import { seatPlayers, seatStep } from "../src/cli/seat.ts";
-import { flowStatePlayer } from "../src/cli/strategies/flow-state.ts";
-import { engine, ruleset } from "./board.ts";
+import { flowStatePlayer, Sheet } from "../src/cli/strategies/flow-state.ts";
+import { BOX } from "../src/engine/coin/sequence/ct.ts";
+import { MOD } from "../src/engine/coin/modifiers.ts";
+import { TransitionBudget } from "../src/cli/players.ts";
+import type { GameState } from "../src/engine/core/types.ts";
+import { engine, inCampaign, ruleset, setMarkers, setPieces, setTrack, turnOf } from "./board.ts";
 
 vi.setConfig({ testTimeout: 240_000 });
 
@@ -170,5 +174,67 @@ describe("S-FLOW@1 qualification (doc 49 s10 item 4)", () => {
     // S-C3-CLEARANCE-DEFEND: the sheet has no Village Clearance row. Update this list when one is built.
     expect(failed).toEqual(["S-WIN-CHECK", "S-C3-CLEARANCE-DEFEND", "S-C4-WIN-CHECK"]);
     expect(FIXTURES).toHaveLength(35);
+  });
+});
+
+// Regression tests for the Codex review of PR 201 (2026-12-04): each fails without its fix.
+describe("S-FLOW@1 sheet rows (review findings)", () => {
+  const sheetFor = (state: GameState): Sheet => new Sheet({ decisionId: "t", kind: "card", faction: "state", observation: observe(state, "state"), candidates: [] }, { engine, ruleset, rng: new SearchRng(1), budget: new TransitionBudget(engine, 600) });
+  const base = (): GameState => turnOf("state", 3);
+  const clear = (s: GameState, l: string): GameState => ["guerrilla", "pkkBase", "troops", "police", "guards", "stateBase"].reduce((x, piece) => setPieces(x, l, piece, 0, piece === "guerrilla" ? "underground" : "default"), setPieces(s, l, "guerrilla", 0, "active"));
+
+  it("a Sweep costs 1 under KHK 430 (the engine's modifier ID) and S0 does not force Pass", () => {
+    const plain = setTrack(base(), "resources.state", 1);
+    expect(sheetFor(plain).sweepCost).toBe(2);
+    const khk: GameState = { ...plain, modifiers: [{ id: MOD.khk430, sourceCard: "DK-038", duration: "game", params: {} }] };
+    expect(sheetFor(khk).sweepCost).toBe(1);
+    expect(sheetFor(khk).card().path).not.toBe("S0>pass");
+  });
+
+  it("a Controlled Pop 2+ space with no Police and nothing to activate still gets one Police from a donor", () => {
+    let s = base();
+    s = setPieces(clear(s, "sanliurfa"), "sanliurfa", "troops", 3);
+    s = setPieces(clear(s, "mardin"), "mardin", "police", 4);
+    const plan = sheetFor(s).garrisonPlan("sanliurfa", false);
+    expect(plan.moves.length).toBeGreaterThan(0);
+    expect(plan.moves[0]).toMatchObject({ from: "mardin", to: "sanliurfa" });
+  });
+
+  it("Assault considers Western Cities (Assault is not a land move)", () => {
+    let s = base();
+    for (const l of ruleset.spaces.filter((x) => x.kind === "domestic").map((x) => x.id)) s = setPieces(s, l, "guerrilla", 0, "active");
+    s = setPieces(setPieces(clear(s, "western-cities"), "western-cities", "police", 2), "western-cities", "guerrilla", 2, "active");
+    const { move } = sheetFor(s).assault(BOX.opOnly, false);
+    expect((move?.command["plan"] as { locations: string[] } | undefined)?.locations).toContain("western-cities");
+  });
+
+  describe("Covert Action guard", () => {
+    const board = (covert: number): GameState => {
+      let s = inCampaign(ruleset, setTrack(base(), "legitimacy", 14), "C3");
+      s = setPieces(clear(s, "sanliurfa"), "sanliurfa", "police", 3);
+      s = setPieces(setPieces(s, "sanliurfa", "troops", 3), "sanliurfa", "pkkBase", 1);
+      s = setPieces(s, "sanliurfa", "guerrilla", 1);
+      s = setPieces(setPieces(clear(s, "mardin"), "mardin", "police", 2), "mardin", "guerrilla", 1); // the Garrison runs here and activates this one, not the guard in Şanlıurfa
+      return covert === 0 ? s : setMarkers(s, "bitlis", "covert", covert);
+    };
+    const withSa = (s: GameState): string => {
+      const sheet = sheetFor(s);
+      const move = { command: sheet.op(BOX.opSa, "state.garrison", ["mardin"], { mardin: { moves: [] } }), path: "garrison" };
+      return sheet.withSa(move, BOX.opSa, "state.garrison").path;
+    };
+    it("is used when no face-down Covert marker is on the map (control)", () => {
+      expect(withSa(board(0))).toContain("covert");
+    });
+    it("is not used when 2 markers are on the map: a third reaches the exposure threshold", () => {
+      expect(withSa(board(2))).not.toContain("covert");
+    });
+  });
+
+  it("Train keeps its Civic Action when lower rows would make the plan unaffordable", () => {
+    let s = setTrack(base(), "resources.state", 6);
+    s = setPieces(clear(s, "diyarbakir-city"), "diyarbakir-city", "police", 2);
+    s = setPieces(setPieces(s, "diyarbakir-city", "troops", 2), "diyarbakir-city", "stateBase", 0);
+    const move = sheetFor(s).train(BOX.opOnly, false);
+    expect(move?.path).toBe("train+civic");
   });
 });

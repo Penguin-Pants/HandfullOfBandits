@@ -11,6 +11,8 @@ import { emergencyMoves } from "../../engine/coin/propaganda/legitimacy.ts";
 import { canonicalJson } from "../../engine/core/canonical.ts";
 import { neighbors } from "../../engine/core/terms.ts";
 import { derive } from "../../engine/coin/derive.ts";
+import { MOD } from "../../engine/coin/modifiers.ts";
+import { hasModifier } from "../../engine/core/modifiers.ts";
 import { controlOf, count, isTerrain, markers, resources, terrainRate } from "../../engine/coin/ops/common.ts";
 import { BOX, legalBoxes } from "../../engine/coin/sequence/ct.ts";
 import { GENERATOR_VERSION, type Candidate } from "../candidates.ts";
@@ -35,7 +37,7 @@ const str = (v: JsonValue | undefined): string => (typeof v === "string" ? v : "
 interface Move { readonly command: AnyCommand; readonly path: string }
 
 /** The State sheet on one public projection of the board. */
-class Sheet {
+export class Sheet {
   readonly s: GameState;
   private readonly visited = new Set<string>();
   readonly notes: string[] = [];
@@ -73,7 +75,7 @@ class Sheet {
   }
   spacesFor(cost: number): number { return this.res < cost ? 0 : Math.max(1, Math.floor(this.spend / cost)); }
   get sweepCost(): number {
-    const cheap = this.s.tracks["emergencyRule"] === "ohalExtendedPowers" || this.s.modifiers.some((m) => m.id === "khk430");
+    const cheap = this.s.tracks["emergencyRule"] === "ohalExtendedPowers" || hasModifier(this.s, MOD.khk430);
     return cheap ? 1 : 2; // literal-ok: rules 3.2.3, DK-038
   }
 
@@ -129,7 +131,7 @@ class Sheet {
   // ------------------------------------------------------------ Operations
   /** Assault (rows 1 to 3 of doc 49 s7.4). Each space is judged by a one-space dry run. */
   assault(box: string, limited: boolean): { move: Move | null; fires: boolean } {
-    const probes = this.domestic.filter((l) => this.landLinked(l) && (this.pieces(l, "guerrilla", "active") > 0 || (this.pieces(l, "pkkBase") > 0 && this.pieces(l, "guerrilla") === 0))).flatMap((l) => {
+    const probes = this.domestic.filter((l) => (this.pieces(l, "guerrilla", "active") > 0 || (this.pieces(l, "pkkBase") > 0 && this.pieces(l, "guerrilla") === 0))).flatMap((l) => {
       const command = this.op(box, "state.assault", [l], { [l]: {} });
       const after = this.trial(command);
       if (after === null) return [];
@@ -171,8 +173,10 @@ class Sheet {
     const moves: JsonObject[] = [];
     let left = 6; // literal-ok: rules 3.2.2 Police moved
     for (const from of this.domestic.filter((x) => x !== t && this.landLinked(x) && this.pieces(x, "police") > 1)) {
-      if (terrainRate(this.r, t, police) >= under || left === 0) break;
-      const n = Math.min(this.pieces(from, "police") - (this.pieces(from, "stateBase") > 0 ? 2 : 1), left, (isTerrain(this.r, t, "mountain") ? 2 : 1) * under - police);
+      // A target with no Police needs one even when nothing is there to activate (S4 replenishment, rule 3.2.2).
+      if ((terrainRate(this.r, t, police) >= under && police > 0) || left === 0) break;
+      const want = Math.max((isTerrain(this.r, t, "mountain") ? 2 : 1) * under - police, police === 0 ? 1 : 0);
+      const n = Math.min(this.pieces(from, "police") - (this.pieces(from, "stateBase") > 0 ? 2 : 1), left, want);
       if (n > 0) { moves.push({ from, count: n, ...(limited ? {} : { to: t }) }); police += n; left -= n; }
     }
     return { moves, capacity: terrainRate(this.r, t, police) };
@@ -242,13 +246,20 @@ class Sheet {
   train(box: string, limited: boolean): Move | null {
     const cap = limited ? 1 : Math.min(3, this.spacesFor(2)); // literal-ok: doc 49 s7.4 max 3
     const picked: { l: string; atom: JsonObject }[] = [];
-    const add = (l: string, atom: JsonObject): void => { if (picked.length < cap && !picked.some((p) => p.l === l)) { const probe = this.op(box, "state.train", [...picked.map((p) => p.l), l], Object.fromEntries([...picked, { l, atom }].map((p) => [p.l, p.atom]))); if (this.legal(probe)) picked.push({ l, atom }); } };
+    // The chosen Civic Action stays in every later affordability check, so a lower row cannot crowd it out.
+    let civic: JsonObject | null = null;
+    const add = (l: string, atom: JsonObject): void => {
+      if (picked.length >= cap || picked.some((p) => p.l === l)) return;
+      const spaces = [...picked.map((p) => p.l), l];
+      const sub = civic !== null && spaces.includes(str(civic["space"])) ? [civic] : [];
+      const probe = this.op(box, "state.train", spaces, Object.fromEntries([...picked, { l, atom }].map((p) => [p.l, p.atom])), null, sub);
+      if (this.legal(probe)) picked.push({ l, atom });
+    };
     // Row 1: a Base in the highest-Pop State-Controlled Mountain or Plain with 2+ Police and no State Base.
     for (const l of this.domestic.filter((x) => !isTerrain(this.r, x, "city") && this.ctl(x) === "state" && this.pieces(x, "police") >= 2 && this.pieces(x, "stateBase") === 0)) { add(l, { option: "base" }); if (picked.length > 0) break; }
     // Row 2: Civic Action in one space: highest Pop with Control and Police; no PKK Base next to it first; Western Cities at a tie.
     const civicSpaces = this.domestic.filter((l) => (isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0) && this.ctl(l) === "state" && this.level(l) < 2 && this.pop(l) > 0)
       .sort((a, b) => Number(this.pkkBaseNear(a) > 0) - Number(this.pkkBaseNear(b) > 0) || this.pop(b) - this.pop(a) || Number(b === "western-cities") - Number(a === "western-cities") || tieIndex(a) - tieIndex(b));
-    let civic: JsonObject | null = null;
     for (const l of civicSpaces) {
       if (this.pieces(l, "police") === 0 && l !== "western-cities") continue;
       const atom: JsonObject = this.pieces(l, "police") === 0 ? { option: "place", troops: 0, police: 1 } : { option: "place", troops: Math.max(0, Math.min(2, this.pieces(l, "police") + 2 - this.pieces(l, "troops"))), police: 0 };
@@ -297,7 +308,7 @@ class Sheet {
     };
     const spare = this.res - this.opCost(move);
     // Village Clearance and Covert Action need Legitimacy of 10 or more, State Harm of 4 or less and at most 2 face-down Covert markers.
-    const guarded = this.legitimacy >= 10 && (derive(this.r, this.s).harm["state"] ?? 0) <= 4 && this.covertOnMap <= 2; // literal-ok: doc 49 s7.1 guards
+    const guarded = this.legitimacy >= 10 && (derive(this.r, this.s).harm["state"] ?? 0) <= 4 && this.covertOnMap < 2; // literal-ok: doc 49 s7.1 guards
     if ((op === "state.sweep" || op === "state.garrison") && guarded) {
       // Covert Action: the last Underground Guerrilla that guards a Base in a State-Controlled space with Police.
       const covert = this.domestic.filter((l) => this.ctl(l) === "state" && this.pieces(l, "police") > 0 && this.pieces(l, "pkkBase") > 0 && this.pieces(l, "guerrilla", "underground") === 1 && markers(this.s, l, "office") === 0)[0];
