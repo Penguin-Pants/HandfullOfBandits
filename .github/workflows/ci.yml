@@ -38,9 +38,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$EVENT" = pull_request ]; then
-            gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename' > files.txt
+            gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)' > files.txt
           elif [ -n "${BEFORE:-}" ] && [ "${BEFORE}" != 0000000000000000000000000000000000000000 ] \
-            && gh api "repos/$REPO/compare/$BEFORE...$SHA" --jq '.files[].filename' > files.txt \
+            && gh api "repos/$REPO/compare/$BEFORE...$SHA" --jq '.files[] | .filename, (.previous_filename // empty)' > files.txt \
             && [ "$(wc -l < files.txt)" -lt 300 ]; then
             :
           else
