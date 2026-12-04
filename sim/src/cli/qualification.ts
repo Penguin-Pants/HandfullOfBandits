@@ -6,7 +6,7 @@ import { canonicalHash } from "../engine/core/canonical.ts";
 import type { AnyCommand, FactionId, GameState, Ruleset } from "../engine/core/types.ts";
 import type { Engine } from "../engine/index.ts";
 import { switchesAt } from "../engine/coin/switches.ts";
-import { decisionPoint, generateCandidates, type DecisionKind } from "./candidates.ts";
+import { decisionPoint, directCandidate, generateCandidates, type DecisionKind } from "./candidates.ts";
 import { determinize, observe, SearchRng } from "./player-observation.ts";
 import { isObservationPlayer, TransitionBudget, type Player } from "./players.ts";
 
@@ -300,7 +300,7 @@ export function runFixture(engine: Engine, r: Ruleset, fixture: Fixture, player:
   let command: AnyCommand;
   try {
     const choice = player.decide({ decisionId: fixture.id, kind: fixture.kind, faction: fixture.faction, observation, candidates }, { engine, ruleset: r, rng: new SearchRng(1), budget: new TransitionBudget(engine, player.spec.budget) });
-    const picked = candidates.find((c) => c.id === choice.candidateId);
+    const picked = choice.command === undefined ? candidates.find((c) => c.id === choice.candidateId) : directCandidate(engine, r, s, choice.candidateId, choice.command);
     if (picked === undefined) return { ...base, passed: false, detail: `unknown candidate ${choice.candidateId}`, command: null };
     command = picked.command;
   } catch (e) {

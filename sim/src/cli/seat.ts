@@ -70,10 +70,13 @@ export const RECOMMENDED_SEAT = "S-CON@4";
 
 /** Qualified roster players a seat may name, for the Home screen. */
 export function seatPlayers(): { readonly id: string; readonly faction: FactionId; readonly description: string; readonly recommended: boolean }[] {
-  return CURRENT.map((f) => {
+  const roster = CURRENT.map((f) => {
     const id = `${f.id}@${String(f.version)}`;
     return { id, faction: f.faction, description: f.description, recommended: id === RECOMMENDED_SEAT };
   });
+  // The flowchart bot (doc 49): a readable opponent whose Why? names the sheet row it followed.
+  const flow = resolvePlayer("S-FLOW@1").spec;
+  return [...roster, { id: flow.id, faction: flow.faction, description: flow.description, recommended: false }];
 }
 
 /** True when a human State decides a joint phase whose PKK part a bot adds (send it to `seatStep` as `partial`). */
