@@ -195,7 +195,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 |---|---|---|---|
 | S0 | Resources cannot pay for the cheapest legal Operation (Sweep costs 1 under OHAL Extended Powers or KHK 430 Momentum; otherwise 2) | Pass | S1 |
 | S1 | Assault removes a domestic Base, removes 2+ PKK pieces in a Pop 2+ space or restores State Control | Assault | S2 |
-| S2 | A Base space has only Underground Guerrillas that Garrison or Sweep can activate | Garrison (Sweep in Mountains with Troops) | S3 |
+| S2 | A Base space has only Underground Guerrillas that Garrison or Sweep can activate | Sweep if adjacent Troops can activate more there, else Garrison | S3 |
 | S3 | Train can shift a Pop 2+ space toward Support, or build a Base in a Pop 2+ Mountain or Plain | Train | S4 |
 | S4 | A Controlled Pop 2+ space at Neutral or Support has no Police | Train in Western Cities; Garrison elsewhere (no Garrison move into or out of Western Cities, 1.3.4, 3.2.2) | Pass |
 
@@ -211,7 +211,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 
 1. Move Police so each Controlled Pop 2+ space has 1 Police: Şanlıurfa, Diyarbakır City, Van City first. Never to or from Western Cities.
 2. Keep 2 Police where a Base is planned.
-3. Activate in the Base space with most Underground Guerrillas (not a Mountain, where the count halves).
+3. Activate in the Base space where it activates most Underground Guerrillas. A Mountain counts only if floor((Police + Guards) / 2) is 1 or more (rule 3.2.2).
 
 **Sweep** (onEmpty: Garrison; SA: Air Mobility; Village Clearance if its row fires)
 
@@ -299,7 +299,7 @@ Pass 2, challenges:
 | Attack on Police-only spaces | No attrition is certain; success still needs die ≤ Guerrillas | Kept; P1 needs Ambush, 6+ or no Troops |
 | Host Pressure never on KDP | Odds 2/6 each way (4.3.4) give zero expected gain | Kept |
 | Ceasefire and Emergency rows | Based on reading the rules, no bot data | Marked as decision FB-4 (confidence low) |
-| Codex review, 4 P2 findings (2026-12-04) | Rally and March `onEmpty` loop with no exit; Garrison cannot reach Western Cities; S0 ignored the 1-Resource Sweep; redress rows blocked below Harm 6 | All four fixed: terminal Pass rule, Western Cities by Train, S0 tests the cheapest legal Operation, redress at any Harm total when it unblocks a planned shift |
+| Codex review, 4 P2 findings (2026-12-04) | Rally and March `onEmpty` loop with no exit; Garrison cannot reach Western Cities; S0 ignored the 1-Resource Sweep; redress rows blocked below Harm 6 | All four fixed (a fifth P2 on the Garrison Mountain row, found on the re-review, is fixed too): terminal Pass rule, Western Cities by Train, S0 tests the cheapest legal Operation, redress at any Harm total when it unblocks a planned shift |
 | Win rates | Not predicted | None claimed |
 
 Confidence: high on the rule facts, medium on the archetype mapping, low on the ceasefire, Emergency Rule and initiative rows until simulated.
