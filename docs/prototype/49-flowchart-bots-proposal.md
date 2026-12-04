@@ -124,7 +124,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 | Id | Test | Yes | No |
 |---|---|---|---|
 | P0 | Resources 0 and only Limited Op open | Pass | P1 |
-| P1 | No ceasefire restriction, and Attack (with Ambush) removes 2 or more State pieces in a space where 6+ Guerrillas attack, Ambush is possible or no Troops are present | Attack | P2 |
+| P1 | No ceasefire restriction, and Attack (with Ambush) removes 2 or more State pieces in a space where 6+ Guerrillas attack, Ambush is possible or no Troops are present and 3+ Guerrillas attack | Attack | P2 |
 | P2 | Rally can place a Base (2+ Guerrillas, room, legal space), or Available Guerrillas are 10 or more | Rally | P3 |
 | P3 | Coerce can lower Support in a space with Pop 2 or more (Harm guard holds) | Coerce | P4 |
 | P4 | A Base space lacks its keep-back, or March can make a 3-Guerrilla stack for a new Base | March | Rally |
@@ -150,7 +150,8 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 
 1. Where Ambush applies: (a) a Police-only space (no attrition) (b) fewest Troops.
 2. Where 6+ Guerrillas stand.
-3. Target order: Police in a State-Controlled space at Support (stops Civic Action), then Troops, then Guards, then State Bases.
+3. Where no Troops stand, no PKK Base stands and 3+ Guerrillas stand (a hit removes 2 pieces with no attrition, rule 3.3.3).
+4. Target order: Police in a State-Controlled space at Support (stops Civic Action), then Troops, then Guards, then State Bases.
 
 **Coerce** (onEmpty: March; SA: Strike Collaborators if Guards give State Control there, else Extort)
 
@@ -238,7 +239,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 ### 7.6 Propaganda and phases
 
 - **Civic Action.** Spend to the cap: (1) shifts that cannot be reversed next round (no PKK Base or Control in or adjacent) (2) highest Pop (3) redress State Harm that blocks a planned shift, at any Harm total (rules 3.6.1, 8.4); also redress when Harm is above 6, to restore victory eligibility.
-- **Emergency Rule.** C1 and C2: keep OHAL. From C3: go to Normalizing unless the State holds Area Domination, Total Opposition is 12 or more and Legitimacy is 12 or more; then OHAL Extended Powers.
+- **Emergency Rule.** C1 and C2: keep the current step. From C3 pick a target: OHAL Extended Powers if Total Opposition is 12 or more and Legitimacy is 12 or more, else Normalizing. Move one permitted step toward it each round (rule 8.2): Extended Powers to OHAL to Normalizing, or Normalizing to OHAL (costs 1 Legitimacy) to Extended Powers. Never jump two steps.
 - **Legal Politics.** Never file a closure case; line 6 files on its own timer. Accept a ceasefire unless a domestic Base in a Pop 2+ space is exposed (no Guerrilla, or only Active Guerrillas).
 - **Redeploy.** Troops to State Base spaces next to the most PKK Bases. Police to Controlled Pop 2+ spaces with none.
 - **Upkeep.** If short, remove Guards from the lowest-Pop spaces first (existing generator order).
@@ -299,7 +300,7 @@ Pass 2, challenges:
 | Attack on Police-only spaces | No attrition is certain; success still needs die ≤ Guerrillas | Kept; P1 needs Ambush, 6+ or no Troops |
 | Host Pressure never on KDP | Odds 2/6 each way (4.3.4) give zero expected gain | Kept |
 | Ceasefire and Emergency rows | Based on reading the rules, no bot data | Marked as decision FB-4 (confidence low) |
-| Codex review, 4 P2 findings (2026-12-04) | Rally and March `onEmpty` loop with no exit; Garrison cannot reach Western Cities; S0 ignored the 1-Resource Sweep; redress rows blocked below Harm 6 | All four fixed (a fifth P2 on the Garrison Mountain row, found on the re-review, is fixed too): terminal Pass rule, Western Cities by Train, S0 tests the cheapest legal Operation, redress at any Harm total when it unblocks a planned shift |
+| Codex review, 4 P2 findings (2026-12-04) | Rally and March `onEmpty` loop with no exit; Garrison cannot reach Western Cities; S0 ignored the 1-Resource Sweep; redress rows blocked below Harm 6 | All four fixed (three more P2 findings from the re-reviews are fixed too: Garrison Mountain row, one-step Emergency Rule moves, an Attack row for spaces with no Troops): terminal Pass rule, Western Cities by Train, S0 tests the cheapest legal Operation, redress at any Harm total when it unblocks a planned shift |
 | Win rates | Not predicted | None claimed |
 
 Confidence: high on the rule facts, medium on the archetype mapping, low on the ceasefire, Emergency Rule and initiative rows until simulated.
