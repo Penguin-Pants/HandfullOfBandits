@@ -317,6 +317,17 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(sheetFor(s).card().path).toMatch(/^S2>sweep/);
   });
 
+  it("a two-space Sweep never moves a chosen space's own Troop into the other chosen space", () => {
+    // Sanliurfa and Mardin each hold one Underground Guerrilla and one PKK Base; one Troop sits in Sanliurfa only.
+    let s = setTrack(empty(base()), "resources.state", 8);
+    for (const l of ["sanliurfa", "mardin"]) s = setPieces(setPieces(s, l, "guerrilla", 1, "underground"), l, "pkkBase", 1);
+    s = setPieces(s, "sanliurfa", "troops", 1);
+    const move = sheetFor(noCard(s)).sweep(BOX.opOnly, false);
+    const plan = move?.command["plan"] as { locations: string[]; perLocation: Record<string, { moves: { from: string }[] }> } | undefined;
+    expect(plan?.locations).toHaveLength(1); // the second space would activate nothing after the Troop leaves the first
+    expect(Object.values(plan?.perLocation ?? {}).flatMap((x) => x.moves)).toEqual([]);
+  });
+
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
     const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), "mardin", "pkkBase", 1);
     const probe = sheetFor(withBase);

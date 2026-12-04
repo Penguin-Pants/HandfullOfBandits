@@ -169,12 +169,12 @@ export class Sheet {
   }
 
   /** Activation capacity of a Sweep or Garrison in a space after the sheet's moves (doc 49 s7.3 S2). */
-  sweepPlan(t: string): { moves: JsonObject[]; capacity: number } {
+  sweepPlan(t: string, avoid: readonly string[] = []): { moves: JsonObject[]; capacity: number } {
     const under = this.pieces(t, "guerrilla", "underground");
     const here = this.pieces(t, "troops") + this.pieces(t, "police") + this.pieces(t, "guards");
     const moves: JsonObject[] = [];
     let have = here;
-    for (const from of neighbors(this.r, t).filter((n) => this.r.spaces.find((x) => x.id === n)?.kind === "domestic" && this.landLinked(n)).sort((a, b) => this.pieces(b, "troops") - this.pieces(a, "troops"))) {
+    for (const from of neighbors(this.r, t).filter((n) => !avoid.includes(n) && this.r.spaces.find((x) => x.id === n)?.kind === "domestic" && this.landLinked(n)).sort((a, b) => this.pieces(b, "troops") - this.pieces(a, "troops"))) {
       if (terrainRate(this.r, t, have) >= under) break;
       const keep = this.pieces(from, "stateBase") > 0 ? 1 : 0; // keep-back: the last Troop of a Base space stays
       const n = Math.min(this.pieces(from, "troops") - keep, (isTerrain(this.r, t, "mountain") ? 2 : 1) * under - have); // literal-ok: Mountain halves
@@ -219,10 +219,16 @@ export class Sheet {
       const chosen = targets.slice(0, n);
       const used = new Map<string, number>();
       const per: Record<string, JsonObject> = {};
+      let wasted = false;
       for (const t of chosen) {
-        const plan = this.sweepPlan(t);
-        per[t] = { moves: plan.moves.filter((m) => { const from = str(m["from"]); const k = Number(m["count"]); const ok = (used.get(from) ?? 0) + k <= this.pieces(from, "troops"); if (ok) used.set(from, (used.get(from) ?? 0) + k); return ok; }) };
+        // Sweep moves every cube before any activation: a chosen space keeps its own cubes (no move out of it), and a space left with no activation is dropped.
+        const plan = this.sweepPlan(t, chosen);
+        const kept = plan.moves.filter((m) => { const from = str(m["from"]); const k = Number(m["count"]); const ok = (used.get(from) ?? 0) + k <= this.pieces(from, "troops"); if (ok) used.set(from, (used.get(from) ?? 0) + k); return ok; });
+        const here = this.pieces(t, "troops") + this.pieces(t, "police") + this.pieces(t, "guards");
+        if (terrainRate(this.r, t, here + kept.reduce((sum, m) => sum + Number(m["count"]), 0)) <= 0) wasted = true;
+        per[t] = { moves: kept };
       }
+      if (wasted) continue;
       const command = this.op(box, "state.sweep", chosen, per);
       if (this.legal(command)) return { command, path: "sweep" };
     }
