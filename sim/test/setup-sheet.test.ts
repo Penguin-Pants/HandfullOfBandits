@@ -172,5 +172,5 @@ describe("session export names the variant with the sheet's text (audit Plan 4 V
       db.close();
     }
     expect(existsSync(pkg)).toBe(true);
-  });
+  }, 60_000); // copies the package and opens a store: over 5 s under full-suite load on the Windows runner (PR 201 CI)
 });

@@ -314,7 +314,7 @@ Built from sections 7, 8 and 10. Code: `sim/src/cli/strategies/flow-state.ts`. C
 
 | Check (section 10) | Result |
 |:--|:--|
-| 1. 200 full campaigns, 0 rejected commands, identical replays | ✅ 200 of 200 complete against `P-RANDOM@1` (State wins 199, seed 36 is a PKK win at final scoring), 0 failures, 0 fallbacks, 200 of 200 identical replays (two runs, final hashes compared; run on commit b8f9f3d, 2026-12-05) |
+| 1. 200 full campaigns, 0 rejected commands, identical replays | ✅ 200 of 200 complete against `P-RANDOM@1` (State wins 199, seed 36 is a PKK win at final scoring), 0 failures, 0 fallbacks, 200 of 200 identical replays (two runs, final hashes compared; run on commit 376da57, the merge of PR 201, 2026-12-05) |
 | 2. Decision time p95 under 50 ms | ✅ About 12 ms p95 on Linux (seed 2, 37 State decisions). `flow-bot.test.ts` pins p95 under 50 ms and passes on the Windows CI job (it failed at 104 ms and 54.7 ms before the probe limits). Candidate generation in the runner is not counted |
 | 3. Pairings, 50 seeds, Wilson 95% | ⚠️ See 12.2 |
 | 4. Qualification suite | ✅ 35 of 35 fixtures pass (check rows and Village Clearance built, 12.3) |
@@ -324,10 +324,10 @@ Built from sections 7, 8 and 10. Code: `sim/src/cli/strategies/flow-state.ts`. C
 | State bot | PKK bot | State wins | Wilson 95% | PKK wins at a check, of its wins |
 |:--|:--|--:|:--|--:|
 | `S-FLOW@1` | `P-RANDOM@1` | 199 of 200 | 97.2 to 99.9% | 0 of 1 (final scoring) |
-| `S-FLOW@1` | `P-SURV@4` | 0 of 50 | 0 to 7.1% | 46 of 50 |
+| `S-FLOW@1` | `P-SURV@4` | 0 of 50 | 0 to 7.1% | 47 of 50 |
 | `S-CON@4` | `P-SURV@4` | 12 of 50 | 14.3 to 37.4% | 5 of 38 |
 
-Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. The `S-CON@4` row was measured before the review fixes. Section 10 sets no win-rate target, but 50 of 50 losses (46 at a check, 4 at final scoring) is a finding. The check rows (finding 1) did not change it: `P-SURV@4` still reaches 32 by a check in most games. The sheet reacts only at a check card, so it cannot stop a PKK that is ahead before the card turns. `S-CON@4` loses 38 of 50 too, mostly at final scoring.
+Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. The `S-CON@4` row was measured before the review fixes. Section 10 sets no win-rate target, but 50 of 50 losses (47 at a check, 3 at final scoring) is a finding. The check rows (finding 1) did not change it: `P-SURV@4` still reaches 32 by a check in most games. The sheet reacts only at a check card, so it cannot stop a PKK that is ahead before the card turns. `S-CON@4` loses 38 of 50 too, mostly at final scoring.
 
 ### 12.3 Findings
 
