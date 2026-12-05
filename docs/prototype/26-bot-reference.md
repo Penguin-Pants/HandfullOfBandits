@@ -72,8 +72,9 @@ Human IC-3a play is still needed for every right-hand item.
 | P-SHIELD v3 | PKK counter | P-POL plus Underground protection of Bases |
 | S-SIEGE v3 | State counter | S-MIL plus value for exposing protected Bases |
 | S-FLOW v1 | State | Flowchart sheet (doc 49 s7): Event gate, then Assault, Sweep or Garrison, Train; no search. "Why?" names the row (`S1>assault`) |
+| P-FLOW v1 | PKK | Flowchart sheet (doc 49 s6): Event gate, ceasefire, then Attack, Rally, Coerce or March; no search. "Why?" names the row (`P2>rally+extort`) |
 
-PKK v2 caps the potential estimate by the remaining conversion opportunities. Controls: three State and three PKK legacy screens; random baselines S-RANDOM and P-RANDOM. `S-FLOW@1` is the one player that returns its own command (`Choice.command`, doc 49 s10); the runner validates it on the live state before it plays.
+PKK v2 caps the potential estimate by the remaining conversion opportunities. Controls: three State and three PKK legacy screens; random baselines S-RANDOM and P-RANDOM. `S-FLOW@1` and `P-FLOW@1` are the players that return their own command (`Choice.command`, doc 49 s10); the runner validates it on the live state before it plays. Their shared parts are in `sim/src/cli/strategies/flow-common.ts`.
 
 ### Frozen limits and safeguards
 

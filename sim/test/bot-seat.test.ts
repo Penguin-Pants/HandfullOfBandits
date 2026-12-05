@@ -159,8 +159,9 @@ describe("bot seat: full campaigns", () => {
     expect(service.replayCheck(session, ruleset)).toBeNull();
   }, 240_000);
 
-  it("a PKK bot extends the human State part of Redeploy and Legal Politics", () => {
-    const run = play({ pkk: "P-RANDOM@1" }, 12);
+  // P-FLOW@1 copies the State part from the generated candidates (doc 49 s13).
+  it.each(["P-RANDOM@1", "P-FLOW@1"])("a PKK bot (%s) extends the human State part of Redeploy and Legal Politics", (bot) => {
+    const run = play({ pkk: bot }, 12);
     expect(run.partials).toBeGreaterThan(0);
     const history = service.history(run.sessionId);
     expect(history.some((h) => (h.bot as { kind: string }[]).some((r) => r.kind === "redeployPkk"))).toBe(true);

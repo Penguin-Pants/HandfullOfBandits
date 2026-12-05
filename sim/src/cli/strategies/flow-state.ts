@@ -7,63 +7,30 @@
 // text is not a legal command), Cross-Border, and PKK-side decisions (this is a State player).
 import type { AnyCommand, Card, CardEffect, FactionId, GameState, JsonObject, JsonValue } from "../../engine/core/types.ts";
 import { EMERGENCY, MARKER, TAG, TRACK } from "../../engine/coin/ops/ids.ts";
-import { checkStandings } from "../../engine/coin/victory.ts";
-import { param } from "../../engine/core/params.ts";
 import { emergencyMoves } from "../../engine/coin/propaganda/legitimacy.ts";
-import { canonicalJson } from "../../engine/core/canonical.ts";
 import { neighbors } from "../../engine/core/terms.ts";
 import { derive } from "../../engine/coin/derive.ts";
 import { MOD } from "../../engine/coin/modifiers.ts";
 import { hasModifier } from "../../engine/core/modifiers.ts";
 import { controlOf, count, hasTag, isTerrain, markers, resources, terrainRate } from "../../engine/coin/ops/common.ts";
 import { BOX, legalBoxes } from "../../engine/coin/sequence/ct.ts";
-import { GENERATOR_VERSION, type Candidate } from "../candidates.ts";
-import { determinize } from "../player-observation.ts";
-import type { Choice, DecisionRequest, ObservationPlayer, SearchContext } from "../players.ts";
+import type { Candidate } from "../candidates.ts";
+import type { DecisionRequest, ObservationPlayer } from "../players.ts";
+import { choiceOf, firstOf, FlowSheet, flowPlayer, num, objects, str, tieIndex, type Move, type SaPart } from "./flow-common.ts";
 
 const ID = "S-FLOW";
 const VERSION = 1;
-/** Engine transitions per decision: the dry runs of the Assault and Area Domination rows (doc 49 s10). */
-const BUDGET = 600;
-
-/** Shared tie-break order after Pop (doc 49 s8, rules 8.5 line 4 extended to every space). */
-const TIE: readonly string[] = ["diyarbakir-city", "western-cities", "mardin", "van-city", "sanliurfa", "mus", "diyarbakir-rural", "bingol-tunceli", "agri-igdir", "adiyaman", "elazig", "batman-city", "batman-rural", "siirt", "bitlis", "van-rural", "sirnak", "hakkari"];
-const tieIndex = (id: string): number => { const i = TIE.indexOf(id); return i < 0 ? TIE.length : i; };
 
 const AREA_DOMINATION = "DK-076";
 const COERCIVE_DIPLOMACY = "DK-098";
 type StateOp = "state.assault" | "state.garrison" | "state.sweep" | "state.train";
 
-const str = (v: JsonValue | undefined): string => (typeof v === "string" ? v : "");
-
-interface Move { readonly command: AnyCommand; readonly path: string }
-
 /** The State sheet on one public projection of the board. */
-export class Sheet {
-  readonly s: GameState;
-  private readonly visited = new Set<string>();
-  readonly notes: string[] = [];
-  readonly req: DecisionRequest;
-  readonly ctx: SearchContext;
-  constructor(req: DecisionRequest, ctx: SearchContext) {
-    this.req = req;
-    this.ctx = ctx;
-    this.s = determinize(ctx.ruleset, req.observation, ctx.rng);
-  }
-
-  get r() { return this.ctx.ruleset; }
-  // ------------------------------------------------------------ board reads
-  pieces = (l: string, p: string, face: string | null = null): number => count(this.s, l, p, face);
-  level = (l: string): number => this.s.spaces[l]?.level ?? 0;
-  pop = (l: string): number => this.r.spaces.find((x) => x.id === l)?.pop ?? 0;
-  ctl = (l: string): FactionId | null => controlOf(this.r, this.s, l);
+export class Sheet extends FlowSheet {
   get res(): number { return resources(this.r, this.s, "state"); }
   get legitimacy(): number { return Number(this.s.tracks["legitimacy"]); }
   get covertOnMap(): number { return this.r.spaces.reduce((n, x) => n + markers(this.s, x.id, MARKER.covert), 0); }
   get law(): boolean { return this.s.flags["law3175"] === true; }
-  /** Domestic spaces, highest Pop first, then the shared tie-break order. */
-  rank = (ids: readonly string[]): string[] => [...ids].sort((a, b) => this.pop(b) - this.pop(a) || tieIndex(a) - tieIndex(b));
-  get domestic(): string[] { return this.rank(this.r.spaces.filter((x) => x.kind === "domestic").map((x) => x.id)); }
   /** State Control now, or in a space that already has Police after Train's recruitment: at most 2 cubes from the Available supply (the sheet's own atoms; control 1.3.1: more than half of the counted pieces). */
   controllable(l: string): boolean {
     if (this.ctl(l) === "state") return true;
@@ -72,16 +39,11 @@ export class Sheet {
     const supply = (this.s.pools["troops"]?.available ?? 0) + (this.s.pools["police"]?.available ?? 0);
     return side("state") + Math.min(2, supply) > side("pkk"); // literal-ok: at most 2 recruits in one atom
   }
-  landLinked = (l: string): boolean => !(this.r.spaces.find((x) => x.id === l)?.tags.includes("noLandLinks") ?? false);
   pkkBaseNear = (l: string): number => [l, ...neighbors(this.r, l)].reduce((n, x) => n + this.pieces(x, "pkkBase"), 0);
   /** The sheet's 2/3 rule (doc 49 s7.1): all at 8 or less, else two thirds; late in a Campaign keep the Propaganda Civic Action cap. */
   get spend(): number {
-    const res = this.res;
-    const pile = this.s.deck.piles.find((p) => p.length > 0)?.length ?? 0;
-    const late = pile <= 5; // literal-ok: from the 9th card of a 13-card pile (doc 49 s7.1, approximation)
-    const reserve = late ? Math.min(Math.floor(this.legitimacy / 2), 6) : 0; // literal-ok: doc 49 s7.1
-    const base = res <= 8 ? res : Math.floor((res * 2) / 3); // literal-ok: doc 49 s7.1
-    return Math.max(0, Math.min(base, res - reserve));
+    const reserve = this.late ? Math.min(Math.floor(this.legitimacy / 2), 6) : 0; // literal-ok: doc 49 s7.1
+    return FlowSheet.spendLimit(this.res, reserve);
   }
   spacesFor(cost: number): number { return this.res < cost ? 0 : Math.max(1, Math.floor(this.spend / cost)); }
   get sweepCost(): number {
@@ -90,28 +52,10 @@ export class Sheet {
   }
 
   // ------------------------------------------------------------ engine reads
-  legal = (command: AnyCommand): boolean => this.ctx.engine.validate(this.ctx.ruleset, this.s, command).ok;
-  /** The state after a command on the projection, or null when it is illegal or the budget is spent. */
-  trial(command: AnyCommand): GameState | null {
-    const result = this.ctx.budget.apply(this.r, this.s, command);
-    return result?.ok === true ? result.transition.state : null;
-  }
   pkkPieces = (state: GameState, l: string): number => count(state, l, "guerrilla") + count(state, l, "pkkBase");
   baseCount = (state: GameState): number => this.r.spaces.reduce((n, x) => n + (x.kind === "domestic" ? count(state, x.id, "pkkBase") : 0), 0);
 
-  op(box: string, op: string, locations: string[], perLocation: Record<string, JsonObject>, sa: { action: string; locations: string[]; perLocation: Record<string, JsonObject>; timing: "before" | "after" } | null = null, subActions: JsonObject[] = []): AnyCommand {
-    return { type: "ChooseOperation", faction: "state", box, plan: { op, locations, perLocation, sa, subActions } };
-  }
-
   // ------------------------------------------------------------ Event gate (doc 49 s7.2)
-  private effects(list: readonly CardEffect[], visit: (e: CardEffect) => void): void {
-    for (const e of list) {
-      visit(e);
-      if (e.type === "choice") for (const o of e.options) this.effects(o.effects, visit);
-      else if (e.type === "conditional") { this.effects(e.then, visit); this.effects(e.else, visit); }
-      else if (e.type === "forEachSpace" || e.type === "forEachPiece") this.effects(e.effects, visit);
-    }
-  }
   /** The State side to play, or null. Rule 7.2 item 2: a lasting State card, or one of the listed effects. */
   eventSide(card: Card): "unshaded" | "shaded" | null {
     for (const side of ["unshaded", "shaded"] as const) {
@@ -129,20 +73,6 @@ export class Sheet {
     }
     return null;
   }
-
-  /** An Event that leaves pieces, tracks, markers and modifiers as they are does nothing: skip it (GMT sheets do the same; doc 49 s7.2 narrowing). */
-  changesBoard(command: AnyCommand): boolean {
-    // The deck is emptied for the trial: when the State acts second, the engine would reveal the next card and apply its Always
-    // effects (05 s6), and those would make a no-op Event look effective. With no pile left, the reveal changes nothing.
-    const bare: GameState = { ...this.s, deck: { ...this.s.deck, piles: this.s.deck.piles.map(() => []) } };
-    const result = this.ctx.budget.apply(this.r, bare, command);
-    const after = result?.ok === true ? result.transition.state : null;
-    if (after === null) return false;
-    this.before ??= Sheet.face(this.s);
-    return Sheet.face(after) !== this.before;
-  }
-  private before: string | null = null;
-  private static face(g: GameState): string { return canonicalJson([g.spaces, g.pools, g.tracks, g.flags, g.modifiers]); }
 
   // ------------------------------------------------------------ Operations
   /** Assault (rows 1 to 3 of doc 49 s7.4). Each space is judged by a one-space dry run. */
@@ -182,7 +112,7 @@ export class Sheet {
   }
 
   /** Air Mobility before an Operation in `dest`: up to 4 Troops from the largest stack with no PKK Base near (doc 49 s7.5). Op + SA only. */
-  airlift(dest: string, box: string): { action: string; locations: string[]; perLocation: Record<string, JsonObject>; timing: "before" | "after" } | null {
+  airlift(dest: string, box: string): SaPart | null {
     if (box !== BOX.opSa) return null;
     const from = this.domestic.filter((l) => l !== dest && this.pieces(l, "troops") > 1 && this.pieces(l, "pkkBase") === 0 && this.pkkBaseNear(l) === 0).sort((a, b) => this.pieces(b, "troops") - this.pieces(a, "troops"))[0];
     if (from === undefined || this.pieces(dest, "troops") >= 4) return null; // literal-ok: Air Mobility only where Troops are short (doc 49 s7.5)
@@ -388,7 +318,7 @@ export class Sheet {
     const per = (plan["perLocation"] ?? {}) as Record<string, JsonObject>;
     const subActions = (plan["subActions"] ?? []) as JsonObject[];
     const baseCost = this.opCost(move);
-    const tryWith = (path: string, sa: { action: string; locations: string[]; perLocation: Record<string, JsonObject>; timing: "before" | "after" }): Move | null => {
+    const tryWith = (path: string, sa: SaPart): Move | null => {
       const command = this.op(box, op, locations, per, sa, subActions);
       // A paid SA stays inside the sheet's spending limit unless it adds nothing to the Operation's cost.
       const cost = this.opCost({ command, path });
@@ -431,7 +361,7 @@ export class Sheet {
     }
     if (spare >= 4) { // literal-ok: Diplomacy only with Resources to spare (doc 49 s7.5)
       const europe = Number(this.s.tracks["europe"]);
-      const rows: string[] = [...(europe >= 4 ? ["europe"] : []), ...((this.s.tracks["posture.syria"] === "host" || this.s.tracks["posture.syria"] === "tolerant") && (this.s.spaces["syria-bekaa"]?.markers[MARKER.leadership]?.["present"] ?? 0) > 0 ? ["syria-bekaa"] : []), ...(Number(/\d+/.exec(this.s.turn.campaign ?? "")?.[0] ?? 0) >= 3 ? ["kdp-zone"] : [])]; // literal-ok: Europe 4 or 5 (rules 1.7); KDP only from C3 (doc 49 s7.5)
+      const rows: string[] = [...(europe >= 4 ? ["europe"] : []), ...((this.s.tracks["posture.syria"] === "host" || this.s.tracks["posture.syria"] === "tolerant") && (this.s.spaces["syria-bekaa"]?.markers[MARKER.leadership]?.["present"] ?? 0) > 0 ? ["syria-bekaa"] : []), ...(this.campaign >= 3 ? ["kdp-zone"] : [])]; // literal-ok: Europe 4 or 5 (rules 1.7); KDP only from C3 (doc 49 s7.5)
       for (const t of rows) { const m = tryWith(`diplomacy:${t}`, { action: "state.diplomacy", locations: [t], perLocation: {}, timing: "after" }); if (m !== null) return m; }
     }
     return move;
@@ -445,45 +375,10 @@ export class Sheet {
   /** One decision on a card: Event gate, then diamonds S0 to S4, then the onEmpty chain, then Pass (doc 49 s7.2 to s7.4). */
   card(): Move { return this.checkReview(this.cardSheet()); }
 
-  /** Who wins a victory check on `state` and by what margin gap (09 s3: margin 0 or more and Harm 6 or less qualify; ties go to lower Harm, then the PKK). */
-  checkWinner(state: GameState): { winner: string | null; diff: number } {
-    const limit = param(this.r, "harm.limit", "number");
-    const standings = checkStandings(this.r, state, false);
-    const ranked = standings.filter((x) => x.margin >= 0 && x.harm <= limit).sort((a, b) => b.margin - a.margin || a.harm - b.harm || Number(b.faction === "pkk") - Number(a.faction === "pkk"));
-    const margin = (f: string): number => standings.find((x) => x.faction === f)?.margin ?? 0;
-    return { winner: ranked[0]?.faction ?? null, diff: margin("state") - margin("pkk") };
-  }
-  /** The card is the last one before a Propaganda round that holds a victory check (after C2 to C4; C5 ends by final scoring). */
-  get checkAhead(): boolean {
-    const round = this.s.turn.propagandaRound;
-    return round >= 1 && round <= 3 && this.s.deck.piles.find((p) => p.length > 0)?.length === 1; // literal-ok: 09 s3 checks follow C2 to C4; only the Propaganda card is left
-  }
   /**
-   * Check rows (doc 49 s7.7, FB-6). At a check card with a score in reach (State within 8 of its threshold: two Civic Action
-   * shifts in a Pop 4 space; PKK within 4), the sheet's move is kept unless another legal move changes the result of the check
-   * for the better: a State win beats no result, and no result beats a PKK win. Candidates are the sheet's own Operations,
-   * a Train with one Civic Action in each eligible space (win-now row) and Garrison or Sweep with Village Clearance (defend row).
+   * Check rows (doc 49 s12.5, FB-6; review in `FlowSheet.checkReview`). Candidates are the sheet's own Operations, a Train with
+   * one Civic Action in each eligible space (win-now row) and Garrison or Sweep with Village Clearance (defend row).
    */
-  checkReview(def: Move): Move {
-    if (!this.checkAhead) return def;
-    const reach = checkStandings(this.r, this.s, false).some((x) => x.score >= x.threshold - (x.faction === "state" ? 8 : 4)); // literal-ok: see above
-    if (!reach) return def;
-    const value = (m: Move): { rank: number; diff: number } | null => {
-      const after = this.trial(m.command);
-      if (after === null) return null;
-      const v = this.checkWinner(after);
-      return { rank: v.winner === "state" ? 2 : v.winner === null ? 1 : 0, diff: v.diff };
-    };
-    const first = value(def);
-    let best = def;
-    let bestValue = first ?? { rank: -1, diff: 0 };
-    const boxes = legalBoxes(this.r, this.s, "state");
-    for (const m of this.checkMoves(boxes)) {
-      const v = value(m);
-      if (v !== null && (v.rank > bestValue.rank || (v.rank === bestValue.rank && v.rank > (first?.rank ?? -1) && v.diff > bestValue.diff))) { best = m; bestValue = v; }
-    }
-    return best === def ? def : { ...best, path: `check>${best.path}` };
-  }
   checkMoves(boxes: readonly string[]): Move[] {
     const out: Move[] = [];
     for (const box of [BOX.opSa, BOX.opOnly, BOX.limitedOp]) {
@@ -605,10 +500,6 @@ export class Sheet {
 }
 
 // ------------------------------------------------------------ other decisions (doc 49 s7.2 item 1, s7.6)
-const asObj = (v: unknown): JsonObject => (v !== null && typeof v === "object" && !Array.isArray(v) ? (v as JsonObject) : {});
-const choiceOf = (c: Candidate): JsonObject => asObj(c.command["choice"]);
-const objects = (v: JsonValue | undefined): JsonObject[] => (Array.isArray(v) ? v.map(asObj) : []);
-const num = (v: JsonValue | undefined): number => (typeof v === "number" ? v : 0);
 
 function pivotal(sheet: Sheet, cands: readonly Candidate[]): Move | null {
   const plays = cands.filter((c) => c.family.startsWith("pivotal:play"));
@@ -629,7 +520,7 @@ function pivotal(sheet: Sheet, cands: readonly Candidate[]): Move | null {
 }
 
 function legitimacyStep(sheet: Sheet, cands: readonly Candidate[]): Move | null {
-  const campaign = Number(/\d+/.exec(sheet.s.turn.campaign ?? "")?.[0] ?? 0);
+  const campaign = sheet.campaign;
   const advance = cands.find((c) => c.command.type === "Advance");
   if (campaign < 3 || advance === undefined) return advance === undefined ? null : { command: advance.command, path: "emergency:keep" }; // literal-ok: C1 and C2 keep the step (doc 49 s7.6)
   const strong = (derive(sheet.r, sheet.s).totals["totalOpposition"] ?? 0) >= 12 && sheet.legitimacy >= 12; // literal-ok: doc 49 s7.6
@@ -688,30 +579,11 @@ function other(sheet: Sheet, kind: DecisionRequest["kind"], cands: readonly Cand
     default: return firstOf(cands, kind); // resume, upkeep: the generator's own order (doc 49 s7.6)
   }
 }
-function firstOf(cands: readonly Candidate[], path: string): Move | null {
-  const pick = cands.find((c) => path !== "decline" || c.family === "pivotal:decline") ?? cands[0];
-  return pick === undefined ? null : { command: pick.command, path };
-}
-
 /** S-FLOW@1: the NP-State flowchart (doc 49 s7). */
 export function flowStatePlayer(family: string, version: number): ObservationPlayer | null {
   if (family !== ID || version !== VERSION) return null;
-  return {
-    spec: {
-      id: `${ID}@${String(VERSION)}`, family: ID, version: VERSION, faction: "state", role: "qualified", access: "observation",
-      params: { sheet: "doc 49 s7" }, generatorVersion: GENERATOR_VERSION, budget: BUDGET,
-      description: "Flowchart State bot: GMT Non-Player style rows, no search (doc 49 s7).",
-    },
-    decide(request, ctx): Choice {
-      const sheet = new Sheet(request, ctx);
-      let move = request.kind === "card" ? sheet.card() : other(sheet, request.kind, request.candidates);
-      // A row built on the projection must be legal there. If not, take the generator's first play and say so.
-      if (move === null || !sheet.legal(move.command)) {
-        const fallback = request.candidates[0];
-        if (fallback === undefined) throw new Error(`${ID}@${String(VERSION)}: no candidate for ${request.kind}`);
-        move = { command: fallback.command, path: "fallback" };
-      }
-      return { candidateId: `flow:${move.path}`, command: move.command, value: 0, components: {}, topAlternative: null, notes: [`${ID}@${String(VERSION)} ${request.kind} ${move.path}`] };
-    },
-  };
+  return flowPlayer(ID, VERSION, "state", "doc 49 s7", "Flowchart State bot: GMT Non-Player style rows, no search (doc 49 s7).", (request, ctx) => {
+    const sheet = new Sheet(request, ctx);
+    return { sheet, move: request.kind === "card" ? sheet.card() : other(sheet, request.kind, request.candidates) };
+  });
 }

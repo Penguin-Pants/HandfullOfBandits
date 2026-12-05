@@ -35,7 +35,6 @@ describe("S-FLOW@1 registration", () => {
     expect(spec).toMatchObject({ faction: "state", role: "qualified", access: "observation", family: "S-FLOW", version: 1 });
     expect(flowStatePlayer("S-FLOW", 2)).toBeNull();
     expect(() => resolvePlayer("S-FLOW@2")).toThrow();
-    expect(() => resolvePlayer("P-FLOW@1")).toThrow(); // the PKK sheet (doc 49 s6) is not built yet
   });
 
   it("is offered as a seat and is not the recommended opponent", () => {

@@ -1,6 +1,6 @@
 # 49 Flowchart bots: proposal for a Non-Player State and a Non-Player PKK
 
-Date: 2026-12-04. Status: `S-FLOW@1` (NP-State) is built, section 12. `P-FLOW@1` (NP-PKK) is not built. Designer answers of 2026-12-04: simulator players only (FB-1), NP-State first (FB-2). Bot priorities are design choices: section 9 lists the decisions.
+Date: 2026-12-04. Status: `S-FLOW@1` (NP-State) is built, section 12. `P-FLOW@1` (NP-PKK) is built, section 13. Designer answers of 2026-12-04: simulator players only (FB-1), NP-State first (FB-2); of 2026-12-05: FB-7 to FB-9 (section 13.5). Bot priorities are design choices: section 9 lists the decisions.
 
 Sources: GMT bot patterns in the COIN-wizard repository (`docs/research/bot-patterns/*.yaml`, README gap list G1 to G22; `docs/research/coin-analysis/games/07-colonial-twilight.md` "Non-player (bot) system"). Rules: `docs/rules/prototype-rules.md` (R4). Setup: `game-packages/kurdish-coin/0.1.0/scenarios/full-campaign.yaml`. Bot evidence: docs [21](21-scenario-a-strategies.md), [26](26-bot-reference.md), [37](37-bot-retune-v4.md), [43](43-solo-opponent-plan2.md).
 
@@ -356,3 +356,57 @@ Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. The `S-CON@4`
 
 Two-pass review of the code: one decision path per kind; every sheet command is validated on the projection and again on the live state; a failed projection check falls back to the first generated candidate and records `fallback` in the notes (0 in 200 games).
 
+## 13. Build report: `P-FLOW@1` (2026-12-05)
+
+Built from sections 6, 8 and 10. Code: `sim/src/cli/strategies/flow-pkk.ts`. The parts both sheets use (tie-break, board reads, dry runs, Event no-op check, check review, player wrapper) moved to `flow-common.ts`; `S-FLOW@1` replays were unchanged by the move (22 of 22 final hashes identical). Registered in `player-registry.ts`; listed as a seat (not the recommended one). Tests: `sim/test/flow-pkk.test.ts`, one test per sheet row, each with a control board and a mutation check.
+
+### 13.1 Result
+
+| Check (section 10) | Result |
+|:--|:--|
+| 1. 200 full campaigns, 0 rejected commands, identical replays | Pending: the acceptance run follows the review |
+| 2. Decision time p95 under 50 ms | ✅ 8.2 ms p95 on Linux (10 games against `S-RANDOM@1`, 616 PKK decisions), 7.4 ms against `S-FLOW@1`. `flow-pkk.test.ts` pins p95 under 50 ms. Candidate generation in the runner is not counted |
+| 3. Pairings, 50 seeds, Wilson 95% | Pending (13.2) |
+| 4. Qualification suite | ✅ 35 of 35 fixtures pass, `P-C5-DEFEND-CHECK` after finding 2 |
+
+### 13.2 Pairings
+
+Pending: 200 seeds against `S-RANDOM@1` (run twice, final hashes compared), 50 seeds against `S-CON@4` and `S-FLOW@1`.
+
+### 13.3 Findings
+
+1. **Pass at Resources 0 with a plan in reach (fixed).** The sheet tested each plan against the Resources on the track, so at 0 it passed although an Extort before the Operation could pay for it (DEC-16). In 3 games against `S-RANDOM@1` it passed 9 times at the end of the chain. Fix: when no Op + SA plan is affordable, Extort goes first (its rows, 6.5) and the sheet plans again on the board after it. Path suffix `+extort-first`. 4 terminal Passes remain in those games: in each, no space met the Extort rows.
+2. **The check rows missed the final round's check (fixed, both bots).** A victory check opens every Propaganda round but the first (research 09 s3), the final round too. `checkAhead` stopped after C4, so the last card of C5 got no check rows. `P-C5-DEFEND-CHECK` failed. Fixed in `flow-common.ts`; the 22 `S-FLOW@1` replays above are unchanged.
+3. **The Event gate fires often.** Section 6.2 item 2 passes 19 PKK sides always, 38 more on 1d6 = 1 to 4 in Build and always in Convert, and every Capability and Momentum. In 3 games against `S-RANDOM@1` the bot played an Event on 63 of 126 card decisions (50%). This is the gate as written.
+4. **An Event could break a ceasefire (fixed, PR 203 review).** The gate took the first completion that changed the board, so a free Attack in an Event (DK-052 shaded) could end a ceasefire outside the check rows (FB-9). The gate now skips a completion that ends a ceasefire or places a Restraint Broken marker.
+5. **Review round 2 (fixed, PR 203).** (a) The Event gate also skips a free action that takes a Base space below its keep-back (FB-8). (b) Attack row 1 takes only as many spaces as Ambush can; a further space must meet row 2 or 3. (c) March row 4 takes the first Support space that adjacent Guerrillas can reach, not only the first in the order. (d) The win-now Rally may flip a space whose Guerrillas are all Underground (FB-7).
+6. **Host Pressure is rare.** Rally rows 2 and 4 usually spend the limit before the SA row runs, and a paid SA stays inside the limit (as `S-FLOW@1`).
+
+### 13.4 Differences from section 6 (narrowings)
+
+| Item | `P-FLOW@1` |
+|:--|:--|
+| Deny (6.2 item 3) | Covered by item 2: every Capability and Momentum card has a PKK side that passes it (tested). |
+| Event answers | The first of the first 4 completions the generator offers that changes the board. Card questions have no sheet rows. |
+| Extort first | Only when no Op + SA plan is affordable (finding 1). That plan has no Strike Collaborators, and an Attack takes Extort when Ambush cannot be paid. |
+| Host Pressure | With Rally only, after the Operation. |
+| Strike Collaborators | With Coerce only (6.4). |
+| Phase from the 9th card | Approximated: the draw pile has 5 cards or fewer (as 12.4). |
+| Declare exposure | A Base is exposed when the State pieces in its space plus the Troops next to it can activate all its Underground Guerrillas (terrain rate). No Assault odds. |
+| Leave Reciprocal Restraint | Coerce gain only: a Pop 3+ space at Support with an Underground Guerrilla. The Attack gain is not modeled. |
+| Final Agitation | The sheet's allocation, unless a generated allocation gives a better final result (FB-7). |
+| ARGK Formed | Own placements, one at a time to the Base space furthest below Pop + 1 (max 3); else the generator's play. |
+| Serhildan | The completion that shifts the most Pop; played when it shifts 3 spaces with Pop 5 or more. |
+| Box choice | FB-3 option (a) only. |
+| Resume decisions | The generator's first candidate. |
+
+### 13.5 Decisions for the designer (answered 2026-12-05)
+
+| Id | Decision | Answer |
+|---|---|---|
+| FB-7 | Check rows for the PKK sheet | As FB-6: at a check card with a score in reach, keep the sheet move unless a better check result exists. Candidates: the sheet's Operations, Rally + Agitate in each space that can Agitate (win now), Coerce in each Support space (defend). The final Agitation takes the allocation with the best final margin |
+| FB-8 | Keep-back scope | Every action that activates a Guerrilla: March, Attack, Ambush, Coerce, Extort and Strike. Attack skips a Base space that still holds an Underground Guerrilla |
+| FB-9 | Ceasefire rows | As written (6.6). The sheet rows never breach a ceasefire: a forbidden action falls through to the next row. Only the check rows may breach |
+| Triage | Review findings | Fix only an illegal command, a crash, a non-identical replay or a clear contradiction of a sheet row. Log other findings here as narrowings. Fixes go in batches per review round; after 3 rounds the designer decides on the merge |
+
+Two-pass review of the code: one decision path per kind; every sheet command is validated on the projection (on the real board for a plan funded by Extort) and again on the live state; a failed projection check falls back to the first generated candidate and records `fallback` in the notes (0 in 29 development games).
