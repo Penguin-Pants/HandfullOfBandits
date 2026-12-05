@@ -501,7 +501,15 @@ The Events help the PKK sheet; the Attacks hurt it. P1 alone on seeds 1 to 50: 4
 
 Finding: P1 now fires in none of 20 games against `S-RANDOM@1`; the PKK seldom stacks 6 Guerrillas. Attack stays reachable from P1 and the check rows. The campaign "rows reached" test no longer lists P1.
 
-Acceptance: pending.
+Acceptance (code of commit 36d7712, merged as PR 206; Linux; 0 fallbacks in all 300 games):
+
+| State bot | PKK wins | Wilson 95% | End |
+|:--|:--|:--|:--|
+| `S-RANDOM@1`, seeds 1 to 200 | 200 of 200 | 98.1 to 100% | 195 at a check; 200 of 200 identical replays (two runs, final hashes compared) |
+| `S-CON@4`, seeds 1 to 50 | 43 of 50 | 73.8 to 93.0% | All at final scoring; same games as the screen in 14.5 |
+| `S-FLOW@1`, seeds 1 to 50 | 50 of 50 | 92.9 to 100% | 16 at a check (`P-FLOW@1`: 45 of 50) |
+
+`make check` and `make test` pass (145 files, 2165 tests). The p95 decision-time test (under 50 ms) passes.
 
 | Id | Decision | Answer (2026-12-05) |
 |---|---|---|
