@@ -110,6 +110,11 @@ export class PkkSheet extends FlowSheet {
     return result?.ok === true ? result.transition.state : null;
   }
   private plan = (m: Move): JsonObject => asObj(m.command["plan"]);
+  /** FB-8 on Event free actions: no domestic Base space falls below its keep-back of Underground Guerrillas (PR 203 review). */
+  keepsBack(command: AnyCommand): boolean {
+    const after = this.afterOp(command);
+    return after === null || this.domestic.filter((l) => this.bases(l) > 0).every((l) => count(after, l, "guerrilla", "underground") >= Math.min(this.under(l), this.keep(l)));
+  }
   /** A command breaks the ceasefire when it ends it or places a Restraint Broken marker (a free action in an Event, rules 8.6). FB-9: no sheet row may. */
   breaches(command: AnyCommand): boolean {
     if ((this.s.tracks["ceasefire"] ?? "none") === "none") return false;
@@ -224,8 +229,10 @@ export class PkkSheet extends FlowSheet {
     const unit = param(this.r, "attack.costPerSpace", "number");
     const targets = this.attackTargets();
     const policeOnly = (l: string): number => (this.statePieces(l) === this.pieces(l, "police") ? 0 : 1);
-    // Row 1: where Ambush applies, (a) a Police-only space (no attrition), (b) fewest Troops.
-    const row1 = this.ambushOpen(box) ? targets.filter((l) => this.under(l) >= 1).sort((a, b) => policeOnly(a) - policeOnly(b) || this.pieces(a, "troops") - this.pieces(b, "troops") || this.pop(b) - this.pop(a) || tieIndex(a) - tieIndex(b)) : [];
+    const max = modifierLimit(this.s, MOD.ambush, "maxSpaces", param(this.r, "ambush.maxSpaces", "number"));
+    // Row 1: where Ambush applies, (a) a Police-only space (no attrition), (b) fewest Troops. Only as many spaces as Ambush can take:
+    // a further space enters only by row 2 or 3 (PR 203 review).
+    const row1 = this.ambushOpen(box) ? targets.filter((l) => this.under(l) >= 1).sort((a, b) => policeOnly(a) - policeOnly(b) || this.pieces(a, "troops") - this.pieces(b, "troops") || this.pop(b) - this.pop(a) || tieIndex(a) - tieIndex(b)).slice(0, max) : [];
     // Row 2: where 6+ Guerrillas stand. Row 3: no Troops, no PKK Base and 3+ Guerrillas (no attrition, rule 3.3.3).
     const row2 = targets.filter((l) => this.guerrillas(l) >= 6); // literal-ok: doc 49 s6.4 Attack row 2
     const row3 = targets.filter((l) => this.pieces(l, "troops") === 0 && this.bases(l) === 0 && this.guerrillas(l) >= 3); // literal-ok: doc 49 s6.4 Attack row 3
@@ -234,8 +241,7 @@ export class PkkSheet extends FlowSheet {
     if (chosen.length === 0) return null;
     // Row 4: Police first in a State-Controlled space at Support (stops Civic Action), else Troops first.
     const per = Object.fromEntries(chosen.map((l) => [l, this.ctl(l) === "state" && this.level(l) > 0 && this.pieces(l, "police") > 0 ? { prefer: "police" } : {}]));
-    const max = modifierLimit(this.s, MOD.ambush, "maxSpaces", param(this.r, "ambush.maxSpaces", "number"));
-    const ambush = chosen.filter((l) => row1.includes(l)).slice(0, max);
+    const ambush = chosen.filter((l) => row1.includes(l));
     const sa: SaPart | null = ambush.length > 0 ? { action: "pkk.ambush", locations: ambush, perLocation: {}, timing: "before" } : null;
     for (const s of sa === null ? [null] : [sa, null]) {
       const command = this.op(box, "pkk.attack", chosen, per, s);
@@ -324,20 +330,19 @@ export class PkkSheet extends FlowSheet {
     for (const camp of ["kdp-zone", "syria-bekaa"]) {
       for (const to of ["hakkari", "sirnak", "mardin", "sanliurfa"].filter((x) => adjacent(this.r, camp, x))) send(camp, to, [[Math.min(this.free(camp, "underground", moved), quiet(camp, to)), "underground"]]);
     }
-    // Row 4: break State Control in a Pop 2+ space at Support.
-    const breakAt = this.domestic.find((l) => this.landLinked(l) && this.pop(l) >= 2 && this.level(l) > 0 && this.ctl(l) === "state");
-    if (breakAt !== undefined) {
+    // Row 4: break State Control in a Pop 2+ space at Support: the first such space that adjacent Guerrillas can reach (PR 203 review).
+    for (const breakAt of this.domestic.filter((l) => this.landLinked(l) && this.pop(l) >= 2 && this.level(l) > 0 && this.ctl(l) === "state")) {
       const arrived = (moves[breakAt] ?? []).reduce((n, m) => n + Number(m["count"]), 0);
       let need = this.side(this.s, breakAt, "state") - this.side(this.s, breakAt, "pkk") - arrived; // a tie is no Control (rules 1.3.1)
       const supply = neighbors(this.r, breakAt).reduce((n, f) => n + this.free(f, "active", moved) + this.free(f, "underground", moved), 0);
-      if (need > 0 && supply >= need) {
-        for (const from of sources(breakAt)) {
-          if (need <= 0) break;
-          const a = Math.min(need, this.free(from, "active", moved));
-          const u = Math.min(need - a, this.free(from, "underground", moved));
-          need -= send(from, breakAt, [[a, "active"], [u, "underground"]]);
-        }
+      if (need <= 0 || supply < need) continue;
+      for (const from of sources(breakAt)) {
+        if (need <= 0) break;
+        const a = Math.min(need, this.free(from, "active", moved));
+        const u = Math.min(need - a, this.free(from, "underground", moved));
+        need -= send(from, breakAt, [[a, "active"], [u, "underground"]]);
       }
+      break;
     }
     for (let n = dests.length; n >= 1; n--) {
       const locations = dests.slice(0, n);
@@ -440,7 +445,7 @@ export class PkkSheet extends FlowSheet {
     if (cardDef !== undefined && boxes.includes(BOX.event)) {
       const side = this.eventSide(cardDef);
       if (side !== null) {
-        const play = this.req.candidates.filter((c) => c.family === `event:${side}`).slice(0, 4).find((c) => this.changesBoard(c.command) && !this.breaches(c.command)); // literal-ok: the first four completions the generator offers
+        const play = this.req.candidates.filter((c) => c.family === `event:${side}`).slice(0, 4).find((c) => this.changesBoard(c.command) && !this.breaches(c.command) && this.keepsBack(c.command)); // literal-ok: the first four completions the generator offers
         if (play !== undefined) return { command: play.command, path: `event:${side}` };
       }
     }
@@ -494,7 +499,7 @@ export class PkkSheet extends FlowSheet {
     const out: Move[] = [];
     const atoms: JsonObject[] = [...((this.s.pools["guerrilla"]?.available ?? 0) > 0 ? [{ option: "place", count: 1 }] : []), { option: "flip" }];
     for (const l of this.domestic) {
-      for (const atom of atoms.filter((a) => a["option"] !== "flip" || this.active(l) > 0)) {
+      for (const atom of atoms.filter((a) => a["option"] !== "flip" || this.guerrillas(l) > 0)) {
         const placed = rallyPlacement(this.r, this.s, { locations: [l], perLocation: { [l]: atom } }, OPTIONS);
         if (!canAgitate(this.r, placed, l, { rally: true })) continue;
         const room = Math.min(agitationShiftRoom(this.r, placed, l), param(this.r, "agitation.maxShifts", "number"));

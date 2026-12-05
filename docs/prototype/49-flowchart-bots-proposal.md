@@ -379,7 +379,8 @@ Pending: 200 seeds against `S-RANDOM@1` (run twice, final hashes compared), 50 s
 2. **The check rows missed the final round's check (fixed, both bots).** A victory check opens every Propaganda round but the first (research 09 s3), the final round too. `checkAhead` stopped after C4, so the last card of C5 got no check rows. `P-C5-DEFEND-CHECK` failed. Fixed in `flow-common.ts`; the 22 `S-FLOW@1` replays above are unchanged.
 3. **The Event gate fires often.** Section 6.2 item 2 passes 19 PKK sides always, 38 more on 1d6 = 1 to 4 in Build and always in Convert, and every Capability and Momentum. In 3 games against `S-RANDOM@1` the bot played an Event on 63 of 126 card decisions (50%). This is the gate as written.
 4. **An Event could break a ceasefire (fixed, PR 203 review).** The gate took the first completion that changed the board, so a free Attack in an Event (DK-052 shaded) could end a ceasefire outside the check rows (FB-9). The gate now skips a completion that ends a ceasefire or places a Restraint Broken marker.
-5. **Host Pressure is rare.** Rally rows 2 and 4 usually spend the limit before the SA row runs, and a paid SA stays inside the limit (as `S-FLOW@1`).
+5. **Review round 2 (fixed, PR 203).** (a) The Event gate also skips a free action that takes a Base space below its keep-back (FB-8). (b) Attack row 1 takes only as many spaces as Ambush can; a further space must meet row 2 or 3. (c) March row 4 takes the first Support space that adjacent Guerrillas can reach, not only the first in the order. (d) The win-now Rally may flip a space whose Guerrillas are all Underground (FB-7).
+6. **Host Pressure is rare.** Rally rows 2 and 4 usually spend the limit before the SA row runs, and a paid SA stays inside the limit (as `S-FLOW@1`).
 
 ### 13.4 Differences from section 6 (narrowings)
 

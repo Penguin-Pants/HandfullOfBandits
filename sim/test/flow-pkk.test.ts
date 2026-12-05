@@ -174,6 +174,14 @@ describe("P-FLOW@1 Event gate (doc 49 s6.2)", () => {
     expect(path(board("declared"))).not.toBe("event:shaded");
   });
 
+  it("item 2 never plays a free action that takes a Base space below its keep-back (FB-8; PR 203 review)", () => {
+    // DK-052 shaded: a free Attack in Mardin. With a Base and 1 Underground Guerrilla there, the Attack would activate the keep-back.
+    const board = (base1: number): GameState => withCard(setPieces(setPieces(setPieces(base("C4"), "mardin", "police", 2), "mardin", "guerrilla", 3 - 2 * base1), "mardin", "pkkBase", base1), "DK-052");
+    const path = (s: GameState): string => sheetFor(s, { candidates: generateCandidates(engine, ruleset, s, "card", "pkk").candidates as Candidate[] }).card().path;
+    expect(path(board(0))).toBe("event:shaded"); // control: no Base, no keep-back
+    expect(path(board(1))).not.toBe("event:shaded");
+  });
+
   it("item 3 (Deny) is covered by item 2: every Capability and Momentum card has a PKK side that passes (doc 49 s13.4)", () => {
     const sheet = sheetFor(base("C2"));
     const held = Object.entries(ruleset.cards).filter(([, c]) => c.type === "capability" || c.type === "momentum");
@@ -276,6 +284,12 @@ describe("P-FLOW@1 March rows (doc 49 s6.4)", () => {
     expect(moves(sheetFor(s).march(BOX.opOnly, false), "mardin")).toEqual([{ from: "sanliurfa", count: 2, face: "active" }]);
     expect(sheetFor(setLevel(s, "mardin", 0)).march(BOX.opOnly, false)).toBeNull(); // Neutral: no row fires
   });
+  it("row 4 takes the first Support space that adjacent Guerrillas can reach (PR 203 review)", () => {
+    // Diyarbakır City (first in the tie order) has no Guerrilla next to it; Mardin has one in Şırnak.
+    let s = setLevel(setPieces(base(), "diyarbakir-city", "police", 1), "diyarbakir-city", 1);
+    s = setPieces(setLevel(setPieces(s, "mardin", "police", 1), "mardin", 1), "sirnak", "guerrilla", 1, "active");
+    expect(moves(sheetFor(s).march(BOX.opOnly, false), "mardin")).toEqual([{ from: "sirnak", count: 1, face: "active" }]);
+  });
 });
 
 describe("P-FLOW@1 Attack rows (doc 49 s6.4)", () => {
@@ -285,6 +299,14 @@ describe("P-FLOW@1 Attack rows (doc 49 s6.4)", () => {
     const p = plan(sheetFor(s).attack(BOX.opSa, false));
     expect(p?.locations).toEqual(["mardin"]); // not Şanlıurfa (Pop 4)
     expect(p?.sa).toMatchObject({ action: "pkk.ambush", locations: ["mardin"], timing: "before" });
+  });
+
+  it("row 1 takes only as many spaces as Ambush can (PR 203 review)", () => {
+    let s = base("C2", 6);
+    for (const l of ["mardin", "sanliurfa", "adiyaman"]) s = setPieces(setPieces(s, l, "police", 2), l, "guerrilla", 1);
+    const p = plan(sheetFor(s).attack(BOX.opSa, false));
+    expect(p?.locations).toHaveLength(2);
+    expect(p?.sa?.locations).toEqual(p?.locations);
   });
 
   it("row 3: no Troops, no Base and 3+ Guerrillas (Op Only)", () => {
@@ -414,5 +436,13 @@ describe("P-FLOW@1 check rows (FB-7)", () => {
     expect(sheetFor(lastCard(4)).checkAhead).toBe(true); // C5: the final round opens with a check
     expect(sheetFor(lastCard(1)).checkAhead).toBe(true);
     expect(sheetFor(lastCard(0)).checkAhead).toBe(false); // C1: no check in round 1
+  });
+
+  it("win-now Rally flips an all-Underground Base space when no Guerrilla is Available (PR 203 review)", () => {
+    const s = pool(setLevel(setPieces(setPieces(base("C3", 6), "mardin", "pkkBase", 1), "mardin", "guerrilla", 1), "mardin", -1), "guerrilla", 0);
+    const sheet = sheetFor(s);
+    const flips = sheet.winRallies(BOX.opSa).filter((m) => plan(m)?.locations[0] === "mardin");
+    expect(flips.length).toBeGreaterThan(0);
+    expect(flips.some((m) => sheet.legal(m.command))).toBe(true);
   });
 });
