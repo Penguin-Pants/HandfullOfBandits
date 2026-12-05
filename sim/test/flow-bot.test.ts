@@ -387,6 +387,20 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(moves.some((m) => m.path === "train+civic")).toBe(true);
   });
 
+  it("Syria Diplomacy needs Leadership Present (doc 49 s7.5)", () => {
+    const path = (leadership: "present" | "abroad"): string => {
+      let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 14), "europe", 1), "posture.syria", "host");
+      s = setPieces(setPieces(s, "diyarbakir-city", "police", 1), "diyarbakir-city", "troops", 1);
+      s = setMarkers(setMarkers(s, "syria-bekaa", "leadership", 0, "present"), "syria-bekaa", "leadership", 0, "abroad");
+      s = setMarkers(s, "syria-bekaa", "leadership", 1, leadership);
+      const sheet = sheetFor(noCard(inCampaign(ruleset, s, "C2")));
+      const move = sheet.train(BOX.opSa, false);
+      return move === null ? "none" : sheet.withSa(move, BOX.opSa, "state.train").path;
+    };
+    expect(path("present")).toContain("diplomacy:syria-bekaa"); // control: the row fires with Leadership Present
+    expect(path("abroad")).not.toContain("diplomacy:syria-bekaa");
+  });
+
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
     const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), "mardin", "pkkBase", 1);
     const probe = sheetFor(withBase);

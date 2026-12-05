@@ -380,7 +380,7 @@ export class Sheet {
     }
     if (spare >= 4) { // literal-ok: Diplomacy only with Resources to spare (doc 49 s7.5)
       const europe = Number(this.s.tracks["europe"]);
-      const rows: string[] = [...(europe >= 4 ? ["europe"] : []), ...(this.s.tracks["posture.syria"] === "host" || this.s.tracks["posture.syria"] === "tolerant" ? ["syria-bekaa"] : []), ...(Number(/\d+/.exec(this.s.turn.campaign ?? "")?.[0] ?? 0) >= 3 ? ["kdp-zone"] : [])]; // literal-ok: Europe 4 or 5 (rules 1.7); KDP only from C3 (doc 49 s7.5)
+      const rows: string[] = [...(europe >= 4 ? ["europe"] : []), ...((this.s.tracks["posture.syria"] === "host" || this.s.tracks["posture.syria"] === "tolerant") && (this.s.spaces["syria-bekaa"]?.markers[MARKER.leadership]?.["present"] ?? 0) > 0 ? ["syria-bekaa"] : []), ...(Number(/\d+/.exec(this.s.turn.campaign ?? "")?.[0] ?? 0) >= 3 ? ["kdp-zone"] : [])]; // literal-ok: Europe 4 or 5 (rules 1.7); KDP only from C3 (doc 49 s7.5)
       for (const t of rows) { const m = tryWith(`diplomacy:${t}`, { action: "state.diplomacy", locations: [t], perLocation: {}, timing: "after" }); if (m !== null) return m; }
     }
     return move;
