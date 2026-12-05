@@ -263,7 +263,9 @@ export class Sheet {
     const sources = this.domestic.filter((l) => this.landLinked(l) && this.pieces(l, "police") > 1);
     const targets = this.activationTargets();
     // Row 3 target first, so the one activation space is the best Base space; row 1 moves ride along (non-limited).
-    const candidates = [...targets.filter((t) => this.garrisonPlan(t, limited).capacity > 0), ...bare];
+    // Row 3 (doc 49 s7.4): the Base space where the Garrison activates the most Underground Guerrillas comes first; ties keep the target order.
+    const reach = new Map(targets.map((t) => [t, Math.min(this.garrisonPlan(t, limited).capacity, this.pieces(t, "guerrilla", "underground"))] as const));
+    const candidates = [...targets.filter((t) => (reach.get(t) ?? 0) > 0).sort((a, b) => (reach.get(b) ?? 0) - (reach.get(a) ?? 0)), ...bare];
     for (const t of candidates) {
       const plan = this.garrisonPlan(t, limited);
       const moves: JsonObject[] = [...plan.moves];

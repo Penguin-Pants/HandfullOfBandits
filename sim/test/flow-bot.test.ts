@@ -530,6 +530,18 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(plan?.subActions?.map((x) => x.space)).toEqual(["sanliurfa"]);
   });
 
+  it("Garrison picks the Base space where it activates the most Underground Guerrillas (doc 49 s7.4 row 3)", () => {
+    // Sirnak holds more Underground Guerrillas but its terrain lets 2 Police activate only 2 of them; Mardin activates 3 with no move.
+    let s = setTrack(empty(base()), "resources.state", 10);
+    s = setPieces(setPieces(setPieces(s, "sirnak", "guerrilla", 4), "sirnak", "pkkBase", 1), "sirnak", "police", 2);
+    s = setPieces(setPieces(setPieces(s, "mardin", "guerrilla", 3), "mardin", "pkkBase", 1), "mardin", "police", 3);
+    const sheet = sheetFor(noCard(s));
+    const reach = (l: string): number => Math.min(sheet.garrisonPlan(l, false).capacity, sheet.pieces(l, "guerrilla", "underground"));
+    expect(reach("sirnak")).toBeLessThan(reach("mardin")); // control: the board makes Mardin the better target
+    const plan = sheet.garrison(BOX.opOnly, false)?.command["plan"] as { locations: string[] } | undefined;
+    expect(plan?.locations).toEqual(["mardin"]);
+  });
+
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
     const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), "mardin", "pkkBase", 1);
     const probe = sheetFor(withBase);
