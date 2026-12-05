@@ -3,6 +3,7 @@
 // rare-system probes (strategies/probe.ts).
 import type { FactionId } from "../engine/core/types.ts";
 import { fullStateControl, randomLegal, type Player } from "./players.ts";
+import { flowPkkPlayer } from "./strategies/flow-pkk.ts";
 import { flowStatePlayer } from "./strategies/flow-state.ts";
 import { probePlayer } from "./strategies/probe.ts";
 import { rosterPlayer } from "./strategies/roster.ts";
@@ -24,7 +25,7 @@ export function resolvePlayer(id: string): Player {
   if (family.endsWith("-RANDOM")) player = randomLegal(faction);
   else if (family.endsWith("-PROBE")) player = probePlayer(faction);
   else if (family.endsWith("-SEARCH")) player = searchPlayer(family, Number(version));
-  else if (family.endsWith("-FLOW")) player = faction === "state" ? flowStatePlayer(family, Number(version)) : null;
+  else if (family.endsWith("-FLOW")) player = faction === "state" ? flowStatePlayer(family, Number(version)) : flowPkkPlayer(family, Number(version));
   else if (control !== undefined && (strategyNames as readonly string[]).includes(control) && (control === "scripted" || (CONTROLS[faction] ?? []).includes(control))) player = fullStateControl(control, faction);
   else player = rosterPlayer(family, Number(version));
   if (player?.spec.id !== id || player.spec.faction !== faction || String(player.spec.version) !== version) throw new RangeError(`Unknown player ${id}`);

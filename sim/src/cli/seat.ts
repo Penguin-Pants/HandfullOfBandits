@@ -74,9 +74,9 @@ export function seatPlayers(): { readonly id: string; readonly faction: FactionI
     const id = `${f.id}@${String(f.version)}`;
     return { id, faction: f.faction, description: f.description, recommended: id === RECOMMENDED_SEAT };
   });
-  // The flowchart bot (doc 49): a readable opponent whose Why? names the sheet row it followed.
-  const flow = resolvePlayer("S-FLOW@1").spec;
-  return [...roster, { id: flow.id, faction: flow.faction, description: flow.description, recommended: false }];
+  // The flowchart bots (doc 49): readable opponents whose Why? names the sheet row they followed.
+  const flow = ["S-FLOW@1", "P-FLOW@1"].map((id) => resolvePlayer(id).spec);
+  return [...roster, ...flow.map((f) => ({ id: f.id, faction: f.faction, description: f.description, recommended: false }))];
 }
 
 /** True when a human State decides a joint phase whose PKK part a bot adds (send it to `seatStep` as `partial`). */
