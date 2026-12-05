@@ -484,6 +484,19 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(move.path).not.toContain("pass");
   });
 
+  it("Civic Action tries a later space that costs less when the first one is over the limit", () => {
+    // Late in a Campaign the limit is 6. Diyarbakir City has a State Harm marker (Civic Action costs 7 there); Van City has none (costs 4).
+    let s = setTrack(setTrack(empty(base()), "resources.state", 12), "legitimacy", 14);
+    for (const l of ["diyarbakir-city", "van-city"]) s = setPieces(setPieces(s, l, "police", 2), l, "troops", 2);
+    s = setMarkers(s, "diyarbakir-city", "stateHarm", 1);
+    s = noCard({ ...s, deck: { ...s.deck, piles: [s.deck.piles.flat().slice(0, 3)] } });
+    const sheet = sheetFor(s);
+    expect(sheet.spend).toBe(6);
+    const move = sheet.train(BOX.opOnly, false);
+    const plan = move?.command["plan"] as { subActions?: { space: string }[] } | undefined;
+    expect(plan?.subActions?.map((x) => x.space)).toEqual(["van-city"]);
+  });
+
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
     const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), "mardin", "pkkBase", 1);
     const probe = sheetFor(withBase);

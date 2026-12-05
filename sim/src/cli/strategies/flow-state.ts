@@ -126,13 +126,16 @@ export class Sheet {
   changesBoard(command: AnyCommand): boolean {
     const after = this.trial(command);
     if (after === null) return false;
-    const face = (g: GameState): string => canonicalJson([g.spaces, g.pools, g.tracks, g.flags, g.modifiers]);
-    return face(after) !== face(this.s);
+    this.before ??= Sheet.face(this.s);
+    return Sheet.face(after) !== this.before;
   }
+  private before: string | null = null;
+  private static face(g: GameState): string { return canonicalJson([g.spaces, g.pools, g.tracks, g.flags, g.modifiers]); }
 
   // ------------------------------------------------------------ Operations
   /** Assault (rows 1 to 3 of doc 49 s7.4). Each space is judged by a one-space dry run. */
   assault(box: string, limited: boolean): { move: Move | null; fires: boolean } {
+    let liftProbes = 0; // one Air Mobility per Operation: it is probed in the first three spaces that can use it
     const probes = this.domestic.filter((l) => (this.pieces(l, "guerrilla", "active") > 0 || (this.pieces(l, "pkkBase") > 0 && this.pieces(l, "guerrilla") === 0))).flatMap((l) => {
       // Air Mobility (Op + SA only; doc 49 s7.5) is probed when the bare Assault is illegal (no Troops) or misses the S1 outcome.
       const lift = this.airlift(l, box);
@@ -142,8 +145,9 @@ export class Sheet {
         return { removed: this.pkkPieces(this.s, l) - this.pkkPieces(after, l), base: this.pieces(l, "pkkBase") - count(after, l, "pkkBase") > 0, restores: this.ctl(l) !== "state" && controlOf(this.r, after, l) === "state" };
       };
       const meets = (o: { removed: number; base: boolean; restores: boolean }): boolean => o.base || (o.removed >= 2 && this.pop(l) >= 2) || o.restores; // literal-ok: doc 49 s7.3 S1
-      const plain = outcome(this.op(box, "state.assault", [l], { [l]: {} }));
-      const lifted = lift !== null && (plain === null || !meets(plain)) ? outcome(this.op(box, "state.assault", [l], { [l]: {} }, lift)) : null;
+      const present = this.pieces(l, "troops") + this.pieces(l, "police") + this.pieces(l, "guards") > 0; // no State piece there: the bare Assault is illegal, so it is not probed
+      const plain = present ? outcome(this.op(box, "state.assault", [l], { [l]: {} })) : null;
+      const lifted = lift !== null && (plain === null || !meets(plain)) && liftProbes++ < 3 ? outcome(this.op(box, "state.assault", [l], { [l]: {} }, lift)) : null;
       const useLift = lifted !== null && (plain === null || lifted.removed > plain.removed || (meets(lifted) && !meets(plain)));
       const pick = useLift ? lifted : plain;
       if (pick === null) return [];
@@ -311,9 +315,13 @@ export class Sheet {
     const baseAt = picked.find((p) => p.atom["option"] === "base")?.l;
     const civicSpaces = this.domestic.filter((l) => (isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0 || l === baseAt) && this.ctl(l) === "state" && this.level(l) < 2 && this.pop(l) > 0)
       .sort((a, b) => Number(this.pkkBaseNear(a) > 0) - Number(this.pkkBaseNear(b) > 0) || this.pop(b) - this.pop(a) || Number(b === "western-cities") - Number(a === "western-cities") || tieIndex(a) - tieIndex(b));
-    let overBudget = false; // a legal one-shift Civic Action over the limit: every other space costs the same, so none is probed
+    // A legal one-shift Civic Action over the limit: Civic Action also pays for the space's markers it removes, so a space
+    // with at least as many markers costs at least as much and is not probed; a space with fewer markers still is.
+    const load = (l: string): number => markers(this.s, l, "coercion") + markers(this.s, l, "reception") + markers(this.s, l, "stateHarm");
+    let overLoad: number | null = null;
     for (const l of civicSpaces) {
-      if (overBudget) break;
+      if (overLoad !== null && load(l) >= overLoad) continue;
+      let spaceOver = false;
       const police = this.pieces(l, "police") - (l === baseAt ? 2 : 0); // literal-ok: train.baseFromPolice
       // A space with no Police recruits one first: Train places it, then Civic Action runs there.
       // Recruitment atoms in order of preference; a short Available supply falls to the next (trainSupply).
@@ -328,9 +336,10 @@ export class Sheet {
           const spaces = [...picked.map((p) => p.l).filter((x) => x !== l), l];
           const per = Object.fromEntries([...picked.filter((p) => p.l !== l), { l, atom }].map((p) => [p.l, p.atom]));
           if (this.fits(this.op(box, "state.train", spaces, per, null, [sub]), false)) { civic = sub; picked.splice(0, picked.length, ...picked.filter((p) => p.l !== l)); add(l, atom); break; }
-          if (shifts === 1 && this.lastLegal) overBudget = true;
+          if (shifts === 1 && this.lastLegal) spaceOver = true;
         }
-        if (civic !== null || overBudget) break;
+        if (spaceOver) overLoad = Math.min(overLoad ?? load(l), load(l));
+        if (civic !== null || spaceOver) break;
       }
       if (civic !== null) break;
     }
@@ -338,7 +347,7 @@ export class Sheet {
     for (const l of this.domestic.filter((x) => isTerrain(this.r, x, "city") || this.pieces(x, "stateBase") > 0).sort((a, b) => this.pkkBaseNear(b) - this.pkkBaseNear(a) || this.pop(b) - this.pop(a) || tieIndex(a) - tieIndex(b))) {
       if (picked.length >= cap) break;
       const police = Math.max(0, this.pieces(l, "troops") - 2 - this.pieces(l, "police") + 2) > 0 ? 1 : 0; // literal-ok: Troops up to 2 over Police
-      for (const [troops, p] of [[2, police], [1, police], [0, 1]] as const) if (troops + p > 0) { const before = picked.length; add(l, { option: "place", troops, police: p }); if (picked.length > before) break; }
+      for (const [troops, p] of [[2, police], [1, police], [0, 1]] as const) if (troops + p > 0 && troops <= (this.s.pools["troops"]?.available ?? 0) && p <= (this.s.pools["police"]?.available ?? 0)) { const before = picked.length; add(l, { option: "place", troops, police: p }); if (picked.length > before) break; }
     }
     // Row 4: Guards after Law 3175, only where upkeep stays paid.
     if (this.law && picked.length < cap) {
@@ -518,7 +527,7 @@ export class Sheet {
     if (cardDef !== undefined && boxes.includes(BOX.event)) {
       const side = this.eventSide(cardDef);
       if (side !== null) {
-        const play = this.req.candidates.find((c) => c.family === `event:${side}` && this.changesBoard(c.command));
+        const play = this.req.candidates.filter((c) => c.family === `event:${side}`).slice(0, 4).find((c) => this.changesBoard(c.command)); // literal-ok: the first four completions the generator offers
         if (play !== undefined) return { command: play.command, path: `event:${side}` };
       }
     }
