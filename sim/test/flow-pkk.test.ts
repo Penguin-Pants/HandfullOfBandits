@@ -1,4 +1,4 @@
-// P-FLOW@1: the NP-PKK flowchart bot (doc 49 s6, s10, s13). Registered, legal over full campaigns,
+// P-FLOW@2: the NP-PKK flowchart bot (doc 49 s6, s10, s13). Registered, legal over full campaigns,
 // reproducible, explainable by node path and qualified; then one test per sheet row. Each row test
 // holds a control board where the row must not fire.
 import { describe, expect, it, vi } from "vitest";
@@ -17,7 +17,7 @@ import { engine, inCampaign, ruleset, setLevel, setMarkers, setPieces, setTrack,
 
 vi.setConfig({ testTimeout: 240_000 });
 
-const ME = "P-FLOW@1";
+const ME = "P-FLOW@2";
 interface Game { status: string; paths: string[]; hashes: string[] }
 function play(seed: number, state = "S-RANDOM@1"): Game {
   const steps: JournalEvent[] = [];
@@ -28,11 +28,11 @@ function play(seed: number, state = "S-RANDOM@1"): Game {
 const games = new Map<number, Game>();
 const game = (seed: number): Game => { const g = games.get(seed) ?? play(seed); games.set(seed, g); return g; };
 
-describe("P-FLOW@1 registration", () => {
-  it("resolves P-FLOW@1 as a qualified PKK observation player and nothing else", () => {
-    expect(resolvePlayer(ME).spec).toMatchObject({ faction: "pkk", role: "qualified", access: "observation", family: "P-FLOW", version: 1 });
-    expect(flowPkkPlayer("P-FLOW", 2)).toBeNull();
-    expect(() => resolvePlayer("P-FLOW@2")).toThrow();
+describe("P-FLOW@2 registration", () => {
+  it("resolves P-FLOW@2 as a qualified PKK observation player and nothing else", () => {
+    expect(resolvePlayer(ME).spec).toMatchObject({ faction: "pkk", role: "qualified", access: "observation", family: "P-FLOW", version: 2 });
+    expect(flowPkkPlayer("P-FLOW", 1)).toBeNull(); // @2 replaces @1 (doc 49 s14.6)
+    expect(() => resolvePlayer("P-FLOW@1")).toThrow();
   });
 
   it("is offered as a seat next to S-FLOW@1 and is not the recommended opponent", () => {
@@ -41,12 +41,12 @@ describe("P-FLOW@1 registration", () => {
   });
 });
 
-describe("P-FLOW@1 full campaigns", () => {
+describe("P-FLOW@2 full campaigns", () => {
   it.each([1, 2, 3])("seed %i: completes against S-RANDOM@1 with no fallback and a node path on every decision", (seed) => {
     const g = game(seed);
     expect(g.status).toBe("complete");
     expect(g.paths.length).toBeGreaterThan(20);
-    expect(g.paths.filter((p) => !/^P-FLOW@1 \w+ \S+$/.test(p))).toEqual([]);
+    expect(g.paths.filter((p) => !/^P-FLOW@2 \w+ \S+$/.test(p))).toEqual([]);
     expect(g.paths.filter((p) => p.includes("fallback"))).toEqual([]);
   });
 
@@ -56,9 +56,10 @@ describe("P-FLOW@1 full campaigns", () => {
     expect(play(5).hashes).toEqual(a.hashes);
   });
 
-  it("reaches the diamonds, the Event gate, the Pivotal, ceasefire and Propaganda rows and Extort first", () => {
+  // P1 needs 6+ Guerrillas in one space (FB-11) and fires in none of 20 games against S-RANDOM@1 (doc 49 s14.6); its unit tests cover it.
+  it("reaches P2 to P4, the Event gate, the Pivotal, ceasefire and Propaganda rows and Extort first", () => {
     const all = [1, 2, 3, 4, 5, 6].flatMap((seed) => game(seed).paths).join(" ");
-    for (const row of ["P1>attack", "P2>rally", "P3>coerce", "P4>march", "event:shaded", "pivotal:argk", "ceasefire:declare", "agitation agitation", "redeployPkk redeploy", "+extort-first"]) expect(all, row).toContain(row);
+    for (const row of ["P2>rally", "P3>coerce", "P4>march", "event:shaded", "pivotal:argk", "ceasefire:declare", "agitation agitation", "redeployPkk redeploy", "+extort-first"]) expect(all, row).toContain(row);
   });
 
   it("decides in under 50 ms at the 95th percentile (doc 49 s10); candidate generation is runner cost, not counted", () => {
@@ -80,11 +81,11 @@ describe("P-FLOW@1 full campaigns", () => {
     const [record] = step.records;
     expect(step.command).not.toBeNull();
     expect(record?.selected).toMatch(/^flow:/);
-    expect(record?.notes.join(" ")).toMatch(/^P-FLOW@1 card /);
+    expect(record?.notes.join(" ")).toMatch(/^P-FLOW@2 card /);
   });
 });
 
-describe("P-FLOW@1 qualification (doc 49 s10 item 4)", () => {
+describe("P-FLOW@2 qualification (doc 49 s10 item 4)", () => {
   it("passes all 35 fixtures, the C5 check before final scoring included (FB-7, 09 s3)", () => {
     const player = resolvePlayer(ME);
     expect(FIXTURES.filter((f) => !runFixture(engine, ruleset, f, player).passed).map((f) => f.id)).toEqual([]);
@@ -112,7 +113,7 @@ const cardOf = (id: string): Card => { const c = ruleset.cards[id]; if (c === un
 const choice = (m: Move | null): Record<string, unknown> => (m?.command["choice"] ?? {}) as Record<string, unknown>;
 const cand = (family: string, command: AnyCommand): Candidate => ({ id: family, family, command });
 
-describe("P-FLOW@1 general rules (doc 49 s6.1)", () => {
+describe("P-FLOW@2 general rules (doc 49 s6.1)", () => {
   it("keep-back: 1 Underground Guerrilla in a Base space, 2 where State pieces there can activate one; Attack skips it (FB-8)", () => {
     const s = setPieces(setPieces(base(), "mardin", "pkkBase", 1), "mardin", "guerrilla", 2);
     expect(sheetFor(s).keep("mardin")).toBe(1);
@@ -157,7 +158,7 @@ describe("P-FLOW@1 general rules (doc 49 s6.1)", () => {
   });
 });
 
-describe("P-FLOW@1 Event gate (doc 49 s6.2)", () => {
+describe("P-FLOW@2 Event gate (doc 49 s6.2)", () => {
   it("item 2: a core effect always passes; the last three tests pass on 1d6 = 1 to 4 in Build and always in Convert", () => {
     const sides = (card: string, campaign: string): Set<string> => new Set([...Array(24).keys()].map((seed) => String(sheetFor(base(campaign), { seed }).eventSide(cardOf(card)))));
     expect(sides("DK-001", "C2")).toEqual(new Set(["shaded"]));
@@ -198,7 +199,7 @@ describe("P-FLOW@1 Event gate (doc 49 s6.2)", () => {
   });
 });
 
-describe("P-FLOW@1 decision diamonds (doc 49 s6.3)", () => {
+describe("P-FLOW@2 decision diamonds (doc 49 s6.3)", () => {
   it("P0: Resources 0 with only Limited Op open is a Pass", () => {
     const s = setPieces(base("C2", 0), "mardin", "guerrilla", 2);
     const second: GameState = { ...s, initiative: { ...s.initiative, firstEligible: "state", secondEligible: "pkk", boxes: { ...s.initiative.boxes, state: BOX.opOnly } } };
@@ -206,10 +207,16 @@ describe("P-FLOW@1 decision diamonds (doc 49 s6.3)", () => {
     expect(sheetFor(s).card().path).not.toBe("P0>pass"); // First Eligible: Op + SA is open
   });
 
-  it("P1: Attack with Ambush on 2 State pieces; a Declared ceasefire forbids it and the sheet falls through (FB-9)", () => {
-    const s = setPieces(setPieces(base(), "mardin", "police", 2), "mardin", "guerrilla", 3); // 3 Guerrillas and no Troops: P1 fires without Ambush too
+  it("P1: Attack where 6+ Guerrillas hit 2 State pieces; a Declared ceasefire forbids it and the sheet falls through (FB-9)", () => {
+    const s = setPieces(setPieces(base(), "mardin", "police", 2), "mardin", "guerrilla", 6);
     expect(sheetFor(s).card().path).toBe("P1>attack+ambush");
     expect(sheetFor(setTrack(s, "ceasefire", "declared")).card().path).not.toMatch(/^P1/);
+  });
+
+  it("P1 (FB-11): 5 Guerrillas do not fire it, even with Ambush open and no Troops present", () => {
+    const s = setPieces(setPieces(base(), "mardin", "police", 2), "mardin", "guerrilla", 5);
+    expect(sheetFor(s).attackFires()).toBe(false);
+    expect(sheetFor(setPieces(s, "mardin", "guerrilla", 6)).attackFires()).toBe(true);
   });
 
   it("P2: Rally when 10 or more Guerrillas are Available; P4: March when a Base lacks its keep-back", () => {
@@ -225,7 +232,7 @@ describe("P-FLOW@1 decision diamonds (doc 49 s6.3)", () => {
   });
 });
 
-describe("P-FLOW@1 Rally rows (doc 49 s6.4)", () => {
+describe("P-FLOW@2 Rally rows (doc 49 s6.4)", () => {
   it("row 1: a Base where 2+ Guerrillas stand, Batman hinterland first", () => {
     const sheet = sheetFor(setPieces(setPieces(base(), "batman-rural", "guerrilla", 2), "sanliurfa", "guerrilla", 2));
     expect(sheet.baseTargets().slice(0, 2)).toEqual(["batman-rural", "sanliurfa"]);
@@ -259,7 +266,7 @@ describe("P-FLOW@1 Rally rows (doc 49 s6.4)", () => {
   });
 });
 
-describe("P-FLOW@1 March rows (doc 49 s6.4)", () => {
+describe("P-FLOW@2 March rows (doc 49 s6.4)", () => {
   const moves = (m: Move | null, to: string): unknown => plan(m)?.perLocation[to]?.["moves"];
 
   it("row 1: 1 Underground Guerrilla to a Base space short of its keep-back", () => {
@@ -292,7 +299,7 @@ describe("P-FLOW@1 March rows (doc 49 s6.4)", () => {
   });
 });
 
-describe("P-FLOW@1 Attack rows (doc 49 s6.4)", () => {
+describe("P-FLOW@2 Attack rows (doc 49 s6.4)", () => {
   it("row 1: Ambush first in a Police-only space (no attrition), then fewest Troops", () => {
     let s = setPieces(setPieces(base("C2", 1), "mardin", "police", 2), "mardin", "guerrilla", 1);
     s = setPieces(setPieces(setPieces(s, "sanliurfa", "police", 1), "sanliurfa", "stateBase", 1), "sanliurfa", "guerrilla", 1); // no Troops either, but not Police-only
@@ -322,7 +329,7 @@ describe("P-FLOW@1 Attack rows (doc 49 s6.4)", () => {
   });
 });
 
-describe("P-FLOW@1 Coerce rows (doc 49 s6.4)", () => {
+describe("P-FLOW@2 Coerce rows (doc 49 s6.4)", () => {
   it("row 1 Support by Pop, then row 2 Neutral with State Control and Police", () => {
     let s = setLevel(setPieces(base(), "sanliurfa", "guerrilla", 1), "sanliurfa", 1);
     s = setLevel(setPieces(s, "western-cities", "guerrilla", 1), "western-cities", 1);
@@ -339,7 +346,7 @@ describe("P-FLOW@1 Coerce rows (doc 49 s6.4)", () => {
   });
 });
 
-describe("P-FLOW@1 Special Activities (doc 49 s6.5)", () => {
+describe("P-FLOW@2 Special Activities (doc 49 s6.5)", () => {
   it("Extort: camps first, then spaces with no Troops in or next to them, stopping at Resources 5", () => {
     let s = setPieces(setPieces(base("C2", 3), "kdp-zone", "guerrilla", 2), "mardin", "guerrilla", 1);
     s = setPieces(setPieces(setPieces(s, "sanliurfa", "guerrilla", 1), "adiyaman", "troops", 1), "batman-rural", "guerrilla", 1);
@@ -383,7 +390,7 @@ describe("P-FLOW@1 Special Activities (doc 49 s6.5)", () => {
   });
 });
 
-describe("P-FLOW@1 Propaganda and ceasefire rows (doc 49 s6.6)", () => {
+describe("P-FLOW@2 Propaganda and ceasefire rows (doc 49 s6.6)", () => {
   it("Agitation row 1 takes the shift that reaches Active Opposition before row 2's highest Pop", () => {
     let s = setLevel(setLevel(setPieces(setPieces(base("C2", 3), "sanliurfa", "pkkBase", 1), "mardin", "pkkBase", 1), "sanliurfa", 1), "mardin", -1);
     s = { ...s, turn: { ...s.turn, propagandaRound: 2 } };
@@ -430,7 +437,7 @@ describe("P-FLOW@1 Propaganda and ceasefire rows (doc 49 s6.6)", () => {
   });
 });
 
-describe("P-FLOW@1 check rows (FB-7)", () => {
+describe("P-FLOW@2 check rows (FB-7)", () => {
   it("see the victory check that opens every Propaganda round but the first, the final round included (09 s3)", () => {
     const lastCard = (round: number): GameState => { const s = base("C5"); return { ...s, turn: { ...s.turn, propagandaRound: round }, deck: { ...s.deck, piles: [s.deck.piles.flat().slice(0, 1)] } }; };
     expect(sheetFor(lastCard(4)).checkAhead).toBe(true); // C5: the final round opens with a check

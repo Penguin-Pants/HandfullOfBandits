@@ -1,6 +1,6 @@
 // Shared parts of the flowchart bots (doc 49 s8, s10): the tie-break order, the board reads on one
 // public projection, the engine dry runs, the Event no-op check, the check review and the player
-// wrapper. S-FLOW@1 (flow-state.ts) and P-FLOW@1 (flow-pkk.ts) extend `FlowSheet`.
+// wrapper. S-FLOW@1 (flow-state.ts) and P-FLOW@2 (flow-pkk.ts) extend `FlowSheet`.
 import type { AnyCommand, CardEffect, FactionId, GameState, JsonObject, JsonValue } from "../../engine/core/types.ts";
 import { checkStandings } from "../../engine/coin/victory.ts";
 import { param } from "../../engine/core/params.ts";
