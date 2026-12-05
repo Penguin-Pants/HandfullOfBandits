@@ -651,6 +651,16 @@ function pkkLegalChoices(s: GameState, state: JsonObject): JsonObject[] {
   return s.tracks["ceasefire"] === "declared" ? [state, extend({ pkkEnd: true })] : [state];
 }
 
+/**
+ * A player-built command (doc 49 s10), validated on the live state. It need not be in the capped
+ * generated set. An illegal command is a player error, as an unknown candidate ID is.
+ */
+export function directCandidate(engine: Engine, ruleset: Ruleset, state: GameState, id: string, command: AnyCommand): Candidate {
+  const [violation] = engine.validate(ruleset, state, command).violations;
+  if (violation !== undefined) throw new Error(`player command ${id} is illegal: ${violation.code} ${violation.message}`);
+  return { id, family: id.split(":")[0] ?? "direct", command };
+}
+
 // ---------------------------------------------------------------- assembly
 
 /** Every candidate for the decision, validated on `s`. */

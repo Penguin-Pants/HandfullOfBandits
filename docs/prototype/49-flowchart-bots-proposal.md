@@ -1,0 +1,358 @@
+# 49 Flowchart bots: proposal for a Non-Player State and a Non-Player PKK
+
+Date: 2026-12-04. Status: `S-FLOW@1` (NP-State) is built, section 12. `P-FLOW@1` (NP-PKK) is not built. Designer answers of 2026-12-04: simulator players only (FB-1), NP-State first (FB-2). Bot priorities are design choices: section 9 lists the decisions.
+
+Sources: GMT bot patterns in the COIN-wizard repository (`docs/research/bot-patterns/*.yaml`, README gap list G1 to G22; `docs/research/coin-analysis/games/07-colonial-twilight.md` "Non-player (bot) system"). Rules: `docs/rules/prototype-rules.md` (R4). Setup: `game-packages/kurdish-coin/0.1.0/scenarios/full-campaign.yaml`. Bot evidence: docs [21](21-scenario-a-strategies.md), [26](26-bot-reference.md), [37](37-bot-retune-v4.md), [43](43-solo-opponent-plan2.md).
+
+## 1. Bottom line
+
+Add two GMT-style flowchart bots: **NP-PKK** (guerrilla archetype) and **NP-State** (state archetype). Each is one coded player (`S-FLOW@1`, `P-FLOW@1`) in the simulator, written from one readable sheet. No printed sheet is planned (FB-1). Build NP-State first (FB-2).
+
+They do not replace the search roster. They add what the roster lacks: a bot you can read, predict, run on paper and test against in seconds.
+
+| Bot | Model sheets | Core idea for this game |
+|---|---|---|
+| NP-PKK | Colonial Twilight FLN (2-player, obeys the sequence), Andean Abyss FARC, A Distant Plain Taliban | Bases are the engine: build them, guard them Underground, Agitate from them, Coerce Support down, Attack only where it is safe |
+| NP-State | A Distant Plain Government and Coalition | Deny PKK Bases and Control (S-CON, the strongest State style), keep Police where Civic Action pays, build income Bases, spend Legitimacy only for a Base kill |
+
+## 2. Why new bots
+
+The current bots search: each decision samples the hidden deck and scores up to 14 candidates per family (doc 26 Part 1).
+
+| Gap in the current roster | Evidence | What a flowchart bot gives |
+|---|---|---|
+| Opaque choices | Weights and sampling hide the reason for a move | One sheet per faction that a reader can follow |
+| Hard to predict | Choices come from hand-set weights; "Why?" shows values, not reasons (doc 43 S4) | A node path, for example `D2 Rally row 2` |
+| Slow | v4 games take 72 to 76 s (doc 37 finding 7); `S-SEARCH@1` p95 3.9 s per decision (doc 43) | Under 50 ms per decision (target) |
+| Weights not tuned for C3 to C5 | Doc 26 Part 3, last row | Campaign rows written for C3 to C5 systems |
+| Narrow strategy set | Doc 26 Part 1 | A different kind of opponent: fixed priorities, no search |
+
+## 3. What GMT bots share
+
+Seven sheets were normalized in COIN-wizard. The same eight parts appear on all of them.
+
+| Part | GMT form | Example |
+|---|---|---|
+| Event gate | Play own side if the card does one of a short list of good things; Capabilities always | FARC `event.when`; Taliban `event.when` |
+| Decision diamonds | 3 or 4 yes/no tests, in order, each picks one Operation | FARC d1 Rally, d2 March, d3 Attack or Terror |
+| Priority rows | Numbered rows, each done as far as possible (`mode: sequence`) | FARC Rally rows 1 to 4 |
+| Linked SA | Each Operation names its SA and an if-none chain | Taliban Attack `with: ambush`, `ifNone: extort_main` |
+| onEmpty | If an Operation does nothing, go to the next Operation | FARC March `onEmpty: rally` |
+| Keep-back | "Leave 1(2) Underground at each Base" (gap G1, on 7 of 7 sheets) | Taliban `keep_back` |
+| Resource budget | "Max 2/3 of Resources, all if under 9" (G16) | ADP Government Train |
+| Propaganda rules | Agitate or Civic Action priorities; Redeploy targets | FARC `scoring`; CT FLN 8.5 |
+
+Colonial Twilight adds two rules that fit a 2-player game well (CT 8.1, 8.4): the bot obeys the sequence-of-play limits, and it Passes at 0 Resources when only a Limited Op is open.
+
+## 4. Archetype mapping
+
+| This game | GMT analog | Note |
+|---|---|---|
+| PKK Rally (place, Base, flip) + Agitate | FARC and Taliban Rally; CT FLN Rally + Agitate | Same shape |
+| PKK March | FARC and Taliban March | One step only, so route cost (G9) does not apply |
+| PKK Attack + Ambush | FARC Attack + Ambush; CT FLN Attack | Attrition only when Troops are removed (3.3.3) |
+| PKK Coerce | FARC Terror; CT FLN Terror | Lowers Support, never builds Opposition (as CT) |
+| PKK Extort | FARC and Taliban Extort | Camps qualify (4.3.2) |
+| PKK Host Pressure | Taliban Islamabad shift | A die roll that can backfire |
+| PKK Strike Collaborators | CT FLN Subvert | Costs PKK Harm and Europe |
+| State Train + Civic Action | ADP Government Train + Civic Action | Needs Control and Police (3.2.1) |
+| State Garrison | ADP Government Patrol | Moves Police anywhere, cheap (2 total) |
+| State Sweep, Assault | ADP Sweep, Assault | Separate Operations; no Sweep-then-Assault in one Op |
+| State Air Mobility | ADP Coalition Air Lift, Government Transport | Free with any Op |
+| State Diplomacy | No direct analog | Host and Europe tracks |
+| State Village Clearance, Covert Action | ADP Eradicate (cost in reputation) | Paid in Legitimacy |
+
+## 5. Analysis: what this map, rules and setup change
+
+These facts change the GMT rows. Each one is checked against the rules or the setup file.
+
+### 5.1 Rules
+
+1. **Initiative (2.3, 2.4).** Only the First Eligible choice sets order. Op Only and Op + SA give the next card to the opponent; Event, Limited Op and Pass keep it. The responder's boxes follow the matrix in 2.3. GMT bots (except CT) ignore this. Both bots need an initiative step.
+2. **Base immunity (3.2.4, 3.5).** Assault removes a PKK Base only when no Guerrilla remains, and never removes an Underground Guerrilla. One Underground Guerrilla makes a Base safe until a Sweep or Garrison finds it. This is the keep-back rule, and doc 21 P-SHIELD confirms its value.
+3. **Attack risk (3.3.3).** Attack activates every Guerrilla in the space. Attrition happens only if Troops are removed. Attack against Police, Guards or Bases has no attrition. Six Guerrillas succeed on any roll.
+4. **Opposition source (3.6.2, DEC-97).** Opposition comes from Agitation (needs a domestic PKK Base or PKK Control), Events and Serhildan. Coerce only lowers Support. Bases are 1 point each, but they are mainly the Agitation engine.
+5. **Harm (1.8, 7.2, 7.3).** Each Coercion counts as PKK Harm. Above 6 Harm a faction cannot win at a check and loses 2 per excess point at final scoring. Reset removes one Coercion per space (6.9).
+6. **State economy (2.5, 3.2, 6.2).** Every State Operation costs 2 per space (Garrison 2 total); Pass gives 2. Doc 43 shows 85 to 95% of State passes are forced at 0 or 1 Resources. Income is 8 + Legitimacy/2 + Pop of each State-Controlled Mountain or Plain with a State Base.
+7. **Legitimacy counts twice (3.6.1, 7.1).** It is score, and it caps Propaganda Civic Action at half its value. Village Clearance and Covert Action cost Legitimacy.
+8. **No next-card preview (1.1).** GMT rows that read the next card (G14) do not apply. The Propaganda card is always in positions 9 to 13 of a Campaign pile (10.3), and the cards left are public (2.2). From card 9 a Propaganda round can come at any time.
+9. **No interleaving (2.7).** An SA goes before or after its Operation. GMT gap G12 ("pause Train to Surge") does not apply.
+
+### 5.2 Map and setup
+
+| Fact | Source | Effect on the bots |
+|---|---|---|
+| Batman hinterland: PKK Control at start, 6 land links (Siirt, Mardin, Bitlis, Muş, Diyarbakır hinterland, Batman City) | `map.yaml` links; rules 10.2 | Best first PKK Base: hub and Agitation space |
+| KDP Zone: 4 Guerrillas and a Base, links to Hakkari and Şırnak | Setup | PKK reserve; March in by groups that stay at 3 or fewer with the State pieces |
+| Syria-Bekaa: links to Mardin and Şanlıurfa | Setup | Şanlıurfa (Pop 4, Passive Support, 2 Police, 1 Guerrilla) is the largest swing space on the map |
+| Şanlıurfa: State Control, 2 Police, Plain, no State Base | Setup | Train can build a Base there now: +4 State income per round. It costs the 2 Police that Civic Action needs |
+| Ağrı-Iğdır: Pop 3, 1 Troop, 1 Police, no PKK | Setup | Second State Base target; open Opposition target for the PKK |
+| Western Cities: Pop 3, no land links, no PKK Base, 5 State pieces | Rules 1.3.4 | Safest State Civic Action space. The PKK reaches it only by Rally (legal at Support there) or Events, then Coerces |
+| Total domestic Pop 33 | `map.yaml` | Max Support or Opposition total 66; thresholds 49 and 32 |
+| Start scores State 21, PKK 6 | Rules 10.2 | Both far from threshold; early game is build-up |
+
+### 5.3 Simulation evidence
+
+| Finding | Source | Effect |
+|---|---|---|
+| S-CON (deny PKK Bases, Control and Agitation room) is the strongest State style | Doc 43 finding 5 | NP-State leads with denial |
+| P-SURV (preserve forces, convert late) beats 3 of 4 State bots; P-POL loses every game in the variant | Doc 37 finding 4 | NP-PKK has a build phase and a convert phase |
+| Spending everything loses: v5 State won 19 of 64 against v4's 31 of 64 | Doc 43 finding 2 | Keep the GMT 2/3 budget rule |
+
+## 6. NP-PKK sheet
+
+Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row names a camp.
+
+### 6.1 General rules
+
+- **Keep-back.** Never move, Extort or Attack with the last Underground Guerrilla in a domestic Base space. Keep 2 where State pieces there could activate 1 by Sweep or Garrison.
+- **Budget.** Spend at most 2/3 of Resources (round down) on one action, all if Resources are 8 or less. From the 9th card of a Campaign keep 1 Resource per planned Agitation shift (max 4).
+- **Harm guard.** No Coerce or Strike Collaborators if PKK Harm would go above 5.
+- **Terminal Pass.** If every onEmpty link has been tried and no legal plan exists, Pass. Visit each Operation once per decision (this ends the Rally and March loop).
+- **Phase.** *Build* in C1 to C3. *Convert* in C4 and C5, and in any Campaign from its 9th card if the next Propaganda round is the final one.
+- **Tie-break.** Highest Pop, then the order in section 8.
+
+### 6.2 Event gate
+
+1. A Pivotal window is open (5.3): play **ARGK Formed** if 3 or more Active Guerrillas are in Base spaces or the phase is Convert. Play **Serhildan** if it shifts 3 spaces with total Pop 5 or more.
+2. As First Eligible, or as Second Eligible after an Op + SA or Pass: take the PKK side if it is a PKK Capability or Momentum, or if it does one of these: places a Base or 2 or more Guerrillas; shifts a space toward Opposition; gives PKK Resources 2 or more or Europe +1; gives a free Attack, Rally or March; lowers Legitimacy. In Build phase, only on 1d6 = 1 to 4 for the last three tests (CT 8.4.3).
+3. **Deny.** As First Eligible: if the State side is a Capability or Momentum, take the Event box (PKK side if legal, else no effect: 2.3 allows it).
+4. Otherwise go to 6.3.
+
+### 6.3 Decision diamonds
+
+| Id | Test | Yes | No |
+|---|---|---|---|
+| P0 | Resources 0 and only Limited Op open | Pass | P1 |
+| P1 | No ceasefire restriction, and Attack (with Ambush) removes 2 or more State pieces in a space where 6+ Guerrillas attack, Ambush is possible or no Troops are present and 3+ Guerrillas attack | Attack | P2 |
+| P2 | Rally can place a Base (2+ Guerrillas, room, legal space), or Available Guerrillas are 10 or more | Rally | P3 |
+| P3 | Coerce can lower Support in a space with Pop 2 or more (Harm guard holds) | Coerce | P4 |
+| P4 | A Base space lacks its keep-back, or March can make a 3-Guerrilla stack for a new Base | March | Rally |
+
+### 6.4 Operations
+
+**Rally** (onEmpty: March; SA: Extort if Resources 2 or less, else Host Pressure if its row fires, else none)
+
+1. Place a Base where 2+ Guerrillas stand: (a) Batman hinterland (b) a space with PKK Control (c) highest Pop.
+2. At each Base: place Guerrillas to the limit (DEC-96) where the keep-back is short.
+3. Flip Guerrillas Underground in Base spaces with 2+ Active Guerrillas.
+4. Place 1 Guerrilla in a Neutral or Support space with Pop 2+ and no Guerrilla (Şanlıurfa, Ağrı-Iğdır first).
+5. Agitate in 1 Rally space: the highest-Pop space that can shift (Convert phase: 2 shifts).
+
+**March** (onEmpty: Rally; SA: Extort)
+
+1. Get 1 Underground Guerrilla to each Base space short of its keep-back.
+2. Get 3 Guerrillas into 1 space with room for a Base, PKK Control first.
+3. From KDP Zone or Syria-Bekaa: enter Hakkari, Şırnak, Mardin or Şanlıurfa in groups that stay Underground (group plus State pieces 3 or fewer).
+4. Break State Control in a Pop 2+ space at Support.
+
+**Attack** (onEmpty: March; SA: Ambush)
+
+1. Where Ambush applies: (a) a Police-only space (no attrition) (b) fewest Troops.
+2. Where 6+ Guerrillas stand.
+3. Where no Troops stand, no PKK Base stands and 3+ Guerrillas stand (a hit removes 2 pieces with no attrition, rule 3.3.3).
+4. Target order: Police in a State-Controlled space at Support (stops Civic Action), then Troops, then Guards, then State Bases.
+
+**Coerce** (onEmpty: March; SA: Strike Collaborators if Guards give State Control there, else Extort)
+
+1. Highest Pop space at Support: Şanlıurfa and Western Cities first.
+2. A Neutral space where the State has Control and Police (blocks the next Civic Action).
+
+### 6.5 Special Activities
+
+| SA | Rows |
+|---|---|
+| Extort | (1) Camps at Host or Tolerant with 2+ Underground (no Assault risk) (2) Spaces with no Troops in or adjacent (3) Stop at Resources 5 (CT 8.4.2) |
+| Ambush | Rows 1 and 3 of Attack |
+| Host Pressure | Only Syria or PUK at Restricted, Resources 4+. Never KDP: its odds are even (4.3.4 table) |
+| Strike Collaborators | Guard spaces where removal breaks State Control in a Base or Agitation target. Harm guard |
+
+### 6.6 Propaganda and phases
+
+- **Agitation.** Spend 2/3 of Resources, all in the final round. Rows: (1) shifts that reach Active Opposition in Pop 2+ spaces (2) highest Pop (3) redress PKK Harm that blocks a planned shift, at any Harm total (rules 3.6.2, 8.4); also redress when Harm is above 6, to restore victory eligibility.
+- **Redeploy.** Move Guerrillas so each Base space holds Pop + 1 Underground, max 3 (CT 8.5).
+- **Ceasefire (C3+).** Declare (Limited Op box) if 2 or more Bases could be removed by the State's next Sweep and Assault and the PKK margin is at least the State margin. Leave Reciprocal Restraint in Convert phase if Coerce or Attack would gain more than 2 points.
+
+## 7. NP-State sheet
+
+### 7.1 General rules
+
+- **Budget.** Same 2/3 rule as NP-PKK. From the 9th card keep min(Legitimacy/2, 6) Resources for Propaganda Civic Action.
+- **Legitimacy guard.** No Village Clearance or Covert Action at Legitimacy below 10, or if State Harm would go above 4.
+- **Covert guard.** At most 2 face-down Covert markers on the map (3 trigger exposure, 6.4 step 5).
+- **Terminal Pass.** If every onEmpty link has been tried and no legal plan exists, Pass. Visit each Operation once per decision (this ends the Assault, Garrison, Train and Sweep loop).
+- **Tie-break.** Highest Pop, then the order in section 8.
+
+### 7.2 Event gate
+
+1. Pivotal window: play **Coercive Diplomacy on Syria** at the first window where it is legal. Play **Area Domination** if it can remove 2 or more domestic Bases or 4 or more PKK pieces.
+2. As First Eligible, or as Second Eligible after an Op + SA or Pass: take the State side if it is a State Capability or Momentum, or if it does one of these: Legitimacy +1 or more; State Resources +3 or more; places State pieces; shifts toward Support; removes a domestic Base; gives a free Assault, Sweep or Garrison.
+3. **Deny.** As First Eligible: if the PKK side is a Capability or Momentum (ERNK, Academy, Ambush), take the Event box.
+4. Otherwise go to 7.3.
+
+### 7.3 Decision diamonds
+
+| Id | Test | Yes | No |
+|---|---|---|---|
+| S0 | Resources cannot pay for the cheapest legal Operation (Sweep costs 1 under OHAL Extended Powers or KHK 430 Momentum; otherwise 2) | Pass | S1 |
+| S1 | Assault removes a domestic Base, removes 2+ PKK pieces in a Pop 2+ space or restores State Control | Assault | S2 |
+| S2 | A Base space has only Underground Guerrillas that Garrison or Sweep can activate | Compare activation capacity: Sweep counts Troops, Police and Guards in the space after adjacent Troops move in (rule 3.2.3); Garrison counts Police and Guards only, after up to 6 Police move in (rule 3.2.2); both halved in a Mountain. Take the larger; on a tie take Garrison | S3 |
+| S3 | Train can shift a Pop 2+ space toward Support, or build a Base in a Pop 2+ Mountain or Plain | Train | S4 |
+| S4 | A Controlled Pop 2+ space at Neutral or Support has no Police | Train in Western Cities; Garrison elsewhere (no Garrison move into or out of Western Cities, 1.3.4, 3.2.2) | Pass |
+
+### 7.4 Operations
+
+**Assault** (max 3 spaces; onEmpty: Garrison; SA: Air Mobility before, to bring Troops; Cross-Border instead if its row fires)
+
+1. Remove domestic Bases: (a) Pop 2+ (b) Agitation spaces (Base plus Opposition).
+2. Remove Active Guerrillas to restore State Control at Support.
+3. Remove most Active Guerrillas, Cities first (Police count).
+
+**Garrison** (onEmpty: Train; SA: Covert Action if its row fires, else Air Mobility)
+
+1. Move Police so each Controlled Pop 2+ space has 1 Police: Şanlıurfa, Diyarbakır City, Van City first. Never to or from Western Cities.
+2. Keep 2 Police where a Base is planned.
+3. Activate in the Base space where it activates most Underground Guerrillas. A Mountain counts only if floor((Police + Guards) / 2) is 1 or more (rule 3.2.2).
+
+**Sweep** (onEmpty: Garrison; SA: Air Mobility; Village Clearance if its row fires)
+
+1. Bring Troops into a Base space (Mountain first, then any other terrain, rule 3.2.3) until the activation covers every Underground Guerrilla there.
+2. Sweep in place where most Underground Guerrillas stand next to a Base.
+
+**Train** (max 3 spaces; onEmpty: Garrison; SA: Diplomacy if its row fires, else Air Mobility)
+
+1. Build a Base in the highest-Pop State-Controlled Mountain or Plain with 2 Police and no State Base (income): Şanlıurfa, then Ağrı-Iğdır.
+2. Civic Action in 1 space: highest Pop with Control and Police, no PKK Base adjacent first (harder to reverse), Western Cities preferred at a tie. If Western Cities holds no Police, Train there first (recruit 1 Police).
+3. Place cubes in a City or State Base space next to most PKK Bases: Troops up to 2 more than Police.
+4. Guards (after Law 3175): only in a Mountain or Plain with a Base threat and only if next upkeep is paid.
+
+### 7.5 Special Activities
+
+| SA | Rows |
+|---|---|
+| Air Mobility | Up to 4 Troops from the largest stack without a PKK Base threat into the Assault or Sweep space. Rule 4.2.1 lets it accompany any State Operation, but this row names no destination for Garrison or Train |
+| Diplomacy | (1) Europe at 4 or 5 (2) Syria at Host or Tolerant while Leadership is Present (3) KDP from C3 (+1) |
+| Cross-Border | Only to remove a camp Base, with Disputed Harm on the map 1 or fewer |
+| Covert Action | Remove the last Underground Guerrilla that guards a Base, in a State-Controlled space with Police and no Office (rule 4.2.5). It cannot remove the Guerrilla that gives PKK Control: Covert Action needs State Control first. Guards in 7.1 |
+| Village Clearance | Only in a Pop 1 space with a Base, to expose its guards for the next Assault. Guards in 7.1 |
+
+### 7.6 Propaganda and phases
+
+- **Civic Action.** Spend to the cap: (1) shifts that cannot be reversed next round (no PKK Base or Control in or adjacent) (2) highest Pop (3) redress State Harm that blocks a planned shift, at any Harm total (rules 3.6.1, 8.4); also redress when Harm is above 6, to restore victory eligibility.
+- **Emergency Rule.** C1 and C2: keep the current step. From C3 pick a target: OHAL Extended Powers if Total Opposition is 12 or more and Legitimacy is 12 or more, else Normalizing. Move one permitted step toward it each round (rule 8.2): Extended Powers to OHAL to Normalizing, or Normalizing to OHAL (costs 1 Legitimacy) to Extended Powers. Never jump two steps.
+- **Legal Politics.** Never file a closure case; line 6 files on its own timer. Accept a ceasefire unless a domestic Base in a Pop 2+ space is exposed (no Guerrilla, or only Active Guerrillas).
+- **Redeploy.** Troops to State Base spaces next to the most PKK Bases. Police to Controlled Pop 2+ spaces with none.
+- **Upkeep.** If short, remove Guards from the lowest-Pop spaces first (existing generator order).
+
+## 8. Shared tie-break order
+
+GMT uses a random spaces table (CT 8.2). For testing, a fixed order is reproducible. Extend the Legal Politics line 4 order (8.5) with the Pop 1 spaces:
+
+Diyarbakır City, Western Cities, Mardin, Van City, Şanlıurfa, Muş, Diyarbakır hinterland, Bingöl-Tunceli, Ağrı-Iğdır, Adıyaman, Elazığ, Batman City, Batman hinterland, Siirt, Bitlis, Van hinterland, Şırnak, Hakkari.
+
+A fixed order keeps replays identical.
+
+## 9. Decisions for the designer
+
+| Id | Decision | Options | Recommendation |
+|---|---|---|---|
+| FB-1 | Primary use | (a) paper sheets (b) simulator players (c) both from one source | **Decided: (b) simulator only.** Sections 6 and 7 stay as the design source for the code |
+| FB-2 | Build order | (a) NP-State first (the app's default bot seat, doc 43 B-7) (b) NP-PKK first (c) both | **Decided: (a).** The designer plays PKK against the State bot now |
+| FB-3 | Initiative step | (a) Op + SA when an SA row fires, else Op Only (GMT) (b) Limited Op when the plan has 1 location and the opponent cannot pay for a 2-location Operation | (b): test it. Limited Op keeps next-card order but lets the opponent respond with Op + SA (2.3, 2.4) |
+| FB-4 | Ceasefire and Emergency rows (6.6, 7.6) | As written, or simpler fixed rules | As written; they are the least certain rows |
+| FB-5 | Tie-break | Fixed order, or d6 start point | Fixed order (simulator only, FB-1) |
+
+## 10. Running in the simulator
+
+- **Player.** New families `S-FLOW@1` and `P-FLOW@1` in `sim/src/cli/strategies/`, `access: "observation"` (no hidden information), registered in `player-registry.ts`.
+- **Commands.** Build each command from the rows and check it with `engine.validate`; on failure go to the next row, as the IC-2a policy does (`sim/src/cli/play.ts`). Do not filter the generated candidates: the cap of 14 per family can drop the row's plan (doc 21).
+- **Contract change (done, section 12).** Before the change, `Choice` (`sim/src/cli/players.ts`) returns only a `candidateId`, and `decideObserved` (`sim/src/cli/game-runner.ts`) and `runFixture` (`sim/src/cli/qualification.ts`) reject any ID outside the capped set. Add an optional `command` to `Choice`. `decideObserved` and `runFixture` then accept it only after `engine.validate`, record family `flow` and the node path, and keep the ID path unchanged for the search roster. Seats use `decideObserved`, so they need no separate change (doc 43). Tests: a sheet command outside the generated set runs; an invalid one is refused.
+- **Why?** Record the node path (`P2 Rally row 1`) in the decision notes; `BotWhy` shows it.
+- **Old pattern.** If FLOW bots replace the legacy controls (`S-CTRL-*`, `P-CTRL-*`, research 12 s7), migrate their uses and delete them in the same change (AGENTS project rules).
+
+The simulator closes most GMT gaps that blocked the COIN-wizard model:
+
+| GMT gap | Here |
+|---|---|
+| G1 keep-back, G4 Available, G7 Control | Counts from the observation |
+| G2 card effect categories | Card sides carry `owner` and typed `effects` (`placePieces`, `shiftLevel`, `adjustTrack`, `freeAction`) |
+| G3 "would" tests | Dry run on the engine; Attack rolls need the odds, not a sample |
+| G5 player or Non-player | Seat data (doc 43 S1) |
+| G9 route cost, G12 interleaving, G14 next card | Do not apply (5.1 items 8 and 9; March and Sweep move one step) |
+| G16 budget | Formula in 6.1 and 7.1 |
+
+**Acceptance (proposed).**
+
+1. 200 full campaigns per bot with 0 rejected commands and identical replays (doc 43 s6 method).
+2. Decision time p95 under 50 ms.
+3. Results against `S-CON@4` and `P-SURV@4` on 50 seeds per pairing, reported with Wilson intervals. No win-rate target: these bots are readable opponents, not the strongest.
+4. Qualification suite run and reported. A failed fixture is a finding, not a blocker.
+
+## 11. Two-pass review (analysis)
+
+Pass 1, completeness and evidence: every rule fact in section 5 cites a rule or file. The GMT patterns cite the normalized YAML files. Section 10 names the existing code it reuses and the contract change it needs.
+
+Pass 2, challenges:
+
+| Item | Finding | Outcome |
+|---|---|---|
+| "Bases are the engine" | Holds under DEC-97; a PKK with Control but no Base can still Agitate | Kept; P4 and March row 2 cover Control |
+| Şanlıurfa Base for income | Trades 2 Police (Civic Action) for +4 income; not tested | Kept as row 1, flagged for test |
+| Attack on Police-only spaces | No attrition is certain; success still needs die ≤ Guerrillas | Kept; P1 needs Ambush, 6+ or no Troops |
+| Host Pressure never on KDP | Odds 2/6 each way (4.3.4) give zero expected gain | Kept |
+| Ceasefire and Emergency rows | Based on reading the rules, no bot data | Marked as decision FB-4 (confidence low) |
+| Codex review, 4 P2 findings (2026-12-04) | Rally and March `onEmpty` loop with no exit; Garrison cannot reach Western Cities; S0 ignored the 1-Resource Sweep; redress rows blocked below Harm 6 | All four fixed (three more P2 findings from the re-reviews are fixed too: Garrison Mountain row, one-step Emergency Rule moves, an Attack row for spaces with no Troops, the S2 capacity comparison, the direct-command contract change): terminal Pass rule, Western Cities by Train, S0 tests the cheapest legal Operation, redress at any Harm total when it unblocks a planned shift |
+| Win rates | Not predicted | None claimed |
+
+Confidence: high on the rule facts, medium on the archetype mapping, low on the ceasefire, Emergency Rule and initiative rows until simulated.
+
+## 12. Build report: `S-FLOW@1` (2026-12-04)
+
+Built from sections 7, 8 and 10. Code: `sim/src/cli/strategies/flow-state.ts`. Contract change: optional `command` on `Choice` (`players.ts`), checked by `directCandidate` (`candidates.ts`) in `decideObserved` and `runFixture`. Registered in `player-registry.ts`; listed as a seat (not the recommended one). Tests: `sim/test/flow-bot.test.ts`.
+
+### 12.1 Result
+
+| Check (section 10) | Result |
+|:--|:--|
+| 1. 200 full campaigns, 0 rejected commands, identical replays | ✅ 200 of 200 complete against `P-RANDOM@1` (State wins 199, seed 36 is a PKK win at final scoring), 0 failures, 0 fallbacks, 200 of 200 identical replays (two runs, final hashes compared; run on commit b8f9f3d, 2026-12-05) |
+| 2. Decision time p95 under 50 ms | ✅ About 12 ms p95 on Linux (seed 2, 37 State decisions). `flow-bot.test.ts` pins p95 under 50 ms and passes on the Windows CI job (it failed at 104 ms and 54.7 ms before the probe limits). Candidate generation in the runner is not counted |
+| 3. Pairings, 50 seeds, Wilson 95% | ⚠️ See 12.2 |
+| 4. Qualification suite | ✅ 35 of 35 fixtures pass (check rows and Village Clearance built, 12.3) |
+
+### 12.2 Pairings
+
+| State bot | PKK bot | State wins | Wilson 95% | PKK wins at a check, of its wins |
+|:--|:--|--:|:--|--:|
+| `S-FLOW@1` | `P-RANDOM@1` | 199 of 200 | 97.2 to 99.9% | 0 of 1 (final scoring) |
+| `S-FLOW@1` | `P-SURV@4` | 0 of 50 | 0 to 7.1% | 46 of 50 |
+| `S-CON@4` | `P-SURV@4` | 12 of 50 | 14.3 to 37.4% | 5 of 38 |
+
+Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. The `S-CON@4` row was measured before the review fixes. Section 10 sets no win-rate target, but 50 of 50 losses (46 at a check, 4 at final scoring) is a finding. The check rows (finding 1) did not change it: `P-SURV@4` still reaches 32 by a check in most games. The sheet reacts only at a check card, so it cannot stop a PKK that is ahead before the card turns. `S-CON@4` loses 38 of 50 too, mostly at final scoring.
+
+### 12.3 Findings
+
+1. **No check awareness (resolved).** The win-now row, the defend row and the Village Clearance row are built (FB-6 option 3). `S-WIN-CHECK`, `S-C4-WIN-CHECK` and `S-C3-CLEARANCE-DEFEND` pass, and `flow-bot.test.ts` asserts that no fixture fails.
+2. **The Event gate fires often.** Section 7.2 item 2 passes most State unshaded sides (they place pieces or shift Support). In 12 games (measured before the review fixes) the bot played an Event on 241 of about 600 State card decisions (40%). An Event that changes no piece, track, marker or flag is skipped (59 of 300 before the skip). This is the gate as written, not a coding error.
+3. **Resource starvation.** State Resources were 4, 0 and 2 at the first three checkpoints of seed 1. The bot passes at S0 when Resources are below the cheapest Operation (10 of 45 decisions).
+
+### 12.4 Differences from section 7 (narrowings)
+
+| Item | `S-FLOW@1` |
+|:--|:--|
+| Cross-Border | Not built. |
+| Deny (7.2 item 3) | Skipped. An Event box with no Event has no legal command. |
+| Air Mobility | Only with Assault or Sweep, probed in at most 3 spaces per decision. The "else Air Mobility" links of Garrison and Train have no destination row (section 7.5), so they are skipped. The engine would allow them (rule 4.2.1). |
+| Covert Action | The Agitation clause was removed from section 7.5 (Codex review, 2026-12-04): Covert Action needs State Control. |
+| Village Clearance | Built as a Special Activity row (Pop 1 guarded Base space, Legitimacy 10 or more, projected Harm 4 or less) and as a check-card defend row. |
+| Reserve for Civic Action | Approximated from the 9th card: the draw pile has 5 cards or fewer. |
+| Event answers | The first completion the generator offers. Card questions have no sheet rows. |
+| Event gate | Adds a no-op skip (finding 2). Checks only the first 4 completions the generator offers (time limit). |
+| Box choice | FB-3 option (a) only. |
+| Garrison row 2 (keep 2 Police for a planned Base) | Folded into the keep-back rule: 2 Police stay in a State Base space. |
+
+### 12.5 Decision for the designer
+
+**FB-6. Check rows for the State sheet.** Decided by the designer: option 3, "Also add Village Clearance". Built: a win-now row (Train + Civic Action when the State is within reach of 49 at a check card), a defend row (Assault or Sweep when the PKK is within reach of 32) and the Village Clearance row. Result in 12.1 and 12.2: fixtures 35 of 35, but no win against `P-SURV@4`.
+
+Two-pass review of the code: one decision path per kind; every sheet command is validated on the projection and again on the live state; a failed projection check falls back to the first generated candidate and records `fallback` in the notes (0 in 200 games).
+

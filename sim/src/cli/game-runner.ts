@@ -9,7 +9,7 @@ import type { Engine } from "../engine/index.ts";
 import { checkStandings } from "../engine/coin/victory.ts";
 import { derive } from "../engine/coin/derive.ts";
 import { count, markers, resources } from "../engine/coin/ops/common.ts";
-import { decisionPoint, generateCandidates, type Candidate, type CandidateSet, type DecisionKind } from "./candidates.ts";
+import { decisionPoint, directCandidate, generateCandidates, type Candidate, type CandidateSet, type DecisionKind } from "./candidates.ts";
 import { determinize, observe, SearchRng } from "./player-observation.ts";
 import { isObservationPlayer, TransitionBudget, type Choice, type ObservationPlayer, type Player } from "./players.ts";
 
@@ -152,10 +152,10 @@ export function decideObserved(engine: Engine, ruleset: Ruleset, state: GameStat
     throw new Error(`player ${player.spec.id} failed at ${kind}: ${e instanceof Error ? e.message : String(e)}`, { cause: e });
   }
   const ms = clock() - t;
-  const picked = live.find((c) => c.id === choice.candidateId);
+  const picked = choice.command === undefined ? live.find((c) => c.id === choice.candidateId) : directCandidate(engine, ruleset, state, choice.candidateId, choice.command);
   if (picked === undefined) throw new Error(`player ${player.spec.id} chose unknown candidate ${choice.candidateId}`);
   const record: DecisionRecord = { ...base, selected: picked.id, family: picked.family, value: choice.value, components: choice.components, topAlternative: choice.topAlternative, ...(choice.ranked === undefined ? {} : { ranked: choice.ranked }), ...(choice.line === undefined ? {} : { line: choice.line }), transitions: budget.used, ms, notes: choice.notes };
-  return { command: picked.command, record, candidates: live };
+  return { command: picked.command, record, candidates: choice.command === undefined ? live : [...live, picked] };
 }
 
 /**

@@ -37,7 +37,14 @@ export interface DecisionRequest {
 }
 
 export interface Choice {
+  /** A generated candidate's ID, or for a direct command (below) a label such as `flow:S3/train`. */
   readonly candidateId: string;
+  /**
+   * A command the player built itself (doc 49 s10). The runner validates it on the live state and
+   * plays it even when the capped generator did not offer it. Absent: `candidateId` must name a
+   * generated candidate.
+   */
+  readonly command?: AnyCommand;
   readonly value: number;
   /** Evaluation components of the chosen plan: observed margins separate from estimates (19 s3). */
   readonly components: Readonly<Record<string, number>>;
