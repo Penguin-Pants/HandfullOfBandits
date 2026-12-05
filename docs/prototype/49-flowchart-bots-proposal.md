@@ -1,6 +1,6 @@
 # 49 Flowchart bots: proposal for a Non-Player State and a Non-Player PKK
 
-Date: 2026-12-04. Status: `S-FLOW@1` (NP-State) is built, section 12. `P-FLOW@1` (NP-PKK) is built, section 13. Designer answers of 2026-12-04: simulator players only (FB-1), NP-State first (FB-2); of 2026-12-05: FB-7 to FB-9 (section 13.5). Bot priorities are design choices: section 9 lists the decisions.
+Date: 2026-12-04. Status: `S-FLOW@1` (NP-State) is built, section 12. `P-FLOW@1` (NP-PKK) is built, section 13. Strength study and legacy controls: section 14. Designer answers of 2026-12-04: simulator players only (FB-1), NP-State first (FB-2); of 2026-12-05: FB-7 to FB-9 (section 13.5). Bot priorities are design choices: section 9 lists the decisions.
 
 Sources: GMT bot patterns in the COIN-wizard repository (`docs/research/bot-patterns/*.yaml`, README gap list G1 to G22; `docs/research/coin-analysis/games/07-colonial-twilight.md` "Non-player (bot) system"). Rules: `docs/rules/prototype-rules.md` (R4). Setup: `game-packages/kurdish-coin/0.1.0/scenarios/full-campaign.yaml`. Bot evidence: docs [21](21-scenario-a-strategies.md), [26](26-bot-reference.md), [37](37-bot-retune-v4.md), [43](43-solo-opponent-plan2.md).
 
@@ -268,7 +268,7 @@ A fixed order keeps replays identical.
 - **Commands.** Build each command from the rows and check it with `engine.validate`; on failure go to the next row, as the IC-2a policy does (`sim/src/cli/play.ts`). Do not filter the generated candidates: the cap of 14 per family can drop the row's plan (doc 21).
 - **Contract change (done, section 12).** Before the change, `Choice` (`sim/src/cli/players.ts`) returns only a `candidateId`, and `decideObserved` (`sim/src/cli/game-runner.ts`) and `runFixture` (`sim/src/cli/qualification.ts`) reject any ID outside the capped set. Add an optional `command` to `Choice`. `decideObserved` and `runFixture` then accept it only after `engine.validate`, record family `flow` and the node path, and keep the ID path unchanged for the search roster. Seats use `decideObserved`, so they need no separate change (doc 43). Tests: a sheet command outside the generated set runs; an invalid one is refused.
 - **Why?** Record the node path (`P2 Rally row 1`) in the decision notes; `BotWhy` shows it.
-- **Old pattern.** If FLOW bots replace the legacy controls (`S-CTRL-*`, `P-CTRL-*`, research 12 s7), migrate their uses and delete them in the same change (AGENTS project rules).
+- **Old pattern.** The FLOW bots do not replace the legacy controls (`S-CTRL-*`, `P-CTRL-*`, research 12 s7): keep them (section 14.1).
 
 The simulator closes most GMT gaps that blocked the COIN-wizard model:
 
@@ -417,3 +417,57 @@ Seeds 1 to 50 (1 to 200 against `S-RANDOM@1`). Linux, not Windows. 0 fallbacks i
 | Triage | Review findings | Fix only an illegal command, a crash, a non-identical replay or a clear contradiction of a sheet row. Log other findings here as narrowings. Fixes go in batches per review round; after 3 rounds the designer decides on the merge |
 
 Two-pass review of the code: one decision path per kind; every sheet command is validated on the projection (on the real board for a plan funded by Extort) and again on the live state; a failed projection check falls back to the first generated candidate and records `fallback` in the notes (0 in 29 development games).
+
+## 14. Strength study (2026-12-05)
+
+Designer request of 2026-12-05: a stronger State bot, stronger PKK rows, and a check whether the FLOW bots can replace the legacy controls. Answers: change the sheet rows, not the search roster; target parity with the search bots (Wilson intervals overlap, 50 seeds); new versions replace @1; order: controls, then State, then PKK.
+
+### 14.1 Legacy controls (analysis)
+
+The FLOW bots cannot replace `S-CTRL-*` and `P-CTRL-*`. Keep them; no code change.
+
+| Reason | Evidence |
+|:--|:--|
+| Different purpose | The controls are the research 12 s7 exploit screens: one degenerate strategy each (concentration with no Civic Action, Coerce-only, sanctuary stacking). The FLOW bots play balanced sheets and test no exploit (`sim/src/cli/strategies/index.ts`) |
+| Manifest role | The `adversarial` stage needs one `control` and one `qualified` player (`sim/src/cli/experiment-manifest.ts`). The FLOW bots are `qualified` |
+| Other users | `sim batch`, `batch-a.test.ts` and the IC-2a baseline `S-CTRL-scripted` use the same policies |
+
+No recorded run in `sim/experiments` uses a control or the adversarial stage.
+
+### 14.2 Baselines against `P-SURV@4`
+
+Seeds 1 to 50, Linux, code of commit a6a29dc.
+
+| State bot | State wins | Wilson 95% | End |
+|:--|--:|:--|:--|
+| `S-CON@4` | 12 of 50 | 14.3 to 37.4% | All State wins at final scoring; 5 PKK wins at a check |
+| `S-FLOW@1` | 0 of 50 | 0 to 7.1% | 47 PKK wins at a check (12.2) |
+
+A State win at final scoring needs a State margin above the PKK margin: State score less PKK score above 17 (thresholds 49 and 32).
+
+Logs (seeds 1 to 6 for `S-FLOW@1`, 1 to 3 for `S-CON@4`) show where `S-FLOW@1` loses. In the Propaganda rounds 2 and 3 the PKK may Agitate in spaces of total Pop 6 to 14 against `S-FLOW@1` and 4 to 11 against `S-CON@4`; most of that room is PKK Control. Per game, `S-CON@4` played Train with Civic Action about 8 times and an Event about 4 times; `S-FLOW@1` about 1.5 and 9.
+
+### 14.3 State screens
+
+Each screen is a temporary change to `S-FLOW@1` against `P-SURV@4`. None is in the code.
+
+| Change | Seeds | State wins | Notes |
+|:--|--:|--:|:--|
+| Assault fires when it breaks PKK Control (Pop 1+) | 12 | 0 | 1 game to final scoring |
+| Event gate without "places State pieces" and "shifts toward Support" | 12 | 0 | 0 to final scoring |
+| Train with Civic Action before S2, unless an Assault removes a Base | 12 | 0 | 2 to final scoring |
+| The three above | 12 | 0 | 4 to final scoring; score gap 5 to 8 |
+| The three above, and Train places cubes to break PKK Control | 12 | 0 | 3 to final scoring |
+| Margin row: of the sheet move and the check-row candidates, take the best State margin less PKK margin after a dry run | 50 | 2 | 1.1 to 13.5%; both wins in seeds 1 to 12 |
+| Margin row less the Pop of PKK Agitation room (weight 1, 0.5) | 12 each | 1, 0 | Worse than the margin row |
+| `S-CON@4` evaluation (`evaluation.ts`) on the same candidates | 12 | 0 | All PKK wins at a check |
+| As above, with Pass and the card's Event completions | 12 | 0 | 6 to final scoring |
+
+### 14.4 Finding and decision
+
+No sheet-based change reached parity. The best, the margin row, wins 2 of 50; its interval does not overlap the `S-CON@4` interval. The `S-CON@4` evaluation alone does not help either, so the strength of `S-CON@4` comes from its search: sampled deck orders, 2-move lines and early blocks of a PKK win at a check (doc 26 Part 2, steps 3 to 6a).
+
+| Id | Decision | Answer (2026-12-05) |
+|---|---|---|
+| FB-10 | Next step after the screens | Record the results here and keep `S-FLOW@1`. `S-CON@4` stays the strong State seat. Go on to the PKK rows |
+
