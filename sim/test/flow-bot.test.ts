@@ -349,7 +349,7 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
 
   it("KDP Diplomacy is not attached before C3", () => {
     const board = (campaign: string): Sheet => {
-      let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 14), "europe", 1), "posture.syria", "restricted");
+      let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 24), "europe", 1), "posture.syria", "restricted");
       s = setPieces(setPieces(s, "diyarbakir-city", "police", 1), "diyarbakir-city", "troops", 1);
       return sheetFor(noCard(inCampaign(ruleset, s, campaign)));
     };
@@ -391,7 +391,7 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
 
   it("Syria Diplomacy needs Leadership Present (doc 49 s7.5)", () => {
     const path = (leadership: "present" | "abroad"): string => {
-      let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 14), "europe", 1), "posture.syria", "host");
+      let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 24), "europe", 1), "posture.syria", "host");
       s = setPieces(setPieces(s, "diyarbakir-city", "police", 1), "diyarbakir-city", "troops", 1);
       s = setMarkers(setMarkers(s, "syria-bekaa", "leadership", 0, "present"), "syria-bekaa", "leadership", 0, "abroad");
       s = setMarkers(s, "syria-bekaa", "leadership", 1, leadership);
@@ -428,6 +428,48 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(board(9, 0).clearances(BOX.opSa)).toEqual([]);
     expect(board(16, 4).clearances(BOX.opSa)).toEqual([]);
     expect(board(16, 3).clearances(BOX.opSa).length).toBeGreaterThan(0); // Harm 4 after the action is allowed
+  });
+
+  it("Assault probes Air Mobility when the bare Assault is legal but misses the S1 outcome", () => {
+    // Sirnak (Mountain): 2 Troops, 2 Active Guerrillas and a Base. Two Troops remove one Guerrilla; 4 more by air remove both and the Base.
+    let s = setTrack(empty(base()), "resources.state", 8);
+    s = setPieces(setPieces(setPieces(setPieces(s, "sirnak", "troops", 2), "sirnak", "guerrilla", 2, "active"), "sirnak", "pkkBase", 1), "western-cities", "troops", 5);
+    const sheet = sheetFor(noCard(s));
+    const { move, fires } = sheet.assault(BOX.opSa, false);
+    expect(fires).toBe(true);
+    expect(move?.path).toBe("assault+airlift");
+  });
+
+  it("an SA that costs Resources stays inside the spending limit (Diplomacy after Train + Civic Action)", () => {
+    let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 12), "legitimacy", 14), "europe", 4);
+    s = setPieces(setPieces(s, "diyarbakir-city", "police", 2), "diyarbakir-city", "troops", 2);
+    s = noCard({ ...s, deck: { ...s.deck, piles: [s.deck.piles.flat().slice(0, 3)] } }); // late in a Campaign: 12 Resources less a reserve of 6
+    const sheet = sheetFor(s);
+    const move = sheet.train(BOX.opSa, false) as NonNullable<ReturnType<Sheet["train"]>>;
+    expect(sheet.spend).toBe(6);
+    expect(sheet.opCost(move)).toBe(6); // the Train with Civic Action uses the whole limit
+    const full = sheet.withSa(move, BOX.opSa, "state.train");
+    expect(sheet.opCost(full)).toBeLessThanOrEqual(6);
+    expect(full.path).not.toContain("diplomacy");
+  });
+
+  it("S3 and Train count a Police recruited first: a Police-free Opposition City takes Train + Civic Action", () => {
+    let s = setTrack(empty(base()), "resources.state", 8);
+    s = setLevel(setPieces(s, "diyarbakir-city", "troops", 1), "diyarbakir-city", -1);
+    const sheet = sheetFor(noCard(s));
+    expect(sheet.trainFires()).toBe(true);
+    expect(sheet.train(BOX.opOnly, false)?.path).toBe("train+civic");
+  });
+
+  it("two face-down Covert markers do not block Village Clearance (they limit Covert Action only)", () => {
+    let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 8), "legitimacy", 16), "emergencyRule", "ohal");
+    s = setPieces(setPieces(setPieces(setPieces(s, "batman-rural", "troops", 3), "batman-rural", "police", 1), "batman-rural", "guerrilla", 2, "underground"), "batman-rural", "pkkBase", 1);
+    s = setMarkers(s, "western-cities", "covert", 2);
+    const sheet = sheetFor(noCard(inCampaign(ruleset, s, "C3")));
+    expect(sheet.covertOnMap).toBe(2);
+    const move = sheet.sweep(BOX.opSa, false);
+    expect(move).not.toBeNull();
+    expect(sheet.withSa(move as NonNullable<typeof move>, BOX.opSa, "state.sweep").path).toContain("clearance");
   });
 
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {

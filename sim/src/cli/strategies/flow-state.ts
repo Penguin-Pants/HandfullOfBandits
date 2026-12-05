@@ -134,17 +134,21 @@ export class Sheet {
   /** Assault (rows 1 to 3 of doc 49 s7.4). Each space is judged by a one-space dry run. */
   assault(box: string, limited: boolean): { move: Move | null; fires: boolean } {
     const probes = this.domestic.filter((l) => (this.pieces(l, "guerrilla", "active") > 0 || (this.pieces(l, "pkkBase") > 0 && this.pieces(l, "guerrilla") === 0))).flatMap((l) => {
-      // A space with no Troops can still be Assaulted after Air Mobility (Op + SA only; doc 49 s7.5).
+      // Air Mobility (Op + SA only; doc 49 s7.5) is probed when the bare Assault is illegal (no Troops) or misses the S1 outcome.
       const lift = this.airlift(l, box);
-      let command = this.op(box, "state.assault", [l], { [l]: {} });
-      let after = this.trial(command);
-      let airlifted = false;
-      if (after === null && lift !== null) { command = this.op(box, "state.assault", [l], { [l]: {} }, lift); after = this.trial(command); airlifted = after !== null; }
-      if (after === null) return [];
-      const removed = this.pkkPieces(this.s, l) - this.pkkPieces(after, l);
-      const base = this.pieces(l, "pkkBase") - count(after, l, "pkkBase") > 0;
-      const restores = this.ctl(l) !== "state" && controlOf(this.r, after, l) === "state";
-      return [{ l, removed, base, restores, agitation: base && this.level(l) < 0, city: isTerrain(this.r, l, "city"), lift: airlifted ? lift : null }];
+      const outcome = (command: AnyCommand): { removed: number; base: boolean; restores: boolean } | null => {
+        const after = this.trial(command);
+        if (after === null) return null;
+        return { removed: this.pkkPieces(this.s, l) - this.pkkPieces(after, l), base: this.pieces(l, "pkkBase") - count(after, l, "pkkBase") > 0, restores: this.ctl(l) !== "state" && controlOf(this.r, after, l) === "state" };
+      };
+      const meets = (o: { removed: number; base: boolean; restores: boolean }): boolean => o.base || (o.removed >= 2 && this.pop(l) >= 2) || o.restores; // literal-ok: doc 49 s7.3 S1
+      const plain = outcome(this.op(box, "state.assault", [l], { [l]: {} }));
+      const lifted = lift !== null && (plain === null || !meets(plain)) ? outcome(this.op(box, "state.assault", [l], { [l]: {} }, lift)) : null;
+      const useLift = lifted !== null && (plain === null || lifted.removed > plain.removed || (meets(lifted) && !meets(plain)));
+      const pick = useLift ? lifted : plain;
+      if (pick === null) return [];
+      const { removed, base, restores } = pick;
+      return [{ l, removed, base, restores, agitation: base && this.level(l) < 0, city: isTerrain(this.r, l, "city"), lift: useLift ? lift : null }];
     });
     const key = (p: (typeof probes)[number]): number[] => [p.base ? 1 : 0, p.base && this.pop(p.l) >= 2 ? 1 : 0, p.agitation ? 1 : 0, p.restores && this.level(p.l) > 0 ? 1 : 0, p.removed, p.city ? 1 : 0, this.pop(p.l)];
     const order = probes.filter((p) => p.removed > 0).sort((a, b) => { const x = key(a); const y = key(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return (y[i] ?? 0) - (x[i] ?? 0); return tieIndex(a.l) - tieIndex(b.l); });
@@ -295,7 +299,7 @@ export class Sheet {
       .sort((a, b) => Number(this.pkkBaseNear(a) > 0) - Number(this.pkkBaseNear(b) > 0) || this.pop(b) - this.pop(a) || Number(b === "western-cities") - Number(a === "western-cities") || tieIndex(a) - tieIndex(b));
     for (const l of civicSpaces) {
       const police = this.pieces(l, "police") - (l === baseAt ? 2 : 0); // literal-ok: train.baseFromPolice
-      if (police === 0 && l !== "western-cities") continue;
+      // A space with no Police recruits one first: Train places it, then Civic Action runs there.
       // Recruitment atoms in order of preference; a short Available supply falls to the next (trainSupply).
       const want = Math.max(0, Math.min(2, police + 2 - this.pieces(l, "troops"))); // literal-ok: Troops up to 2 over Police
       const recruit: JsonObject[] = (police === 0 ? [[0, 1]] : [[want, 0], [1, 0], [0, 1]]).filter(([tr = 0, po = 0]) => tr + po > 0).map(([troops = 0, pol = 0]) => ({ option: "place", troops, police: pol }));
@@ -341,15 +345,20 @@ export class Sheet {
     const locations = (plan["locations"] ?? []) as string[];
     const per = (plan["perLocation"] ?? {}) as Record<string, JsonObject>;
     const subActions = (plan["subActions"] ?? []) as JsonObject[];
+    const baseCost = this.opCost(move);
     const tryWith = (path: string, sa: { action: string; locations: string[]; perLocation: Record<string, JsonObject>; timing: "before" | "after" }): Move | null => {
       const command = this.op(box, op, locations, per, sa, subActions);
-      return this.legal(command) ? { command, path: `${move.path}+${path}` } : null;
+      // A paid SA stays inside the sheet's spending limit unless it adds nothing to the Operation's cost.
+      const cost = this.opCost({ command, path });
+      return cost <= Math.max(this.spend, baseCost) && this.legal(command) ? { command, path: `${move.path}+${path}` } : null;
     };
     if (plan["sa"] !== null && plan["sa"] !== undefined) return move; // the Assault row already chose Air Mobility
-    const spare = this.res - this.opCost(move);
+    const spare = this.res - baseCost;
     // Village Clearance and Covert Action need Legitimacy of 10 or more, State Harm of 4 or less and at most 2 face-down Covert markers.
-    const guarded = this.legitimacy >= 10 && (derive(this.r, this.s).harm["state"] ?? 0) <= 4 && this.covertOnMap < 2; // literal-ok: doc 49 s7.1 guards
-    if ((op === "state.sweep" || op === "state.garrison") && guarded) {
+    // The marker limit applies to Covert Action only: Village Clearance places no Covert marker, and its Harm guard is checked after the action.
+    const guarded = this.legitimacy >= 10; // literal-ok: doc 49 s7.1 guards
+    const covertOk = guarded && (derive(this.r, this.s).harm["state"] ?? 0) <= 4 && this.covertOnMap < 2; // literal-ok: doc 49 s7.1 guards
+    if ((op === "state.sweep" || op === "state.garrison") && covertOk) {
       // Covert Action: the last Underground Guerrilla that guards a Base in a State-Controlled space with Police.
       const covert = this.domestic.filter((l) => this.ctl(l) === "state" && this.pieces(l, "police") > 0 && this.pieces(l, "pkkBase") > 0 && this.pieces(l, "guerrilla", "underground") === 1 && markers(this.s, l, "office") === 0)[0];
       // After the Operation if the guard is still Underground; otherwise before it (a Garrison or Sweep there would activate it).
@@ -454,8 +463,7 @@ export class Sheet {
     for (const l of this.domestic) {
       if (this.ctl(l) !== "state" || this.level(l) >= 2 || this.pop(l) === 0) continue; // literal-ok: Active Support
       if (!(isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0)) continue;
-      const police = this.pieces(l, "police");
-      if (police === 0 && l !== "western-cities") continue;
+      const police = this.pieces(l, "police"); // none: recruit one first (Train places it, then Civic Action runs)
       const atom: JsonObject = police === 0 ? { option: "place", troops: 0, police: 1 } : { option: "place", troops: 1, police: 0 };
       for (const shifts of [2, 1]) { // literal-ok: rules 3.6.1 at most two shifts
         if (this.level(l) + shifts > 2) continue; // literal-ok: Active Support
@@ -539,7 +547,7 @@ export class Sheet {
   }
   /** S3: Train can shift a Pop 2+ space toward Support, or build a Base in a Pop 2+ Mountain or Plain. */
   trainFires(): boolean {
-    return this.domestic.some((l) => this.pop(l) >= 2 && this.ctl(l) === "state" && (((isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0) && this.level(l) < 2 && this.pieces(l, "police") > 0) || (!isTerrain(this.r, l, "city") && this.pieces(l, "police") >= 2 && this.pieces(l, "stateBase") === 0))); // literal-ok: Pop 2+ (doc 49 s7.3 S3)
+    return this.domestic.some((l) => this.pop(l) >= 2 && this.ctl(l) === "state" && (((isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0) && this.level(l) < 2) || (!isTerrain(this.r, l, "city") && this.pieces(l, "police") >= 2 && this.pieces(l, "stateBase") === 0))); // literal-ok: Pop 2+ (doc 49 s7.3 S3)
   }
   /** S2: the larger capacity wins, a tie goes to Garrison; an Operation the State cannot pay for loses (Sweep costs 1 under Extended Powers or KHK 430, Garrison 2). */
   activationOp(act: { garrison: number; sweep: number }): StateOp {
