@@ -254,9 +254,11 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
   it("Train recruits a Police in an uncovered Western Cities first, and S4 starts Train there even when a Garrison is legal", () => {
     // Western Cities: State-Controlled by Troops, no Police, at Active Support (no Civic Action row) and 2 Resources (one Train space).
     let s = setLevel(setPieces(setTrack(empty(base()), "resources.state", 2), "western-cities", "troops", 2), "western-cities", 2);
-    const plain = ruleset.spaces.find((x) => x.kind === "domestic" && terrainOf(x.id) === "plain" && x.id !== "western-cities")?.id ?? "";
-    s = setPieces(setPieces(s, plain, "police", 1), plain, "guerrilla", 1); // a legal Garrison that S1 to S3 do not select
-    s = setPieces(setPieces(s, "diyarbakir-city", "pkkBase", 1), "diyarbakir-city", "guerrilla", 1); // a guarded Base: row 3 prefers this City, no Assault can remove it, and nothing here can activate it
+    const plains = ruleset.spaces.filter((x) => x.kind === "domestic" && terrainOf(x.id) === "plain" && x.id !== "western-cities" && x.id !== "diyarbakir-city" && x.pop >= 2).map((x) => x.id);
+    // A legal Garrison that S1 to S3 do not select: 2 Police in a Pop 1 space move to a Controlled Pop 2+ plain space with none (S4 row 1).
+    const donor = ruleset.spaces.find((x) => x.kind === "domestic" && x.pop === 1 && x.id !== "diyarbakir-city" && terrainOf(x.id) !== "city")?.id ?? "";
+    s = setPieces(setPieces(s, plains[0] ?? "", "troops", 1), donor, "police", 2);
+    s = setPieces(setPieces(setPieces(s, "diyarbakir-city", "pkkBase", 1), "diyarbakir-city", "guerrilla", 1), "diyarbakir-city", "guerrilla", 1, "active"); // a guarded Base (an Active Guerrilla keeps S2 off): row 3 prefers this City, no Assault can remove it, and nothing here can activate it
     const sheet = sheetFor(s);
     expect(sheet.bareTargets()[0]).toBe("western-cities");
     expect(sheet.garrison(BOX.opOnly, false)).not.toBeNull();
@@ -399,6 +401,33 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     };
     expect(path("present")).toContain("diplomacy:syria-bekaa"); // control: the row fires with Leadership Present
     expect(path("abroad")).not.toContain("diplomacy:syria-bekaa");
+  });
+
+  it("Sweep and Garrison skip a space with no PKK Base in or next to it (doc 49 s7.4)", () => {
+    // Sirnak: a guarded Base. A far space: two Underground Guerrillas and two Troops, no Base in or next to it.
+    let s = setTrack(empty(base()), "resources.state", 8);
+    s = setPieces(setPieces(setPieces(s, "sirnak", "troops", 2), "sirnak", "guerrilla", 1, "underground"), "sirnak", "pkkBase", 1);
+    const probe = sheetFor(noCard(s));
+    const far = ruleset.spaces.find((x) => x.kind === "domestic" && x.id !== "western-cities" && probe.pkkBaseNear(x.id) === 0)?.id ?? "";
+    expect(far).not.toBe("");
+    s = setPieces(setPieces(s, far, "troops", 2), far, "guerrilla", 2, "underground");
+    const sheet = sheetFor(noCard(s));
+    expect(sheet.activationTargets()).not.toContain(far);
+    const plan = sheet.sweep(BOX.opOnly, false)?.command["plan"] as { locations: string[] } | undefined;
+    expect(plan?.locations ?? []).not.toContain(far);
+  });
+
+  it("the check review applies the Clearance guards: Legitimacy 10 and State Harm 4 after the action (doc 49 s7.1)", () => {
+    const board = (legitimacy: number, harm: number): Sheet => {
+      let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 8), "legitimacy", legitimacy), "emergencyRule", "ohal");
+      s = setPieces(setPieces(s, "batman-rural", "troops", 2), "batman-rural", "police", 1);
+      if (harm > 0) s = setMarkers(s, "western-cities", "stateHarm", harm);
+      return sheetFor(noCard(inCampaign(ruleset, s, "C3")));
+    };
+    expect(board(16, 0).clearances(BOX.opSa).length).toBeGreaterThan(0); // control: the board allows Clearance
+    expect(board(9, 0).clearances(BOX.opSa)).toEqual([]);
+    expect(board(16, 4).clearances(BOX.opSa)).toEqual([]);
+    expect(board(16, 3).clearances(BOX.opSa).length).toBeGreaterThan(0); // Harm 4 after the action is allowed
   });
 
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {

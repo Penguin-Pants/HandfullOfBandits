@@ -201,7 +201,7 @@ export class Sheet {
   }
   /** Targets of an activation row: Base spaces with Underground Guerrillas first, then the most Underground next to a Base space. */
   activationTargets(): string[] {
-    const withUnder = this.domestic.filter((l) => this.landLinked(l) && this.pieces(l, "guerrilla", "underground") > 0);
+    const withUnder = this.domestic.filter((l) => this.landLinked(l) && this.pieces(l, "guerrilla", "underground") > 0 && this.pkkBaseNear(l) > 0); // a Base in or next to the space (doc 49 s7.4)
     const key = (l: string): number[] => [this.pieces(l, "pkkBase") > 0 ? 1 : 0, this.pkkBaseNear(l) > 0 ? 1 : 0, this.pieces(l, "guerrilla", "underground")];
     return withUnder.sort((a, b) => { const x = key(a); const y = key(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return (y[i] ?? 0) - (x[i] ?? 0); return this.pop(b) - this.pop(a) || tieIndex(a) - tieIndex(b); });
   }
@@ -468,12 +468,14 @@ export class Sheet {
   /** Defend row: Garrison (or Sweep) in one space with Village Clearance there, which moves an Opposition space one step toward Neutral. */
   clearances(box: string): Move[] {
     const out: Move[] = [];
+    if (this.legitimacy < 10) return out; // literal-ok: doc 49 s7.1 guards, as in withSa
     const receptions = this.r.spaces.filter((x) => hasTag(this.r, x.id, TAG.receptionTarget)).map((x) => x.id);
     for (const l of this.clearanceTargets()) {
       for (const op of ["state.garrison", "state.sweep"] as const) {
         if (this.res < (op === "state.sweep" ? this.sweepCost : 2)) continue; // literal-ok: rules 3.2.2 Garrison costs 2
         const found = receptions.map((rec) => this.op(box, op, [l], { [l]: { moves: [] } }, { action: "state.village-clearance", locations: [l], perLocation: { [l]: { reception: rec } }, timing: "after" })).find((c) => this.legal(c));
-        if (found !== undefined) { out.push({ command: found, path: `${op.slice("state.".length)}+clearance` }); break; }
+        const after = found === undefined ? null : this.trial(found);
+        if (found !== undefined && after !== null && (derive(this.r, after).harm["state"] ?? 0) <= 4) { out.push({ command: found, path: `${op.slice("state.".length)}+clearance` }); break; } // literal-ok: State Harm guard
       }
     }
     return out;
