@@ -175,7 +175,7 @@ export class Sheet {
   }
 
   /** Activation capacity of a Sweep or Garrison in a space after the sheet's moves (doc 49 s7.3 S2). */
-  sweepPlan(t: string, avoid: readonly string[] = []): { moves: JsonObject[]; capacity: number } {
+  sweepPlan(t: string, avoid: readonly string[] = []): { moves: JsonObject[]; capacity: number; air: number } {
     const under = this.pieces(t, "guerrilla", "underground");
     const here = this.pieces(t, "troops") + this.pieces(t, "police") + this.pieces(t, "guards");
     const moves: JsonObject[] = [];
@@ -186,7 +186,10 @@ export class Sheet {
       const n = Math.min(this.pieces(from, "troops") - keep, (isTerrain(this.r, t, "mountain") ? 2 : 1) * under - have); // literal-ok: Mountain halves
       if (n > 0) { moves.push({ from, count: n }); have += n; }
     }
-    return { moves, capacity: terrainRate(this.r, t, have) };
+    // `air`: the capacity when Air Mobility (Op + SA only) first brings up to 4 Troops into the space (doc 49 s7.5).
+    const lift = this.airlift(t, BOX.opSa);
+    const lifted = Number(((lift?.perLocation[t]?.["moves"] ?? []) as JsonObject[])[0]?.["count"] ?? 0);
+    return { moves, capacity: terrainRate(this.r, t, have), air: terrainRate(this.r, t, have + lifted) };
   }
   garrisonPlan(t: string, limited: boolean): { moves: JsonObject[]; capacity: number } {
     const under = this.pieces(t, "guerrilla", "underground");
@@ -213,31 +216,35 @@ export class Sheet {
   activationFires(): { target: string; garrison: number; sweep: number } | null {
     for (const t of this.activationTargets().filter((l) => this.pieces(l, "pkkBase") > 0 && this.pieces(l, "guerrilla", "active") === 0)) {
       const garrison = this.garrisonPlan(t, false).capacity;
-      const sweep = this.sweepPlan(t).capacity;
+      const plan = this.sweepPlan(t);
+      const sweep = legalBoxes(this.r, this.s, "state").includes(BOX.opSa) ? Math.max(plan.capacity, plan.air) : plan.capacity;
       if (garrison > 0 || sweep > 0) return { target: t, garrison, sweep };
     }
     return null;
   }
 
   sweep(box: string, limited: boolean): Move | null {
-    const targets = this.activationTargets().filter((t) => this.sweepPlan(t).capacity > 0);
+    const targets = this.activationTargets().filter((t) => { const plan = this.sweepPlan(t); return plan.capacity > 0 || (box === BOX.opSa && plan.air > 0); });
     const take = limited ? 1 : Math.min(2, Math.max(1, Math.floor(this.spend / this.sweepCost))); // literal-ok: doc 49 s7.4 up to 2 spaces
     for (let n = Math.min(take, targets.length); n >= 1; n--) {
       const chosen = targets.slice(0, n);
       const used = new Map<string, number>();
       const per: Record<string, JsonObject> = {};
       let wasted = false;
+      const airTargets: string[] = []; // spaces that activate only after Air Mobility (one per Operation)
       for (const t of chosen) {
         // Sweep moves every cube before any activation: a chosen space keeps its own cubes (no move out of it), and a space left with no activation is dropped.
         const plan = this.sweepPlan(t, chosen);
         const kept = plan.moves.filter((m) => { const from = str(m["from"]); const k = Number(m["count"]); const ok = (used.get(from) ?? 0) + k <= this.pieces(from, "troops"); if (ok) used.set(from, (used.get(from) ?? 0) + k); return ok; });
         const here = this.pieces(t, "troops") + this.pieces(t, "police") + this.pieces(t, "guards");
-        if (terrainRate(this.r, t, here + kept.reduce((sum, m) => sum + Number(m["count"]), 0)) <= 0) wasted = true;
+        if (terrainRate(this.r, t, here + kept.reduce((sum, m) => sum + Number(m["count"]), 0)) <= 0) airTargets.push(t);
         per[t] = { moves: kept };
       }
+      const lift = airTargets.length === 1 ? this.airlift(airTargets[0] ?? "", box) : null;
+      if (airTargets.length > 1 || (airTargets.length === 1 && lift === null)) wasted = true;
       if (wasted) continue;
-      const command = this.op(box, "state.sweep", chosen, per);
-      if (this.legal(command)) return { command, path: "sweep" };
+      const command = this.op(box, "state.sweep", chosen, per, lift);
+      if (this.legal(command)) return { command, path: lift === null ? "sweep" : "sweep+airlift" };
     }
     return null;
   }
@@ -274,19 +281,26 @@ export class Sheet {
   /** A command that is legal and costs no more than `spend`; the first space of a plan is always allowed (doc 49 s7.1). */
   fits(command: AnyCommand, first: boolean): boolean {
     const after = this.trial(command);
-    return after !== null && (first || this.res - resources(this.r, after, "state") <= this.spend);
+    this.lastLegal = after !== null;
+    this.lastCost = after === null ? 0 : this.res - resources(this.r, after, "state");
+    return after !== null && (first || this.lastCost <= this.spend);
   }
+  /** Legality and cost of the last `fits` probe: a legal command over the limit ends a search whose probes all cost the same. */
+  lastLegal = false;
+  lastCost = 0;
   train(box: string, limited: boolean): Move | null {
     const cap = limited ? 1 : Math.min(3, this.spacesFor(2)); // literal-ok: doc 49 s7.4 max 3
     const picked: { l: string; atom: JsonObject }[] = [];
     // The chosen Civic Action stays in every later affordability check, so a lower row cannot crowd it out.
     let civic: JsonObject | null = null;
+    let spent = 0; // cost of the plan so far: a further space (2 Resources, rules 3.2.3) that cannot fit is not probed
     const add = (l: string, atom: JsonObject): void => {
       if (picked.length >= cap || picked.some((p) => p.l === l)) return;
+      if (picked.length > 0 && spent + 2 > this.spend) return; // literal-ok: Train costs 2 a space
       const spaces = [...picked.map((p) => p.l), l];
       const sub = civic !== null && spaces.includes(str(civic["space"])) ? [civic] : [];
       const probe = this.op(box, "state.train", spaces, Object.fromEntries([...picked, { l, atom }].map((p) => [p.l, p.atom])), null, sub);
-      if (this.fits(probe, picked.length === 0 && sub.length === 0)) picked.push({ l, atom });
+      if (this.fits(probe, picked.length === 0 && sub.length === 0)) { picked.push({ l, atom }); spent = this.lastCost; }
     };
     // Western Cities with no Police: Train there first, one Police (doc 49 s7.4 Train row 2; Garrison cannot enter it).
     if (this.ctl("western-cities") === "state" && this.pieces("western-cities", "police") === 0) add("western-cities", { option: "place", troops: 0, police: 1 });
@@ -297,12 +311,14 @@ export class Sheet {
     const baseAt = picked.find((p) => p.atom["option"] === "base")?.l;
     const civicSpaces = this.domestic.filter((l) => (isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0 || l === baseAt) && this.ctl(l) === "state" && this.level(l) < 2 && this.pop(l) > 0)
       .sort((a, b) => Number(this.pkkBaseNear(a) > 0) - Number(this.pkkBaseNear(b) > 0) || this.pop(b) - this.pop(a) || Number(b === "western-cities") - Number(a === "western-cities") || tieIndex(a) - tieIndex(b));
+    let overBudget = false; // a legal one-shift Civic Action over the limit: every other space costs the same, so none is probed
     for (const l of civicSpaces) {
+      if (overBudget) break;
       const police = this.pieces(l, "police") - (l === baseAt ? 2 : 0); // literal-ok: train.baseFromPolice
       // A space with no Police recruits one first: Train places it, then Civic Action runs there.
       // Recruitment atoms in order of preference; a short Available supply falls to the next (trainSupply).
       const want = Math.max(0, Math.min(2, police + 2 - this.pieces(l, "troops"))); // literal-ok: Troops up to 2 over Police
-      const recruit: JsonObject[] = (police === 0 ? [[0, 1]] : [[want, 0], [1, 0], [0, 1]]).filter(([tr = 0, po = 0]) => tr + po > 0).map(([troops = 0, pol = 0]) => ({ option: "place", troops, police: pol }));
+      const recruit: JsonObject[] = (police === 0 ? [[0, 1]] : [[want, 0], [1, 0], [0, 1]]).filter(([tr = 0, po = 0]) => tr + po > 0 && tr <= (this.s.pools["troops"]?.available ?? 0) && po <= (this.s.pools["police"]?.available ?? 0)).map(([troops = 0, pol = 0]) => ({ option: "place", troops, police: pol })); // an atom the Available supply cannot fill is skipped without a probe
       const atoms: JsonObject[] = l === baseAt ? [{ option: "base" }] : recruit; // the chosen Base stays when Civic Action is attached
       for (const atom of atoms) {
         for (const shifts of [2, 1]) { // literal-ok: rules 3.6.1 at most two shifts
@@ -312,8 +328,9 @@ export class Sheet {
           const spaces = [...picked.map((p) => p.l).filter((x) => x !== l), l];
           const per = Object.fromEntries([...picked.filter((p) => p.l !== l), { l, atom }].map((p) => [p.l, p.atom]));
           if (this.fits(this.op(box, "state.train", spaces, per, null, [sub]), false)) { civic = sub; picked.splice(0, picked.length, ...picked.filter((p) => p.l !== l)); add(l, atom); break; }
+          if (shifts === 1 && this.lastLegal) overBudget = true;
         }
-        if (civic !== null) break;
+        if (civic !== null || overBudget) break;
       }
       if (civic !== null) break;
     }

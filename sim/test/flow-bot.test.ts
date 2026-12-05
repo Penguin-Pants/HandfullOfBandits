@@ -472,6 +472,18 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(sheet.withSa(move as NonNullable<typeof move>, BOX.opSa, "state.sweep").path).toContain("clearance");
   });
 
+  it("S2 and Sweep use Air Mobility to bring Troops to a guarded Base with no State pieces near it", () => {
+    // Mardin: a Base and one Underground Guerrilla, no State piece in or next to it. Western Cities: 5 Troops and a Police.
+    let s = setLevel(setTrack(empty(base()), "resources.state", 8), "western-cities", 2);
+    s = setPieces(setPieces(setPieces(s, "mardin", "pkkBase", 1), "mardin", "guerrilla", 1, "underground"), "western-cities", "troops", 5);
+    s = setPieces(s, "western-cities", "police", 1);
+    const sheet = sheetFor(noCard(s));
+    expect(sheet.activationFires()?.target).toBe("mardin");
+    const move = sheet.card();
+    expect(move.path).toContain("sweep+airlift");
+    expect(move.path).not.toContain("pass");
+  });
+
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
     const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), "mardin", "pkkBase", 1);
     const probe = sheetFor(withBase);
