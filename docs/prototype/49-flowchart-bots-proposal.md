@@ -1,6 +1,6 @@
 # 49 Flowchart bots: proposal for a Non-Player State and a Non-Player PKK
 
-Date: 2026-12-04. Status: `S-FLOW@1` (NP-State) is built, section 12. `P-FLOW@1` (NP-PKK) is built, section 13. Strength study and legacy controls: section 14. Designer answers of 2026-12-04: simulator players only (FB-1), NP-State first (FB-2); of 2026-12-05: FB-7 to FB-9 (section 13.5). Bot priorities are design choices: section 9 lists the decisions.
+Date: 2026-12-04. Status: `S-FLOW@1` (NP-State) is built, section 12. `P-FLOW@1` (NP-PKK) is built, section 13. Strength study, legacy controls and `P-FLOW@2`: section 14. Designer answers of 2026-12-04: simulator players only (FB-1), NP-State first (FB-2); of 2026-12-05: FB-7 to FB-9 (section 13.5). Bot priorities are design choices: section 9 lists the decisions.
 
 Sources: GMT bot patterns in the COIN-wizard repository (`docs/research/bot-patterns/*.yaml`, README gap list G1 to G22; `docs/research/coin-analysis/games/07-colonial-twilight.md` "Non-player (bot) system"). Rules: `docs/rules/prototype-rules.md` (R4). Setup: `game-packages/kurdish-coin/0.1.0/scenarios/full-campaign.yaml`. Bot evidence: docs [21](21-scenario-a-strategies.md), [26](26-bot-reference.md), [37](37-bot-retune-v4.md), [43](43-solo-opponent-plan2.md).
 
@@ -124,7 +124,7 @@ Read top to bottom. "Base" means a PKK Base. Spaces are domestic unless a row na
 | Id | Test | Yes | No |
 |---|---|---|---|
 | P0 | Resources 0 and only Limited Op open | Pass | P1 |
-| P1 | No ceasefire restriction, and Attack (with Ambush) removes 2 or more State pieces in a space where 6+ Guerrillas attack, Ambush is possible or no Troops are present and 3+ Guerrillas attack | Attack | P2 |
+| P1 | No ceasefire restriction, and Attack (with Ambush) removes 2 or more State pieces in a space where 6+ Guerrillas attack (FB-11; in @1 also where Ambush is possible or no Troops are present and 3+ Guerrillas attack) | Attack | P2 |
 | P2 | Rally can place a Base (2+ Guerrillas, room, legal space), or Available Guerrillas are 10 or more | Rally | P3 |
 | P3 | Coerce can lower Support in a space with Pop 2 or more (Harm guard holds) | Coerce | P4 |
 | P4 | A Base space lacks its keep-back, or March can make a 3-Guerrilla stack for a new Base | March | Rally |
@@ -470,4 +470,40 @@ No sheet-based change reached parity. The best, the margin row, wins 2 of 50; it
 | Id | Decision | Answer (2026-12-05) |
 |---|---|---|
 | FB-10 | Next step after the screens | Record the results here and keep `S-FLOW@1`. `S-CON@4` stays the strong State seat. Go on to the PKK rows |
+
+### 14.5 PKK diagnosis against `S-CON@4`
+
+Baselines, seeds 1 to 50: `P-SURV@4` wins 38 of 50 (62.6 to 85.7%, 14.2), `P-FLOW@1` 24 of 50 (34.8 to 61.5%, 13.2). Target (section 14 answers): the `P-FLOW` point estimate inside the `P-SURV@4` interval, 32 of 50 or more.
+
+Logs of seeds 1 to 4 (per game):
+
+| Measure | `P-SURV@4` | `P-FLOW@1` |
+|:--|--:|--:|
+| Events played | about 9 | about 30 |
+| Attacks | under 1 | about 8 |
+| Guerrillas on the map in rounds 2 to 4 | 16 to 30 | 8 to 17 |
+| State score at the round 3 Propaganda | 29 to 32 | 43 to 54 |
+
+`P-FLOW@1` spends its Guerrillas on Attacks, so `S-CON@4` builds Support with little resistance; 2 of the 4 games end in a State win at a check.
+
+| Screen (seeds 1 to 12; `P-FLOW@1` wins 7 on these seeds) | PKK wins |
+|:--|--:|
+| Event gate: only Capability, Momentum or a placed Base | 1 |
+| P1 only where 6+ Guerrillas attack | 8 |
+| Both | 4 |
+| P1 change, and no 1d6 roll in Build for the last three gate tests | 11 |
+
+The Events help the PKK sheet; the Attacks hurt it. P1 alone on seeds 1 to 50: 43 of 50 (73.8 to 93.0%), all at final scoring.
+
+### 14.6 `P-FLOW@2`
+
+`P-FLOW@2` replaces `@1` (section 14 answers): P1 fires only where 6 or more Guerrillas attack (FB-11). Every other row is unchanged. Code: `sim/src/cli/strategies/flow-pkk.ts`; tests: `sim/test/flow-pkk.test.ts` (FB-11 test, mutation-checked).
+
+Finding: P1 now fires in none of 20 games against `S-RANDOM@1`; the PKK seldom stacks 6 Guerrillas. Attack stays reachable from P1 and the check rows. The campaign "rows reached" test no longer lists P1.
+
+Acceptance: pending.
+
+| Id | Decision | Answer (2026-12-05) |
+|---|---|---|
+| FB-11 | Rows of `P-FLOW@2` | The P1 change only, confirmed on 50 seeds. The no-roll Event gate (11 of 12) is not confirmed and not in `@2` |
 

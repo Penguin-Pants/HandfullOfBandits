@@ -1,11 +1,13 @@
-// P-FLOW@1: the flowchart PKK bot of doc 49 s6 (GMT Non-Player style). No search, no weights:
+// P-FLOW@2: the flowchart PKK bot of doc 49 s6 (GMT Non-Player style). No search, no weights:
 // numbered rows, run in order, each done as far as the engine allows. Every command is built by
 // the sheet and validated on a public projection (doc 49 s10: `Choice.command`). The node path of
 // the choice (for example `P2>rally`) goes in the decision notes, so "Why?" can name the row.
 //
 // Owner answers of 2026-12-05 (doc 49 s13.5): check rows as FB-6 (FB-7), keep-back on every action
 // that activates a Guerrilla (FB-8), ceasefire rows as written with no breach outside the check rows
-// (FB-9). Not in @1 (doc 49 s13.4): the Deny row, card questions, Host Pressure before the Operation.
+// (FB-9). Not built (doc 49 s13.4): the Deny row, card questions, Host Pressure before the Operation.
+// @2 (doc 49 s14.6, FB-11): P1 fires only where 6 or more Guerrillas attack; @1 also fired on Ambush
+// and on 3+ Guerrillas with no Troops, and lost 24 of 50 to S-CON@4 against 43 of 50 for @2.
 import type { AnyCommand, Card, CardEffect, FactionId, GameState, JsonObject, Ruleset } from "../../engine/core/types.ts";
 import { param } from "../../engine/core/params.ts";
 import { neighbors } from "../../engine/core/terms.ts";
@@ -28,7 +30,7 @@ import type { DecisionRequest, ObservationPlayer, SearchContext } from "../playe
 import { asObj, choiceOf, firstOf, FlowSheet, flowPlayer, str, tieIndex, type Move, type SaPart } from "./flow-common.ts";
 
 const ID = "P-FLOW";
-const VERSION = 1;
+const VERSION = 2;
 const ARGK = "DK-015";
 const SERHILDAN = "DK-054";
 type PkkOp = "pkk.rally" | "pkk.march" | "pkk.attack" | "pkk.coerce";
@@ -149,10 +151,10 @@ export class PkkSheet extends FlowSheet {
   /** Attack activates every Guerrilla in its space: a Base space with an Underground Guerrilla is never attacked from (FB-8). */
   attackTargets(): string[] { return this.domestic.filter((l) => this.guerrillas(l) > 0 && this.statePieces(l) > 0 && !(this.bases(l) > 0 && this.under(l) > 0)); }
   ambushOpen = (box: string): boolean => box === BOX.opSa && !this.breaks("pkk.ambush");
-  /** P1: no ceasefire restriction, and a hit removes 2 State pieces where 6+ Guerrillas attack, Ambush is possible, or no Troops stand and 3+ Guerrillas attack. */
-  attackFires(box: string): boolean {
+  /** P1 (doc 49 s6.3 as changed by FB-11): no ceasefire restriction, and a hit removes 2 State pieces where 6+ Guerrillas attack. */
+  attackFires(): boolean {
     if (this.breaks("pkk.attack")) return false;
-    return this.attackTargets().some((l) => this.statePieces(l) >= 2 && (this.guerrillas(l) >= 6 || (this.ambushOpen(box) && this.under(l) >= 1) || (this.pieces(l, "troops") === 0 && this.guerrillas(l) >= 3))); // literal-ok: doc 49 s6.3 P1
+    return this.attackTargets().some((l) => this.statePieces(l) >= 2 && this.guerrillas(l) >= 6); // literal-ok: doc 49 s6.3 P1, FB-11
   }
   rallyOk = (l: string, atom: JsonObject): boolean => rallySpaceViolations(this.r, this.s, { locations: [l], perLocation: { [l]: atom } }, l).length === 0 && !this.breaks("pkk.rally", [l], { [l]: atom });
   /** Rally row 1 spaces: 2+ Guerrillas, room and a legal space; Batman hinterland, then PKK Control, then highest Pop. */
@@ -430,7 +432,7 @@ export class PkkSheet extends FlowSheet {
       this.visited.add(op);
       return build(op) ?? chain(ON_EMPTY[op]);
     };
-    const [why, start]: [string, PkkOp] = this.attackFires(box) ? ["P1", "pkk.attack"] : this.rallyFires() ? ["P2", "pkk.rally"] : this.coerceFires() ? ["P3", "pkk.coerce"] : ["P4", this.marchFires() ? "pkk.march" : "pkk.rally"];
+    const [why, start]: [string, PkkOp] = this.attackFires() ? ["P1", "pkk.attack"] : this.rallyFires() ? ["P2", "pkk.rally"] : this.coerceFires() ? ["P3", "pkk.coerce"] : ["P4", this.marchFires() ? "pkk.march" : "pkk.rally"];
     const move = chain(start);
     return move === null ? null : { ...move, path: `${why}>${move.path}` };
   }
@@ -648,7 +650,7 @@ function other(sheet: PkkSheet, kind: DecisionRequest["kind"], cands: readonly C
   }
 }
 
-/** P-FLOW@1: the NP-PKK flowchart (doc 49 s6). */
+/** P-FLOW@2: the NP-PKK flowchart (doc 49 s6, s14.6). */
 export function flowPkkPlayer(family: string, version: number): ObservationPlayer | null {
   if (family !== ID || version !== VERSION) return null;
   return flowPlayer(ID, VERSION, "pkk", "doc 49 s6", "Flowchart PKK bot: GMT Non-Player style rows, no search (doc 49 s6).", (request, ctx) => {
