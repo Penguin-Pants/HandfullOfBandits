@@ -517,6 +517,19 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(sheet.changesBoard(event)).toBe(false);
   });
 
+  it("Civic Action pruning counts the Train cost: the Base space chosen by row 1 is not skipped for a costlier city", () => {
+    // Late in a Campaign the limit is 4. Sanliurfa (3 Police, 1 Troop) gets the row 1 Base; a Civic Action shift there adds 2 on top of the Base.
+    // Marker-free Diyarbakir City is probed first, but it adds its own Train cost, so it goes over the limit and Sanliurfa must still be tried.
+    let s = setTrack(setTrack(empty(base()), "resources.state", 10), "legitimacy", 12);
+    s = setPieces(setPieces(s, "sanliurfa", "police", 3), "sanliurfa", "troops", 1);
+    s = setPieces(setPieces(s, "diyarbakir-city", "police", 2), "diyarbakir-city", "troops", 1);
+    s = noCard({ ...s, deck: { ...s.deck, piles: [s.deck.piles.flat().slice(0, 3)] } });
+    const sheet = sheetFor(s);
+    expect(sheet.spend).toBe(4);
+    const plan = sheet.train(BOX.opOnly, false)?.command["plan"] as { subActions?: { space: string }[] } | undefined;
+    expect(plan?.subActions?.map((x) => x.space)).toEqual(["sanliurfa"]);
+  });
+
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
     const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), "mardin", "pkkBase", 1);
     const probe = sheetFor(withBase);

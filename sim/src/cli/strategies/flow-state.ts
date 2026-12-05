@@ -319,12 +319,14 @@ export class Sheet {
     const baseAt = picked.find((p) => p.atom["option"] === "base")?.l;
     const civicSpaces = this.domestic.filter((l) => (isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0 || l === baseAt) && this.ctl(l) === "state" && this.level(l) < 2 && this.pop(l) > 0)
       .sort((a, b) => Number(this.pkkBaseNear(a) > 0) - Number(this.pkkBaseNear(b) > 0) || this.pop(b) - this.pop(a) || Number(b === "western-cities") - Number(a === "western-cities") || tieIndex(a) - tieIndex(b));
-    // A legal one-shift Civic Action over the limit: Civic Action also pays for the space's markers it removes, so a space
-    // with at least as many markers costs at least as much and is not probed; a space with fewer markers still is.
+    // A legal one-shift Civic Action over the limit: the plan costs the space's Train cost (2, none for the Base space that row 1
+    // already chose) plus the markers Civic Action removes. A space with at least as many markers and at least as high a Train
+    // cost costs at least as much and is not probed; any other space still is.
     const load = (l: string): number => markers(this.s, l, "coercion") + markers(this.s, l, "reception") + markers(this.s, l, "stateHarm");
-    let overLoad: number | null = null;
+    const site = (l: string): number => (l === baseAt ? 0 : 2); // literal-ok: Train costs 2 a space (rules 3.2.3)
+    const over: { load: number; site: number }[] = [];
     for (const l of civicSpaces) {
-      if (overLoad !== null && load(l) >= overLoad) continue;
+      if (over.some((o) => load(l) >= o.load && site(l) >= o.site)) continue;
       let spaceOver = false;
       const police = this.pieces(l, "police") - (l === baseAt ? 2 : 0); // literal-ok: train.baseFromPolice
       // A space with no Police recruits one first: Train places it, then Civic Action runs there.
@@ -342,7 +344,7 @@ export class Sheet {
           if (this.fits(this.op(box, "state.train", spaces, per, null, [sub]), false)) { civic = sub; picked.splice(0, picked.length, ...picked.filter((p) => p.l !== l)); add(l, atom); break; }
           if (shifts === 1 && this.lastLegal) spaceOver = true;
         }
-        if (spaceOver) overLoad = Math.min(overLoad ?? load(l), load(l));
+        if (spaceOver) over.push({ load: load(l), site: site(l) });
         if (civic !== null || spaceOver) break;
       }
       if (civic !== null) break;
