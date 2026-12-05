@@ -314,24 +314,24 @@ Built from sections 7, 8 and 10. Code: `sim/src/cli/strategies/flow-state.ts`. C
 
 | Check (section 10) | Result |
 |:--|:--|
-| 1. 200 full campaigns, 0 rejected commands, identical replays | ✅ 200 of 200 complete against `P-RANDOM@1`, 0 failures, 0 fallbacks, 200 of 200 identical replays (two runs, final hashes compared; run after the second round of Codex fixes, 2026-12-04) |
-| 2. Decision time p95 under 50 ms | ✅ Bot time 0.5 ms median, 7.6 ms p95 (53 State decisions, Linux). Candidate generation in the runner takes 70 ms median and 115 ms p95 for every bot, so it is not counted |
+| 1. 200 full campaigns, 0 rejected commands, identical replays | ✅ 200 of 200 complete against `P-RANDOM@1`, 0 failures, 0 fallbacks, 200 of 200 identical replays (two runs, final hashes compared; run on commit 13f0ffb, 2026-12-05) |
+| 2. Decision time p95 under 50 ms | ✅ About 12 ms p95 on Linux (seed 2, 37 State decisions). `flow-bot.test.ts` pins p95 under 50 ms and passes on the Windows CI job (it failed at 104 ms and 54.7 ms before the probe limits). Candidate generation in the runner is not counted |
 | 3. Pairings, 50 seeds, Wilson 95% | ⚠️ See 12.2 |
-| 4. Qualification suite | ⚠️ 32 of 35 fixtures pass; 3 fail (12.3) |
+| 4. Qualification suite | ✅ 35 of 35 fixtures pass (check rows and Village Clearance built, 12.3) |
 
 ### 12.2 Pairings
 
 | State bot | PKK bot | State wins | Wilson 95% | PKK wins at a check, of its wins |
 |:--|:--|--:|:--|--:|
-| `S-FLOW@1` | `P-RANDOM@1` | 199 of 200 | 97.2 to 99.9% | 1 of 1 |
-| `S-FLOW@1` | `P-SURV@4` | 0 of 50 | 0 to 7.1% | 48 of 50 |
+| `S-FLOW@1` | `P-RANDOM@1` | 200 of 200 | 98.1 to 100% | none (0 PKK wins) |
+| `S-FLOW@1` | `P-SURV@4` | 0 of 50 | 0 to 7.1% | 46 of 50 |
 | `S-CON@4` | `P-SURV@4` | 12 of 50 | 14.3 to 37.4% | 5 of 38 |
 
-Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. Section 10 sets no win-rate target, but 50 of 50 losses (48 at a check) is a finding: `P-SURV@4` reaches 32 by campaign 3 (seed 1, measured before the review fixes: PKK score 34 at the C3 check, State Resources 2, Legitimacy 8) and the sheet has no row that reacts to a check. `S-CON@4` loses 38 of 50 too, mostly at final scoring.
+Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. The `S-CON@4` row was measured before the review fixes. Section 10 sets no win-rate target, but 50 of 50 losses (46 at a check, 4 at final scoring) is a finding. The check rows (finding 1) did not change it: `P-SURV@4` still reaches 32 by a check in most games. The sheet reacts only at a check card, so it cannot stop a PKK that is ahead before the card turns. `S-CON@4` loses 38 of 50 too, mostly at final scoring.
 
 ### 12.3 Findings
 
-1. **No check awareness.** `S-WIN-CHECK` and `S-C4-WIN-CHECK` fail (the Train + Civic Action win at 47 is not seen). `S-C3-CLEARANCE-DEFEND` fails (no Village Clearance row). `flow-bot.test.ts` pins these three IDs; remove an ID when a row fixes it.
+1. **No check awareness (resolved).** The win-now row, the defend row and the Village Clearance row are built (FB-6 option 3). `S-WIN-CHECK`, `S-C4-WIN-CHECK` and `S-C3-CLEARANCE-DEFEND` pass, and `flow-bot.test.ts` asserts that no fixture fails.
 2. **The Event gate fires often.** Section 7.2 item 2 passes most State unshaded sides (they place pieces or shift Support). In 12 games (measured before the review fixes) the bot played an Event on 241 of about 600 State card decisions (40%). An Event that changes no piece, track, marker or flag is skipped (59 of 300 before the skip). This is the gate as written, not a coding error.
 3. **Resource starvation.** State Resources were 4, 0 and 2 at the first three checkpoints of seed 1. The bot passes at S0 when Resources are below the cheapest Operation (10 of 45 decisions).
 
@@ -341,18 +341,18 @@ Seeds 1 to 50, same seeds for both State bots. Linux, not Windows. Section 10 se
 |:--|:--|
 | Cross-Border | Not built. |
 | Deny (7.2 item 3) | Skipped. An Event box with no Event has no legal command. |
-| Air Mobility | Only with Assault or Sweep. The "else Air Mobility" links of Garrison and Train have no destination row (section 7.5), so they are skipped. The engine would allow them (rule 4.2.1). |
+| Air Mobility | Only with Assault or Sweep, probed in at most 3 spaces per decision. The "else Air Mobility" links of Garrison and Train have no destination row (section 7.5), so they are skipped. The engine would allow them (rule 4.2.1). |
 | Covert Action | The Agitation clause was removed from section 7.5 (Codex review, 2026-12-04): Covert Action needs State Control. |
-| Village Clearance | Not built (fixture finding above). |
+| Village Clearance | Built as a Special Activity row (Pop 1 guarded Base space, Legitimacy 10 or more, projected Harm 4 or less) and as a check-card defend row. |
 | Reserve for Civic Action | Approximated from the 9th card: the draw pile has 5 cards or fewer. |
 | Event answers | The first completion the generator offers. Card questions have no sheet rows. |
-| Event gate | Adds a no-op skip (finding 2). |
+| Event gate | Adds a no-op skip (finding 2). Checks only the first 4 completions the generator offers (time limit). |
 | Box choice | FB-3 option (a) only. |
 | Garrison row 2 (keep 2 Police for a planned Base) | Folded into the keep-back rule: 2 Police stay in a State Base space. |
 
 ### 12.5 Decision for the designer
 
-**FB-6. Check rows for the State sheet.** Options: (a) leave as is: a readable, weak opponent (b) add a win-now row (try Train + Civic Action when the State is within 2 of 49 at a check card) and a defend row (Assault or Sweep when the PKK is within 4 of 32 at a check card) (c) add Village Clearance. Recommendation: (b). It is the cheapest change that fixes two of the three fixtures and it is how GMT bots handle a victory check. Not built: this is a bot priority (section 9).
+**FB-6. Check rows for the State sheet.** Decided by the designer: option 3, "Also add Village Clearance". Built: a win-now row (Train + Civic Action when the State is within reach of 49 at a check card), a defend row (Assault or Sweep when the PKK is within reach of 32) and the Village Clearance row. Result in 12.1 and 12.2: fixtures 35 of 35, but no win against `P-SURV@4`.
 
 Two-pass review of the code: one decision path per kind; every sheet command is validated on the projection and again on the live state; a failed projection check falls back to the first generated candidate and records `fallback` in the notes (0 in 200 games).
 
