@@ -361,7 +361,9 @@ export class Sheet {
       if (exposed !== undefined) {
         for (const rec of this.r.spaces.filter((x) => hasTag(this.r, x.id, TAG.receptionTarget)).map((x) => x.id)) {
           const m = tryWith("clearance", { action: "state.village-clearance", locations: [exposed], perLocation: { [exposed]: { reception: rec } }, timing: "after" });
-          if (m !== null) return m;
+          // Clearance adds a State Harm marker: the Harm guard of doc 49 s7.1 holds after it, not only before.
+          const after = m === null ? null : this.trial(m.command);
+          if (m !== null && after !== null && (derive(this.r, after).harm["state"] ?? 0) <= 4) return m; // literal-ok: doc 49 s7.1 guards
         }
       }
     }
@@ -433,9 +435,10 @@ export class Sheet {
   }
   checkMoves(boxes: readonly string[]): Move[] {
     const out: Move[] = [];
-    for (const box of [BOX.opSa, BOX.opOnly]) {
+    for (const box of [BOX.opSa, BOX.opOnly, BOX.limitedOp]) {
       if (!boxes.includes(box)) continue;
-      for (const m of [this.assault(box, false).move, this.sweep(box, false), this.garrison(box, false), this.train(box, false)]) {
+      const limited = box === BOX.limitedOp; // after a PKK Op Only the State has a Limited Op: one space
+      for (const m of [this.assault(box, limited).move, this.sweep(box, limited), this.garrison(box, limited), this.train(box, limited)]) {
         if (m === null) continue;
         out.push(m);
         if (box === BOX.opSa) out.push(this.withSa(m, box, str(((m.command["plan"] ?? {}) as JsonObject)["op"])));

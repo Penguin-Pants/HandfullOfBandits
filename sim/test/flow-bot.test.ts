@@ -370,6 +370,23 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(early.withSa(early.sweep(BOX.opSa, false) as NonNullable<typeof move>, BOX.opSa, "state.sweep").path).not.toContain("clearance");
   });
 
+  it("Village Clearance is not attached when it would take State Harm above 4 (doc 49 s7.1)", () => {
+    let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 8), "legitimacy", 16), "emergencyRule", "ohal");
+    s = setPieces(setPieces(setPieces(setPieces(s, "batman-rural", "troops", 3), "batman-rural", "police", 1), "batman-rural", "guerrilla", 2, "underground"), "batman-rural", "pkkBase", 1);
+    s = setMarkers(s, "western-cities", "stateHarm", 4); // four State Harm already: Clearance would make five
+    const sheet = sheetFor(noCard(inCampaign(ruleset, s, "C3")));
+    const move = sheet.sweep(BOX.opSa, false);
+    expect(move).not.toBeNull();
+    expect(sheet.withSa(move as NonNullable<typeof move>, BOX.opSa, "state.sweep").path).not.toContain("clearance");
+  });
+
+  it("the check review tests a Limited Op: a one-space Train with Civic Action (doc 49 s12.5)", () => {
+    let s = setTrack(setTrack(empty(base()), "resources.state", 10), "legitimacy", 14);
+    s = setPieces(setPieces(s, "diyarbakir-city", "police", 1), "diyarbakir-city", "troops", 1);
+    const moves = sheetFor(noCard(s)).checkMoves([BOX.limitedOp]);
+    expect(moves.some((m) => m.path === "train+civic")).toBe(true);
+  });
+
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
     const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), "mardin", "pkkBase", 1);
     const probe = sheetFor(withBase);
