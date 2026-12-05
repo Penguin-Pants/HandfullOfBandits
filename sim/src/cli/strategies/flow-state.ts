@@ -64,6 +64,14 @@ export class Sheet {
   /** Domestic spaces, highest Pop first, then the shared tie-break order. */
   rank = (ids: readonly string[]): string[] => [...ids].sort((a, b) => this.pop(b) - this.pop(a) || tieIndex(a) - tieIndex(b));
   get domestic(): string[] { return this.rank(this.r.spaces.filter((x) => x.kind === "domestic").map((x) => x.id)); }
+  /** State Control now, or in a space that already has Police after Train's recruitment: at most 2 cubes from the Available supply (the sheet's own atoms; control 1.3.1: more than half of the counted pieces). */
+  controllable(l: string): boolean {
+    if (this.ctl(l) === "state") return true;
+    if (this.pieces(l, "police") === 0) return false; // the sheet's rows start from Control and Police (doc 49 s7.4 Train row 2)
+    const side = (f: FactionId): number => this.r.pieces.filter((p) => p.countsForControl && p.faction === f).reduce((n, p) => n + count(this.s, l, p.id), 0);
+    const supply = (this.s.pools["troops"]?.available ?? 0) + (this.s.pools["police"]?.available ?? 0);
+    return side("state") + Math.min(2, supply) > side("pkk"); // literal-ok: at most 2 recruits in one atom
+  }
   landLinked = (l: string): boolean => !(this.r.spaces.find((x) => x.id === l)?.tags.includes("noLandLinks") ?? false);
   pkkBaseNear = (l: string): number => [l, ...neighbors(this.r, l)].reduce((n, x) => n + this.pieces(x, "pkkBase"), 0);
   /** The sheet's 2/3 rule (doc 49 s7.1): all at 8 or less, else two thirds; late in a Campaign keep the Propaganda Civic Action cap. */
@@ -319,7 +327,7 @@ export class Sheet {
     // Row 2: Civic Action in one space: highest Pop with Control and Police; no PKK Base next to it first; Western Cities at a tie.
     // A Base that row 1 chose counts: Train places it, then Civic Action runs on that board (Base replaces 2 Police, train.baseFromPolice).
     const baseAt = picked.find((p) => p.atom["option"] === "base")?.l;
-    const civicSpaces = this.domestic.filter((l) => (isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0 || l === baseAt) && this.ctl(l) === "state" && this.level(l) < 2 && this.pop(l) > 0)
+    const civicSpaces = this.domestic.filter((l) => (isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0 || l === baseAt) && this.controllable(l) && this.level(l) < 2 && this.pop(l) > 0)
       .sort((a, b) => Number(this.pkkBaseNear(a) > 0) - Number(this.pkkBaseNear(b) > 0) || this.pop(b) - this.pop(a) || Number(b === "western-cities") - Number(a === "western-cities") || tieIndex(a) - tieIndex(b));
     // A legal one-shift Civic Action over the limit: the plan costs the space's Train cost (2, none for the Base space that row 1
     // already chose) plus the markers Civic Action removes. A space with at least as many markers and at least as high a Train
@@ -495,7 +503,7 @@ export class Sheet {
   winTrains(box: string): Move[] {
     const out: Move[] = [];
     for (const l of this.domestic) {
-      if (this.ctl(l) !== "state" || this.level(l) >= 2 || this.pop(l) === 0) continue; // literal-ok: Active Support
+      if (!this.controllable(l) || this.level(l) >= 2 || this.pop(l) === 0) continue; // literal-ok: Active Support
       if (!(isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0)) continue;
       const police = this.pieces(l, "police"); // none: recruit one first (Train places it, then Civic Action runs)
       const recruits: JsonObject[] = police === 0 ? [{ option: "place", troops: 0, police: 1 }] : [{ option: "place", troops: 1, police: 0 }, { option: "place", troops: 0, police: 1 }]; // the second is for an empty Troop supply
@@ -581,7 +589,7 @@ export class Sheet {
   }
   /** S3: Train can shift a Pop 2+ space toward Support, or build a Base in a Pop 2+ Mountain or Plain. */
   trainFires(): boolean {
-    return this.domestic.some((l) => this.pop(l) >= 2 && this.ctl(l) === "state" && (((isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0) && this.level(l) < 2) || (!isTerrain(this.r, l, "city") && this.pieces(l, "police") >= 2 && this.pieces(l, "stateBase") === 0))); // literal-ok: Pop 2+ (doc 49 s7.3 S3)
+    return this.domestic.some((l) => this.pop(l) >= 2 && this.controllable(l) && (((isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0) && this.level(l) < 2) || (!isTerrain(this.r, l, "city") && this.pieces(l, "police") >= 2 && this.pieces(l, "stateBase") === 0))); // literal-ok: Pop 2+ (doc 49 s7.3 S3)
   }
   /** S2: the larger capacity wins, a tie goes to Garrison; an Operation the State cannot pay for loses (Sweep costs 1 under Extended Powers or KHK 430, Garrison 2). */
   activationOp(act: { garrison: number; sweep: number }): StateOp {

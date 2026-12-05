@@ -542,6 +542,19 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     expect(plan?.locations).toEqual(["mardin"]);
   });
 
+  it("Train with Civic Action counts State Control that its own recruitment gains (S3, train, win-now)", () => {
+    // Passive Opposition Diyarbakir City: 1 Police against 1 Underground Guerrilla is not Control, but 2 recruited Troops make it Control.
+    let s = setLevel(setTrack(setTrack(empty(base()), "resources.state", 12), "legitimacy", 14), "diyarbakir-city", -1);
+    s = setPieces(setPieces(s, "diyarbakir-city", "police", 1), "diyarbakir-city", "guerrilla", 1);
+    const sheet = sheetFor(noCard(s));
+    expect(sheet.ctl("diyarbakir-city")).toBeNull(); // control: no State Control before the recruitment
+    expect(sheet.trainFires()).toBe(true);
+    const plan = sheet.train(BOX.opOnly, false)?.command["plan"] as { subActions?: { space: string }[] } | undefined;
+    expect(plan?.subActions?.map((x) => x.space)).toEqual(["diyarbakir-city"]);
+    expect(sheet.winTrains(BOX.opOnly).some((m) => sheet.trial(m.command) !== null)).toBe(true);
+    expect(sheet.card().path).not.toBe("terminal-pass");
+  });
+
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
     const withBase = setPieces(empty(setTrack(base(), "resources.state", 8)), "mardin", "pkkBase", 1);
     const probe = sheetFor(withBase);
