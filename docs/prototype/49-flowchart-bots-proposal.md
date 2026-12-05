@@ -364,14 +364,20 @@ Built from sections 6, 8 and 10. Code: `sim/src/cli/strategies/flow-pkk.ts`. The
 
 | Check (section 10) | Result |
 |:--|:--|
-| 1. 200 full campaigns, 0 rejected commands, identical replays | Pending: the acceptance run follows the review |
+| 1. 200 full campaigns, 0 rejected commands, identical replays | ✅ 200 of 200 complete against `S-RANDOM@1` (PKK wins 200: 192 at a check, 8 at final scoring), 0 failures, 0 fallbacks, 200 of 200 identical replays (two runs, final hashes compared; code of commit 4717d51, the merge of PR 203, 2026-12-05) |
 | 2. Decision time p95 under 50 ms | ✅ 8.2 ms p95 on Linux (10 games against `S-RANDOM@1`, 616 PKK decisions), 7.4 ms against `S-FLOW@1`. `flow-pkk.test.ts` pins p95 under 50 ms. Candidate generation in the runner is not counted |
-| 3. Pairings, 50 seeds, Wilson 95% | Pending (13.2) |
+| 3. Pairings, 50 seeds, Wilson 95% | ⚠️ See 13.2 |
 | 4. Qualification suite | ✅ 35 of 35 fixtures pass, `P-C5-DEFEND-CHECK` after finding 2 |
 
 ### 13.2 Pairings
 
-Pending: 200 seeds against `S-RANDOM@1` (run twice, final hashes compared), 50 seeds against `S-CON@4` and `S-FLOW@1`.
+| State bot | PKK bot | PKK wins | Wilson 95% | PKK wins at a check, of its wins |
+|:--|:--|--:|:--|--:|
+| `S-RANDOM@1` | `P-FLOW@1` | 200 of 200 | 98.1 to 100% | 192 of 200 |
+| `S-CON@4` | `P-FLOW@1` | 24 of 50 | 34.8 to 61.5% | 0 of 24 (final scoring) |
+| `S-FLOW@1` | `P-FLOW@1` | 45 of 50 | 78.6 to 95.7% | 17 of 45 |
+
+Seeds 1 to 50 (1 to 200 against `S-RANDOM@1`). Linux, not Windows. 0 fallbacks in all 300 games. Section 10 sets no win-rate target. For comparison, `P-SURV@4` wins 38 of 50 against `S-CON@4` (62.6 to 85.7%, 12.2, measured before the `S-CON@4` review fixes): see finding 7.
 
 ### 13.3 Findings
 
@@ -381,6 +387,7 @@ Pending: 200 seeds against `S-RANDOM@1` (run twice, final hashes compared), 50 s
 4. **An Event could break a ceasefire (fixed, PR 203 review).** The gate took the first completion that changed the board, so a free Attack in an Event (DK-052 shaded) could end a ceasefire outside the check rows (FB-9). The gate now skips a completion that ends a ceasefire or places a Restraint Broken marker.
 5. **Review round 2 (fixed, PR 203).** (a) The Event gate also skips a free action that takes a Base space below its keep-back (FB-8). (b) Attack row 1 takes only as many spaces as Ambush can; a further space must meet row 2 or 3. (c) March row 4 takes the first Support space that adjacent Guerrillas can reach, not only the first in the order. (d) The win-now Rally may flip a space whose Guerrillas are all Underground (FB-7).
 6. **Host Pressure is rare.** Rally rows 2 and 4 usually spend the limit before the SA row runs, and a paid SA stays inside the limit (as `S-FLOW@1`).
+7. **Weaker than the search roster against `S-CON@4`.** `P-FLOW@1` wins 24 of 50 against `S-CON@4`, all at final scoring; `P-SURV@4` wins 38 of 50. The intervals barely miss each other (34.8 to 61.5% and 62.6 to 85.7%), and the `P-SURV@4` row is older. Against the sheet bot `S-FLOW@1` it wins 45 of 50. The sheet is a readable opponent, not the strongest one (section 1), so this is a finding, not a defect.
 
 ### 13.4 Differences from section 6 (narrowings)
 
