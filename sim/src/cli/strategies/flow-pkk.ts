@@ -110,6 +110,13 @@ export class PkkSheet extends FlowSheet {
     return result?.ok === true ? result.transition.state : null;
   }
   private plan = (m: Move): JsonObject => asObj(m.command["plan"]);
+  /** A command breaks the ceasefire when it ends it or places a Restraint Broken marker (a free action in an Event, rules 8.6). FB-9: no sheet row may. */
+  breaches(command: AnyCommand): boolean {
+    if ((this.s.tracks["ceasefire"] ?? "none") === "none") return false;
+    const after = this.afterOp(command);
+    const broken = (g: GameState): number => this.r.spaces.reduce((n, x) => n + markers(g, x.id, "restraintBroken"), 0);
+    return after !== null && ((after.tracks["ceasefire"] ?? "none") === "none" || broken(after) > broken(this.s));
+  }
 
   // ------------------------------------------------------------ Event gate (doc 49 s6.2)
   private d6: number | null = null;
@@ -433,7 +440,7 @@ export class PkkSheet extends FlowSheet {
     if (cardDef !== undefined && boxes.includes(BOX.event)) {
       const side = this.eventSide(cardDef);
       if (side !== null) {
-        const play = this.req.candidates.filter((c) => c.family === `event:${side}`).slice(0, 4).find((c) => this.changesBoard(c.command)); // literal-ok: the first four completions the generator offers
+        const play = this.req.candidates.filter((c) => c.family === `event:${side}`).slice(0, 4).find((c) => this.changesBoard(c.command) && !this.breaches(c.command)); // literal-ok: the first four completions the generator offers
         if (play !== undefined) return { command: play.command, path: `event:${side}` };
       }
     }

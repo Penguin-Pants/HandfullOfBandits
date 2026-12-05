@@ -2,7 +2,7 @@
 // reproducible, explainable by node path and qualified; then one test per sheet row. Each row test
 // holds a control board where the row must not fire.
 import { describe, expect, it, vi } from "vitest";
-import type { Candidate, DecisionKind } from "../src/cli/candidates.ts";
+import { generateCandidates, type Candidate, type DecisionKind } from "../src/cli/candidates.ts";
 import { runGame, type JournalEvent } from "../src/cli/game-runner.ts";
 import { observe, SearchRng } from "../src/cli/player-observation.ts";
 import { resolvePlayer } from "../src/cli/player-registry.ts";
@@ -13,7 +13,7 @@ import { flowPkkPlayer, PkkSheet } from "../src/cli/strategies/flow-pkk.ts";
 import type { Move } from "../src/cli/strategies/flow-common.ts";
 import { BOX } from "../src/engine/coin/sequence/ct.ts";
 import type { AnyCommand, Card, GameState, Ruleset } from "../src/engine/core/types.ts";
-import { engine, inCampaign, ruleset, setLevel, setMarkers, setPieces, setTrack, turnOf } from "./board.ts";
+import { engine, inCampaign, ruleset, setLevel, setMarkers, setPieces, setTrack, turnOf, withCard } from "./board.ts";
 
 vi.setConfig({ testTimeout: 240_000 });
 
@@ -164,6 +164,14 @@ describe("P-FLOW@1 Event gate (doc 49 s6.2)", () => {
     expect(sides("DK-002", "C2")).toEqual(new Set(["shaded", "null"]));
     expect(sides("DK-002", "C4")).toEqual(new Set(["shaded"]));
     expect(sides("DK-008", "C4")).toEqual(new Set(["null"]));
+  });
+
+  it("item 2 never plays a completion that breaks a ceasefire (FB-9; PR 203 review)", () => {
+    // DK-052 shaded gives a free Attack: Mardin has Guerrillas and Police to attack. In C4 the gate passes it without a die.
+    const board = (ceasefire: string): GameState => withCard(setTrack(setPieces(setPieces(base("C4"), "mardin", "police", 2), "mardin", "guerrilla", 3), "ceasefire", ceasefire), "DK-052");
+    const path = (s: GameState): string => sheetFor(s, { candidates: generateCandidates(engine, ruleset, s, "card", "pkk").candidates as Candidate[] }).card().path;
+    expect(path(board("none"))).toBe("event:shaded"); // control: with no ceasefire the Event is played
+    expect(path(board("declared"))).not.toBe("event:shaded");
   });
 
   it("item 3 (Deny) is covered by item 2: every Capability and Momentum card has a PKK side that passes (doc 49 s13.4)", () => {
