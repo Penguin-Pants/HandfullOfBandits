@@ -167,12 +167,10 @@ describe("S-FLOW@1 on a real decision", () => {
 });
 
 describe("S-FLOW@1 qualification (doc 49 s10 item 4)", () => {
-  it("passes 32 of 35 fixtures; the 3 failures are the findings recorded in doc 49", () => {
+  it("passes all 35 fixtures (the check rows and Village Clearance, doc 49 s12.5 FB-6 option 3)", () => {
     const player = resolvePlayer("S-FLOW@1");
     const failed = FIXTURES.filter((f) => !runFixture(engine, ruleset, f, player).passed).map((f) => f.id);
-    // S-WIN-CHECK, S-C4-WIN-CHECK: the sheet has no win-now lookahead at a check card.
-    // S-C3-CLEARANCE-DEFEND: the sheet has no Village Clearance row. Update this list when one is built.
-    expect(failed).toEqual(["S-WIN-CHECK", "S-C3-CLEARANCE-DEFEND", "S-C4-WIN-CHECK"]);
+    expect(failed).toEqual([]);
     expect(FIXTURES).toHaveLength(35);
   });
 });
@@ -356,6 +354,20 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     const withDiplomacy = (campaign: string): string => { const sheet = board(campaign); const move = sheet.train(BOX.opSa, false); return move === null ? "none" : sheet.withSa(move, BOX.opSa, "state.train").path; };
     expect(withDiplomacy("C1")).not.toContain("diplomacy:kdp-zone");
     expect(withDiplomacy("C3")).toContain("diplomacy:kdp-zone"); // the same board does take it from C3
+  });
+
+  it("a Sweep into a Pop 1 space with a guarded Base takes Village Clearance (doc 49 s7.5)", () => {
+    // Batman hinterland (Pop 1, Plain): State Control, a Base guarded by two Underground Guerrillas, from C3 at OHAL with Legitimacy to spare.
+    let s = setTrack(setTrack(setTrack(empty(base()), "resources.state", 8), "legitimacy", 16), "emergencyRule", "ohal");
+    s = setPieces(setPieces(setPieces(setPieces(s, "batman-rural", "troops", 3), "batman-rural", "police", 1), "batman-rural", "guerrilla", 2, "underground"), "batman-rural", "pkkBase", 1);
+    s = noCard(inCampaign(ruleset, s, "C3"));
+    const sheet = sheetFor(s);
+    const move = sheet.sweep(BOX.opSa, false);
+    expect(move).not.toBeNull();
+    expect(sheet.withSa(move as NonNullable<typeof move>, BOX.opSa, "state.sweep").path).toContain("clearance");
+    // The same board in C2 has no Village Clearance yet (the C3 switch).
+    const early = sheetFor(noCard(inCampaign(ruleset, s, "C2")));
+    expect(early.withSa(early.sweep(BOX.opSa, false) as NonNullable<typeof move>, BOX.opSa, "state.sweep").path).not.toContain("clearance");
   });
 
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {

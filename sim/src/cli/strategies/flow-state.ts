@@ -6,14 +6,16 @@
 // Not in @1 (doc 49 s7, "Differences from the proposal"): the Deny row (an Event box with no
 // text is not a legal command), Cross-Border, and PKK-side decisions (this is a State player).
 import type { AnyCommand, Card, CardEffect, FactionId, GameState, JsonObject, JsonValue } from "../../engine/core/types.ts";
-import { EMERGENCY, MARKER, TRACK } from "../../engine/coin/ops/ids.ts";
+import { EMERGENCY, MARKER, TAG, TRACK } from "../../engine/coin/ops/ids.ts";
+import { checkStandings } from "../../engine/coin/victory.ts";
+import { param } from "../../engine/core/params.ts";
 import { emergencyMoves } from "../../engine/coin/propaganda/legitimacy.ts";
 import { canonicalJson } from "../../engine/core/canonical.ts";
 import { neighbors } from "../../engine/core/terms.ts";
 import { derive } from "../../engine/coin/derive.ts";
 import { MOD } from "../../engine/coin/modifiers.ts";
 import { hasModifier } from "../../engine/core/modifiers.ts";
-import { controlOf, count, isTerrain, markers, resources, terrainRate } from "../../engine/coin/ops/common.ts";
+import { controlOf, count, hasTag, isTerrain, markers, resources, terrainRate } from "../../engine/coin/ops/common.ts";
 import { BOX, legalBoxes } from "../../engine/coin/sequence/ct.ts";
 import { GENERATOR_VERSION, type Candidate } from "../candidates.ts";
 import { determinize } from "../player-observation.ts";
@@ -353,6 +355,16 @@ export class Sheet {
       // After the Operation if the guard is still Underground; otherwise before it (a Garrison or Sweep there would activate it).
       if (covert !== undefined) for (const timing of ["after", "before"] as const) { const m = tryWith("covert", { action: "state.covert-action", locations: [covert], perLocation: {}, timing }); if (m !== null) return m; }
     }
+    if ((op === "state.sweep" || op === "state.garrison") && guarded) {
+      // Village Clearance (doc 49 s7.5): a Pop 1 space of the Operation with a guarded Base, to expose the guards for the next Assault.
+      const exposed = this.clearanceTargets().find((l) => locations.includes(l) && this.pop(l) === 1 && this.pieces(l, "pkkBase") > 0 && this.pieces(l, "guerrilla", "underground") > 0); // literal-ok: Pop 1 (doc 49 s7.5)
+      if (exposed !== undefined) {
+        for (const rec of this.r.spaces.filter((x) => hasTag(this.r, x.id, TAG.receptionTarget)).map((x) => x.id)) {
+          const m = tryWith("clearance", { action: "state.village-clearance", locations: [exposed], perLocation: { [exposed]: { reception: rec } }, timing: "after" });
+          if (m !== null) return m;
+        }
+      }
+    }
     if (op === "state.sweep" || op === "state.assault") {
       const dest = locations.find((l) => this.r.spaces.find((x) => x.id === l)?.kind === "domestic");
       if (dest !== undefined) {
@@ -378,7 +390,97 @@ export class Sheet {
 
   // ------------------------------------------------------------ card decision
   /** One decision on a card: Event gate, then diamonds S0 to S4, then the onEmpty chain, then Pass (doc 49 s7.2 to s7.4). */
-  card(): Move {
+  card(): Move { return this.checkReview(this.cardSheet()); }
+
+  /** Who wins a victory check on `state` and by what margin gap (09 s3: margin 0 or more and Harm 6 or less qualify; ties go to lower Harm, then the PKK). */
+  checkWinner(state: GameState): { winner: string | null; diff: number } {
+    const limit = param(this.r, "harm.limit", "number");
+    const standings = checkStandings(this.r, state, false);
+    const ranked = standings.filter((x) => x.margin >= 0 && x.harm <= limit).sort((a, b) => b.margin - a.margin || a.harm - b.harm || Number(b.faction === "pkk") - Number(a.faction === "pkk"));
+    const margin = (f: string): number => standings.find((x) => x.faction === f)?.margin ?? 0;
+    return { winner: ranked[0]?.faction ?? null, diff: margin("state") - margin("pkk") };
+  }
+  /** The card is the last one before a Propaganda round that holds a victory check (after C2 to C4; C5 ends by final scoring). */
+  get checkAhead(): boolean {
+    const round = this.s.turn.propagandaRound;
+    return round >= 1 && round <= 3 && this.s.deck.piles.find((p) => p.length > 0)?.length === 1; // literal-ok: 09 s3 checks follow C2 to C4; only the Propaganda card is left
+  }
+  /**
+   * Check rows (doc 49 s7.7, FB-6). At a check card with a score in reach (State within 8 of its threshold: two Civic Action
+   * shifts in a Pop 4 space; PKK within 4), the sheet's move is kept unless another legal move changes the result of the check
+   * for the better: a State win beats no result, and no result beats a PKK win. Candidates are the sheet's own Operations,
+   * a Train with one Civic Action in each eligible space (win-now row) and Garrison or Sweep with Village Clearance (defend row).
+   */
+  checkReview(def: Move): Move {
+    if (!this.checkAhead) return def;
+    const reach = checkStandings(this.r, this.s, false).some((x) => x.score >= x.threshold - (x.faction === "state" ? 8 : 4)); // literal-ok: see above
+    if (!reach) return def;
+    const value = (m: Move): { rank: number; diff: number } | null => {
+      const after = this.trial(m.command);
+      if (after === null) return null;
+      const v = this.checkWinner(after);
+      return { rank: v.winner === "state" ? 2 : v.winner === null ? 1 : 0, diff: v.diff };
+    };
+    const first = value(def);
+    let best = def;
+    let bestValue = first ?? { rank: -1, diff: 0 };
+    const boxes = legalBoxes(this.r, this.s, "state");
+    for (const m of this.checkMoves(boxes)) {
+      const v = value(m);
+      if (v !== null && (v.rank > bestValue.rank || (v.rank === bestValue.rank && v.rank > (first?.rank ?? -1) && v.diff > bestValue.diff))) { best = m; bestValue = v; }
+    }
+    return best === def ? def : { ...best, path: `check>${best.path}` };
+  }
+  checkMoves(boxes: readonly string[]): Move[] {
+    const out: Move[] = [];
+    for (const box of [BOX.opSa, BOX.opOnly]) {
+      if (!boxes.includes(box)) continue;
+      for (const m of [this.assault(box, false).move, this.sweep(box, false), this.garrison(box, false), this.train(box, false)]) {
+        if (m === null) continue;
+        out.push(m);
+        if (box === BOX.opSa) out.push(this.withSa(m, box, str(((m.command["plan"] ?? {}) as JsonObject)["op"])));
+      }
+      out.push(...this.winTrains(box));
+      if (box === BOX.opSa) out.push(...this.clearances(box));
+    }
+    return out;
+  }
+  /** Win-now row: Train with one recruit and Civic Action (two shifts, then one) in each space that can take it. */
+  winTrains(box: string): Move[] {
+    const out: Move[] = [];
+    for (const l of this.domestic) {
+      if (this.ctl(l) !== "state" || this.level(l) >= 2 || this.pop(l) === 0) continue; // literal-ok: Active Support
+      if (!(isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0)) continue;
+      const police = this.pieces(l, "police");
+      if (police === 0 && l !== "western-cities") continue;
+      const atom: JsonObject = police === 0 ? { option: "place", troops: 0, police: 1 } : { option: "place", troops: 1, police: 0 };
+      for (const shifts of [2, 1]) { // literal-ok: rules 3.6.1 at most two shifts
+        if (this.level(l) + shifts > 2) continue; // literal-ok: Active Support
+        const sub: JsonObject = { action: "civicAction", space: l, params: { coercion: markers(this.s, l, "coercion"), reception: markers(this.s, l, "reception"), stateHarm: markers(this.s, l, "stateHarm"), displacement: 0, shifts } };
+        out.push({ command: this.op(box, "state.train", [l], { [l]: atom }, null, [sub]), path: "train+civic" });
+      }
+    }
+    return out;
+  }
+  /** Defend row: Garrison (or Sweep) in one space with Village Clearance there, which moves an Opposition space one step toward Neutral. */
+  clearances(box: string): Move[] {
+    const out: Move[] = [];
+    const receptions = this.r.spaces.filter((x) => hasTag(this.r, x.id, TAG.receptionTarget)).map((x) => x.id);
+    for (const l of this.clearanceTargets()) {
+      for (const op of ["state.garrison", "state.sweep"] as const) {
+        if (this.res < (op === "state.sweep" ? this.sweepCost : 2)) continue; // literal-ok: rules 3.2.2 Garrison costs 2
+        const found = receptions.map((rec) => this.op(box, op, [l], { [l]: { moves: [] } }, { action: "state.village-clearance", locations: [l], perLocation: { [l]: { reception: rec } }, timing: "after" })).find((c) => this.legal(c));
+        if (found !== undefined) { out.push({ command: found, path: `${op.slice("state.".length)}+clearance` }); break; }
+      }
+    }
+    return out;
+  }
+  /** Spaces where Village Clearance can act: State Control with Troops and Police in a Neutral or Opposition Mountain or Plain space with no Displacement (06 s3.4). */
+  clearanceTargets(): string[] {
+    return this.domestic.filter((l) => isTerrain(this.r, l, "mountain", "plain") && this.ctl(l) === "state" && this.pieces(l, "troops") > 0 && this.pieces(l, "police") > 0 && this.level(l) <= 0 && markers(this.s, l, MARKER.displacement) === 0);
+  }
+
+  cardSheet(): Move {
     const boxes = legalBoxes(this.r, this.s, "state");
     const pass: Move = { command: { type: "Pass", faction: "state" }, path: "pass" };
     const cardDef = this.s.deck.currentCard === null ? undefined : this.r.cards[this.s.deck.currentCard];
