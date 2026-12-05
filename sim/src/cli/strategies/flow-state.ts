@@ -124,7 +124,11 @@ export class Sheet {
 
   /** An Event that leaves pieces, tracks, markers and modifiers as they are does nothing: skip it (GMT sheets do the same; doc 49 s7.2 narrowing). */
   changesBoard(command: AnyCommand): boolean {
-    const after = this.trial(command);
+    // The deck is emptied for the trial: when the State acts second, the engine would reveal the next card and apply its Always
+    // effects (05 s6), and those would make a no-op Event look effective. With no pile left, the reveal changes nothing.
+    const bare: GameState = { ...this.s, deck: { ...this.s.deck, piles: this.s.deck.piles.map(() => []) } };
+    const result = this.ctx.budget.apply(this.r, bare, command);
+    const after = result?.ok === true ? result.transition.state : null;
     if (after === null) return false;
     this.before ??= Sheet.face(this.s);
     return Sheet.face(after) !== this.before;
@@ -490,11 +494,11 @@ export class Sheet {
       if (this.ctl(l) !== "state" || this.level(l) >= 2 || this.pop(l) === 0) continue; // literal-ok: Active Support
       if (!(isTerrain(this.r, l, "city") || this.pieces(l, "stateBase") > 0)) continue;
       const police = this.pieces(l, "police"); // none: recruit one first (Train places it, then Civic Action runs)
-      const atom: JsonObject = police === 0 ? { option: "place", troops: 0, police: 1 } : { option: "place", troops: 1, police: 0 };
+      const recruits: JsonObject[] = police === 0 ? [{ option: "place", troops: 0, police: 1 }] : [{ option: "place", troops: 1, police: 0 }, { option: "place", troops: 0, police: 1 }]; // the second is for an empty Troop supply
       for (const shifts of [2, 1]) { // literal-ok: rules 3.6.1 at most two shifts
         if (this.level(l) + shifts > 2) continue; // literal-ok: Active Support
         const sub: JsonObject = { action: "civicAction", space: l, params: { coercion: markers(this.s, l, "coercion"), reception: markers(this.s, l, "reception"), stateHarm: markers(this.s, l, "stateHarm"), displacement: 0, shifts } };
-        out.push({ command: this.op(box, "state.train", [l], { [l]: atom }, null, [sub]), path: "train+civic" });
+        for (const atom of recruits) out.push({ command: this.op(box, "state.train", [l], { [l]: atom }, null, [sub]), path: "train+civic" });
       }
     }
     return out;

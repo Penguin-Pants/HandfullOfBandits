@@ -14,7 +14,7 @@ import { BOX } from "../src/engine/coin/sequence/ct.ts";
 import { MOD } from "../src/engine/coin/modifiers.ts";
 import { TransitionBudget } from "../src/cli/players.ts";
 import type { GameState } from "../src/engine/core/types.ts";
-import { engine, inCampaign, ruleset, setLevel, setMarkers, setPieces, setTrack, turnOf } from "./board.ts";
+import { engine, inCampaign, play as playCommand, ruleset, setLevel, setMarkers, setPieces, setTrack, turnOf, withCard } from "./board.ts";
 
 vi.setConfig({ testTimeout: 240_000 });
 
@@ -495,6 +495,26 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     const move = sheet.train(BOX.opOnly, false);
     const plan = move?.command["plan"] as { subActions?: { space: string }[] } | undefined;
     expect(plan?.subActions?.map((x) => x.space)).toEqual(["van-city"]);
+  });
+
+  it("the win-now Train recruits a Police when no Troops are Available", () => {
+    let s = setTrack(setTrack(empty(base()), "resources.state", 10), "legitimacy", 14);
+    s = setPieces(setPieces(s, "diyarbakir-city", "police", 1), "diyarbakir-city", "troops", 0);
+    s = { ...s, pools: { ...s.pools, troops: { available: 0, outOfPlay: s.pools["troops"]?.outOfPlay ?? 0 } } };
+    const sheet = sheetFor(noCard(s));
+    const moves = sheet.winTrains(BOX.limitedOp).filter((m) => (m.command["plan"] as { locations: string[] }).locations[0] === "diyarbakir-city");
+    expect(moves.some((m) => sheet.trial(m.command) !== null)).toBe(true);
+  });
+
+  it("the Event no-op check ignores the Always effect of the next card the State's own action reveals", () => {
+    // DK-042 at Legitimacy 20 changes nothing. The State acts second, so its action reveals DK-040, whose Always line sets a flag.
+    let s = playCommand(withCard(turnOf("pkk", 3), "DK-042"), { type: "Pass", faction: "pkk" }).state;
+    s = { ...setTrack(s, "legitimacy", 20), deck: { ...s.deck, piles: [["DK-040"]] } };
+    const event = { type: "ChooseEvent", faction: "state", side: "unshaded", answers: [] } as const;
+    const sheet = Object.assign(sheetFor(s), { s }); // the projection would sample the next card: pin it to DK-040
+    expect(sheet.legal(event)).toBe(true);
+    expect(sheet.trial(event)?.flags["northernIraqVacuum"]).toBe(true); // control: the plain trial does see the next card's flag
+    expect(sheet.changesBoard(event)).toBe(false);
   });
 
   it("an Assault that already carries Air Mobility is kept when Op Only is also open", () => {
