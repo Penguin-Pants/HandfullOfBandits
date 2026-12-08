@@ -1,0 +1,15 @@
+// One-off screen: one JSON line per seed with winner, State decision ms list and S-FLOW paths. Not in the repo.
+import { engine, ruleset } from "/home/user/HandfullOfBandits/sim/test/board.ts";
+import { runGame } from "/home/user/HandfullOfBandits/sim/src/cli/game-runner.ts";
+import { resolvePlayer } from "/home/user/HandfullOfBandits/sim/src/cli/player-registry.ts";
+const [state, pkk, from, to] = process.argv.slice(2);
+for (let seed = Number(from); seed <= Number(to); seed++) {
+  let winner: string | null = null; let reason = ""; let last = ""; const ms: number[] = []; const paths: Record<string, number> = {}; let fallbacks = 0; let status = "";
+  try {
+    status = runGame(engine, ruleset, "full-campaign", { gameId: `a${seed}`, seed, conditionId: "accept", players: { state, pkk }, playerSeeds: { state: seed, pkk: seed + 100 }, repeat: 0 }, resolvePlayer, { commands: 4000, decisionMs: null }, (e: any) => {
+      if (e.t === "step") { last = e.hash; for (const d of e.decisions) { if (d.faction !== "state") continue; ms.push(Math.round(d.ms)); const note = d.notes.join(" "); if (note.includes("fallback")) fallbacks++; const key = d.notes[0]?.split(" ").slice(1).join(" ") ?? ""; paths[key] = (paths[key] ?? 0) + 1; } }
+      if (e.t === "end") { winner = e.winner ?? e.result?.winner ?? null; reason = e.reason ?? e.result?.reason ?? ""; }
+    });
+  } catch (err) { status = `error: ${err instanceof Error ? err.message : String(err)}`; }
+  console.log(JSON.stringify({ seed, status, winner, reason, finalHash: last, fallbacks, ms, paths }));
+}
