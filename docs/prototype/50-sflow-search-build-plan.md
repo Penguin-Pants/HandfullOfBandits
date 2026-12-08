@@ -32,7 +32,7 @@
 - **E4** `sim/src/cli/strategies/flow-state.ts` (main, `d24b05a`): `Sheet.card()` is `checkReview(cardSheet())`. The Event gate sits inline in `cardSheet()`. `checkMoves(boxes)` builds the check-row moves. `flowStatePlayer` returns `flowPlayer("S-FLOW", 1, ...)` at the end of the file.
 - **E5 Diagnosis, 2026-12-08, seeds 1 to 12, S-CON@4 vs P-SURV@4.** With a pool of only the sheet's moves (about 11 to 15 per decision), S-CON@4's own pick was outside the pool in 405 of 683 card decisions (59%). Misses by class: Limited Op plays 158, Op + Air Mobility 112, Train with Civic or Guards variants 54, other Operations 57, Events 24.
 - **E6 Screen of that narrow pool**, seeds 1 to 45 against P-SURV@4: 1 State win (Wilson 0.4 to 11.6%), p95 1,583 ms. Target missed, so FB-16 widened the pool.
-- **E7 Screen of the wide pool** (the prototype patch, section 3): seeds 1 to 12: 1 State win (S-CON@4 also wins 1 of these 12), 0 fallbacks, p95 1,289 ms. 50-seed result: see section 8.
+- **E7 Screen of the wide pool** (the prototype patch, section 3): seeds 1 to 12: 1 State win (S-CON@4 also wins 1 of these 12), 0 fallbacks, p95 1,289 ms. **50-seed pre-check (2026-12-08, Linux, patch before the seat-review fix, seeds 1 to 50 against P-SURV@4):** 8 State wins (Wilson 8.3 to 28.5%, all at final scoring), 50 of 50 games complete, 0 fallbacks, p95 1,383 ms. The win count meets AC2 with no margin. The p95 is above the S-CON@4 sample of about 1.1 s (2 seeds only), so AC3 may fail: the executor measures both on the same machine and stops to ask if it does (section 6).
 - **E8 Baselines** (doc 49 s14.2, s14.6, Linux, seeds 1 to 50): `S-CON@4` wins 12 of 50 against `P-SURV@4` (14.3 to 37.4%). `S-FLOW@1` wins 0 of 50. `P-FLOW@2` wins 43 of 50 against `S-CON@4` (73.8 to 93.0%). `S-CON@4` p95 decision time is about 1.1 s (measured on seeds 1 to 2: 1,087 ms).
 - **E9 References to migrate** (search `grep -rn "S-FLOW@1" sim docs --include=*.ts --include=*.md`, excluding `docs/prototype/49-*`): `sim/src/cli/strategies/flow-pkk.ts:104` (comment), `flow-common.ts:3` (comment), `flow-state.ts:1,21,22,582`, `sim/src/cli/seat.ts:78`, `sim/test/flow-bot.test.ts` (many), `sim/test/flow-pkk.test.ts:38,40,72`, `docs/prototype/26-bot-reference.md:74,77`, `docs/prototype/README.md:45`.
 - **E10** `sim/src/cli/player-registry.ts:28`: the `-FLOW` branch calls `flowStatePlayer(family, Number(version))`. It needs no change.
@@ -130,7 +130,7 @@ Add to `sim/test/flow-bot.test.ts` the tests of section 5 first, referencing `S-
 
 | State bot | PKK bot | State wins | Wilson 95% | Notes |
 |:--|:--|:--|:--|:--|
-| `S-FLOW@2` | `P-SURV@4` | PENDING of 50 | | target 8 or more; also p95 ms and fallbacks |
+| `S-FLOW@2` | `P-SURV@4` | PENDING of 50 | | target 8 or more; also p95 ms and fallbacks. Pre-check: 8 of 50, 8.3 to 28.5%, p95 1,383 ms |
 | `S-CON@4` | `P-SURV@4` | PENDING of 50 | | p95 ms for the time cap |
 | `S-FLOW@2` | `P-FLOW@2` | PENDING of 50 | | no target |
 | `S-FLOW@2` | `P-RANDOM@1` | PENDING of 200 | | two runs, identical final hashes |
