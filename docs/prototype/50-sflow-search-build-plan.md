@@ -1,6 +1,6 @@
 # 50 S-FLOW@2 search build plan
 
-**Status** Ready. All decisions are made (FB-12 to FB-16, owner answers of 2026-12-05 and 2026-12-08).
+**Status** Built, AC3 not met (section 8; doc 49 s14.7, FB-17). All decisions are made (FB-12 to FB-17, owner answers of 2026-12-05 and 2026-12-08).
 
 **Source** Owner request of 2026-12-05: "Create a plan for improving the state side ... Add search to S-FLOW". The diagnosis of 2026-12-08 (section 2, evidence E5) changed the candidate pool. `R1` to `R6` and `AC1` to `AC8` identify requirements and checks.
 
@@ -126,14 +126,16 @@ Add to `sim/test/flow-bot.test.ts` the tests of section 5 first, referencing `S-
 | FB-15 | Targets | Parity plus time cap: 8 or more wins of 50 against `P-SURV@4`; p95 decision time no more than `S-CON@4`'s on the same machine; results against `P-FLOW@2` reported with no target; 200-game replay check stays |
 | FB-16 | Pool after diagnosis (2026-12-08) | A pool of the sheet's moves alone won 1 of 45 and missed S-CON@4's pick in 59% of decisions. The pool is now the sheet's moves plus all generator candidates. A "Why?" names a sheet row only when the search keeps the sheet's move |
 
-## 8. Acceptance (fill in at Phase 4)
+## 8. Acceptance (measured 2026-12-08)
+
+Code of commit 1f9c337; Linux, 4 cores; one pairing at a time with 4 games in parallel. Every game complete; 0 fallbacks in all 550 games.
 
 | State bot | PKK bot | State wins | Wilson 95% | Notes |
 |:--|:--|:--|:--|:--|
-| `S-FLOW@2` | `P-SURV@4` | PENDING of 50 | | target 8 or more; also p95 ms and fallbacks. Pre-check: 8 of 50, 8.3 to 28.5%, p95 1,383 ms |
-| `S-CON@4` | `P-SURV@4` | PENDING of 50 | | p95 ms for the time cap |
-| `S-FLOW@2` | `P-FLOW@2` | PENDING of 50 | | no target |
-| `S-FLOW@2` | `P-RANDOM@1` | PENDING of 200 | | two runs, identical final hashes |
+| `S-FLOW@2` | `P-SURV@4` | 8 of 50 | 8.3 to 28.5% | AC2 met (target 8 or more). p95 1,329 ms, 0 fallbacks. Pre-check: 8 of 50, 8.3 to 28.5%, p95 1,383 ms |
+| `S-CON@4` | `P-SURV@4` | 12 of 50 | 14.3 to 37.4% | p95 1,184 ms. AC3 not met: `S-FLOW@2` is 145 ms (12%) higher. FB-17: recorded, no tuning |
+| `S-FLOW@2` | `P-FLOW@2` | 7 of 50 | 7.0 to 26.2% | no target. p95 1,876 ms, 0 fallbacks |
+| `S-FLOW@2` | `P-RANDOM@1` | 200 of 200 | 98.1 to 100% | two runs, 200 of 200 identical final hashes. p95 1,395 and 1,427 ms, 0 fallbacks |
 
 ## 9. Finish
 
