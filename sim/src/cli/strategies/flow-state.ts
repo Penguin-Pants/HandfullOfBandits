@@ -1,9 +1,11 @@
-// S-FLOW@1: the flowchart State bot of doc 49 s7 (GMT Non-Player style). No search, no weights:
-// numbered rows, run in order, each done as far as the engine allows. Every command is built by
-// the sheet and validated on a public projection (doc 49 s10: `Choice.command`). The node path of
-// the choice (for example `S1>assault`) goes in the decision notes, so "Why?" can name the row.
+// S-FLOW@2: the flowchart State bot of doc 49 s7 (GMT Non-Player style) with search (doc 50, FB-12 to FB-16):
+// numbered rows, run in order, each done as far as the engine allows. On a card decision, S-CON@4's search
+// picks from the sheet's moves and the generator's candidates; other decisions keep the sheet rows. Every
+// command is validated on a public projection (doc 49 s10: `Choice.command`). The node path of the choice
+// (for example `S1>assault`, or `search>` plus the move when the search does not keep the sheet's move)
+// goes in the decision notes, so "Why?" can name the row.
 //
-// Not in @1 (doc 49 s7, "Differences from the proposal"): the Deny row (an Event box with no
+// Not in the sheet (doc 49 s7, "Differences from the proposal"): the Deny row (an Event box with no
 // text is not a legal command), Cross-Border, and PKK-side decisions (this is a State player).
 import type { AnyCommand, Card, CardEffect, FactionId, GameState, JsonObject, JsonValue } from "../../engine/core/types.ts";
 import { EMERGENCY, MARKER, TAG, TRACK } from "../../engine/coin/ops/ids.ts";
@@ -15,11 +17,13 @@ import { hasModifier } from "../../engine/core/modifiers.ts";
 import { controlOf, count, hasTag, isTerrain, markers, resources, terrainRate } from "../../engine/coin/ops/common.ts";
 import { BOX, legalBoxes } from "../../engine/coin/sequence/ct.ts";
 import type { Candidate } from "../candidates.ts";
-import type { DecisionRequest, ObservationPlayer } from "../players.ts";
-import { choiceOf, firstOf, FlowSheet, flowPlayer, num, objects, str, tieIndex, type Move, type SaPart } from "./flow-common.ts";
+import { canonicalJson } from "../../engine/core/canonical.ts";
+import type { DecisionRequest, ObservationPlayer, SearchContext } from "../players.ts";
+import { asObj, choiceOf, firstOf, FlowSheet, flowPlayer, num, objects, str, tieIndex, type Move, type SaPart, type SearchPart } from "./flow-common.ts";
+import { rosterPlayer } from "./roster.ts";
 
 const ID = "S-FLOW";
-const VERSION = 1;
+const VERSION = 2;
 
 const AREA_DOMINATION = "DK-076";
 const COERCIVE_DIPLOMACY = "DK-098";
@@ -430,18 +434,36 @@ export class Sheet extends FlowSheet {
     return this.domestic.filter((l) => isTerrain(this.r, l, "mountain", "plain") && this.ctl(l) === "state" && this.pieces(l, "troops") > 0 && this.pieces(l, "police") > 0 && this.level(l) <= 0 && markers(this.s, l, MARKER.displacement) === 0);
   }
 
+  /** Event gate (doc 49 s7.2). The completion is the first of the generator's first four that changes the board: card questions have no sheet rows. */
+  eventMove(): Move | null {
+    const cardDef = this.s.deck.currentCard === null ? undefined : this.r.cards[this.s.deck.currentCard];
+    if (cardDef === undefined || !legalBoxes(this.r, this.s, "state").includes(BOX.event)) return null;
+    const side = this.eventSide(cardDef);
+    if (side === null) return null;
+    const play = this.req.candidates.filter((c) => c.family === `event:${side}`).slice(0, 4).find((c) => this.changesBoard(c.command)); // literal-ok: the first four completions the generator offers
+    return play === undefined ? null : { command: play.command, path: `event:${side}` };
+  }
+  /** Search candidates (doc 49 s14.7 FB-12, FB-16; doc 50 R2): the sheet's move first, then the gated Event, the check-row moves of every open box, Pass and every generator candidate (`gen:<family>`); legal, no duplicate commands (the first copy wins). */
+  searchMoves(): Move[] {
+    const generated: Move[] = this.req.candidates.map((c) => ({ command: c.command, path: `gen:${c.family}` }));
+    const all: (Move | null)[] = [this.cardSheet(), this.eventMove(), ...this.checkMoves(legalBoxes(this.r, this.s, "state")), { command: { type: "Pass", faction: "state" }, path: "pass" }, ...generated];
+    const seen = new Set<string>();
+    const out: Move[] = [];
+    for (const m of all) {
+      if (m === null) continue;
+      const key = canonicalJson(m.command);
+      if (seen.has(key) || !this.legal(m.command)) continue;
+      seen.add(key);
+      out.push(m);
+    }
+    return out;
+  }
+
   cardSheet(): Move {
     const boxes = legalBoxes(this.r, this.s, "state");
     const pass: Move = { command: { type: "Pass", faction: "state" }, path: "pass" };
-    const cardDef = this.s.deck.currentCard === null ? undefined : this.r.cards[this.s.deck.currentCard];
-    // Event gate. The completion is the first the generator offers: card questions have no sheet rows in @1.
-    if (cardDef !== undefined && boxes.includes(BOX.event)) {
-      const side = this.eventSide(cardDef);
-      if (side !== null) {
-        const play = this.req.candidates.filter((c) => c.family === `event:${side}`).slice(0, 4).find((c) => this.changesBoard(c.command)); // literal-ok: the first four completions the generator offers
-        if (play !== undefined) return { command: play.command, path: `event:${side}` };
-      }
-    }
+    const event = this.eventMove();
+    if (event !== null) return event;
     // S0: Pass when Resources cannot pay for the cheapest legal Operation.
     const cheapest = Math.min(this.sweepCost, 2); // literal-ok: rules 3.2
     const opBoxes = [BOX.opSa, BOX.opOnly, BOX.limitedOp].filter((b) => boxes.includes(b));
@@ -579,11 +601,28 @@ function other(sheet: Sheet, kind: DecisionRequest["kind"], cands: readonly Cand
     default: return firstOf(cands, kind); // resume, upkeep: the generator's own order (doc 49 s7.6)
   }
 }
-/** S-FLOW@1: the NP-State flowchart (doc 49 s7). */
+/** Search family: S-CON@4 as it is (doc 49 s14.7, FB-13). */
+const SEARCH = { family: "S-CON", version: 4 } as const;
+
+/** A card decision: S-CON@4's search picks from `searchMoves` (doc 50 R2, R3). Candidate `flow:000:` is the sheet's move; any other pick gets the `search>` prefix. */
+function searchCard(sheet: Sheet, search: ObservationPlayer, request: DecisionRequest, ctx: SearchContext): { move: Move | null; search?: SearchPart } {
+  const moves = sheet.searchMoves();
+  const candidates: Candidate[] = moves.map((m, i) => ({ id: `flow:${String(i).padStart(3, "0")}:${m.path}`, family: str(asObj(m.command["plan"])["op"]) || m.command.type, command: m.command })); // literal-ok: sort key keeps the sheet's move first on ties
+  if (candidates.length === 0) return { move: null };
+  const choice = search.decide({ ...request, candidates }, ctx);
+  const i = candidates.findIndex((c) => c.id === choice.candidateId);
+  const picked = moves[i];
+  if (picked === undefined) return { move: null };
+  return { move: i === 0 ? picked : { ...picked, path: `search>${picked.path}` }, search: { selectedId: choice.candidateId, considered: candidates, value: choice.value, components: choice.components, topAlternative: choice.topAlternative, notes: choice.notes, ...(choice.ranked === undefined ? {} : { ranked: choice.ranked }), ...(choice.line === undefined ? {} : { line: choice.line }) } };
+}
+
+/** S-FLOW@2: the NP-State flowchart (doc 49 s7) with S-CON@4's search over the sheet's moves and the generator's candidates on card decisions (doc 50). */
 export function flowStatePlayer(family: string, version: number): ObservationPlayer | null {
   if (family !== ID || version !== VERSION) return null;
-  return flowPlayer(ID, VERSION, "state", "doc 49 s7", "Flowchart State bot: GMT Non-Player style rows, no search (doc 49 s7).", (request, ctx) => {
+  const search = rosterPlayer(SEARCH.family, SEARCH.version);
+  if (search === null) throw new Error(`${ID}@${String(VERSION)}: search family ${SEARCH.family}@${String(SEARCH.version)} is not registered`);
+  return flowPlayer(ID, VERSION, "state", "doc 49 s7", "Flowchart State bot: GMT Non-Player style rows; on card decisions S-CON@4's search picks from the sheet's moves and the generator's candidates (doc 50).", (request, ctx) => {
     const sheet = new Sheet(request, ctx);
-    return { sheet, move: request.kind === "card" ? sheet.card() : other(sheet, request.kind, request.candidates) };
-  });
+    return request.kind === "card" ? { sheet, ...searchCard(sheet, search, request, ctx) } : { sheet, move: other(sheet, request.kind, request.candidates) };
+  }, search.spec.budget);
 }

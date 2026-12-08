@@ -35,9 +35,9 @@ describe("P-FLOW@2 registration", () => {
     expect(() => resolvePlayer("P-FLOW@1")).toThrow();
   });
 
-  it("is offered as a seat next to S-FLOW@1 and is not the recommended opponent", () => {
+  it("is offered as a seat next to S-FLOW@2 and is not the recommended opponent", () => {
     expect(seatPlayers().find((p) => p.id === ME)).toMatchObject({ faction: "pkk", recommended: false });
-    expect(seatPlayers().some((p) => p.id === "S-FLOW@1")).toBe(true);
+    expect(seatPlayers().some((p) => p.id === "S-FLOW@2")).toBe(true);
   });
 });
 
@@ -69,7 +69,7 @@ describe("P-FLOW@2 full campaigns", () => {
       if (id !== ME || !isObservationPlayer(p)) return p;
       return { spec: p.spec, decide: (request, ctx) => { const t = performance.now(); const c = p.decide(request, ctx); own.push(performance.now() - t); return c; } };
     };
-    const status = runGame(engine, ruleset, "full-campaign", { gameId: "t", seed: 2, conditionId: "flow", players: { state: "S-FLOW@1", pkk: ME }, playerSeeds: { state: 2, pkk: 102 }, repeat: 0 }, timed, { commands: 4000, decisionMs: null }, () => undefined);
+    const status = runGame(engine, ruleset, "full-campaign", { gameId: "t", seed: 2, conditionId: "flow", players: { state: "S-RANDOM@1", pkk: ME }, playerSeeds: { state: 2, pkk: 102 }, repeat: 0 }, timed, { commands: 4000, decisionMs: null }, () => undefined);
     expect(status).toBe("complete");
     own.sort((x, y) => x - y);
     expect(own.length).toBeGreaterThan(20);

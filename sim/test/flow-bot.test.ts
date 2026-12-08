@@ -71,11 +71,11 @@ describe("S-FLOW@2 full campaigns", () => {
     expect(hashes(b)).toEqual(hashes(a));
   });
 
-  it("reaches sheet rows and search picks: Assault, Sweep, Train, Event, Civic Action, Redeploy and Pass", () => {
+  it("reaches sheet rows and search picks: Assault, Sweep, Train, Event, Civic Action, Redeploy, Pass and a generator candidate", () => {
     const seen = new Set<string>();
     for (const seed of SEEDS) for (const p of game(seed).paths) seen.add(/^S-FLOW@2 (\w+) (\S+)/.exec(p)?.slice(1).join(" ") ?? "");
     const all = [...seen].join(" ");
-    for (const row of ["S1>assault", "event:unshaded", "civic-action", "redeploy", "S0>pass", "search>assault", "search>sweep", "search>train", "search>pass"]) expect(all, row).toContain(row);
+    for (const row of ["S1>assault", "event:unshaded", "civic-action", "redeploy", "S0>pass", "search>assault", "search>sweep", "search>train", "search>pass", "search>gen:"]) expect(all, row).toContain(row);
   });
 
   it("decides every card by S-CON@4's search (doc 50 R1)", () => {
@@ -585,10 +585,15 @@ describe("S-FLOW sheet rows (review findings)", () => {
 describe("S-FLOW@2 search candidates (doc 50 R2)", () => {
   const sheetWith = (s: GameState): Sheet => new Sheet({ decisionId: "t", kind: "card", faction: "state", observation: observe(s, "state"), candidates: generateCandidates(engine, ruleset, s, "card", "state").candidates }, { engine, ruleset, rng: new SearchRng(1), budget: new TransitionBudget(engine, 1800) });
 
-  it("puts the sheet's own move first, then legal, distinct check-row moves and Pass", () => {
+  it("puts the sheet's own move first, then legal, distinct check-row moves, Pass and every generator candidate", () => {
     const s = turnOf("state", 3);
-    const moves = sheetWith(s).searchMoves();
+    const sheet = sheetWith(s);
+    const moves = sheet.searchMoves();
     const key = (m: { command: Parameters<typeof canonicalJson>[0] }): string => canonicalJson(m.command);
+    // FB-16: every legal generator candidate is in the pool, under its own `gen:` path unless a sheet move has the same command.
+    const pool = new Set(moves.map(key));
+    expect(sheet.req.candidates.filter((c) => sheet.legal(c.command) && !pool.has(key(c)))).toEqual([]);
+    expect(moves.some((m) => m.path.startsWith("gen:"))).toBe(true);
     expect(moves.length).toBeGreaterThan(2);
     expect(key(moves[0] ?? { command: null })).toBe(key(sheetWith(s).cardSheet()));
     expect(new Set(moves.map(key)).size).toBe(moves.length);
