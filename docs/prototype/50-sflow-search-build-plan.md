@@ -41,19 +41,20 @@
 
 - `sim/src/cli/strategies/flow-state.ts` (all), `flow-common.ts` (all), `roster.ts:100-135` and `253-350`.
 - `sim/test/flow-bot.test.ts:1-100` and the `describe` names below line 100.
-- `sim/test/flow-pkk.test.ts:30-80`, `sim/src/cli/seat.ts:70-90`.
+- `sim/test/flow-pkk.test.ts:30-80`, `sim/src/cli/seat.ts:70-130`, `sim/src/cli/players.ts:39-60`, `sim/src/cli/game-runner.ts:140-160`.
 - `docs/prototype/49-flowchart-bots-proposal.md` section 14 (lines 421 to the end), `26-bot-reference.md:70-80`, `README.md:45`.
 - `docs/prototype/50-assets/sflow2-prototype.patch` and `accept-state.ts.txt`.
 
 ## 3. The prototype patch
 
-`docs/prototype/50-assets/sflow2-prototype.patch` is a verified prototype against main `d24b05a` (`git apply --check` passes). With it, `tsc`, `eslint` and the 103 tests in `flow-bot.test.ts` and `flow-pkk.test.ts` pass. It contains Phases 1 and 2 below. The executor applies it, then does steps 3.1 to 3.3, then the rest. If `git apply` fails, stop and ask (section 6).
+`docs/prototype/50-assets/sflow2-prototype.patch` is a verified prototype against main `d24b05a` (`git apply --check` passes). With it, `tsc`, `eslint` and the tests in `flow-bot.test.ts`, `flow-pkk.test.ts`, `bot-seat.test.ts` and `full-campaign-players.test.ts` pass. It also touches `players.ts` and `game-runner.ts` (the `considered` list). It contains Phases 1 and 2 below. The executor applies it, then does steps 3.1 to 3.3, then the rest. If `git apply` fails, stop and ask (section 6).
 
 What the patch does:
 
 - `flow-common.ts`: `SearchPart` type; `flowPlayer` takes a `budget` parameter (default `FLOW_BUDGET`) and a decide result may carry `search`; the `Choice` carries the search's `value`, `components`, `topAlternative`, `notes`, `ranked`, `line`.
 - `flow-state.ts`: `VERSION = 2`. New `eventMove()` (the Event gate, extracted from `cardSheet()`), new `searchMoves()` (sheet move, Event, check moves, Pass, then all generator candidates as `gen:<family>`; legal and unique), new `searchCard()` using `rosterPlayer("S-CON", 4)`. `flowStatePlayer` returns `flowPlayer(..., search.spec.budget)`.
 - Candidate IDs are `flow:<3-digit index>:<path>`. Index `000` is the sheet's own move.
+- Seat review (Codex finding on PR 209, verified): `Choice` gets an optional `considered` list (`players.ts`). `flowPlayer` uses the search's chosen pool ID (`flow:<index>:<path>`) as `candidateId`, so the selected ID and the ranked IDs agree. `decideObserved` (`game-runner.ts`) adds the considered candidates to the candidates it returns, so `withReview` in `seat.ts` resolves every ranked ID and the Why panel shows the compared plays.
 - `seat.ts`, `flow-pkk.ts`, `flow-common.ts` comments and tests: `S-FLOW@1` becomes `S-FLOW@2`.
 - `flow-bot.test.ts`: `game(seed)` caches one search game per seed; new tests listed in section 5.
 
@@ -83,7 +84,7 @@ Add to `sim/test/flow-bot.test.ts` the tests of section 5 first, referencing `S-
 2. Run it for each pairing in 4 background chunks, for example (repeat for each pairing; output is one JSON line per seed with `winner`, `reason`, `fallbacks`, `ms`, `paths`):
    `node accept.ts S-FLOW@2 P-SURV@4 1 13` (then 14 26, 27 38, 39 50).
    Pairings: `S-FLOW@2` vs `P-SURV@4` (seeds 1 to 50); `S-CON@4` vs `P-SURV@4` (seeds 1 to 50, for the time cap); `S-FLOW@2` vs `P-FLOW@2` (seeds 1 to 50, no target); `S-FLOW@2` vs `P-RANDOM@1`, seeds 1 to 200 for the replay check: run twice and compare `finalHash` per seed.
-3. Compute: State wins and the Wilson 95% interval (z = 1.96); fallbacks (must be 0); p95 of all `ms` values per State bot.
+3. Reject the run first: every expected seed must appear exactly once with `status` equal to `"complete"`, in every run (both replay runs included). An incomplete or missing game voids the pairing: report it, fix the cause, rerun. Only then compute: State wins and the Wilson 95% interval (z = 1.96); fallbacks (must be 0); p95 of all `ms` values per State bot. Replay check: the two runs agree on `finalHash` for all 200 seeds and all 200 are complete.
 4. Pass rule: AC2 to AC4 below. If AC2 or AC3 fails, stop and ask (section 6).
 
 ## 5. Test plan (in `sim/test/flow-bot.test.ts`)
@@ -93,6 +94,7 @@ Add to `sim/test/flow-bot.test.ts` the tests of section 5 first, referencing `S-
 - **Search on every card**: every card decision note matches `/2-move line|single candidate/`, `selected` starts with `flow:`, every `ranked` id matches `/^flow:\d{3}:/`, transitions are at most 1,800, and some decision ranks more than one candidate.
 - **Rows reached**: paths include `S1>assault`, `event:unshaded`, `civic-action`, `redeploy`, `S0>pass`, `search>assault`, `search>sweep`, `search>train`, `search>pass`. If a `search>` row is not reached on seeds 1 to 3, widen the seeds to 1 to 6 and keep the assertion. Do not delete a row to pass.
 - **Pool**: `searchMoves()` on a State card start puts the sheet's own move first, has no duplicate commands, every move is legal, includes Pass and `train+civic`.
+- **Seat review**: `seatStep` for `S-FLOW@2` on a State card start returns a record whose `selected` matches `/^flow:\d{3}:/`, whose `review` has more than one entry, whose first entry is the selected ID, and whose every ID matches `/^flow:\d{3}:/`. Mutation check: drop `considered` from the runner return; this test must fail.
 - **Prefix**: a decision whose best ranked id is not `flow:000:` has a path starting `search>`; one whose best is `flow:000:` has none.
 - **Kept tests**: Choice.command contract, real-decision test, 35 qualification fixtures, the ~30 sheet-row tests: names change from `@1` to `@2` only. The sheet-row tests construct `Sheet` directly and run no search.
 - Each new test must fail if its rule is inverted. Mutation-check three of them (for example make the pool drop the generator candidates; the "Prefix" and "rows reached" tests must fail).
@@ -161,8 +163,8 @@ Run `make check` and `make test` before each commit. The PR body lists scope, th
 | AC1 | Section 5 tests pass; `@1` does not resolve |
 | AC2 | `S-FLOW@2` wins 8 or more of 50 against `P-SURV@4` |
 | AC3 | p95 State decision time of `S-FLOW@2` is no more than that of `S-CON@4` on the same machine |
-| AC4 | 0 fallbacks in all acceptance games; 200 of 200 identical replays |
-| AC5 | Every card note names a sheet row or `search>` move |
+| AC4 | Every acceptance game has status `complete`; 0 fallbacks; 200 of 200 identical replays |
+| AC5 | Every card note names a sheet row or `search>` move; the seat review lists the searched plays |
 | AC6 | `make check` and `make test` pass with no golden change |
 | AC7 | Docs updated per Phase 3 |
 | AC8 | Results against `P-FLOW@2` recorded |

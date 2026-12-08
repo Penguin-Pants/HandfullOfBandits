@@ -1,3 +1,29 @@
+diff --git a/sim/src/cli/game-runner.ts b/sim/src/cli/game-runner.ts
+index 4bdcb58..56aead5 100644
+--- a/sim/src/cli/game-runner.ts
++++ b/sim/src/cli/game-runner.ts
+@@ -155,7 +155,7 @@ export function decideObserved(engine: Engine, ruleset: Ruleset, state: GameStat
+   const picked = choice.command === undefined ? live.find((c) => c.id === choice.candidateId) : directCandidate(engine, ruleset, state, choice.candidateId, choice.command);
+   if (picked === undefined) throw new Error(`player ${player.spec.id} chose unknown candidate ${choice.candidateId}`);
+   const record: DecisionRecord = { ...base, selected: picked.id, family: picked.family, value: choice.value, components: choice.components, topAlternative: choice.topAlternative, ...(choice.ranked === undefined ? {} : { ranked: choice.ranked }), ...(choice.line === undefined ? {} : { line: choice.line }), transitions: budget.used, ms, notes: choice.notes };
+-  return { command: picked.command, record, candidates: choice.command === undefined ? live : [...live, picked] };
++  return { command: picked.command, record, candidates: choice.command === undefined ? live : [...live, picked, ...(choice.considered ?? []).filter((c) => c.id !== picked.id && !live.some((l) => l.id === c.id))] };
+ }
+ 
+ /**
+diff --git a/sim/src/cli/players.ts b/sim/src/cli/players.ts
+index 64d35b5..f6d0404 100644
+--- a/sim/src/cli/players.ts
++++ b/sim/src/cli/players.ts
+@@ -55,6 +55,8 @@ export interface Choice {
+   readonly ranked?: readonly RankedCandidate[];
+   /** 2-move search: the sampled plays after the chosen one (opponent replies, then own next play). */
+   readonly line?: readonly LinePlay[];
++  /** A player that returns its own command: the candidates it searched, so a seat review can resolve the ranked IDs (doc 50, Codex finding on PR 209). */
++  readonly considered?: readonly Candidate[];
+ }
+ 
+ /** One play of a sampled line: a guess on a determinized state, not a forecast of the real game. */
 diff --git a/sim/src/cli/seat.ts b/sim/src/cli/seat.ts
 index aa34f73..cf5ac4e 100644
 --- a/sim/src/cli/seat.ts
@@ -12,7 +38,7 @@ index aa34f73..cf5ac4e 100644
  }
  
 diff --git a/sim/src/cli/strategies/flow-common.ts b/sim/src/cli/strategies/flow-common.ts
-index 88711b5..f47db20 100644
+index 88711b5..4d5bcaa 100644
 --- a/sim/src/cli/strategies/flow-common.ts
 +++ b/sim/src/cli/strategies/flow-common.ts
 @@ -1,6 +1,6 @@
@@ -28,7 +54,7 @@ index 88711b5..f47db20 100644
  export interface SaPart { action: string; locations: string[]; perLocation: Record<string, JsonObject>; timing: "before" | "after" }
  
 +/** What a search adds to a sheet move: value, ranking and the sampled line (S-FLOW@2, doc 50). */
-+export type SearchPart = Pick<Choice, "value" | "components" | "topAlternative" | "notes" | "ranked" | "line">;
++export type SearchPart = Pick<Choice, "value" | "components" | "topAlternative" | "notes" | "ranked" | "line" | "considered"> & { readonly selectedId: string };
 +
  /** One faction's sheet on one public projection of the board. */
  export abstract class FlowSheet {
@@ -55,7 +81,7 @@ index 88711b5..f47db20 100644
 +        search = undefined;
        }
 -      return { candidateId: `flow:${move.path}`, command: move.command, value: 0, components: {}, topAlternative: null, notes: [`${name} ${request.kind} ${move.path}`] };
-+      return { candidateId: `flow:${move.path}`, command: move.command, value: search?.value ?? 0, components: search?.components ?? {}, topAlternative: search?.topAlternative ?? null, notes: [`${name} ${request.kind} ${move.path}`, ...(search?.notes ?? [])], ...(search?.ranked === undefined ? {} : { ranked: search.ranked }), ...(search?.line === undefined ? {} : { line: search.line }) };
++      return { candidateId: search?.selectedId ?? `flow:${move.path}`, command: move.command, value: search?.value ?? 0, components: search?.components ?? {}, topAlternative: search?.topAlternative ?? null, notes: [`${name} ${request.kind} ${move.path}`, ...(search?.notes ?? [])], ...(search?.ranked === undefined ? {} : { ranked: search.ranked }), ...(search?.line === undefined ? {} : { line: search.line }), ...(search?.considered === undefined ? {} : { considered: search.considered }) };
      },
    };
  }
@@ -73,7 +99,7 @@ index 6798bbe..2548c10 100644
    /** Ceasefire (doc 49 s6.6, FB-9): the sheet rows never break a ceasefire; only the check rows may. */
    breaks = (id: string, locations: string[] = [], perLocation: Record<string, JsonObject> = {}): boolean => restraintEffect(this.r, this.s, "pkk", [{ id, part: { locations, perLocation } }]) === "breach";
 diff --git a/sim/src/cli/strategies/flow-state.ts b/sim/src/cli/strategies/flow-state.ts
-index 52e9a72..8664f0b 100644
+index 52e9a72..99250f7 100644
 --- a/sim/src/cli/strategies/flow-state.ts
 +++ b/sim/src/cli/strategies/flow-state.ts
 @@ -1,9 +1,10 @@
@@ -170,7 +196,7 @@ index 52e9a72..8664f0b 100644
 +  const i = candidates.findIndex((c) => c.id === choice.candidateId);
 +  const picked = moves[i];
 +  if (picked === undefined) return { move: null };
-+  return { move: i === 0 ? picked : { ...picked, path: `search>${picked.path}` }, search: { value: choice.value, components: choice.components, topAlternative: choice.topAlternative, notes: choice.notes, ...(choice.ranked === undefined ? {} : { ranked: choice.ranked }), ...(choice.line === undefined ? {} : { line: choice.line }) } };
++  return { move: i === 0 ? picked : { ...picked, path: `search>${picked.path}` }, search: { selectedId: choice.candidateId, considered: candidates, value: choice.value, components: choice.components, topAlternative: choice.topAlternative, notes: choice.notes, ...(choice.ranked === undefined ? {} : { ranked: choice.ranked }), ...(choice.line === undefined ? {} : { line: choice.line }) } };
 +}
 +
 +/** S-FLOW@2: the NP-State flowchart (doc 49 s7) with S-CON@4's search over the sheet's moves on card decisions (doc 50). */
@@ -187,7 +213,7 @@ index 52e9a72..8664f0b 100644
 +  }, search.spec.budget);
  }
 diff --git a/sim/test/flow-bot.test.ts b/sim/test/flow-bot.test.ts
-index b033edf..cf44e65 100644
+index b033edf..af186ec 100644
 --- a/sim/test/flow-bot.test.ts
 +++ b/sim/test/flow-bot.test.ts
 @@ -1,12 +1,12 @@
@@ -327,7 +353,7 @@ index b033edf..cf44e65 100644
      decide: (request) => ({ ...pick(request.candidates.map((c) => c.id)), value: 0, components: {}, topAlternative: null, notes: [] }),
    });
  
-@@ -122,12 +131,12 @@ describe("Choice.command contract (doc 49 s10)", () => {
+@@ -122,12 +131,21 @@ describe("Choice.command contract (doc 49 s10)", () => {
  
    it("serves a seat: the review lists the sheet command under its node path", () => {
      const s = start();
@@ -339,10 +365,19 @@ index b033edf..cf44e65 100644
      expect(record?.review[0]).toMatchObject({ id: record?.selected, family: "flow", command: step.command });
 -    expect(record?.notes.join(" ")).toMatch(/^S-FLOW@1 card /);
 +    expect(record?.notes.join(" ")).toMatch(/^S-FLOW@2 card /);
++  });
++
++  it("serves a seat: the review resolves the searched candidates (ranked IDs match the selected ID)", () => {
++    const step = seatStep(engine, ruleset, start(), { state: "S-FLOW@2" }, null);
++    const [record] = step.records;
++    expect(record?.selected).toMatch(/^flow:\d{3}:/);
++    expect(record?.review.length).toBeGreaterThan(1);
++    expect(record?.review[0]?.id).toBe(record?.selected);
++    for (const r of record?.review ?? []) expect(r.id).toMatch(/^flow:\d{3}:/);
    });
  
    it("still resolves a plain candidate ID and refuses an unknown one", () => {
-@@ -139,17 +148,17 @@ describe("Choice.command contract (doc 49 s10)", () => {
+@@ -139,17 +157,17 @@ describe("Choice.command contract (doc 49 s10)", () => {
    });
  });
  
@@ -363,7 +398,7 @@ index b033edf..cf44e65 100644
          expect(engine.validate(ruleset, s, out.command).ok).toBe(true);
          const r = engine.apply(ruleset, s, out.command);
          if (!r.ok) throw new Error("apply");
-@@ -165,9 +174,9 @@ describe("S-FLOW@1 on a real decision", () => {
+@@ -165,9 +183,9 @@ describe("S-FLOW@1 on a real decision", () => {
    });
  });
  
@@ -375,7 +410,7 @@ index b033edf..cf44e65 100644
      const failed = FIXTURES.filter((f) => !runFixture(engine, ruleset, f, player).passed).map((f) => f.id);
      expect(failed).toEqual([]);
      expect(FIXTURES).toHaveLength(35);
-@@ -175,7 +184,7 @@ describe("S-FLOW@1 qualification (doc 49 s10 item 4)", () => {
+@@ -175,7 +193,7 @@ describe("S-FLOW@1 qualification (doc 49 s10 item 4)", () => {
  });
  
  // Regression tests for the Codex review of PR 201 (2026-12-04): each fails without its fix.
@@ -384,7 +419,7 @@ index b033edf..cf44e65 100644
    const sheetFor = (state: GameState): Sheet => new Sheet({ decisionId: "t", kind: "card", faction: "state", observation: observe(state, "state"), candidates: [] }, { engine, ruleset, rng: new SearchRng(1), budget: new TransitionBudget(engine, 600) });
    const base = (): GameState => turnOf("state", 3);
    const clear = (s: GameState, l: string): GameState => ["guerrilla", "pkkBase", "troops", "police", "guards", "stateBase"].reduce((x, piece) => setPieces(x, l, piece, 0, piece === "guerrilla" ? "underground" : "default"), setPieces(s, l, "guerrilla", 0, "active"));
-@@ -562,3 +571,27 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
+@@ -562,3 +580,27 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
      expect(path).toContain("assault+airlift");
    });
  });
