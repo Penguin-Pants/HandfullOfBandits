@@ -1,6 +1,6 @@
 # 51 Balance measurement on the active bot set: build plan
 
-**Status** Ready. All decisions are made (DEC-98, DEC-99, owner answers of 2026-12-09).
+**Status** Built (2026-12-09). Results in section 8 and [doc 52](52-balance-active-set.md). All decisions are made (DEC-98, DEC-99, owner answers of 2026-12-09).
 
 **Source** Owner request of 2026-12-09: "write the build plan for the balance measurement", after the S-FLOW@2 results (doc 49 s14.7) and the bot inventory review. `R1` to `R5` and `AC1` to `AC8` identify requirements and checks.
 
@@ -163,13 +163,13 @@ Run `make check` and `make test` before each commit. The PR body lists the two r
 | DEC-98 | Balance studies use the active bot set: State `S-CON@4`, `S-ADAPT@4`, `S-MIL@4`, `S-FLOW@2`; PKK `P-SURV@4`, `P-EXP@4`, `P-ADAPT@4`, `P-FLOW@2` (16 cells, equal weight). `S-POL@4` and `P-POL@4` stay registered and leave the headline averages. Legacy players (v1, v2, v5 to v7, counters @3, search @1) stay registered so recorded runs replay | The doc 37 roster of 16 v4 cells; deleting legacy players | Owner, 2026-12-09. `P-POL@4` lost 200 of 200 games in doc 42 and raised the State average; the FLOW bots are the readable seats; deletion would break replays of recorded runs | High |
 | DEC-99 | The balance target stays a State equal-weight roster average of 60 to 65% over the 16 active cells (DEC-98). It is measured on the game rules (49/32) and on the test variant 43/38 with the same 50 evaluation seeds | 70% State (owner estimate of 2026-12-08); 70% against `P-SURV@4` | Owner, 2026-12-09. Keeps the target of docs 36 to 42, so results compare with earlier studies | High |
 
-## 8. Results (fill in at Phase 4)
+## 8. Results
 
 | Run | State roster average | Interval | Classification |
 |:--|:--|:--|:--|
-| `balance-active-49-32` | PENDING | | |
-| `balance-active-43-38` | PENDING | | |
-| Paired change 49/32 to 43/38 | PENDING pp | | |
+| `balance-active-49-32` | 30.8% | [28.5%, 32.9%] | State below the target |
+| `balance-active-43-38` | 58.1% | [54.9%, 61.1%] | State below the target |
+| Paired change 49/32 to 43/38 | +27.4 pp | [+23.9, +30.8] | |
 
 ## 9. Acceptance criteria
 

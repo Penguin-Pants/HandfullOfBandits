@@ -44,6 +44,8 @@ Status (2026-11-20): Phases 1 and 2 complete. Phases 3a to 3c built; their desig
 | [45-setup-controls-plan4.md](45-setup-controls-plan4.md) | Audit Plan 4: variant overlays with derived Available, setup editor, variants in studies, setup sheet |
 | [49-flowchart-bots-proposal.md](49-flowchart-bots-proposal.md) | Flowchart bots for the State and PKK (simulator only): proposal, the build reports of `S-FLOW` v1 (section 12) and `P-FLOW@1` (section 13), and the strength study with `P-FLOW@2` (section 14) and `S-FLOW@2` (section 14.7) |
 | [50-sflow-search-build-plan.md](50-sflow-search-build-plan.md) | Build plan for `S-FLOW@2`: S-CON@4's search over the sheet's moves and the generator's candidates; results in doc 49 s14.7 |
+| [51-balance-measurement-plan.md](51-balance-measurement-plan.md) | Build plan: balance runs of the active bot set (DEC-98) on 49/32 and 43/38 against the 60 to 65% target (DEC-99) |
+| [52-balance-active-set.md](52-balance-active-set.md) | Balance of the active bot set on 49/32 and 43/38: roster averages, paired change and designer options |
 
 ## Method
 
