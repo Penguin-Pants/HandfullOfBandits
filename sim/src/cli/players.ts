@@ -55,6 +55,8 @@ export interface Choice {
   readonly ranked?: readonly RankedCandidate[];
   /** 2-move search: the sampled plays after the chosen one (opponent replies, then own next play). */
   readonly line?: readonly LinePlay[];
+  /** A player that returns its own command: the candidates it searched, so a seat review can resolve the ranked IDs (doc 50, Codex finding on PR 209). */
+  readonly considered?: readonly Candidate[];
 }
 
 /** One play of a sampled line: a guess on a determinized state, not a forecast of the real game. */

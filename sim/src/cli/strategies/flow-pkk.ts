@@ -101,7 +101,7 @@ export class PkkSheet extends FlowSheet {
   }
   /** The 2/3 rule (doc 49 s6.1): from the 9th card keep 1 Resource per planned Agitation shift. */
   get spend(): number { return FlowSheet.spendLimit(this.res, this.late ? this.plannedShifts : 0); }
-  /** A plan's whole cost fits: within the limit, or the first location of a plan when the PKK can pay for it (as S-FLOW@1). */
+  /** A plan's whole cost fits: within the limit, or the first location of a plan when the PKK can pay for it (as S-FLOW@2). */
   affordable = (total: number, first: boolean): boolean => total <= this.res && (first || total <= this.spend);
   /** Ceasefire (doc 49 s6.6, FB-9): the sheet rows never break a ceasefire; only the check rows may. */
   breaks = (id: string, locations: string[] = [], perLocation: Record<string, JsonObject> = {}): boolean => restraintEffect(this.r, this.s, "pkk", [{ id, part: { locations, perLocation } }]) === "breach";

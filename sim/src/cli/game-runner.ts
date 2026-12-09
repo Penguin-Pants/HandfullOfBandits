@@ -155,7 +155,7 @@ export function decideObserved(engine: Engine, ruleset: Ruleset, state: GameStat
   const picked = choice.command === undefined ? live.find((c) => c.id === choice.candidateId) : directCandidate(engine, ruleset, state, choice.candidateId, choice.command);
   if (picked === undefined) throw new Error(`player ${player.spec.id} chose unknown candidate ${choice.candidateId}`);
   const record: DecisionRecord = { ...base, selected: picked.id, family: picked.family, value: choice.value, components: choice.components, topAlternative: choice.topAlternative, ...(choice.ranked === undefined ? {} : { ranked: choice.ranked }), ...(choice.line === undefined ? {} : { line: choice.line }), transitions: budget.used, ms, notes: choice.notes };
-  return { command: picked.command, record, candidates: choice.command === undefined ? live : [...live, picked] };
+  return { command: picked.command, record, candidates: choice.command === undefined ? live : [...live, picked, ...(choice.considered ?? []).filter((c) => c.id !== picked.id && !live.some((l) => l.id === c.id))] };
 }
 
 /**

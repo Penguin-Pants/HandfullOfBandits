@@ -515,3 +515,30 @@ Acceptance (code of commit 36d7712, merged as PR 206; Linux; 0 fallbacks in all 
 |---|---|---|
 | FB-11 | Rows of `P-FLOW@2` | The P1 change only, confirmed on 50 seeds. The no-roll Event gate (11 of 12) is not confirmed and not in `@2` |
 
+### 14.7 `S-FLOW@2`
+
+`S-FLOW@2` replaces `@1` (FB-14). On card decisions the S-CON@4 search, unchanged, picks from a pool: the sheet's move first, then the Event, the check-row moves, Pass and every generator candidate that is not a duplicate (FB-12, FB-13, FB-16). Other decisions keep the sheet rows. "Why?" names the sheet row when the search keeps the sheet's move, else `search>` plus the move. Plan: doc 50. Code: `sim/src/cli/strategies/flow-state.ts`; tests: `sim/test/flow-bot.test.ts` (mutation-checked).
+
+Acceptance (code of commit 1f9c337; Linux, 4 cores; one pairing at a time with 4 games in parallel, so both State bots are timed under the same load; p95 over all State decisions; every game complete and 0 fallbacks in all 550 games):
+
+| State bot | PKK bot | State wins | Wilson 95% | Notes |
+|:--|:--|:--|:--|:--|
+| `S-FLOW@2` | `P-SURV@4` | 8 of 50 | 8.3 to 28.5% | AC2 met (target 8 or more). p95 1,329 ms. All State wins at final scoring; PKK wins 38 at final scoring, 4 at a check |
+| `S-CON@4` | `P-SURV@4` | 12 of 50 | 14.3 to 37.4% | p95 1,184 ms. AC3 not met: the `S-FLOW@2` p95 is 145 ms (12%) higher. Same wins as 14.2 |
+| `S-FLOW@2` | `P-FLOW@2` | 7 of 50 | 7.0 to 26.2% | No target. p95 1,876 ms. State wins 5 at final scoring, 2 at a check; PKK wins 43 at final scoring |
+| `S-FLOW@2` | `P-RANDOM@1` | 200 of 200 | 98.1 to 100% | All at a check. Two runs: 200 of 200 identical final hashes. p95 1,395 and 1,427 ms |
+
+Findings:
+
+- The State wins rise from 0 of 50 (`S-FLOW@1`, 14.2) to 8 of 50. The interval overlaps the `S-CON@4` interval.
+- The search keeps the sheet's move in 30% of card decisions (825 of 2,757 against `P-SURV@4`). Of the other picks, 53% are generator candidates (1,017 of 1,932).
+- `make check` and `make test` pass (145 files, 2,168 tests). No golden replay changed. Windows CI passes.
+
+| Id | Decision | Answer |
+|---|---|---|
+| FB-12 | Candidate pool of `S-FLOW@2` | Sheet moves only (2026-12-05). Revised 2026-12-08, see FB-16: the sheet's moves first, then every generator candidate |
+| FB-13 | Search | S-CON@4 as it is: same weights, 2-move lines, 1,800-step budget; the roster search is reused, not copied |
+| FB-14 | Version | `S-FLOW@2` replaces `@1`. `@1` is deleted |
+| FB-15 | Targets | Parity plus time cap: 8 or more wins of 50 against `P-SURV@4`; p95 decision time no more than `S-CON@4`'s on the same machine; results against `P-FLOW@2` reported with no target; 200-game replay check stays |
+| FB-16 | Pool after diagnosis (2026-12-08) | A pool of the sheet's moves alone won 1 of 45 and missed S-CON@4's pick in 59% of decisions. The pool is now the sheet's moves plus all generator candidates. A "Why?" names a sheet row only when the search keeps the sheet's move |
+| FB-17 | AC3 miss (2026-12-08) | Record the measured miss and finish the build with no tuning. The owner decides on the merge or a fix |

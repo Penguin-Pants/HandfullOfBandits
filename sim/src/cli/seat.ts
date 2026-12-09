@@ -75,7 +75,7 @@ export function seatPlayers(): { readonly id: string; readonly faction: FactionI
     return { id, faction: f.faction, description: f.description, recommended: id === RECOMMENDED_SEAT };
   });
   // The flowchart bots (doc 49): readable opponents whose Why? names the sheet row they followed.
-  const flow = ["S-FLOW@1", "P-FLOW@2"].map((id) => resolvePlayer(id).spec);
+  const flow = ["S-FLOW@2", "P-FLOW@2"].map((id) => resolvePlayer(id).spec);
   return [...roster, ...flow.map((f) => ({ id: f.id, faction: f.faction, description: f.description, recommended: false }))];
 }
 

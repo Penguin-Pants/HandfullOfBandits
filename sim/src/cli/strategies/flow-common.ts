@@ -1,6 +1,6 @@
 // Shared parts of the flowchart bots (doc 49 s8, s10): the tie-break order, the board reads on one
 // public projection, the engine dry runs, the Event no-op check, the check review and the player
-// wrapper. S-FLOW@1 (flow-state.ts) and P-FLOW@2 (flow-pkk.ts) extend `FlowSheet`.
+// wrapper. S-FLOW@2 (flow-state.ts) and P-FLOW@2 (flow-pkk.ts) extend `FlowSheet`.
 import type { AnyCommand, CardEffect, FactionId, GameState, JsonObject, JsonValue } from "../../engine/core/types.ts";
 import { checkStandings } from "../../engine/coin/victory.ts";
 import { param } from "../../engine/core/params.ts";
@@ -27,6 +27,9 @@ export const num = (v: JsonValue | undefined): number => (typeof v === "number" 
 /** A sheet command and its node path, for example `S1>assault` (doc 49 s10 "Why?"). */
 export interface Move { readonly command: AnyCommand; readonly path: string }
 export interface SaPart { action: string; locations: string[]; perLocation: Record<string, JsonObject>; timing: "before" | "after" }
+
+/** What a search adds to a sheet move: value, ranking and the sampled line (S-FLOW@2, doc 50). */
+export type SearchPart = Pick<Choice, "value" | "components" | "topAlternative" | "notes" | "ranked" | "line" | "considered"> & { readonly selectedId: string };
 
 /** One faction's sheet on one public projection of the board. */
 export abstract class FlowSheet {
@@ -147,22 +150,25 @@ export function firstOf(cands: readonly Candidate[], path: string): Move | null 
 
 /**
  * A flowchart player: the sheet decides, and a row that the projection refuses falls back to the
- * generator's first candidate with `fallback` in the notes (doc 49 s12.5 review).
+ * generator's first candidate with `fallback` in the notes (doc 49 s12.5 review). A decide result
+ * may carry a search part (S-FLOW@2, doc 50): its pool ID, value, ranking and line go in the Choice.
  */
-export function flowPlayer(id: string, version: number, faction: FactionId, sheet: string, description: string, decide: (request: DecisionRequest, ctx: SearchContext) => { sheet: FlowSheet; move: Move | null }): ObservationPlayer {
+export function flowPlayer(id: string, version: number, faction: FactionId, sheet: string, description: string, decide: (request: DecisionRequest, ctx: SearchContext) => { sheet: FlowSheet; move: Move | null; search?: SearchPart }, budget: number = FLOW_BUDGET): ObservationPlayer {
   const name = `${id}@${String(version)}`;
   return {
-    spec: { id: name, family: id, version, faction, role: "qualified", access: "observation", params: { sheet }, generatorVersion: GENERATOR_VERSION, budget: FLOW_BUDGET, description },
+    spec: { id: name, family: id, version, faction, role: "qualified", access: "observation", params: { sheet }, generatorVersion: GENERATOR_VERSION, budget, description },
     decide(request, ctx): Choice {
       const out = decide(request, ctx);
       let move = out.move;
+      let search = out.search;
       // A row built on the projection must be legal there. If not, take the generator's first play and say so.
       if (move === null || !out.sheet.legal(move.command)) {
         const fallback = request.candidates[0];
         if (fallback === undefined) throw new Error(`${name}: no candidate for ${request.kind}`);
         move = { command: fallback.command, path: "fallback" };
+        search = undefined;
       }
-      return { candidateId: `flow:${move.path}`, command: move.command, value: 0, components: {}, topAlternative: null, notes: [`${name} ${request.kind} ${move.path}`] };
+      return { candidateId: search?.selectedId ?? `flow:${move.path}`, command: move.command, value: search?.value ?? 0, components: search?.components ?? {}, topAlternative: search?.topAlternative ?? null, notes: [`${name} ${request.kind} ${move.path}`, ...(search?.notes ?? [])], ...(search?.ranked === undefined ? {} : { ranked: search.ranked }), ...(search?.line === undefined ? {} : { line: search.line }), ...(search?.considered === undefined ? {} : { considered: search.considered }) };
     },
   };
 }

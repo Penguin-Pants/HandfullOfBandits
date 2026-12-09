@@ -1,12 +1,13 @@
-// S-FLOW@1: the NP-State flowchart bot (doc 49 s7, s10). Registered, legal over full campaigns,
-// reproducible, explainable by node path, and qualified. The direct-command contract (Choice.command)
-// has its own tests: a sheet command outside the generated set runs, an illegal one is refused.
+// S-FLOW@2: the NP-State flowchart bot (doc 49 s7, s10) with S-CON@4's search over the sheet's moves
+// and the generator's candidates (doc 50). Registered, legal over full campaigns, reproducible,
+// explainable by node path, and qualified. The direct-command contract (Choice.command) has its own
+// tests: a sheet command outside the generated set runs, an illegal one is refused.
 import { describe, expect, it, vi } from "vitest";
 import { decisionPoint, generateCandidates, type DecisionKind } from "../src/cli/candidates.ts";
-import { decideObserved, runGame, type DecisionCommon, type JournalEvent } from "../src/cli/game-runner.ts";
+import { decideObserved, runGame, type DecisionCommon, type DecisionRecord, type JournalEvent } from "../src/cli/game-runner.ts";
 import { observe, SearchRng } from "../src/cli/player-observation.ts";
 import { resolvePlayer } from "../src/cli/player-registry.ts";
-import { isObservationPlayer, type ObservationPlayer, type Player } from "../src/cli/players.ts";
+import type { ObservationPlayer } from "../src/cli/players.ts";
 import { FIXTURES, runFixture } from "../src/cli/qualification.ts";
 import { seatPlayers, seatStep } from "../src/cli/seat.ts";
 import { flowStatePlayer, Sheet } from "../src/cli/strategies/flow-state.ts";
@@ -14,6 +15,7 @@ import { BOX } from "../src/engine/coin/sequence/ct.ts";
 import { MOD } from "../src/engine/coin/modifiers.ts";
 import { TransitionBudget } from "../src/cli/players.ts";
 import type { GameState } from "../src/engine/core/types.ts";
+import { canonicalJson } from "../src/engine/core/canonical.ts";
 import { engine, inCampaign, play as playCommand, ruleset, setLevel, setMarkers, setPieces, setTrack, turnOf, withCard } from "./board.ts";
 
 vi.setConfig({ testTimeout: 240_000 });
@@ -22,62 +24,70 @@ const SEEDS = [1, 2, 3];
 const common: DecisionCommon = { id: "t", kind: "card", faction: "state" as const, player: "x", card: null, phase: "campaign", round: 0, firstEligible: null };
 const commonFor = (kind: DecisionKind): DecisionCommon => ({ ...common, kind });
 
-function play(seed: number, pkk: string): { status: string; paths: string[]; steps: JournalEvent[] } {
+type Game = { status: string; paths: string[]; steps: JournalEvent[]; decisions: DecisionRecord[] };
+function play(seed: number, pkk: string): Game {
   const steps: JournalEvent[] = [];
-  const status = runGame(engine, ruleset, "full-campaign", { gameId: `f${String(seed)}`, seed, conditionId: "flow", players: { state: "S-FLOW@1", pkk }, playerSeeds: { state: seed, pkk: seed + 100 }, repeat: 0 }, resolvePlayer, { commands: 4000, decisionMs: null }, (e) => steps.push(e));
-  const decisions = steps.flatMap((e) => (e.t === "step" ? e.decisions : []));
-  return { status, steps, paths: decisions.filter((d) => d.player === "S-FLOW@1").map((d) => d.notes.join(" ")) };
+  const status = runGame(engine, ruleset, "full-campaign", { gameId: `f${String(seed)}`, seed, conditionId: "flow", players: { state: "S-FLOW@2", pkk }, playerSeeds: { state: seed, pkk: seed + 100 }, repeat: 0 }, resolvePlayer, { commands: 4000, decisionMs: null }, (e) => steps.push(e));
+  const decisions = steps.flatMap((e) => (e.t === "step" ? e.decisions : [])).filter((d) => d.player === "S-FLOW@2");
+  return { status, steps, decisions, paths: decisions.map((d) => d.notes.join(" ")) };
 }
+/** A search game takes seconds: each seed against P-RANDOM@1 is played once and shared by the campaign tests. */
+const games = new Map<number, Game>();
+const game = (seed: number): Game => {
+  const known = games.get(seed);
+  if (known !== undefined) return known;
+  const g = play(seed, "P-RANDOM@1");
+  games.set(seed, g);
+  return g;
+};
 
-describe("S-FLOW@1 registration", () => {
-  it("resolves S-FLOW@1 as a qualified State observation player and nothing else", () => {
-    const spec = resolvePlayer("S-FLOW@1").spec;
-    expect(spec).toMatchObject({ faction: "state", role: "qualified", access: "observation", family: "S-FLOW", version: 1 });
-    expect(flowStatePlayer("S-FLOW", 2)).toBeNull();
-    expect(() => resolvePlayer("S-FLOW@2")).toThrow();
+describe("S-FLOW@2 registration", () => {
+  it("resolves S-FLOW@2 as a qualified State observation player on S-CON@4's budget and nothing else", () => {
+    const spec = resolvePlayer("S-FLOW@2").spec;
+    expect(spec).toMatchObject({ faction: "state", role: "qualified", access: "observation", family: "S-FLOW", version: 2, budget: 1800 });
+    expect(flowStatePlayer("S-FLOW", 1)).toBeNull(); // @2 replaces @1 (doc 49 s14.7, FB-14)
+    expect(() => resolvePlayer("S-FLOW@1")).toThrow();
   });
 
   it("is offered as a seat and is not the recommended opponent", () => {
-    const flow = seatPlayers().find((p) => p.id === "S-FLOW@1");
+    const flow = seatPlayers().find((p) => p.id === "S-FLOW@2");
     expect(flow).toMatchObject({ faction: "state", recommended: false });
   });
 });
 
-describe("S-FLOW@1 full campaigns", () => {
+describe("S-FLOW@2 full campaigns", () => {
   it.each(SEEDS)("seed %i: completes against P-RANDOM@1 with no fallback and a node path on every decision", (seed) => {
-    const g = play(seed, "P-RANDOM@1");
+    const g = game(seed);
     expect(g.status).toBe("complete");
     expect(g.paths.length).toBeGreaterThan(20);
     expect(g.paths.filter((p) => p.includes("fallback"))).toEqual([]);
   });
 
   it("replays identically from the same seeds", () => {
-    const a = play(5, "P-RANDOM@1");
-    const b = play(5, "P-RANDOM@1");
+    const a = game(1);
+    const b = play(1, "P-RANDOM@1");
     expect(a.status).toBe("complete");
-    const hashes = (g: typeof a): string[] => g.steps.flatMap((e) => (e.t === "step" ? [e.hash] : []));
+    const hashes = (g: Game): string[] => g.steps.flatMap((e) => (e.t === "step" ? [e.hash] : []));
     expect(hashes(b)).toEqual(hashes(a));
   });
 
-  it("reaches Assault, Sweep, Train, Event, Civic Action, Redeploy and Pass rows", () => {
+  it("reaches sheet rows and search picks: Assault, Sweep, Train, Event, Civic Action, Redeploy, Pass and a generator candidate", () => {
     const seen = new Set<string>();
-    for (const seed of [1, 2, 3, 4, 5, 6]) for (const p of play(seed, "P-RANDOM@1").paths) seen.add(/^S-FLOW@1 (\w+) (\S+)/.exec(p)?.slice(1).join(" ") ?? "");
+    for (const seed of SEEDS) for (const p of game(seed).paths) seen.add(/^S-FLOW@2 (\w+) (\S+)/.exec(p)?.slice(1).join(" ") ?? "");
     const all = [...seen].join(" ");
-    for (const row of ["S1>assault", "S2>sweep", "S3>train", "event:unshaded", "civic-action", "redeploy", "S0>pass"]) expect(all, row).toContain(row);
+    for (const row of ["S1>assault", "event:unshaded", "civic-action", "redeploy", "S0>pass", "search>assault", "search>sweep", "search>train", "search>pass", "search>gen:"]) expect(all, row).toContain(row);
   });
 
-  it("decides in under 50 ms at the 95th percentile (doc 49 s10); candidate generation is runner cost, not counted", () => {
-    const own: number[] = [];
-    const timed = (id: string): Player => {
-      const p = resolvePlayer(id);
-      if (id !== "S-FLOW@1" || !isObservationPlayer(p)) return p;
-      return { spec: p.spec, decide: (request, ctx) => { const t = performance.now(); const c = p.decide(request, ctx); own.push(performance.now() - t); return c; } };
-    };
-    const status = runGame(engine, ruleset, "full-campaign", { gameId: "t", seed: 2, conditionId: "flow", players: { state: "S-FLOW@1", pkk: "P-RANDOM@1" }, playerSeeds: { state: 2, pkk: 102 }, repeat: 0 }, timed, { commands: 4000, decisionMs: null }, () => undefined);
-    expect(status).toBe("complete");
-    own.sort((x, y) => x - y);
-    expect(own.length).toBeGreaterThan(20);
-    expect(own[Math.floor(own.length * 0.95)] ?? 0).toBeLessThan(50);
+  it("decides every card by S-CON@4's search (doc 50 R1)", () => {
+    const cards = SEEDS.flatMap((seed) => game(seed).decisions.filter((d) => d.kind === "card"));
+    expect(cards.length).toBeGreaterThan(20);
+    for (const d of cards) {
+      expect(d.notes.join(" ")).toMatch(/2-move line|single candidate/);
+      expect(d.selected).toMatch(/^flow:/);
+      for (const r of d.ranked ?? []) expect(r.id).toMatch(/^flow:\d{3}:/);
+      expect(d.transitions).toBeLessThanOrEqual(1800);
+    }
+    expect(cards.some((d) => (d.ranked ?? []).length > 1)).toBe(true);
   });
 });
 
@@ -96,7 +106,7 @@ describe("Choice.command contract (doc 49 s10)", () => {
     throw new Error("no State card decision");
   };
   const stub = (pick: (ids: string[]) => { candidateId: string; command?: Parameters<typeof engine.validate>[2] }): ObservationPlayer => ({
-    spec: { ...resolvePlayer("S-FLOW@1").spec, id: "S-STUB@1" },
+    spec: { ...resolvePlayer("S-FLOW@2").spec, id: "S-STUB@1" },
     decide: (request) => ({ ...pick(request.candidates.map((c) => c.id)), value: 0, components: {}, topAlternative: null, notes: [] }),
   });
 
@@ -122,12 +132,21 @@ describe("Choice.command contract (doc 49 s10)", () => {
 
   it("serves a seat: the review lists the sheet command under its node path", () => {
     const s = start();
-    const step = seatStep(engine, ruleset, s, { state: "S-FLOW@1" }, null);
+    const step = seatStep(engine, ruleset, s, { state: "S-FLOW@2" }, null);
     const [record] = step.records;
     expect(step.command).not.toBeNull();
     expect(record?.selected).toMatch(/^flow:/);
     expect(record?.review[0]).toMatchObject({ id: record?.selected, family: "flow", command: step.command });
-    expect(record?.notes.join(" ")).toMatch(/^S-FLOW@1 card /);
+    expect(record?.notes.join(" ")).toMatch(/^S-FLOW@2 card /);
+  });
+
+  it("serves a seat: the review resolves the searched candidates (ranked IDs match the selected ID)", () => {
+    const step = seatStep(engine, ruleset, start(), { state: "S-FLOW@2" }, null);
+    const [record] = step.records;
+    expect(record?.selected).toMatch(/^flow:\d{3}:/);
+    expect(record?.review.length).toBeGreaterThan(1);
+    expect(record?.review[0]?.id).toBe(record?.selected);
+    for (const r of record?.review ?? []) expect(r.id).toMatch(/^flow:\d{3}:/);
   });
 
   it("still resolves a plain candidate ID and refuses an unknown one", () => {
@@ -139,17 +158,17 @@ describe("Choice.command contract (doc 49 s10)", () => {
   });
 });
 
-describe("S-FLOW@1 on a real decision", () => {
+describe("S-FLOW@2 on a real decision", () => {
   it("names the sheet row in its notes and plays a legal command", () => {
     let s = engine.start(ruleset, "full-campaign", 11).state;
-    const player = resolvePlayer("S-FLOW@1") as ObservationPlayer;
+    const player = resolvePlayer("S-FLOW@2") as ObservationPlayer;
     for (let i = 0; i < 60 && s.ended === null; i++) {
       const point = decisionPoint(engine, ruleset, s);
       if (point.kind === "auto") { const r = engine.apply(ruleset, s, point.command); if (!r.ok) throw new Error("auto"); s = r.transition.state; continue; }
       if (point.kind === "none") break;
       if (point.faction === "state") {
         const out = decideObserved(engine, ruleset, s, player, point.kind, {}, new SearchRng(3), commonFor(point.kind));
-        expect(out.record.notes.join(" ")).toMatch(/^S-FLOW@1 \w+ \S+/);
+        expect(out.record.notes.join(" ")).toMatch(/^S-FLOW@2 \w+ \S+/);
         expect(engine.validate(ruleset, s, out.command).ok).toBe(true);
         const r = engine.apply(ruleset, s, out.command);
         if (!r.ok) throw new Error("apply");
@@ -165,9 +184,9 @@ describe("S-FLOW@1 on a real decision", () => {
   });
 });
 
-describe("S-FLOW@1 qualification (doc 49 s10 item 4)", () => {
+describe("S-FLOW@2 qualification (doc 49 s10 item 4)", () => {
   it("passes all 35 fixtures (the check rows and Village Clearance, doc 49 s12.5 FB-6 option 3)", () => {
-    const player = resolvePlayer("S-FLOW@1");
+    const player = resolvePlayer("S-FLOW@2");
     const failed = FIXTURES.filter((f) => !runFixture(engine, ruleset, f, player).passed).map((f) => f.id);
     expect(failed).toEqual([]);
     expect(FIXTURES).toHaveLength(35);
@@ -175,7 +194,7 @@ describe("S-FLOW@1 qualification (doc 49 s10 item 4)", () => {
 });
 
 // Regression tests for the Codex review of PR 201 (2026-12-04): each fails without its fix.
-describe("S-FLOW@1 sheet rows (review findings)", () => {
+describe("S-FLOW sheet rows (review findings)", () => {
   const sheetFor = (state: GameState): Sheet => new Sheet({ decisionId: "t", kind: "card", faction: "state", observation: observe(state, "state"), candidates: [] }, { engine, ruleset, rng: new SearchRng(1), budget: new TransitionBudget(engine, 600) });
   const base = (): GameState => turnOf("state", 3);
   const clear = (s: GameState, l: string): GameState => ["guerrilla", "pkkBase", "troops", "police", "guards", "stateBase"].reduce((x, piece) => setPieces(x, l, piece, 0, piece === "guerrilla" ? "underground" : "default"), setPieces(s, l, "guerrilla", 0, "active"));
@@ -560,5 +579,34 @@ describe("S-FLOW@1 sheet rows (review findings)", () => {
     const donor = ruleset.spaces.find((x) => x.kind === "domestic" && x.id !== "mardin" && x.id !== "western-cities" && probe.pkkBaseNear(x.id) === 0)?.id ?? "";
     const path = sheetFor(noCard(setPieces(withBase, donor, "troops", 5))).card().path;
     expect(path).toContain("assault+airlift");
+  });
+});
+
+describe("S-FLOW@2 search candidates (doc 50 R2)", () => {
+  const sheetWith = (s: GameState): Sheet => new Sheet({ decisionId: "t", kind: "card", faction: "state", observation: observe(s, "state"), candidates: generateCandidates(engine, ruleset, s, "card", "state").candidates }, { engine, ruleset, rng: new SearchRng(1), budget: new TransitionBudget(engine, 1800) });
+
+  it("puts the sheet's own move first, then legal, distinct check-row moves, Pass and every generator candidate", () => {
+    const s = turnOf("state", 3);
+    const sheet = sheetWith(s);
+    const moves = sheet.searchMoves();
+    const key = (m: { command: Parameters<typeof canonicalJson>[0] }): string => canonicalJson(m.command);
+    // FB-16: every legal generator candidate is in the pool, under its own `gen:` path unless a sheet move has the same command.
+    const pool = new Set(moves.map(key));
+    expect(sheet.req.candidates.filter((c) => sheet.legal(c.command) && !pool.has(key(c)))).toEqual([]);
+    expect(moves.some((m) => m.path.startsWith("gen:"))).toBe(true);
+    expect(moves.length).toBeGreaterThan(2);
+    expect(key(moves[0] ?? { command: null })).toBe(key(sheetWith(s).cardSheet()));
+    expect(new Set(moves.map(key)).size).toBe(moves.length);
+    expect(moves.every((m) => engine.validate(ruleset, s, m.command).ok)).toBe(true);
+    expect(moves.some((m) => m.command.type === "Pass")).toBe(true);
+    expect(moves.some((m) => m.path === "train+civic")).toBe(true);
+  });
+
+  it("names the sheet row when the search keeps the sheet's move and prefixes search> when it picks another", () => {
+    const notes = SEEDS.flatMap((seed) => game(seed).decisions.filter((d) => d.kind === "card").map((d) => ({ path: d.notes[0]?.split(" ")[2] ?? "", best: d.ranked?.[0]?.id ?? null })));
+    // The sheet's own move is candidate 000 (`flow:000:<row>`): the prefix shows that the search chose another.
+    for (const n of notes) if (n.best !== null) expect(n.path.startsWith("search>"), n.path).toBe(!n.best.startsWith("flow:000:"));
+    expect(notes.some((n) => /^(S[0-4]>|event:|terminal-pass)/.test(n.path))).toBe(true);
+    expect(notes.some((n) => n.path.startsWith("search>"))).toBe(true);
   });
 });
