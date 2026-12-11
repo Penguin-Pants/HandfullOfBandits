@@ -46,6 +46,7 @@ Status (2026-11-20): Phases 1 and 2 complete. Phases 3a to 3c built; their desig
 | [50-sflow-search-build-plan.md](50-sflow-search-build-plan.md) | Build plan for `S-FLOW@2`: S-CON@4's search over the sheet's moves and the generator's candidates; results in doc 49 s14.7 |
 | [51-balance-measurement-plan.md](51-balance-measurement-plan.md) | Build plan: balance runs of the active bot set (DEC-98) on 49/32 and 43/38 against the 60 to 65% target (DEC-99) |
 | [52-balance-active-set.md](52-balance-active-set.md) | Balance of the active bot set on 49/32 and 43/38: roster averages, paired change and designer options |
+| [53-state-bot-strength-plan.md](53-state-bot-strength-plan.md) | Build plan: stronger State bot (doc 52 option d), a screen of three candidates and an acceptance run against S-CON@4 (DEC-100, DEC-101) |
 
 ## Method
 
