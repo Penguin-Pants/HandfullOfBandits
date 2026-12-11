@@ -3,8 +3,9 @@
 // Not in the repo as code: copy this text to a .ts file in the scratch directory.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 const [, , repo = "", runDir = "", state = ""] = process.argv;
-const { readJournal } = (await import(join(repo, "sim/src/cli/experiment-artifacts.ts"))) as { readJournal: (dir: string, id: string) => { t: string; decisions?: { faction: string; ms: number }[] }[] };
+const { readJournal } = (await import(pathToFileURL(join(repo, "sim/src/cli/experiment-artifacts.ts")).href)) as { readJournal: (dir: string, id: string) => { t: string; decisions?: { faction: string; ms: number }[] }[] };
 const results = JSON.parse(readFileSync(join(runDir, "results.json"), "utf8")) as { gameId: string; state: string }[];
 const ms: number[] = [];
 let games = 0;
