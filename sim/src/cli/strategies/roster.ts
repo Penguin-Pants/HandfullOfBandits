@@ -120,12 +120,22 @@ export const V5_RESOURCES = -0.3;
 const spending = (version: number, weight: number): Family[] => V4.filter((f) => f.faction === "state").map((f) => ({ ...f, version, weights: { ...f.weights, resources: weight } }));
 const V5: readonly Family[] = [...spending(5, V5_RESOURCES), ...spending(6, -0.1), ...spending(7, -0.2)];
 
+/**
+ * Doc 53 screen candidates (DEC-100), State only, both on S-CON@4's weights. v8: a 3,600-step budget
+ * (twice v4). v9: PKK Agitation room and PKK Control priced higher (oppPotential 1.3, oppControlPop 0.8).
+ */
+const STRONGER: readonly Family[] = V4.filter((f) => f.id === "S-CON").flatMap((f) => [
+  { ...f, version: 8, budget: 3600 },
+  { ...f, version: 9, weights: { ...f.weights, oppPotential: 1.3, oppControlPop: 0.8 } },
+]);
+
 export const FAMILIES: readonly Family[] = [
   ...V1.map((f) => ({ ...f, version: 1 })),
   ...V1.map((f) => ({ ...f, version: 2, weights: { ...f.weights, potentialModel: "capped" as const } })),
   ...COUNTERS,
   ...V4,
   ...V5,
+  ...STRONGER,
 ];
 
 /** The frozen version of each family: the qualified roster. */
