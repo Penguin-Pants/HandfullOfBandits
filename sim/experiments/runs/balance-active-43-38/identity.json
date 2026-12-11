@@ -1,0 +1,24 @@
+{
+ "artifactVersion": 1,
+ "experimentHash": "971806ab2d4a60d748a35045a0d58c54c5d8642c4e4cdd7b183acdaa64f143c9",
+ "runtime": {
+  "engineFingerprint": "ebcec9c5fce6d6c4ce9999fb3441cf6e7ef18be3812d910938da750174c9d183",
+  "playerFingerprint": "36674891dcf4fb081042060cf169eb17f275c92c54899e9c6b62d85b3ffff9ee",
+  "gitCommit": "0519094f1dec02fb1475322ccf5d0cf3d04ba5b6",
+  "gitDirty": false,
+  "dirtyDigest": null,
+  "lockHash": "9354b4c6971cfb2c44d9cc357aa1eddcaef9959eb6b74161af68d2902dbd8c7d",
+  "node": "v24.22.3",
+  "platform": "linux-x64",
+  "cpus": 4,
+  "generatorVersion": "cand-8",
+  "observationVersion": 1,
+  "rngVersion": "xoshiro128**-1.1"
+ },
+ "packageHash": "cd5c52f86c6ce9bb5d8bc8d14a57e6e29b362cfaa099dd8a4bb816e4cc9fda24",
+ "scenario": "full-campaign",
+ "conditions": {
+  "default": {}
+ },
+ "started": "2026-12-09T16:30:04.666Z"
+}

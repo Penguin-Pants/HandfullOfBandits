@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "balance-active-49-32",
+ "stage": "baseline",
+ "description": "Balance baseline on the active bot set (DEC-98) with the game rules (thresholds 49/32): 16 pairings, 50 evaluation seeds each (800 games). Doc 51.",
+ "scenario": "full-campaign",
+ "package": {
+  "dir": "../../../game-packages/kurdish-coin/0.1.0",
+  "hash": "375f824dffb6e436cd7c4d5f864bef51a91824cf46100d241212c3395ac59d4f"
+ },
+ "conditions": [
+  {
+   "id": "default",
+   "options": {}
+  }
+ ],
+ "matchups": [
+  {
+   "state": "S-CON@4",
+   "pkk": "P-SURV@4"
+  },
+  {
+   "state": "S-CON@4",
+   "pkk": "P-EXP@4"
+  },
+  {
+   "state": "S-CON@4",
+   "pkk": "P-ADAPT@4"
+  },
+  {
+   "state": "S-CON@4",
+   "pkk": "P-FLOW@2"
+  },
+  {
+   "state": "S-ADAPT@4",
+   "pkk": "P-SURV@4"
+  },
+  {
+   "state": "S-ADAPT@4",
+   "pkk": "P-EXP@4"
+  },
+  {
+   "state": "S-ADAPT@4",
+   "pkk": "P-ADAPT@4"
+  },
+  {
+   "state": "S-ADAPT@4",
+   "pkk": "P-FLOW@2"
+  },
+  {
+   "state": "S-MIL@4",
+   "pkk": "P-SURV@4"
+  },
+  {
+   "state": "S-MIL@4",
+   "pkk": "P-EXP@4"
+  },
+  {
+   "state": "S-MIL@4",
+   "pkk": "P-ADAPT@4"
+  },
+  {
+   "state": "S-MIL@4",
+   "pkk": "P-FLOW@2"
+  },
+  {
+   "state": "S-FLOW@2",
+   "pkk": "P-SURV@4"
+  },
+  {
+   "state": "S-FLOW@2",
+   "pkk": "P-EXP@4"
+  },
+  {
+   "state": "S-FLOW@2",
+   "pkk": "P-ADAPT@4"
+  },
+  {
+   "state": "S-FLOW@2",
+   "pkk": "P-FLOW@2"
+  }
+ ],
+ "seeds": {
+  "registry": "evaluation",
+  "blocks": [
+   {
+    "from": 1002600,
+    "count": 50
+   }
+  ]
+ },
+ "repeats": {
+  "perGame": 1,
+  "subset": 0
+ },
+ "limits": {
+  "commands": 4000,
+  "decisionMs": null,
+  "gameMs": 1800000
+ },
+ "concurrency": 4,
+ "analysis": {
+  "reportVersion": 1,
+  "bootstrap": {
+   "samples": 2000,
+   "seed": 1
+  },
+  "warnings": {
+   "cellWinPercent": 80,
+   "rosterAveragePercent": 60,
+   "marginGap": 10
+  },
+  "exclusions": []
+ },
+ "supersedes": null,
+ "expected": {
+  "thresholds": {
+   "state": 49,
+   "pkk": 32
+  },
+  "harmLimit": 6,
+  "engineFingerprint": "ebcec9c5fce6d6c4ce9999fb3441cf6e7ef18be3812d910938da750174c9d183",
+  "playerFingerprint": "36674891dcf4fb081042060cf169eb17f275c92c54899e9c6b62d85b3ffff9ee"
+ }
+}
