@@ -1,0 +1,17 @@
+// One-off timing (doc 53): State decision time in the journals of one run.
+// Usage: node timing-state.ts <repo> <run-dir> <state-id>
+// Not in the repo as code: copy this text to a .ts file in the scratch directory.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+const [, , repo = "", runDir = "", state = ""] = process.argv;
+const { readJournal } = (await import(join(repo, "sim/src/cli/experiment-artifacts.ts"))) as { readJournal: (dir: string, id: string) => { t: string; decisions?: { faction: string; ms: number }[] }[] };
+const results = JSON.parse(readFileSync(join(runDir, "results.json"), "utf8")) as { gameId: string; state: string }[];
+const ms: number[] = [];
+let games = 0;
+for (const r of results.filter((x) => x.state === state)) {
+  games++;
+  for (const e of readJournal(runDir, r.gameId)) if (e.t === "step") for (const d of e.decisions ?? []) if (d.faction === "state") ms.push(d.ms);
+}
+ms.sort((x, y) => x - y);
+const at = (q: number): number => Math.round(ms[Math.min(ms.length - 1, Math.floor(q * ms.length))] ?? NaN);
+console.log(`${state}: ${String(games)} games, ${String(ms.length)} State decisions, median ${String(at(0.5))} ms, p95 ${String(at(0.95))} ms, max ${String(Math.round(ms.at(-1) ?? NaN))} ms`);

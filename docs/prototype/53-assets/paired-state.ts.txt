@@ -1,0 +1,35 @@
+// One-off analysis (doc 53): paired State win-rate change between two State players of one run.
+// Usage: node paired-state.ts <repo> <run-dir> <base-state-id> <new-state-id>
+// Not in the repo as code: copy this text to a .ts file in the scratch directory.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+const [, , , runDir = "", base = "", next = ""] = process.argv;
+interface Game { state: string; pkk: string; seed: number; repeat: number; status: string; result?: { winner: string | null } }
+const games = (JSON.parse(readFileSync(join(runDir, "results.json"), "utf8")) as Game[]).filter((g) => g.repeat === 0 && g.status === "complete");
+// win[state][pkk][seed] = 1 when the State wins
+const win = new Map<string, Map<string, Map<number, number>>>();
+for (const g of games) {
+  const byPkk = win.get(g.state) ?? new Map<string, Map<number, number>>();
+  const bySeed = byPkk.get(g.pkk) ?? new Map<number, number>();
+  bySeed.set(g.seed, g.result?.winner === "state" ? 1 : 0);
+  byPkk.set(g.pkk, bySeed);
+  win.set(g.state, byPkk);
+}
+const a = win.get(base);
+const b = win.get(next);
+if (a === undefined || b === undefined) throw new Error(`State player missing: ${base} ${next}`);
+const opponents = [...a.keys()].filter((p) => b.has(p)).sort();
+// Seeds that are complete for both players against every shared opponent.
+const seeds = [...(a.get(opponents[0] ?? "")?.keys() ?? [])].filter((s) => opponents.every((p) => a.get(p)?.has(s) === true && b.get(p)?.has(s) === true)).sort((x, y) => x - y);
+const roster = (m: Map<string, Map<number, number>>, s: number): number => opponents.reduce((n, p) => n + (m.get(p)?.get(s) ?? 0), 0) / opponents.length;
+const diffs = seeds.map((s) => roster(b, s) - roster(a, s));
+const mean = (xs: readonly number[]): number => xs.reduce((x, y) => x + y, 0) / xs.length;
+// Seed-cluster bootstrap: 2000 draws, fixed generator (mulberry32, seed 1), 95% percentile interval.
+let t = 1;
+const rand = (): number => { t = (t + 0x6d2b79f5) | 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+const draws = Array.from({ length: 2000 }, () => mean(diffs.map(() => diffs[Math.floor(rand() * diffs.length)] ?? 0))).sort((x, y) => x - y);
+const pct = (x: number): string => `${(100 * x).toFixed(1)}`;
+console.log(`opponents ${opponents.join(", ")}; paired seeds ${String(seeds.length)}`);
+for (const p of opponents) console.log(`${p}: ${base} ${String(seeds.reduce((n, s) => n + (a.get(p)?.get(s) ?? 0), 0))} wins, ${next} ${String(seeds.reduce((n, s) => n + (b.get(p)?.get(s) ?? 0), 0))} wins of ${String(seeds.length)}`);
+console.log(`roster average: ${base} ${pct(mean(seeds.map((s) => roster(a, s))))}%, ${next} ${pct(mean(seeds.map((s) => roster(b, s))))}%`);
+console.log(`paired change ${next} minus ${base}: ${pct(mean(diffs))} pp [${pct(draws[Math.floor(0.025 * draws.length)] ?? NaN)}, ${pct(draws[Math.ceil(0.975 * draws.length) - 1] ?? NaN)}]`);
