@@ -1,0 +1,93 @@
+{
+ "schemaVersion": 1,
+ "id": "state-screen-7201",
+ "stage": "development",
+ "description": "Doc 53 screen: S-CON@4 against the candidates S-SEARCH@2, S-CON@8 and S-CON@9 (DEC-100). Game rules (49/32), 30 development seeds, P-SURV@4 and P-FLOW@2. Not an acceptance run.",
+ "scenario": "full-campaign",
+ "package": {
+  "dir": "../../../game-packages/kurdish-coin/0.1.0",
+  "hash": "375f824dffb6e436cd7c4d5f864bef51a91824cf46100d241212c3395ac59d4f"
+ },
+ "conditions": [
+  {
+   "id": "default",
+   "options": {}
+  }
+ ],
+ "matchups": [
+  {
+   "state": "S-CON@4",
+   "pkk": "P-SURV@4"
+  },
+  {
+   "state": "S-CON@4",
+   "pkk": "P-FLOW@2"
+  },
+  {
+   "state": "S-SEARCH@2",
+   "pkk": "P-SURV@4"
+  },
+  {
+   "state": "S-SEARCH@2",
+   "pkk": "P-FLOW@2"
+  },
+  {
+   "state": "S-CON@8",
+   "pkk": "P-SURV@4"
+  },
+  {
+   "state": "S-CON@8",
+   "pkk": "P-FLOW@2"
+  },
+  {
+   "state": "S-CON@9",
+   "pkk": "P-SURV@4"
+  },
+  {
+   "state": "S-CON@9",
+   "pkk": "P-FLOW@2"
+  }
+ ],
+ "seeds": {
+  "registry": "development",
+  "blocks": [
+   {
+    "from": 7201,
+    "count": 30
+   }
+  ]
+ },
+ "repeats": {
+  "perGame": 1,
+  "subset": 0
+ },
+ "limits": {
+  "commands": 4000,
+  "decisionMs": null,
+  "gameMs": 1800000
+ },
+ "concurrency": 4,
+ "analysis": {
+  "reportVersion": 1,
+  "bootstrap": {
+   "samples": 2000,
+   "seed": 1
+  },
+  "warnings": {
+   "cellWinPercent": 80,
+   "rosterAveragePercent": 60,
+   "marginGap": 10
+  },
+  "exclusions": []
+ },
+ "supersedes": null,
+ "expected": {
+  "thresholds": {
+   "state": 49,
+   "pkk": 32
+  },
+  "harmLimit": 6,
+  "engineFingerprint": "ebcec9c5fce6d6c4ce9999fb3441cf6e7ef18be3812d910938da750174c9d183",
+  "playerFingerprint": "71d2b25c037c184dea82236ca09b57da70564920f0c31017983777db760533e2"
+ }
+}
