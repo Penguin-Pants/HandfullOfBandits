@@ -1,6 +1,6 @@
 # 53 Stronger State bot (doc 52 option d): build plan
 
-**Status** Ready. All decisions are made (DEC-100, DEC-101, owner answers of 2026-12-11).
+**Status** Built. Result in [54](54-state-bot-strength.md): `S-SEARCH@2` won the screen; label `not shown stronger`.
 
 **Source** Owner request of 2026-12-11: "Plan a stronger State bot (option d)", after doc 52 s4. `R1` to `R6` and `AC1` to `AC8` identify requirements and checks.
 
@@ -274,11 +274,11 @@ The PR body lists the screen table, the winner, the acceptance label with the pa
 
 | Item | Value |
 |:--|:--|
-| Screen `W`: `S-CON@4`, `S-SEARCH@2`, `S-CON@8`, `S-CON@9` (of 60) | PENDING |
-| Screen winner | PENDING |
-| Acceptance paired change (winner minus `S-CON@4`) | PENDING pp [PENDING, PENDING] |
-| Acceptance time (p95 and max, ms) | PENDING |
-| Label | PENDING |
+| Screen `W`: `S-CON@4`, `S-SEARCH@2`, `S-CON@8`, `S-CON@9` (of 60) | 4, 10, 6, 8 |
+| Screen winner | `S-SEARCH@2` (screen p95 2,694 ms, max 3,526 ms) |
+| Acceptance paired change (winner minus `S-CON@4`) | -19.0 pp [-27.0, -11.0] |
+| Acceptance time (p95 and max, ms) | `S-SEARCH@2` 2,885 and 4,074; `S-CON@4` 1,070 and 1,877 |
+| Label | `not shown stronger` |
 
 ## 9. Acceptance criteria
 

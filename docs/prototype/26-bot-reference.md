@@ -73,6 +73,9 @@ Human IC-3a play is still needed for every right-hand item.
 | S-SIEGE v3 | State counter | S-MIL plus value for exposing protected Bases |
 | S-FLOW v2 | State | Flowchart sheet (doc 49 s7) with S-CON@4's search over the sheet's moves and the generator's candidates on card decisions. "Why?" names the sheet row, or `search>` plus the move (doc 50). Replaces v1 |
 | P-FLOW v2 | PKK | Flowchart sheet (doc 49 s6): Event gate, ceasefire, then Attack (only with 6+ Guerrillas, FB-11), Rally, Coerce or March; no search. "Why?" names the row (`P2>rally+extort`). Replaces v1 (doc 49 s14.6) |
+| S-SEARCH v2 | State | S-CON@4's weights with the 4-ply determinized search of S-SEARCH v1 (doc 53). Screen candidate, not in the roster |
+| S-CON v8 | State | S-CON v4 with a 3,600-step budget (doc 53). Screen candidate, not in the roster |
+| S-CON v9 | State | S-CON v4 with oppPotential 1.3 and oppControlPop 0.8 (doc 53). Screen candidate, not in the roster |
 
 PKK v2 caps the potential estimate by the remaining conversion opportunities. Controls: three State and three PKK legacy screens; random baselines S-RANDOM and P-RANDOM. `S-FLOW@2` and `P-FLOW@2` are the players that return their own command (`Choice.command`, doc 49 s10); the runner validates it on the live state before it plays. Their shared parts are in `sim/src/cli/strategies/flow-common.ts`.
 
