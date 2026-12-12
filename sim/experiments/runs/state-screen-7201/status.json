@@ -1,0 +1,10 @@
+{
+ "state": "complete",
+ "scheduled": 240,
+ "recorded": 240,
+ "byStatus": {
+  "complete": 240
+ },
+ "started": "2026-12-11T22:56:39.770Z",
+ "finished": "2026-12-12T00:12:20.383Z"
+}
