@@ -1,0 +1,406 @@
+{
+ "analysisVersion": 2,
+ "experiment": "state-screen-7201",
+ "stage": "development",
+ "experimentHash": "a713544211b53749d116a76fb7ba71c43880141781d80aa4defbcde59f4bbef9",
+ "variant": null,
+ "scheduled": 240,
+ "byStatus": {
+  "complete": 240
+ },
+ "conditions": [
+  {
+   "id": "default",
+   "cells": [
+    {
+     "condition": "default",
+     "state": "S-CON@4",
+     "pkk": "P-SURV@4",
+     "scheduled": 30,
+     "completed": 30,
+     "primary": 30,
+     "incomplete": {},
+     "stateWins": 2,
+     "stateWinRate": 0.06666666666666667,
+     "ci": {
+      "low": 0.018477023624516812,
+      "high": 0.21323458516874166
+     },
+     "repeatSensitivity": {
+      "groups": 0,
+      "winnerChanged": 0
+     },
+     "marginDiff": {
+      "mean": -11.6,
+      "p10": -23,
+      "p50": -13,
+      "p90": -0.8999999999999986
+     },
+     "earlyWins": {
+      "state": 0,
+      "pkk": 3
+     },
+     "thresholdReached": {
+      "state": 0,
+      "pkk": 3
+     },
+     "harmPenalty": {
+      "state": 0,
+      "pkk": 0
+     }
+    },
+    {
+     "condition": "default",
+     "state": "S-CON@4",
+     "pkk": "P-FLOW@2",
+     "scheduled": 30,
+     "completed": 30,
+     "primary": 30,
+     "incomplete": {},
+     "stateWins": 2,
+     "stateWinRate": 0.06666666666666667,
+     "ci": {
+      "low": 0.018477023624516812,
+      "high": 0.21323458516874166
+     },
+     "repeatSensitivity": {
+      "groups": 0,
+      "winnerChanged": 0
+     },
+     "marginDiff": {
+      "mean": -17.4,
+      "p10": -33.3,
+      "p50": -17,
+      "p90": -3.5999999999999943
+     },
+     "earlyWins": {
+      "state": 1,
+      "pkk": 1
+     },
+     "thresholdReached": {
+      "state": 1,
+      "pkk": 2
+     },
+     "harmPenalty": {
+      "state": 1,
+      "pkk": 0
+     }
+    },
+    {
+     "condition": "default",
+     "state": "S-SEARCH@2",
+     "pkk": "P-SURV@4",
+     "scheduled": 30,
+     "completed": 30,
+     "primary": 30,
+     "incomplete": {},
+     "stateWins": 9,
+     "stateWinRate": 0.3,
+     "ci": {
+      "low": 0.16664748188562525,
+      "high": 0.4787578760189556
+     },
+     "repeatSensitivity": {
+      "groups": 0,
+      "winnerChanged": 0
+     },
+     "marginDiff": {
+      "mean": -9.966666666666667,
+      "p10": -28.1,
+      "p50": -13,
+      "p90": 5.6000000000000085
+     },
+     "earlyWins": {
+      "state": 1,
+      "pkk": 4
+     },
+     "thresholdReached": {
+      "state": 1,
+      "pkk": 4
+     },
+     "harmPenalty": {
+      "state": 0,
+      "pkk": 0
+     }
+    },
+    {
+     "condition": "default",
+     "state": "S-SEARCH@2",
+     "pkk": "P-FLOW@2",
+     "scheduled": 30,
+     "completed": 30,
+     "primary": 30,
+     "incomplete": {},
+     "stateWins": 1,
+     "stateWinRate": 0.03333333333333333,
+     "ci": {
+      "low": 0.005908590316197979,
+      "high": 0.16670391146115726
+     },
+     "repeatSensitivity": {
+      "groups": 0,
+      "winnerChanged": 0
+     },
+     "marginDiff": {
+      "mean": -23.833333333333332,
+      "p10": -39.2,
+      "p50": -24,
+      "p90": -11.29999999999999
+     },
+     "earlyWins": {
+      "state": 0,
+      "pkk": 1
+     },
+     "thresholdReached": {
+      "state": 0,
+      "pkk": 1
+     },
+     "harmPenalty": {
+      "state": 1,
+      "pkk": 0
+     }
+    },
+    {
+     "condition": "default",
+     "state": "S-CON@8",
+     "pkk": "P-SURV@4",
+     "scheduled": 30,
+     "completed": 30,
+     "primary": 30,
+     "incomplete": {},
+     "stateWins": 2,
+     "stateWinRate": 0.06666666666666667,
+     "ci": {
+      "low": 0.018477023624516812,
+      "high": 0.21323458516874166
+     },
+     "repeatSensitivity": {
+      "groups": 0,
+      "winnerChanged": 0
+     },
+     "marginDiff": {
+      "mean": -13.033333333333333,
+      "p10": -22.4,
+      "p50": -12,
+      "p90": -4.699999999999996
+     },
+     "earlyWins": {
+      "state": 0,
+      "pkk": 5
+     },
+     "thresholdReached": {
+      "state": 0,
+      "pkk": 5
+     },
+     "harmPenalty": {
+      "state": 0,
+      "pkk": 0
+     }
+    },
+    {
+     "condition": "default",
+     "state": "S-CON@8",
+     "pkk": "P-FLOW@2",
+     "scheduled": 30,
+     "completed": 30,
+     "primary": 30,
+     "incomplete": {},
+     "stateWins": 4,
+     "stateWinRate": 0.13333333333333333,
+     "ci": {
+      "low": 0.053096554471124636,
+      "high": 0.29681326835394023
+     },
+     "repeatSensitivity": {
+      "groups": 0,
+      "winnerChanged": 0
+     },
+     "marginDiff": {
+      "mean": -14.7,
+      "p10": -32,
+      "p50": -16.5,
+      "p90": 0.6000000000000085
+     },
+     "earlyWins": {
+      "state": 1,
+      "pkk": 1
+     },
+     "thresholdReached": {
+      "state": 1,
+      "pkk": 1
+     },
+     "harmPenalty": {
+      "state": 0,
+      "pkk": 0
+     }
+    },
+    {
+     "condition": "default",
+     "state": "S-CON@9",
+     "pkk": "P-SURV@4",
+     "scheduled": 30,
+     "completed": 30,
+     "primary": 30,
+     "incomplete": {},
+     "stateWins": 5,
+     "stateWinRate": 0.16666666666666666,
+     "ci": {
+      "low": 0.07336542325431777,
+      "high": 0.33564350658665026
+     },
+     "repeatSensitivity": {
+      "groups": 0,
+      "winnerChanged": 0
+     },
+     "marginDiff": {
+      "mean": -11.1,
+      "p10": -27.2,
+      "p50": -12,
+      "p90": 7.500000000000007
+     },
+     "earlyWins": {
+      "state": 2,
+      "pkk": 6
+     },
+     "thresholdReached": {
+      "state": 2,
+      "pkk": 6
+     },
+     "harmPenalty": {
+      "state": 0,
+      "pkk": 0
+     }
+    },
+    {
+     "condition": "default",
+     "state": "S-CON@9",
+     "pkk": "P-FLOW@2",
+     "scheduled": 30,
+     "completed": 30,
+     "primary": 30,
+     "incomplete": {},
+     "stateWins": 3,
+     "stateWinRate": 0.1,
+     "ci": {
+      "low": 0.034599888477418676,
+      "high": 0.25621082733174294
+     },
+     "repeatSensitivity": {
+      "groups": 0,
+      "winnerChanged": 0
+     },
+     "marginDiff": {
+      "mean": -18.666666666666668,
+      "p10": -31.1,
+      "p50": -21,
+      "p90": -1.5999999999999943
+     },
+     "earlyWins": {
+      "state": 0,
+      "pkk": 2
+     },
+     "thresholdReached": {
+      "state": 0,
+      "pkk": 2
+     },
+     "harmPenalty": {
+      "state": 1,
+      "pkk": 0
+     }
+    }
+   ],
+   "roster": {
+    "mean": 0.11666666666666665,
+    "low": 0.07916666666666666,
+    "high": 0.16249999999999998,
+    "cells": 8
+   },
+   "warnings": {
+    "cell": [
+     "S-CON@4 vs P-SURV@4 (default): State 6.7%",
+     "S-CON@4 vs P-FLOW@2 (default): State 6.7%",
+     "S-SEARCH@2 vs P-FLOW@2 (default): State 3.3%",
+     "S-CON@8 vs P-SURV@4 (default): State 6.7%",
+     "S-CON@8 vs P-FLOW@2 (default): State 13.3%",
+     "S-CON@9 vs P-SURV@4 (default): State 16.7%",
+     "S-CON@9 vs P-FLOW@2 (default): State 10.0%"
+    ],
+    "roster": [
+     "PKK roster average 88.3% > 60%"
+    ],
+    "margin": [
+     "S-CON@4 vs P-SURV@4 (default): median margin difference -13.0",
+     "S-CON@4 vs P-FLOW@2 (default): median margin difference -17.0",
+     "S-SEARCH@2 vs P-SURV@4 (default): median margin difference -13.0",
+     "S-SEARCH@2 vs P-FLOW@2 (default): median margin difference -24.0",
+     "S-CON@8 vs P-SURV@4 (default): median margin difference -12.0",
+     "S-CON@8 vs P-FLOW@2 (default): median margin difference -16.5",
+     "S-CON@9 vs P-SURV@4 (default): median margin difference -12.0",
+     "S-CON@9 vs P-FLOW@2 (default): median margin difference -21.0"
+    ]
+   }
+  }
+ ],
+ "review": {
+  "closest": [
+   "default~S-CONv4~P-FLOWv2~7201~r0",
+   "default~S-CONv4~P-SURVv4~7213~r0",
+   "default~S-CONv8~P-FLOWv2~7210~r0",
+   "default~S-CONv8~P-FLOWv2~7230~r0",
+   "default~S-CONv4~P-SURVv4~7216~r0"
+  ],
+  "largest": [
+   "default~S-SEARCHv2~P-FLOWv2~7228~r0",
+   "default~S-CONv9~P-FLOWv2~7214~r0",
+   "default~S-SEARCHv2~P-FLOWv2~7215~r0",
+   "default~S-SEARCHv2~P-FLOWv2~7219~r0",
+   "default~S-CONv4~P-FLOWv2~7203~r0"
+  ],
+  "random": [
+   "default~S-CONv4~P-FLOWv2~7213~r0",
+   "default~S-CONv4~P-FLOWv2~7229~r0",
+   "default~S-SEARCHv2~P-FLOWv2~7223~r0",
+   "default~S-SEARCHv2~P-SURVv4~7201~r0",
+   "default~S-CONv9~P-FLOWv2~7205~r0"
+  ],
+  "failures": [],
+  "all": [
+   "default~S-CONv4~P-FLOWv2~7201~r0",
+   "default~S-CONv4~P-SURVv4~7213~r0",
+   "default~S-CONv8~P-FLOWv2~7210~r0",
+   "default~S-CONv8~P-FLOWv2~7230~r0",
+   "default~S-CONv4~P-SURVv4~7216~r0",
+   "default~S-SEARCHv2~P-FLOWv2~7228~r0",
+   "default~S-CONv9~P-FLOWv2~7214~r0",
+   "default~S-SEARCHv2~P-FLOWv2~7215~r0",
+   "default~S-SEARCHv2~P-FLOWv2~7219~r0",
+   "default~S-CONv4~P-FLOWv2~7203~r0",
+   "default~S-CONv4~P-FLOWv2~7213~r0",
+   "default~S-CONv4~P-FLOWv2~7229~r0",
+   "default~S-SEARCHv2~P-FLOWv2~7223~r0",
+   "default~S-SEARCHv2~P-SURVv4~7201~r0",
+   "default~S-CONv9~P-FLOWv2~7205~r0"
+  ]
+ },
+ "routes": {
+  "games": 240,
+  "state": {
+   "support": 22.083333333333332,
+   "legitimacy": 2.3625
+  },
+  "pkk": {
+   "opposition": 19.304166666666667,
+   "bases": 3.120833333333333
+  },
+  "stateWinners": {
+   "support": 35.035714285714285,
+   "legitimacy": 4.464285714285714,
+   "games": 28
+  },
+  "pkkWinners": {
+   "opposition": 20.245283018867923,
+   "bases": 3.2547169811320753,
+   "games": 212
+  }
+ }
+}
