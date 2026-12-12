@@ -1,0 +1,17 @@
+{
+ "state": "complete",
+ "scheduled": 400,
+ "recorded": 400,
+ "byStatus": {
+  "complete": 400
+ },
+ "started": "2026-12-12T00:19:02.562Z",
+ "finished": "2026-12-12T02:26:05.358Z",
+ "resumes": [
+  {
+   "at": "2026-12-12T01:25:44.115Z",
+   "kept": 231,
+   "gitCommit": "8a6bf1b187a51dfe3466bba5bd3bd6322afc977a"
+  }
+ ]
+}

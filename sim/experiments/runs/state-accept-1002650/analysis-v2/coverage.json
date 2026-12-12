@@ -1,0 +1,4670 @@
+{
+ "games": 400,
+ "finals": {
+  "default~S-CONv4~P-SURVv4~1002650~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 0,
+   "opposition": 20,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002651~r0": {
+   "winner": "state",
+   "support": 45,
+   "legitimacy": 4,
+   "opposition": 11,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002652~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002653~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 2,
+   "opposition": 25,
+   "bases": 0
+  },
+  "default~S-CONv4~P-SURVv4~1002654~r0": {
+   "winner": "state",
+   "support": 42,
+   "legitimacy": 1,
+   "opposition": 12,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002655~r0": {
+   "winner": "state",
+   "support": 31,
+   "legitimacy": 9,
+   "opposition": 17,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002656~r0": {
+   "winner": "pkk",
+   "support": 17,
+   "legitimacy": 3,
+   "opposition": 27,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002657~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 0
+  },
+  "default~S-CONv4~P-SURVv4~1002658~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 1,
+   "opposition": 19,
+   "bases": 3
+  },
+  "default~S-CONv4~P-SURVv4~1002659~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 5,
+   "opposition": 23,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002660~r0": {
+   "winner": "pkk",
+   "support": 33,
+   "legitimacy": 0,
+   "opposition": 18,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002661~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 6,
+   "opposition": 20,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002662~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 1,
+   "opposition": 26,
+   "bases": 3
+  },
+  "default~S-CONv4~P-SURVv4~1002663~r0": {
+   "winner": "state",
+   "support": 35,
+   "legitimacy": 1,
+   "opposition": 17,
+   "bases": 0
+  },
+  "default~S-CONv4~P-SURVv4~1002664~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 5,
+   "opposition": 22,
+   "bases": 4
+  },
+  "default~S-CONv4~P-SURVv4~1002665~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002666~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 10,
+   "opposition": 30,
+   "bases": 4
+  },
+  "default~S-CONv4~P-SURVv4~1002667~r0": {
+   "winner": "pkk",
+   "support": 25,
+   "legitimacy": 0,
+   "opposition": 27,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002668~r0": {
+   "winner": "pkk",
+   "support": 27,
+   "legitimacy": 1,
+   "opposition": 27,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002669~r0": {
+   "winner": "pkk",
+   "support": 32,
+   "legitimacy": 2,
+   "opposition": 15,
+   "bases": 4
+  },
+  "default~S-CONv4~P-SURVv4~1002670~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 1,
+   "opposition": 28,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002671~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 19,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002672~r0": {
+   "winner": "state",
+   "support": 36,
+   "legitimacy": 7,
+   "opposition": 17,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002673~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 26,
+   "bases": 3
+  },
+  "default~S-CONv4~P-SURVv4~1002674~r0": {
+   "winner": "pkk",
+   "support": 34,
+   "legitimacy": 3,
+   "opposition": 22,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002675~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 10,
+   "opposition": 29,
+   "bases": 3
+  },
+  "default~S-CONv4~P-SURVv4~1002676~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 1,
+   "opposition": 22,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002677~r0": {
+   "winner": "pkk",
+   "support": 20,
+   "legitimacy": 1,
+   "opposition": 22,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002678~r0": {
+   "winner": "state",
+   "support": 37,
+   "legitimacy": 5,
+   "opposition": 12,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002679~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 1,
+   "opposition": 24,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002680~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 10,
+   "opposition": 30,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002681~r0": {
+   "winner": "pkk",
+   "support": 2,
+   "legitimacy": 4,
+   "opposition": 36,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002682~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 3,
+   "opposition": 26,
+   "bases": 0
+  },
+  "default~S-CONv4~P-SURVv4~1002683~r0": {
+   "winner": "state",
+   "support": 36,
+   "legitimacy": 3,
+   "opposition": 15,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002684~r0": {
+   "winner": "pkk",
+   "support": 32,
+   "legitimacy": 1,
+   "opposition": 17,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002685~r0": {
+   "winner": "pkk",
+   "support": 32,
+   "legitimacy": 4,
+   "opposition": 21,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002686~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 1,
+   "opposition": 15,
+   "bases": 4
+  },
+  "default~S-CONv4~P-SURVv4~1002687~r0": {
+   "winner": "state",
+   "support": 23,
+   "legitimacy": 8,
+   "opposition": 12,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002688~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 8,
+   "opposition": 30,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002689~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 2,
+   "opposition": 16,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002690~r0": {
+   "winner": "pkk",
+   "support": 29,
+   "legitimacy": 0,
+   "opposition": 14,
+   "bases": 0
+  },
+  "default~S-CONv4~P-SURVv4~1002691~r0": {
+   "winner": "pkk",
+   "support": 22,
+   "legitimacy": 0,
+   "opposition": 17,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002692~r0": {
+   "winner": "pkk",
+   "support": 22,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 0
+  },
+  "default~S-CONv4~P-SURVv4~1002693~r0": {
+   "winner": "pkk",
+   "support": 35,
+   "legitimacy": 1,
+   "opposition": 16,
+   "bases": 3
+  },
+  "default~S-CONv4~P-SURVv4~1002694~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 4,
+   "opposition": 18,
+   "bases": 0
+  },
+  "default~S-CONv4~P-SURVv4~1002695~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 7,
+   "opposition": 29,
+   "bases": 4
+  },
+  "default~S-CONv4~P-SURVv4~1002696~r0": {
+   "winner": "pkk",
+   "support": 17,
+   "legitimacy": 1,
+   "opposition": 16,
+   "bases": 1
+  },
+  "default~S-CONv4~P-SURVv4~1002697~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 7,
+   "opposition": 30,
+   "bases": 2
+  },
+  "default~S-CONv4~P-SURVv4~1002698~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 23,
+   "bases": 3
+  },
+  "default~S-CONv4~P-SURVv4~1002699~r0": {
+   "winner": "pkk",
+   "support": 22,
+   "legitimacy": 1,
+   "opposition": 21,
+   "bases": 1
+  },
+  "default~S-CONv4~P-EXPv4~1002650~r0": {
+   "winner": "state",
+   "support": 31,
+   "legitimacy": 9,
+   "opposition": 12,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002651~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 3,
+   "opposition": 12,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002652~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 10,
+   "opposition": 33,
+   "bases": 4
+  },
+  "default~S-CONv4~P-EXPv4~1002653~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 2,
+   "opposition": 21,
+   "bases": 1
+  },
+  "default~S-CONv4~P-EXPv4~1002654~r0": {
+   "winner": "state",
+   "support": 39,
+   "legitimacy": 0,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002655~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 8,
+   "opposition": 19,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002656~r0": {
+   "winner": "state",
+   "support": 28,
+   "legitimacy": 3,
+   "opposition": 7,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002657~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 11,
+   "opposition": 33,
+   "bases": 5
+  },
+  "default~S-CONv4~P-EXPv4~1002658~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 7,
+   "opposition": 26,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002659~r0": {
+   "winner": "state",
+   "support": 35,
+   "legitimacy": 7,
+   "opposition": 21,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002660~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 0,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002661~r0": {
+   "winner": "state",
+   "support": 33,
+   "legitimacy": 10,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002662~r0": {
+   "winner": "pkk",
+   "support": 8,
+   "legitimacy": 8,
+   "opposition": 34,
+   "bases": 6
+  },
+  "default~S-CONv4~P-EXPv4~1002663~r0": {
+   "winner": "state",
+   "support": 31,
+   "legitimacy": 3,
+   "opposition": 11,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002664~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 1,
+   "opposition": 25,
+   "bases": 6
+  },
+  "default~S-CONv4~P-EXPv4~1002665~r0": {
+   "winner": "pkk",
+   "support": 29,
+   "legitimacy": 1,
+   "opposition": 16,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002666~r0": {
+   "winner": "pkk",
+   "support": 17,
+   "legitimacy": 2,
+   "opposition": 14,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002667~r0": {
+   "winner": "state",
+   "support": 20,
+   "legitimacy": 12,
+   "opposition": 11,
+   "bases": 1
+  },
+  "default~S-CONv4~P-EXPv4~1002668~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 10,
+   "opposition": 29,
+   "bases": 3
+  },
+  "default~S-CONv4~P-EXPv4~1002669~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 3,
+   "opposition": 29,
+   "bases": 3
+  },
+  "default~S-CONv4~P-EXPv4~1002670~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 11,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002671~r0": {
+   "winner": "state",
+   "support": 24,
+   "legitimacy": 5,
+   "opposition": 12,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002672~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 1
+  },
+  "default~S-CONv4~P-EXPv4~1002673~r0": {
+   "winner": "pkk",
+   "support": 17,
+   "legitimacy": 8,
+   "opposition": 20,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002674~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 1,
+   "opposition": 17,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002675~r0": {
+   "winner": "state",
+   "support": 30,
+   "legitimacy": 7,
+   "opposition": 18,
+   "bases": 1
+  },
+  "default~S-CONv4~P-EXPv4~1002676~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 3,
+   "opposition": 20,
+   "bases": 4
+  },
+  "default~S-CONv4~P-EXPv4~1002677~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 1,
+   "opposition": 25,
+   "bases": 3
+  },
+  "default~S-CONv4~P-EXPv4~1002678~r0": {
+   "winner": "state",
+   "support": 23,
+   "legitimacy": 6,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002679~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 7,
+   "opposition": 30,
+   "bases": 4
+  },
+  "default~S-CONv4~P-EXPv4~1002680~r0": {
+   "winner": "state",
+   "support": 32,
+   "legitimacy": 2,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002681~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 2,
+   "opposition": 20,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002682~r0": {
+   "winner": "pkk",
+   "support": 15,
+   "legitimacy": 1,
+   "opposition": 13,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002683~r0": {
+   "winner": "pkk",
+   "support": 15,
+   "legitimacy": 5,
+   "opposition": 23,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002684~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 1,
+   "opposition": 25,
+   "bases": 4
+  },
+  "default~S-CONv4~P-EXPv4~1002685~r0": {
+   "winner": "pkk",
+   "support": 19,
+   "legitimacy": 0,
+   "opposition": 18,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002686~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 1,
+   "opposition": 19,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002687~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 1,
+   "opposition": 17,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002688~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 4,
+   "opposition": 32,
+   "bases": 5
+  },
+  "default~S-CONv4~P-EXPv4~1002689~r0": {
+   "winner": "pkk",
+   "support": 8,
+   "legitimacy": 10,
+   "opposition": 35,
+   "bases": 7
+  },
+  "default~S-CONv4~P-EXPv4~1002690~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002691~r0": {
+   "winner": "pkk",
+   "support": 22,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002692~r0": {
+   "winner": "state",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002693~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 7,
+   "opposition": 14,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002694~r0": {
+   "winner": "state",
+   "support": 28,
+   "legitimacy": 8,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002695~r0": {
+   "winner": "pkk",
+   "support": 25,
+   "legitimacy": 1,
+   "opposition": 26,
+   "bases": 2
+  },
+  "default~S-CONv4~P-EXPv4~1002696~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 10,
+   "opposition": 29,
+   "bases": 4
+  },
+  "default~S-CONv4~P-EXPv4~1002697~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002698~r0": {
+   "winner": "state",
+   "support": 25,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-CONv4~P-EXPv4~1002699~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 2
+  },
+  "default~S-CONv4~P-ADAPTv4~1002650~r0": {
+   "winner": "state",
+   "support": 39,
+   "legitimacy": 10,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002651~r0": {
+   "winner": "state",
+   "support": 43,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002652~r0": {
+   "winner": "state",
+   "support": 36,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002653~r0": {
+   "winner": "state",
+   "support": 39,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002654~r0": {
+   "winner": "state",
+   "support": 36,
+   "legitimacy": 5,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002655~r0": {
+   "winner": "state",
+   "support": 39,
+   "legitimacy": 2,
+   "opposition": 11,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002656~r0": {
+   "winner": "state",
+   "support": 44,
+   "legitimacy": 5,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002657~r0": {
+   "winner": "pkk",
+   "support": 10,
+   "legitimacy": 9,
+   "opposition": 36,
+   "bases": 3
+  },
+  "default~S-CONv4~P-ADAPTv4~1002658~r0": {
+   "winner": "state",
+   "support": 41,
+   "legitimacy": 1,
+   "opposition": 6,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002659~r0": {
+   "winner": "state",
+   "support": 31,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002660~r0": {
+   "winner": "state",
+   "support": 42,
+   "legitimacy": 1,
+   "opposition": 7,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002661~r0": {
+   "winner": "state",
+   "support": 42,
+   "legitimacy": 7,
+   "opposition": 6,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002662~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 1,
+   "opposition": 22,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002663~r0": {
+   "winner": "state",
+   "support": 42,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002664~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 1,
+   "opposition": 12,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002665~r0": {
+   "winner": "state",
+   "support": 41,
+   "legitimacy": 1,
+   "opposition": 4,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002666~r0": {
+   "winner": "state",
+   "support": 46,
+   "legitimacy": 6,
+   "opposition": 5,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002667~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 1,
+   "opposition": 5,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002668~r0": {
+   "winner": "state",
+   "support": 39,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002669~r0": {
+   "winner": "state",
+   "support": 39,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002670~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 1,
+   "opposition": 4,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002671~r0": {
+   "winner": "state",
+   "support": 44,
+   "legitimacy": 2,
+   "opposition": 14,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002672~r0": {
+   "winner": "state",
+   "support": 46,
+   "legitimacy": 1,
+   "opposition": 7,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002673~r0": {
+   "winner": "state",
+   "support": 39,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002674~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 5,
+   "opposition": 16,
+   "bases": 2
+  },
+  "default~S-CONv4~P-ADAPTv4~1002675~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 1,
+   "opposition": 6,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002676~r0": {
+   "winner": "state",
+   "support": 37,
+   "legitimacy": 1,
+   "opposition": 6,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002677~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 1,
+   "opposition": 11,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002678~r0": {
+   "winner": "state",
+   "support": 44,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002679~r0": {
+   "winner": "state",
+   "support": 41,
+   "legitimacy": 9,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002680~r0": {
+   "winner": "state",
+   "support": 43,
+   "legitimacy": 1,
+   "opposition": 5,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002681~r0": {
+   "winner": "state",
+   "support": 45,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002682~r0": {
+   "winner": "state",
+   "support": 32,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002683~r0": {
+   "winner": "state",
+   "support": 36,
+   "legitimacy": 1,
+   "opposition": 7,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002684~r0": {
+   "winner": "state",
+   "support": 44,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002685~r0": {
+   "winner": "state",
+   "support": 44,
+   "legitimacy": 5,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002686~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 3,
+   "opposition": 14,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002687~r0": {
+   "winner": "state",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 11,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002688~r0": {
+   "winner": "state",
+   "support": 44,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002689~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 2,
+   "opposition": 27,
+   "bases": 4
+  },
+  "default~S-CONv4~P-ADAPTv4~1002690~r0": {
+   "winner": "state",
+   "support": 54,
+   "legitimacy": 0,
+   "opposition": 6,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002691~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 3,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002692~r0": {
+   "winner": "state",
+   "support": 47,
+   "legitimacy": 3,
+   "opposition": 6,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002693~r0": {
+   "winner": "state",
+   "support": 39,
+   "legitimacy": 4,
+   "opposition": 11,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002694~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 4,
+   "opposition": 13,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002695~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 1,
+   "opposition": 11,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002696~r0": {
+   "winner": "pkk",
+   "support": 19,
+   "legitimacy": 5,
+   "opposition": 15,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002697~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 27,
+   "bases": 0
+  },
+  "default~S-CONv4~P-ADAPTv4~1002698~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 1,
+   "opposition": 17,
+   "bases": 2
+  },
+  "default~S-CONv4~P-ADAPTv4~1002699~r0": {
+   "winner": "state",
+   "support": 34,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-CONv4~P-FLOWv2~1002650~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 9,
+   "opposition": 17,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002651~r0": {
+   "winner": "state",
+   "support": 33,
+   "legitimacy": 1,
+   "opposition": 11,
+   "bases": 2
+  },
+  "default~S-CONv4~P-FLOWv2~1002652~r0": {
+   "winner": "pkk",
+   "support": 17,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 9
+  },
+  "default~S-CONv4~P-FLOWv2~1002653~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 1,
+   "opposition": 23,
+   "bases": 9
+  },
+  "default~S-CONv4~P-FLOWv2~1002654~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 2,
+   "opposition": 9,
+   "bases": 6
+  },
+  "default~S-CONv4~P-FLOWv2~1002655~r0": {
+   "winner": "pkk",
+   "support": 20,
+   "legitimacy": 1,
+   "opposition": 11,
+   "bases": 4
+  },
+  "default~S-CONv4~P-FLOWv2~1002656~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 1,
+   "opposition": 24,
+   "bases": 0
+  },
+  "default~S-CONv4~P-FLOWv2~1002657~r0": {
+   "winner": "state",
+   "support": 35,
+   "legitimacy": 0,
+   "opposition": 11,
+   "bases": 6
+  },
+  "default~S-CONv4~P-FLOWv2~1002658~r0": {
+   "winner": "pkk",
+   "support": 27,
+   "legitimacy": 0,
+   "opposition": 23,
+   "bases": 8
+  },
+  "default~S-CONv4~P-FLOWv2~1002659~r0": {
+   "winner": "pkk",
+   "support": 15,
+   "legitimacy": 1,
+   "opposition": 29,
+   "bases": 7
+  },
+  "default~S-CONv4~P-FLOWv2~1002660~r0": {
+   "winner": "state",
+   "support": 22,
+   "legitimacy": 16,
+   "opposition": 12,
+   "bases": 4
+  },
+  "default~S-CONv4~P-FLOWv2~1002661~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 1,
+   "opposition": 13,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002662~r0": {
+   "winner": "pkk",
+   "support": 17,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002663~r0": {
+   "winner": "state",
+   "support": 34,
+   "legitimacy": 1,
+   "opposition": 12,
+   "bases": 2
+  },
+  "default~S-CONv4~P-FLOWv2~1002664~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 2,
+   "opposition": 25,
+   "bases": 5
+  },
+  "default~S-CONv4~P-FLOWv2~1002665~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 1,
+   "opposition": 22,
+   "bases": 2
+  },
+  "default~S-CONv4~P-FLOWv2~1002666~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 6
+  },
+  "default~S-CONv4~P-FLOWv2~1002667~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 0,
+   "opposition": 19,
+   "bases": 5
+  },
+  "default~S-CONv4~P-FLOWv2~1002668~r0": {
+   "winner": "pkk",
+   "support": 8,
+   "legitimacy": 0,
+   "opposition": 14,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002669~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 4
+  },
+  "default~S-CONv4~P-FLOWv2~1002670~r0": {
+   "winner": "state",
+   "support": 37,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-CONv4~P-FLOWv2~1002671~r0": {
+   "winner": "state",
+   "support": 27,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 2
+  },
+  "default~S-CONv4~P-FLOWv2~1002672~r0": {
+   "winner": "pkk",
+   "support": 11,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 2
+  },
+  "default~S-CONv4~P-FLOWv2~1002673~r0": {
+   "winner": "pkk",
+   "support": 11,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002674~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 0,
+   "opposition": 17,
+   "bases": 6
+  },
+  "default~S-CONv4~P-FLOWv2~1002675~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 1,
+   "opposition": 12,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002676~r0": {
+   "winner": "pkk",
+   "support": 4,
+   "legitimacy": 1,
+   "opposition": 17,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002677~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 1,
+   "opposition": 16,
+   "bases": 6
+  },
+  "default~S-CONv4~P-FLOWv2~1002678~r0": {
+   "winner": "state",
+   "support": 46,
+   "legitimacy": 11,
+   "opposition": 8,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002679~r0": {
+   "winner": "pkk",
+   "support": 15,
+   "legitimacy": 0,
+   "opposition": 10,
+   "bases": 2
+  },
+  "default~S-CONv4~P-FLOWv2~1002680~r0": {
+   "winner": "state",
+   "support": 29,
+   "legitimacy": 3,
+   "opposition": 7,
+   "bases": 4
+  },
+  "default~S-CONv4~P-FLOWv2~1002681~r0": {
+   "winner": "pkk",
+   "support": 9,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 2
+  },
+  "default~S-CONv4~P-FLOWv2~1002682~r0": {
+   "winner": "pkk",
+   "support": 6,
+   "legitimacy": 1,
+   "opposition": 11,
+   "bases": 4
+  },
+  "default~S-CONv4~P-FLOWv2~1002683~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 0,
+   "opposition": 17,
+   "bases": 4
+  },
+  "default~S-CONv4~P-FLOWv2~1002684~r0": {
+   "winner": "pkk",
+   "support": 10,
+   "legitimacy": 3,
+   "opposition": 30,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002685~r0": {
+   "winner": "pkk",
+   "support": 11,
+   "legitimacy": 4,
+   "opposition": 25,
+   "bases": 7
+  },
+  "default~S-CONv4~P-FLOWv2~1002686~r0": {
+   "winner": "state",
+   "support": 25,
+   "legitimacy": 2,
+   "opposition": 7,
+   "bases": 2
+  },
+  "default~S-CONv4~P-FLOWv2~1002687~r0": {
+   "winner": "pkk",
+   "support": 17,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002688~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 1,
+   "opposition": 13,
+   "bases": 0
+  },
+  "default~S-CONv4~P-FLOWv2~1002689~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 1,
+   "opposition": 24,
+   "bases": 5
+  },
+  "default~S-CONv4~P-FLOWv2~1002690~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 1,
+   "opposition": 13,
+   "bases": 4
+  },
+  "default~S-CONv4~P-FLOWv2~1002691~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 1,
+   "opposition": 16,
+   "bases": 2
+  },
+  "default~S-CONv4~P-FLOWv2~1002692~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 0,
+   "opposition": 23,
+   "bases": 4
+  },
+  "default~S-CONv4~P-FLOWv2~1002693~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 1,
+   "opposition": 15,
+   "bases": 6
+  },
+  "default~S-CONv4~P-FLOWv2~1002694~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 0,
+   "opposition": 18,
+   "bases": 3
+  },
+  "default~S-CONv4~P-FLOWv2~1002695~r0": {
+   "winner": "pkk",
+   "support": 7,
+   "legitimacy": 1,
+   "opposition": 19,
+   "bases": 4
+  },
+  "default~S-CONv4~P-FLOWv2~1002696~r0": {
+   "winner": "pkk",
+   "support": 22,
+   "legitimacy": 1,
+   "opposition": 22,
+   "bases": 6
+  },
+  "default~S-CONv4~P-FLOWv2~1002697~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 0,
+   "opposition": 11,
+   "bases": 4
+  },
+  "default~S-CONv4~P-FLOWv2~1002698~r0": {
+   "winner": "pkk",
+   "support": 19,
+   "legitimacy": 0,
+   "opposition": 20,
+   "bases": 8
+  },
+  "default~S-CONv4~P-FLOWv2~1002699~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002650~r0": {
+   "winner": "state",
+   "support": 30,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002651~r0": {
+   "winner": "pkk",
+   "support": 27,
+   "legitimacy": 1,
+   "opposition": 12,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002652~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 6,
+   "opposition": 38,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002653~r0": {
+   "winner": "state",
+   "support": 34,
+   "legitimacy": 1,
+   "opposition": 15,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002654~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 1,
+   "opposition": 14,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002655~r0": {
+   "winner": "state",
+   "support": 35,
+   "legitimacy": 6,
+   "opposition": 20,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002656~r0": {
+   "winner": "state",
+   "support": 37,
+   "legitimacy": 2,
+   "opposition": 12,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002657~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 1,
+   "opposition": 36,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002658~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 1,
+   "opposition": 23,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002659~r0": {
+   "winner": "pkk",
+   "support": 32,
+   "legitimacy": 2,
+   "opposition": 18,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002660~r0": {
+   "winner": "pkk",
+   "support": 8,
+   "legitimacy": 15,
+   "opposition": 31,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002661~r0": {
+   "winner": "pkk",
+   "support": 36,
+   "legitimacy": 1,
+   "opposition": 25,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002662~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 7,
+   "opposition": 19,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002663~r0": {
+   "winner": "state",
+   "support": 31,
+   "legitimacy": 5,
+   "opposition": 10,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002664~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 3,
+   "opposition": 30,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002665~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 10,
+   "opposition": 31,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002666~r0": {
+   "winner": "state",
+   "support": 41,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002667~r0": {
+   "winner": "state",
+   "support": 39,
+   "legitimacy": 1,
+   "opposition": 15,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002668~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 13,
+   "opposition": 34,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002669~r0": {
+   "winner": "pkk",
+   "support": 29,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002670~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 1,
+   "opposition": 17,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002671~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002672~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 23,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002673~r0": {
+   "winner": "pkk",
+   "support": 32,
+   "legitimacy": 1,
+   "opposition": 15,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002674~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 0,
+   "opposition": 22,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002675~r0": {
+   "winner": "state",
+   "support": 34,
+   "legitimacy": 4,
+   "opposition": 14,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002676~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 2,
+   "opposition": 20,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002677~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 1,
+   "opposition": 26,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002678~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 3,
+   "opposition": 17,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002679~r0": {
+   "winner": "state",
+   "support": 39,
+   "legitimacy": 0,
+   "opposition": 12,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002680~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 0,
+   "opposition": 23,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002681~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 1,
+   "opposition": 16,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002682~r0": {
+   "winner": "pkk",
+   "support": 34,
+   "legitimacy": 1,
+   "opposition": 24,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002683~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 3,
+   "opposition": 32,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002684~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 2,
+   "opposition": 32,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002685~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 5,
+   "opposition": 22,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002686~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 0,
+   "opposition": 9,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002687~r0": {
+   "winner": "pkk",
+   "support": 29,
+   "legitimacy": 0,
+   "opposition": 20,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002688~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 2,
+   "opposition": 15,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002689~r0": {
+   "winner": "state",
+   "support": 36,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002690~r0": {
+   "winner": "pkk",
+   "support": 33,
+   "legitimacy": 0,
+   "opposition": 16,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002691~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 1,
+   "opposition": 19,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002692~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 0,
+   "opposition": 19,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002693~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 7,
+   "opposition": 29,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002694~r0": {
+   "winner": "pkk",
+   "support": 29,
+   "legitimacy": 1,
+   "opposition": 22,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002695~r0": {
+   "winner": "pkk",
+   "support": 25,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002696~r0": {
+   "winner": "pkk",
+   "support": 29,
+   "legitimacy": 1,
+   "opposition": 14,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002697~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 1,
+   "opposition": 23,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002698~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 4,
+   "opposition": 30,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-SURVv4~1002699~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 9,
+   "opposition": 31,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002650~r0": {
+   "winner": "pkk",
+   "support": 11,
+   "legitimacy": 10,
+   "opposition": 28,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002651~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 11,
+   "opposition": 31,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002652~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 12,
+   "opposition": 34,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002653~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 10,
+   "opposition": 28,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002654~r0": {
+   "winner": "pkk",
+   "support": 15,
+   "legitimacy": 12,
+   "opposition": 28,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002655~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 12,
+   "opposition": 28,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002656~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 10,
+   "opposition": 28,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002657~r0": {
+   "winner": "pkk",
+   "support": 22,
+   "legitimacy": 2,
+   "opposition": 29,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002658~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 11,
+   "opposition": 32,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002659~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 3,
+   "opposition": 24,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002660~r0": {
+   "winner": "pkk",
+   "support": 6,
+   "legitimacy": 13,
+   "opposition": 29,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002661~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 11,
+   "opposition": 27,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002662~r0": {
+   "winner": "pkk",
+   "support": 10,
+   "legitimacy": 5,
+   "opposition": 29,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002663~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 4,
+   "opposition": 20,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002664~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 10,
+   "opposition": 27,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002665~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 10,
+   "opposition": 29,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002666~r0": {
+   "winner": "pkk",
+   "support": 11,
+   "legitimacy": 10,
+   "opposition": 34,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002667~r0": {
+   "winner": "pkk",
+   "support": 8,
+   "legitimacy": 7,
+   "opposition": 28,
+   "bases": 7
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002668~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 6,
+   "opposition": 27,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002669~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 12,
+   "opposition": 28,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002670~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 6,
+   "opposition": 11,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002671~r0": {
+   "winner": "pkk",
+   "support": 19,
+   "legitimacy": 13,
+   "opposition": 22,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002672~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 3,
+   "opposition": 24,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002673~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 13,
+   "opposition": 33,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002674~r0": {
+   "winner": "pkk",
+   "support": 15,
+   "legitimacy": 1,
+   "opposition": 19,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002675~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 8,
+   "opposition": 27,
+   "bases": 8
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002676~r0": {
+   "winner": "pkk",
+   "support": 11,
+   "legitimacy": 7,
+   "opposition": 27,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002677~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 10,
+   "opposition": 28,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002678~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 12,
+   "opposition": 31,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002679~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 10,
+   "opposition": 27,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002680~r0": {
+   "winner": "pkk",
+   "support": 7,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002681~r0": {
+   "winner": "pkk",
+   "support": 8,
+   "legitimacy": 7,
+   "opposition": 35,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002682~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 1,
+   "opposition": 25,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002683~r0": {
+   "winner": "pkk",
+   "support": 15,
+   "legitimacy": 4,
+   "opposition": 28,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002684~r0": {
+   "winner": "pkk",
+   "support": 15,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002685~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 10,
+   "opposition": 28,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002686~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 7,
+   "opposition": 28,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002687~r0": {
+   "winner": "pkk",
+   "support": 9,
+   "legitimacy": 1,
+   "opposition": 25,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002688~r0": {
+   "winner": "pkk",
+   "support": 10,
+   "legitimacy": 5,
+   "opposition": 31,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002689~r0": {
+   "winner": "pkk",
+   "support": 11,
+   "legitimacy": 8,
+   "opposition": 30,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002690~r0": {
+   "winner": "pkk",
+   "support": 7,
+   "legitimacy": 1,
+   "opposition": 24,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002691~r0": {
+   "winner": "pkk",
+   "support": 27,
+   "legitimacy": 3,
+   "opposition": 19,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002692~r0": {
+   "winner": "pkk",
+   "support": 10,
+   "legitimacy": 6,
+   "opposition": 32,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002693~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 10,
+   "opposition": 32,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002694~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 11,
+   "opposition": 15,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002695~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 10,
+   "opposition": 29,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002696~r0": {
+   "winner": "pkk",
+   "support": 11,
+   "legitimacy": 6,
+   "opposition": 31,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002697~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 8,
+   "opposition": 34,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002698~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 10,
+   "opposition": 31,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-EXPv4~1002699~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 17,
+   "opposition": 31,
+   "bases": 7
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002650~r0": {
+   "winner": "pkk",
+   "support": 22,
+   "legitimacy": 4,
+   "opposition": 20,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002651~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 2,
+   "opposition": 18,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002652~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 12,
+   "opposition": 29,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002653~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 1,
+   "opposition": 14,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002654~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 4,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002655~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 10,
+   "opposition": 28,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002656~r0": {
+   "winner": "state",
+   "support": 46,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002657~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 4,
+   "opposition": 29,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002658~r0": {
+   "winner": "pkk",
+   "support": 31,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002659~r0": {
+   "winner": "pkk",
+   "support": 34,
+   "legitimacy": 5,
+   "opposition": 22,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002660~r0": {
+   "winner": "pkk",
+   "support": 9,
+   "legitimacy": 14,
+   "opposition": 29,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002661~r0": {
+   "winner": "pkk",
+   "support": 33,
+   "legitimacy": 1,
+   "opposition": 19,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002662~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 7,
+   "opposition": 23,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002663~r0": {
+   "winner": "state",
+   "support": 31,
+   "legitimacy": 1,
+   "opposition": 12,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002664~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 13,
+   "opposition": 33,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002665~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 8,
+   "opposition": 22,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002666~r0": {
+   "winner": "state",
+   "support": 36,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002667~r0": {
+   "winner": "state",
+   "support": 37,
+   "legitimacy": 12,
+   "opposition": 20,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002668~r0": {
+   "winner": "state",
+   "support": 32,
+   "legitimacy": 1,
+   "opposition": 13,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002669~r0": {
+   "winner": "state",
+   "support": 30,
+   "legitimacy": 6,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002670~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 1,
+   "opposition": 15,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002671~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 9,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002672~r0": {
+   "winner": "pkk",
+   "support": 32,
+   "legitimacy": 0,
+   "opposition": 17,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002673~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 1,
+   "opposition": 25,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002674~r0": {
+   "winner": "state",
+   "support": 34,
+   "legitimacy": 8,
+   "opposition": 11,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002675~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 9,
+   "opposition": 32,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002676~r0": {
+   "winner": "pkk",
+   "support": 32,
+   "legitimacy": 0,
+   "opposition": 18,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002677~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 13,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002678~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 2,
+   "opposition": 17,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002679~r0": {
+   "winner": "state",
+   "support": 48,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002680~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 9,
+   "opposition": 12,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002681~r0": {
+   "winner": "pkk",
+   "support": 30,
+   "legitimacy": 1,
+   "opposition": 19,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002682~r0": {
+   "winner": "state",
+   "support": 30,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002683~r0": {
+   "winner": "state",
+   "support": 33,
+   "legitimacy": 1,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002684~r0": {
+   "winner": "state",
+   "support": 34,
+   "legitimacy": 1,
+   "opposition": 11,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002685~r0": {
+   "winner": "state",
+   "support": 45,
+   "legitimacy": 8,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002686~r0": {
+   "winner": "state",
+   "support": 42,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002687~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 11,
+   "opposition": 27,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002688~r0": {
+   "winner": "state",
+   "support": 40,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002689~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 7,
+   "opposition": 23,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002690~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 1,
+   "opposition": 13,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002691~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 8,
+   "opposition": 30,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002692~r0": {
+   "winner": "pkk",
+   "support": 19,
+   "legitimacy": 3,
+   "opposition": 27,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002693~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 0,
+   "opposition": 13,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002694~r0": {
+   "winner": "state",
+   "support": 42,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002695~r0": {
+   "winner": "pkk",
+   "support": 32,
+   "legitimacy": 0,
+   "opposition": 22,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002696~r0": {
+   "winner": "state",
+   "support": 38,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002697~r0": {
+   "winner": "state",
+   "support": 42,
+   "legitimacy": 1,
+   "opposition": 19,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002698~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-ADAPTv4~1002699~r0": {
+   "winner": "pkk",
+   "support": 24,
+   "legitimacy": 1,
+   "opposition": 23,
+   "bases": 1
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002650~r0": {
+   "winner": "pkk",
+   "support": 11,
+   "legitimacy": 1,
+   "opposition": 16,
+   "bases": 7
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002651~r0": {
+   "winner": "pkk",
+   "support": 7,
+   "legitimacy": 0,
+   "opposition": 29,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002652~r0": {
+   "winner": "pkk",
+   "support": 4,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002653~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 0,
+   "opposition": 15,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002654~r0": {
+   "winner": "pkk",
+   "support": 20,
+   "legitimacy": 0,
+   "opposition": 15,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002655~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 1,
+   "opposition": 11,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002656~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 1,
+   "opposition": 21,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002657~r0": {
+   "winner": "pkk",
+   "support": 11,
+   "legitimacy": 0,
+   "opposition": 18,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002658~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 1,
+   "opposition": 25,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002659~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 1,
+   "opposition": 24,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002660~r0": {
+   "winner": "state",
+   "support": 27,
+   "legitimacy": 8,
+   "opposition": 7,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002661~r0": {
+   "winner": "pkk",
+   "support": 4,
+   "legitimacy": 0,
+   "opposition": 23,
+   "bases": 9
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002662~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002663~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 0,
+   "opposition": 17,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002664~r0": {
+   "winner": "pkk",
+   "support": 22,
+   "legitimacy": 1,
+   "opposition": 24,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002665~r0": {
+   "winner": "pkk",
+   "support": 29,
+   "legitimacy": 2,
+   "opposition": 17,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002666~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 0,
+   "opposition": 17,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002667~r0": {
+   "winner": "state",
+   "support": 29,
+   "legitimacy": 6,
+   "opposition": 12,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002668~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 1,
+   "opposition": 15,
+   "bases": 7
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002669~r0": {
+   "winner": "pkk",
+   "support": 20,
+   "legitimacy": 1,
+   "opposition": 20,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002670~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 2,
+   "opposition": 11,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002671~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 1,
+   "opposition": 13,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002672~r0": {
+   "winner": "pkk",
+   "support": 17,
+   "legitimacy": 1,
+   "opposition": 16,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002673~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 1,
+   "opposition": 25,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002674~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 0,
+   "opposition": 8,
+   "bases": 0
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002675~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 0,
+   "opposition": 14,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002676~r0": {
+   "winner": "pkk",
+   "support": 4,
+   "legitimacy": 0,
+   "opposition": 7,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002677~r0": {
+   "winner": "pkk",
+   "support": 8,
+   "legitimacy": 0,
+   "opposition": 30,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002678~r0": {
+   "winner": "pkk",
+   "support": 25,
+   "legitimacy": 1,
+   "opposition": 15,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002679~r0": {
+   "winner": "pkk",
+   "support": 13,
+   "legitimacy": 0,
+   "opposition": 18,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002680~r0": {
+   "winner": "pkk",
+   "support": 20,
+   "legitimacy": 0,
+   "opposition": 14,
+   "bases": 6
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002681~r0": {
+   "winner": "pkk",
+   "support": 23,
+   "legitimacy": 0,
+   "opposition": 10,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002682~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 1,
+   "opposition": 18,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002683~r0": {
+   "winner": "pkk",
+   "support": 21,
+   "legitimacy": 0,
+   "opposition": 21,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002684~r0": {
+   "winner": "pkk",
+   "support": 15,
+   "legitimacy": 1,
+   "opposition": 15,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002685~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 1,
+   "opposition": 12,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002686~r0": {
+   "winner": "pkk",
+   "support": 9,
+   "legitimacy": 1,
+   "opposition": 27,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002687~r0": {
+   "winner": "pkk",
+   "support": 9,
+   "legitimacy": 1,
+   "opposition": 26,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002688~r0": {
+   "winner": "pkk",
+   "support": 16,
+   "legitimacy": 1,
+   "opposition": 17,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002689~r0": {
+   "winner": "pkk",
+   "support": 28,
+   "legitimacy": 1,
+   "opposition": 23,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002690~r0": {
+   "winner": "pkk",
+   "support": 4,
+   "legitimacy": 1,
+   "opposition": 27,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002691~r0": {
+   "winner": "pkk",
+   "support": 26,
+   "legitimacy": 1,
+   "opposition": 10,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002692~r0": {
+   "winner": "pkk",
+   "support": 12,
+   "legitimacy": 1,
+   "opposition": 12,
+   "bases": 2
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002693~r0": {
+   "winner": "pkk",
+   "support": 22,
+   "legitimacy": 0,
+   "opposition": 19,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002694~r0": {
+   "winner": "pkk",
+   "support": 18,
+   "legitimacy": 1,
+   "opposition": 19,
+   "bases": 8
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002695~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 1,
+   "opposition": 9,
+   "bases": 4
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002696~r0": {
+   "winner": "pkk",
+   "support": 9,
+   "legitimacy": 1,
+   "opposition": 26,
+   "bases": 5
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002697~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 0,
+   "opposition": 23,
+   "bases": 3
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002698~r0": {
+   "winner": "pkk",
+   "support": 14,
+   "legitimacy": 1,
+   "opposition": 21,
+   "bases": 8
+  },
+  "default~S-SEARCHv2~P-FLOWv2~1002699~r0": {
+   "winner": "pkk",
+   "support": 22,
+   "legitimacy": 2,
+   "opposition": 25,
+   "bases": 6
+  }
+ },
+ "ledger": [
+  {
+   "id": "V-first-check-skipped",
+   "area": "Victory",
+   "label": "First Propaganda skips the victory check",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts",
+    "src/engine/coin/propaganda/multi-round.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "V-opening-win",
+   "area": "Victory",
+   "label": "Win at the opening check",
+   "status": "natural exposure",
+   "games": 89,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "V-simultaneous",
+   "area": "Victory",
+   "label": "Both factions qualify at one check",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "test/mechanics-a.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "V-harm-gate",
+   "area": "Victory",
+   "label": "Harm above six blocks an otherwise qualifying check",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "V-negative-win",
+   "area": "Victory",
+   "label": "Final win with a negative margin",
+   "status": "natural exposure",
+   "games": 306,
+   "fixtures": [
+    "test/mechanics-a.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "V-tie",
+   "area": "Victory",
+   "label": "Equal final margins decided by Harm, then PKK",
+   "status": "natural exposure",
+   "games": 7,
+   "fixtures": [
+    "test/mechanics-a.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "V-excess-harm",
+   "area": "Victory",
+   "label": "Final margin reduced by excess Harm",
+   "status": "natural exposure",
+   "games": 5,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "E-rally-agitate",
+   "area": "Political economy",
+   "label": "Rally Agitation",
+   "status": "natural exposure",
+   "games": 380,
+   "fixtures": [
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "E-train-civic",
+   "area": "Political economy",
+   "label": "Train Civic Action",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/state/state-ops.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "E-propaganda-civic",
+   "area": "Political economy",
+   "label": "Propaganda Civic Action spending (Legitimacy cap)",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "E-propaganda-agitation",
+   "area": "Political economy",
+   "label": "Propaganda Agitation spending",
+   "status": "natural exposure",
+   "games": 392,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "E-blocker-removal",
+   "area": "Political economy",
+   "label": "Removal of blocking markers before a shift (Coercion, Harm, Reception)",
+   "status": "natural exposure",
+   "games": 286,
+   "fixtures": [
+    "src/engine/coin/ops/state/state-ops.test.ts",
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-state-harm",
+   "area": "Civilian effects",
+   "label": "State Harm placed",
+   "status": "natural exposure",
+   "games": 348,
+   "fixtures": [
+    "src/engine/coin/events.test.ts",
+    "src/engine/coin/cards-a.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-pkk-harm",
+   "area": "Civilian effects",
+   "label": "PKK Harm placed",
+   "status": "natural exposure",
+   "games": 107,
+   "fixtures": [
+    "src/engine/coin/ops/sa/sa.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-disputed-harm",
+   "area": "Civilian effects",
+   "label": "Disputed Harm placed (Cross-Border Assault)",
+   "status": "natural exposure",
+   "games": 172,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-coercion",
+   "area": "Civilian effects",
+   "label": "Coerce places Coercion",
+   "status": "natural exposure",
+   "games": 273,
+   "fixtures": [
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-guard-upkeep",
+   "area": "Civilian effects",
+   "label": "Guard upkeep paid",
+   "status": "natural exposure",
+   "games": 372,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-upkeep-shortfall",
+   "area": "Civilian effects",
+   "label": "Guards removed for unpaid upkeep",
+   "status": "natural exposure",
+   "games": 257,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-guard-abuse",
+   "area": "Civilian effects",
+   "label": "Guard Abuse (DK-006 shaded)",
+   "status": "natural exposure",
+   "games": 24,
+   "fixtures": [
+    "src/engine/coin/cards-a.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-strike",
+   "area": "Civilian effects",
+   "label": "Strike Collaborators",
+   "status": "natural exposure",
+   "games": 37,
+   "fixtures": [
+    "src/engine/coin/ops/sa/sa.test.ts",
+    "src/engine/coin/ops/host-actions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-europe",
+   "area": "Civilian effects",
+   "label": "Europe track change",
+   "status": "natural exposure",
+   "games": 391,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-marker-removal",
+   "area": "Civilian effects",
+   "label": "Harm or Coercion marker removed (Redress, Reset)",
+   "status": "natural exposure",
+   "games": 312,
+   "fixtures": [
+    "src/engine/coin/propaganda/redeploy-reset.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-reception",
+   "area": "Civilian effects",
+   "label": "Reception marker placed",
+   "status": "natural exposure",
+   "games": 251,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-displacement",
+   "area": "Civilian effects",
+   "label": "Displacement marker placed",
+   "status": "natural exposure",
+   "games": 8,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-syria-host",
+   "area": "Sanctuary",
+   "label": "syria posture reaches host",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-syria-tolerant",
+   "area": "Sanctuary",
+   "label": "syria posture reaches tolerant",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-syria-restricted",
+   "area": "Sanctuary",
+   "label": "syria posture reaches restricted",
+   "status": "natural exposure",
+   "games": 8,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-syria-hostile",
+   "area": "Sanctuary",
+   "label": "syria posture reaches hostile",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-syria-aligned",
+   "area": "Sanctuary",
+   "label": "syria posture reaches aligned",
+   "status": "not applicable",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": "Syria has no Aligned step (rules 8.1)"
+  },
+  {
+   "id": "H-kdp-host",
+   "area": "Sanctuary",
+   "label": "kdp posture reaches host",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-kdp-tolerant",
+   "area": "Sanctuary",
+   "label": "kdp posture reaches tolerant",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-kdp-restricted",
+   "area": "Sanctuary",
+   "label": "kdp posture reaches restricted",
+   "status": "natural exposure",
+   "games": 6,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-kdp-hostile",
+   "area": "Sanctuary",
+   "label": "kdp posture reaches hostile",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-kdp-aligned",
+   "area": "Sanctuary",
+   "label": "kdp posture reaches aligned",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-puk-host",
+   "area": "Sanctuary",
+   "label": "puk posture reaches host",
+   "status": "natural exposure",
+   "games": 71,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-puk-tolerant",
+   "area": "Sanctuary",
+   "label": "puk posture reaches tolerant",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-puk-restricted",
+   "area": "Sanctuary",
+   "label": "puk posture reaches restricted",
+   "status": "natural exposure",
+   "games": 1,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-puk-hostile",
+   "area": "Sanctuary",
+   "label": "puk posture reaches hostile",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-puk-aligned",
+   "area": "Sanctuary",
+   "label": "puk posture reaches aligned",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-host-pressure",
+   "area": "Sanctuary",
+   "label": "Host Pressure",
+   "status": "natural exposure",
+   "games": 8,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-diplomacy",
+   "area": "Sanctuary",
+   "label": "Diplomacy",
+   "status": "natural exposure",
+   "games": 19,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-cross-border",
+   "area": "Sanctuary",
+   "label": "Cross-Border Sweep or Assault",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-hot-pursuit",
+   "area": "Sanctuary",
+   "label": "Early KDP hot pursuit (KDP Host or Tolerant)",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-interrupted",
+   "area": "Sanctuary",
+   "label": "Operation resumed after Host Pressure (interrupted continuation)",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/cli/qualification.ts fixtures"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-restricted-entry",
+   "area": "Sanctuary",
+   "label": "March into a Restricted box (+1, activates)",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts",
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-leadership-abroad",
+   "area": "Sanctuary",
+   "label": "Leadership flips Abroad",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/ops/host-actions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-always",
+   "area": "Sequence/cards",
+   "label": "Mandatory Always line on reveal (DK-003, DK-005, DK-019, DK-020)",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/events.test.ts",
+    "src/engine/coin/cards-a.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-event-unshaded",
+   "area": "Sequence/cards",
+   "label": "Unshaded Event executed",
+   "status": "natural exposure",
+   "games": 389,
+   "fixtures": [
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-event-shaded",
+   "area": "Sequence/cards",
+   "label": "Shaded Event executed",
+   "status": "natural exposure",
+   "games": 396,
+   "fixtures": [
+    "src/engine/coin/events.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-argk-play",
+   "area": "Sequence/cards",
+   "label": "ARGK played",
+   "status": "natural exposure",
+   "games": 335,
+   "fixtures": [
+    "src/engine/coin/pivotal.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-argk-decline",
+   "area": "Sequence/cards",
+   "label": "Pivotal window declined",
+   "status": "natural exposure",
+   "games": 259,
+   "fixtures": [
+    "src/engine/coin/pivotal.test.ts",
+    "src/engine/coin/pivotals.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-serhildan-play",
+   "area": "Sequence/cards",
+   "label": "Serhildan played (DK-054, from C3)",
+   "status": "natural exposure",
+   "games": 281,
+   "fixtures": [
+    "src/engine/coin/pivotals.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-area-domination-play",
+   "area": "Sequence/cards",
+   "label": "Area Domination played (DK-076, from C4)",
+   "status": "natural exposure",
+   "games": 261,
+   "fixtures": [
+    "src/engine/coin/pivotals.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-coercive-diplomacy-play",
+   "area": "Sequence/cards",
+   "label": "Coercive Diplomacy on Syria played (DK-098, from C5)",
+   "status": "reviewed fixture",
+   "games": 0,
+   "fixtures": [
+    "src/engine/coin/pivotals.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-emergency-extended",
+   "area": "Sequence/cards",
+   "label": "Emergency Rule reaches OHAL Extended Powers (from C3)",
+   "status": "natural exposure",
+   "games": 342,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-covert-reveal",
+   "area": "Civilian effects",
+   "label": "Covert marker revealed",
+   "status": "natural exposure",
+   "games": 142,
+   "fixtures": [
+    "src/engine/coin/ops/sa/covert-action.test.ts",
+    "src/engine/coin/propaganda/propaganda.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "C-strike-after",
+   "area": "Civilian effects",
+   "label": "Strike Collaborators after the Operation",
+   "status": "natural exposure",
+   "games": 15,
+   "fixtures": [
+    "test/decisions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "P-ceasefire-declared",
+   "area": "Political economy",
+   "label": "Ceasefire Declared (from C3)",
+   "status": "natural exposure",
+   "games": 264,
+   "fixtures": [
+    "src/engine/coin/ceasefire.test.ts",
+    "src/engine/coin/c4-cards.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "P-ceasefire-restraint",
+   "area": "Political economy",
+   "label": "Ceasefire reaches Reciprocal Restraint",
+   "status": "natural exposure",
+   "games": 137,
+   "fixtures": [
+    "src/engine/coin/propaganda/ceasefire-step.test.ts",
+    "src/engine/coin/c4-cards.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "P-ceasefire-breach",
+   "area": "Political economy",
+   "label": "Ceasefire breach (Restraint Broken marker and Ceasefire to None)",
+   "status": "natural exposure",
+   "games": 34,
+   "fixtures": [
+    "src/engine/coin/ceasefire.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "P-ceasefire-state-marker",
+   "area": "Political economy",
+   "label": "State Restraint Broken marker during Declared (no breach)",
+   "status": "natural exposure",
+   "games": 150,
+   "fixtures": [
+    "src/engine/coin/ceasefire.test.ts",
+    "test/decisions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "P-ceasefire-left",
+   "area": "Political economy",
+   "label": "Ceasefire ended at the ceasefire step",
+   "status": "natural exposure",
+   "games": 122,
+   "fixtures": [
+    "src/engine/coin/propaganda/ceasefire-step.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "L-legal-open",
+   "area": "Political economy",
+   "label": "Legal Space opens (HEP Founded)",
+   "status": "natural exposure",
+   "games": 382,
+   "fixtures": [
+    "src/engine/coin/structural.test.ts",
+    "src/engine/coin/propaganda/legal-politics.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "L-office-placed",
+   "area": "Political economy",
+   "label": "Office placed",
+   "status": "natural exposure",
+   "games": 382,
+   "fixtures": [
+    "src/engine/coin/propaganda/legal-politics.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "L-state-filing",
+   "area": "Political economy",
+   "label": "State files a closure case",
+   "status": "natural exposure",
+   "games": 336,
+   "fixtures": [
+    "src/engine/coin/propaganda/legal-politics.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "L-prosecutor-filing",
+   "area": "Political economy",
+   "label": "Prosecutor files at the Office limit (line 6)",
+   "status": "natural exposure",
+   "games": 4,
+   "fixtures": [
+    "src/engine/coin/propaganda/legal-politics.test.ts",
+    "test/decisions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "L-ban",
+   "area": "Political economy",
+   "label": "Legal party banned (line 1)",
+   "status": "natural exposure",
+   "games": 333,
+   "fixtures": [
+    "src/engine/coin/propaganda/legal-politics.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "L-successor",
+   "area": "Political economy",
+   "label": "Successor party returns (line 2)",
+   "status": "natural exposure",
+   "games": 294,
+   "fixtures": [
+    "src/engine/coin/propaganda/legal-politics.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "H-europe-ban",
+   "area": "Sanctuary",
+   "label": "Europe Ban marker placed (DK-064)",
+   "status": "natural exposure",
+   "games": 4,
+   "fixtures": [
+    "src/engine/coin/c4-cards.test.ts",
+    "test/decisions.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-pass",
+   "area": "Sequence/cards",
+   "label": "Pass",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/sequence/ct.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-limited",
+   "area": "Sequence/cards",
+   "label": "Limited Op",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/sequence/ct.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-op-only",
+   "area": "Sequence/cards",
+   "label": "Op Only",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/sequence/ct.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-op-sa",
+   "area": "Sequence/cards",
+   "label": "Op + SA",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/sequence/ct.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-redeploy-moves",
+   "area": "Sequence/cards",
+   "label": "Redeploy with moves",
+   "status": "natural exposure",
+   "games": 261,
+   "fixtures": [
+    "src/engine/coin/propaganda/redeploy-reset.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-reset",
+   "area": "Sequence/cards",
+   "label": "Reset (Momentum discarded or Guerrillas flipped)",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/propaganda/redeploy-reset.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-final-skips",
+   "area": "Sequence/cards",
+   "label": "Final round skips income, Redeploy and Reset",
+   "status": "natural exposure",
+   "games": 311,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts",
+    "src/engine/coin/propaganda/multi-round.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "S-emergency",
+   "area": "Sequence/cards",
+   "label": "Emergency Rule step chosen (OHAL to Normalizing or back)",
+   "status": "natural exposure",
+   "games": 329,
+   "fixtures": [
+    "src/engine/coin/propaganda/propaganda.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "O-state.train",
+   "area": "Sequence/cards",
+   "label": "Operation state.train",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/state/state-ops.test.ts",
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "O-state.garrison",
+   "area": "Sequence/cards",
+   "label": "Operation state.garrison",
+   "status": "natural exposure",
+   "games": 396,
+   "fixtures": [
+    "src/engine/coin/ops/state/state-ops.test.ts",
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "O-state.sweep",
+   "area": "Sequence/cards",
+   "label": "Operation state.sweep",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/state/state-ops.test.ts",
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "O-state.assault",
+   "area": "Sequence/cards",
+   "label": "Operation state.assault",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/state/state-ops.test.ts",
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "O-pkk.rally",
+   "area": "Sequence/cards",
+   "label": "Operation pkk.rally",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/state/state-ops.test.ts",
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "O-pkk.march",
+   "area": "Sequence/cards",
+   "label": "Operation pkk.march",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/state/state-ops.test.ts",
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "O-pkk.attack",
+   "area": "Sequence/cards",
+   "label": "Operation pkk.attack",
+   "status": "natural exposure",
+   "games": 238,
+   "fixtures": [
+    "src/engine/coin/ops/state/state-ops.test.ts",
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "O-pkk.coerce",
+   "area": "Sequence/cards",
+   "label": "Operation pkk.coerce",
+   "status": "natural exposure",
+   "games": 273,
+   "fixtures": [
+    "src/engine/coin/ops/state/state-ops.test.ts",
+    "src/engine/coin/ops/pkk/pkk-ops.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "A-state.air-mobility",
+   "area": "Sequence/cards",
+   "label": "Special Activity state.air-mobility",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/sa/sa.test.ts",
+    "src/engine/coin/ops/sa/village-clearance.test.ts",
+    "src/engine/coin/ops/sa/covert-action.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "A-state.village-clearance",
+   "area": "Sequence/cards",
+   "label": "Special Activity state.village-clearance",
+   "status": "natural exposure",
+   "games": 5,
+   "fixtures": [
+    "src/engine/coin/ops/sa/sa.test.ts",
+    "src/engine/coin/ops/sa/village-clearance.test.ts",
+    "src/engine/coin/ops/sa/covert-action.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "A-state.covert-action",
+   "area": "Sequence/cards",
+   "label": "Special Activity state.covert-action",
+   "status": "natural exposure",
+   "games": 150,
+   "fixtures": [
+    "src/engine/coin/ops/sa/sa.test.ts",
+    "src/engine/coin/ops/sa/village-clearance.test.ts",
+    "src/engine/coin/ops/sa/covert-action.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "A-pkk.ambush",
+   "area": "Sequence/cards",
+   "label": "Special Activity pkk.ambush",
+   "status": "natural exposure",
+   "games": 92,
+   "fixtures": [
+    "src/engine/coin/ops/sa/sa.test.ts",
+    "src/engine/coin/ops/sa/village-clearance.test.ts",
+    "src/engine/coin/ops/sa/covert-action.test.ts"
+   ],
+   "note": null
+  },
+  {
+   "id": "A-pkk.extort",
+   "area": "Sequence/cards",
+   "label": "Special Activity pkk.extort",
+   "status": "natural exposure",
+   "games": 400,
+   "fixtures": [
+    "src/engine/coin/ops/sa/sa.test.ts",
+    "src/engine/coin/ops/sa/village-clearance.test.ts",
+    "src/engine/coin/ops/sa/covert-action.test.ts"
+   ],
+   "note": null
+  }
+ ],
+ "diagnostics": {
+  "passShare": {
+   "pkk": 0.10473526858906355,
+   "state": 0.3642779842845716
+  },
+  "voluntaryPassShare": {
+   "pkk": 0.038238981579708745,
+   "state": 0.16124782383663483
+  },
+  "byPlayer": {
+   "P-ADAPT@4": {
+    "choices": 5404,
+    "passShare": 0.173019985196151,
+    "voluntaryPassShare": 0.10103626943005181,
+    "meanUnusedResources": 11
+   },
+   "P-EXP@4": {
+    "choices": 4445,
+    "passShare": 0.06614173228346457,
+    "voluntaryPassShare": 0.0008998875140607424,
+    "meanUnusedResources": 0.69
+   },
+   "P-FLOW@2": {
+    "choices": 5552,
+    "passShare": 0.07132564841498559,
+    "voluntaryPassShare": 0,
+    "meanUnusedResources": 0.89
+   },
+   "P-SURV@4": {
+    "choices": 5337,
+    "passShare": 0.10249203672475174,
+    "voluntaryPassShare": 0.045531197301854974,
+    "meanUnusedResources": 2.71
+   },
+   "S-CON@4": {
+    "choices": 11075,
+    "passShare": 0.3855530474040632,
+    "voluntaryPassShare": 0.19422121896162528,
+    "meanUnusedResources": 0.47
+   },
+   "S-SEARCH@2": {
+    "choices": 10178,
+    "passShare": 0.34112792297111416,
+    "voluntaryPassShare": 0.12536844173707998,
+    "meanUnusedResources": 0.27
+   }
+  },
+  "maxFirstEligibleStreak": 44,
+  "meanUnusedResources": {
+   "state": 0.37,
+   "pkk": 3.8225
+  },
+  "passStreak3Games": {
+   "state": 235,
+   "pkk": 56
+  },
+  "stopRuleFlags": {},
+  "boxesByFaction": {
+   "state": {
+    "limitedOp": 4180,
+    "opSa": 5529,
+    "opOnly": 1865,
+    "pass": 7742,
+    "event": 1937
+   },
+   "pkk": {
+    "opOnly": 2963,
+    "limitedOp": 5283,
+    "opSa": 4912,
+    "event": 5408,
+    "pass": 2172
+   }
+  },
+  "eligibilityRows": {
+   "opOnly -> limitedOp": 1839,
+   "opSa -> limitedOp": 2258,
+   "limitedOp -> opOnly": 1831,
+   "opSa -> pass": 1086,
+   "pass -> opOnly": 362,
+   "opSa -> event": 1040,
+   "opOnly -> pass": 796,
+   "pass -> opSa": 736,
+   "pass -> pass": 689,
+   "event -> opSa": 3780,
+   "event -> pass": 2526,
+   "limitedOp -> pass": 1281,
+   "pass -> limitedOp": 873,
+   "pass -> event": 876,
+   "limitedOp -> opSa": 1541
+  },
+  "cards": {
+   "DK-001 shaded": {
+    "runs": 107,
+    "noEffect": 0
+   },
+   "DK-001 unshaded": {
+    "runs": 53,
+    "noEffect": 0
+   },
+   "DK-002 shaded": {
+    "runs": 61,
+    "noEffect": 0
+   },
+   "DK-002 unshaded": {
+    "runs": 11,
+    "noEffect": 8
+   },
+   "DK-003 shaded": {
+    "runs": 140,
+    "noEffect": 0
+   },
+   "DK-003 unshaded": {
+    "runs": 22,
+    "noEffect": 5
+   },
+   "DK-004 shaded": {
+    "runs": 72,
+    "noEffect": 0
+   },
+   "DK-004 unshaded": {
+    "runs": 8,
+    "noEffect": 2
+   },
+   "DK-005 shaded": {
+    "runs": 146,
+    "noEffect": 0
+   },
+   "DK-005 unshaded": {
+    "runs": 3,
+    "noEffect": 0
+   },
+   "DK-006 shaded": {
+    "runs": 24,
+    "noEffect": 4
+   },
+   "DK-006 unshaded": {
+    "runs": 2,
+    "noEffect": 0
+   },
+   "DK-007 shaded": {
+    "runs": 74,
+    "noEffect": 0
+   },
+   "DK-007 unshaded": {
+    "runs": 18,
+    "noEffect": 0
+   },
+   "DK-008 shaded": {
+    "runs": 13,
+    "noEffect": 0
+   },
+   "DK-008 unshaded": {
+    "runs": 3,
+    "noEffect": 0
+   },
+   "DK-009 shaded": {
+    "runs": 65,
+    "noEffect": 0
+   },
+   "DK-009 unshaded": {
+    "runs": 7,
+    "noEffect": 7
+   },
+   "DK-010 shaded": {
+    "runs": 106,
+    "noEffect": 0
+   },
+   "DK-010 unshaded": {
+    "runs": 9,
+    "noEffect": 0
+   },
+   "DK-011 shaded": {
+    "runs": 72,
+    "noEffect": 0
+   },
+   "DK-011 unshaded": {
+    "runs": 23,
+    "noEffect": 5
+   },
+   "DK-012 shaded": {
+    "runs": 45,
+    "noEffect": 0
+   },
+   "DK-012 unshaded": {
+    "runs": 75,
+    "noEffect": 0
+   },
+   "DK-013 shaded": {
+    "runs": 89,
+    "noEffect": 0
+   },
+   "DK-013 unshaded": {
+    "runs": 1,
+    "noEffect": 1
+   },
+   "DK-014 shaded": {
+    "runs": 43,
+    "noEffect": 0
+   },
+   "DK-014 unshaded": {
+    "runs": 28,
+    "noEffect": 0
+   },
+   "DK-015 pivotal": {
+    "runs": 335,
+    "noEffect": 0
+   },
+   "DK-017 shaded": {
+    "runs": 44,
+    "noEffect": 9
+   },
+   "DK-017 unshaded": {
+    "runs": 3,
+    "noEffect": 0
+   },
+   "DK-018 shaded": {
+    "runs": 4,
+    "noEffect": 0
+   },
+   "DK-018 unshaded": {
+    "runs": 18,
+    "noEffect": 0
+   },
+   "DK-019 shaded": {
+    "runs": 86,
+    "noEffect": 0
+   },
+   "DK-019 unshaded": {
+    "runs": 9,
+    "noEffect": 9
+   },
+   "DK-020 shaded": {
+    "runs": 111,
+    "noEffect": 0
+   },
+   "DK-020 unshaded": {
+    "runs": 65,
+    "noEffect": 5
+   },
+   "DK-021 shaded": {
+    "runs": 4,
+    "noEffect": 0
+   },
+   "DK-021 unshaded": {
+    "runs": 6,
+    "noEffect": 0
+   },
+   "DK-022 shaded": {
+    "runs": 87,
+    "noEffect": 0
+   },
+   "DK-022 unshaded": {
+    "runs": 8,
+    "noEffect": 0
+   },
+   "DK-023 shaded": {
+    "runs": 44,
+    "noEffect": 0
+   },
+   "DK-023 unshaded": {
+    "runs": 11,
+    "noEffect": 0
+   },
+   "DK-024 shaded": {
+    "runs": 44,
+    "noEffect": 0
+   },
+   "DK-024 unshaded": {
+    "runs": 64,
+    "noEffect": 0
+   },
+   "DK-025 shaded": {
+    "runs": 17,
+    "noEffect": 0
+   },
+   "DK-025 unshaded": {
+    "runs": 13,
+    "noEffect": 0
+   },
+   "DK-026 shaded": {
+    "runs": 71,
+    "noEffect": 0
+   },
+   "DK-026 unshaded": {
+    "runs": 68,
+    "noEffect": 0
+   },
+   "DK-027 shaded": {
+    "runs": 49,
+    "noEffect": 0
+   },
+   "DK-027 unshaded": {
+    "runs": 13,
+    "noEffect": 0
+   },
+   "DK-028 shaded": {
+    "runs": 37,
+    "noEffect": 0
+   },
+   "DK-028 unshaded": {
+    "runs": 4,
+    "noEffect": 4
+   },
+   "DK-029 shaded": {
+    "runs": 62,
+    "noEffect": 0
+   },
+   "DK-029 unshaded": {
+    "runs": 35,
+    "noEffect": 1
+   },
+   "DK-030 shaded": {
+    "runs": 4,
+    "noEffect": 0
+   },
+   "DK-030 unshaded": {
+    "runs": 3,
+    "noEffect": 0
+   },
+   "DK-031 shaded": {
+    "runs": 10,
+    "noEffect": 0
+   },
+   "DK-031 unshaded": {
+    "runs": 12,
+    "noEffect": 0
+   },
+   "DK-032 shaded": {
+    "runs": 72,
+    "noEffect": 0
+   },
+   "DK-032 unshaded": {
+    "runs": 54,
+    "noEffect": 0
+   },
+   "DK-033 shaded": {
+    "runs": 130,
+    "noEffect": 0
+   },
+   "DK-033 unshaded": {
+    "runs": 13,
+    "noEffect": 0
+   },
+   "DK-034 shaded": {
+    "runs": 85,
+    "noEffect": 0
+   },
+   "DK-034 unshaded": {
+    "runs": 14,
+    "noEffect": 10
+   },
+   "DK-036 shaded": {
+    "runs": 147,
+    "noEffect": 0
+   },
+   "DK-036 unshaded": {
+    "runs": 14,
+    "noEffect": 0
+   },
+   "DK-037 shaded": {
+    "runs": 21,
+    "noEffect": 8
+   },
+   "DK-037 unshaded": {
+    "runs": 7,
+    "noEffect": 4
+   },
+   "DK-038 shaded": {
+    "runs": 150,
+    "noEffect": 0
+   },
+   "DK-038 unshaded": {
+    "runs": 26,
+    "noEffect": 0
+   },
+   "DK-039 shaded": {
+    "runs": 72,
+    "noEffect": 0
+   },
+   "DK-039 unshaded": {
+    "runs": 87,
+    "noEffect": 0
+   },
+   "DK-040 shaded": {
+    "runs": 97,
+    "noEffect": 0
+   },
+   "DK-040 unshaded": {
+    "runs": 8,
+    "noEffect": 8
+   },
+   "DK-041 shaded": {
+    "runs": 156,
+    "noEffect": 0
+   },
+   "DK-041 unshaded": {
+    "runs": 9,
+    "noEffect": 9
+   },
+   "DK-042 shaded": {
+    "runs": 130,
+    "noEffect": 2
+   },
+   "DK-042 unshaded": {
+    "runs": 50,
+    "noEffect": 0
+   },
+   "DK-043 shaded": {
+    "runs": 124,
+    "noEffect": 0
+   },
+   "DK-043 unshaded": {
+    "runs": 9,
+    "noEffect": 0
+   },
+   "DK-044 shaded": {
+    "runs": 38,
+    "noEffect": 0
+   },
+   "DK-044 unshaded": {
+    "runs": 4,
+    "noEffect": 0
+   },
+   "DK-045 shaded": {
+    "runs": 118,
+    "noEffect": 0
+   },
+   "DK-045 unshaded": {
+    "runs": 9,
+    "noEffect": 0
+   },
+   "DK-047 shaded": {
+    "runs": 83,
+    "noEffect": 0
+   },
+   "DK-047 unshaded": {
+    "runs": 3,
+    "noEffect": 3
+   },
+   "DK-048 shaded": {
+    "runs": 111,
+    "noEffect": 0
+   },
+   "DK-048 unshaded": {
+    "runs": 11,
+    "noEffect": 0
+   },
+   "DK-049 shaded": {
+    "runs": 43,
+    "noEffect": 0
+   },
+   "DK-049 unshaded": {
+    "runs": 6,
+    "noEffect": 0
+   },
+   "DK-050 shaded": {
+    "runs": 62,
+    "noEffect": 0
+   },
+   "DK-050 unshaded": {
+    "runs": 6,
+    "noEffect": 0
+   },
+   "DK-051 shaded": {
+    "runs": 21,
+    "noEffect": 0
+   },
+   "DK-051 unshaded": {
+    "runs": 3,
+    "noEffect": 0
+   },
+   "DK-052 shaded": {
+    "runs": 39,
+    "noEffect": 8
+   },
+   "DK-052 unshaded": {
+    "runs": 3,
+    "noEffect": 0
+   },
+   "DK-053 shaded": {
+    "runs": 46,
+    "noEffect": 0
+   },
+   "DK-053 unshaded": {
+    "runs": 4,
+    "noEffect": 0
+   },
+   "DK-054 pivotal": {
+    "runs": 281,
+    "noEffect": 0
+   },
+   "DK-056 shaded": {
+    "runs": 68,
+    "noEffect": 2
+   },
+   "DK-056 unshaded": {
+    "runs": 44,
+    "noEffect": 0
+   },
+   "DK-057 shaded": {
+    "runs": 51,
+    "noEffect": 0
+   },
+   "DK-057 unshaded": {
+    "runs": 8,
+    "noEffect": 0
+   },
+   "DK-058 shaded": {
+    "runs": 52,
+    "noEffect": 0
+   },
+   "DK-058 unshaded": {
+    "runs": 37,
+    "noEffect": 0
+   },
+   "DK-059 shaded": {
+    "runs": 3,
+    "noEffect": 0
+   },
+   "DK-059 unshaded": {
+    "runs": 1,
+    "noEffect": 0
+   },
+   "DK-060 shaded": {
+    "runs": 53,
+    "noEffect": 0
+   },
+   "DK-060 unshaded": {
+    "runs": 1,
+    "noEffect": 0
+   },
+   "DK-061 shaded": {
+    "runs": 91,
+    "noEffect": 0
+   },
+   "DK-061 unshaded": {
+    "runs": 27,
+    "noEffect": 0
+   },
+   "DK-062 shaded": {
+    "runs": 57,
+    "noEffect": 0
+   },
+   "DK-062 unshaded": {
+    "runs": 34,
+    "noEffect": 0
+   },
+   "DK-063 shaded": {
+    "runs": 132,
+    "noEffect": 0
+   },
+   "DK-063 unshaded": {
+    "runs": 10,
+    "noEffect": 0
+   },
+   "DK-064 shaded": {
+    "runs": 15,
+    "noEffect": 0
+   },
+   "DK-064 unshaded": {
+    "runs": 4,
+    "noEffect": 0
+   },
+   "DK-065 shaded": {
+    "runs": 3,
+    "noEffect": 3
+   },
+   "DK-065 unshaded": {
+    "runs": 3,
+    "noEffect": 3
+   },
+   "DK-066 shaded": {
+    "runs": 132,
+    "noEffect": 0
+   },
+   "DK-066 unshaded": {
+    "runs": 1,
+    "noEffect": 0
+   },
+   "DK-067 shaded": {
+    "runs": 4,
+    "noEffect": 4
+   },
+   "DK-068 shaded": {
+    "runs": 87,
+    "noEffect": 0
+   },
+   "DK-068 unshaded": {
+    "runs": 1,
+    "noEffect": 0
+   },
+   "DK-069 shaded": {
+    "runs": 13,
+    "noEffect": 0
+   },
+   "DK-069 unshaded": {
+    "runs": 46,
+    "noEffect": 0
+   },
+   "DK-070 shaded": {
+    "runs": 55,
+    "noEffect": 0
+   },
+   "DK-070 unshaded": {
+    "runs": 1,
+    "noEffect": 0
+   },
+   "DK-071 shaded": {
+    "runs": 162,
+    "noEffect": 0
+   },
+   "DK-071 unshaded": {
+    "runs": 2,
+    "noEffect": 2
+   },
+   "DK-072 shaded": {
+    "runs": 47,
+    "noEffect": 0
+   },
+   "DK-072 unshaded": {
+    "runs": 74,
+    "noEffect": 0
+   },
+   "DK-073 shaded": {
+    "runs": 86,
+    "noEffect": 0
+   },
+   "DK-073 unshaded": {
+    "runs": 47,
+    "noEffect": 0
+   },
+   "DK-074 shaded": {
+    "runs": 83,
+    "noEffect": 0
+   },
+   "DK-074 unshaded": {
+    "runs": 36,
+    "noEffect": 0
+   },
+   "DK-075 shaded": {
+    "runs": 14,
+    "noEffect": 0
+   },
+   "DK-075 unshaded": {
+    "runs": 11,
+    "noEffect": 0
+   },
+   "DK-076 pivotal": {
+    "runs": 261,
+    "noEffect": 0
+   },
+   "DK-078 shaded": {
+    "runs": 8,
+    "noEffect": 0
+   },
+   "DK-078 unshaded": {
+    "runs": 10,
+    "noEffect": 0
+   },
+   "DK-079 shaded": {
+    "runs": 39,
+    "noEffect": 0
+   },
+   "DK-079 unshaded": {
+    "runs": 32,
+    "noEffect": 0
+   },
+   "DK-080 shaded": {
+    "runs": 58,
+    "noEffect": 1
+   },
+   "DK-080 unshaded": {
+    "runs": 16,
+    "noEffect": 0
+   },
+   "DK-081 shaded": {
+    "runs": 68,
+    "noEffect": 0
+   },
+   "DK-081 unshaded": {
+    "runs": 25,
+    "noEffect": 0
+   },
+   "DK-082 shaded": {
+    "runs": 51,
+    "noEffect": 0
+   },
+   "DK-082 unshaded": {
+    "runs": 5,
+    "noEffect": 5
+   },
+   "DK-083 shaded": {
+    "runs": 4,
+    "noEffect": 4
+   },
+   "DK-083 unshaded": {
+    "runs": 19,
+    "noEffect": 0
+   },
+   "DK-084 shaded": {
+    "runs": 52,
+    "noEffect": 1
+   },
+   "DK-085 shaded": {
+    "runs": 86,
+    "noEffect": 0
+   },
+   "DK-085 unshaded": {
+    "runs": 7,
+    "noEffect": 6
+   },
+   "DK-086 shaded": {
+    "runs": 69,
+    "noEffect": 0
+   },
+   "DK-086 unshaded": {
+    "runs": 34,
+    "noEffect": 0
+   },
+   "DK-087 shaded": {
+    "runs": 7,
+    "noEffect": 0
+   },
+   "DK-087 unshaded": {
+    "runs": 9,
+    "noEffect": 1
+   },
+   "DK-088 shaded": {
+    "runs": 103,
+    "noEffect": 0
+   },
+   "DK-088 unshaded": {
+    "runs": 7,
+    "noEffect": 1
+   },
+   "DK-089 shaded": {
+    "runs": 21,
+    "noEffect": 0
+   },
+   "DK-089 unshaded": {
+    "runs": 2,
+    "noEffect": 2
+   },
+   "DK-090 shaded": {
+    "runs": 132,
+    "noEffect": 0
+   },
+   "DK-091 shaded": {
+    "runs": 99,
+    "noEffect": 0
+   },
+   "DK-092 shaded": {
+    "runs": 10,
+    "noEffect": 1
+   },
+   "DK-093 shaded": {
+    "runs": 44,
+    "noEffect": 0
+   },
+   "DK-093 unshaded": {
+    "runs": 6,
+    "noEffect": 0
+   },
+   "DK-094 shaded": {
+    "runs": 5,
+    "noEffect": 4
+   },
+   "DK-094 unshaded": {
+    "runs": 32,
+    "noEffect": 0
+   },
+   "DK-095 shaded": {
+    "runs": 2,
+    "noEffect": 2
+   },
+   "DK-095 unshaded": {
+    "runs": 47,
+    "noEffect": 0
+   },
+   "DK-096 shaded": {
+    "runs": 45,
+    "noEffect": 0
+   },
+   "DK-096 unshaded": {
+    "runs": 60,
+    "noEffect": 0
+   },
+   "DK-097 shaded": {
+    "runs": 36,
+    "noEffect": 0
+   },
+   "DK-097 unshaded": {
+    "runs": 1,
+    "noEffect": 0
+   },
+   "DK-100 shaded": {
+    "runs": 52,
+    "noEffect": 0
+   },
+   "DK-100 unshaded": {
+    "runs": 35,
+    "noEffect": 0
+   }
+  },
+  "propagandaReveals": {
+   "DK-016": 400,
+   "DK-035": 400,
+   "DK-055": 382,
+   "DK-077": 342,
+   "DK-099": 333
+  }
+ }
+}
